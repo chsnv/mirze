@@ -3,9 +3,9 @@
 The same form as in grammar.py. Only patterns that are nearly always a mistake.
 """
 import json
-import pathlib
 import re
 
+from .tables import table
 from .fix import forms
 from .grammar import (ONE, is_name, ADJ, HELPERS, I_BE, KIND, LOOKS, MEALS, NOW_BE, OWNER, PERSON, START, WH, _small_words, base_of, is_base, plural_noun, subject)
 from .tricky import END, JOBS, SPORTS
@@ -128,7 +128,7 @@ def one_and_many(x):
     """A noun that has a usual plural: picture, cake."""
     from .fix import plural
     if not SMALL:
-        SMALL.update(json.loads(pathlib.Path("out/small.json").read_text()))
+        SMALL.update(table("small.json"))
     return None if not x.isalpha() or x in ("yourself", "morning", "evening", "afternoon", "night", "up", "day") or x in forms()["verbs"] and x not in THING | {"picture", "cake", "film", "question", "sandwich"} or plural_noun(x) or x in ADJ | LOOKS | KIND | HELPERS | OFTEN | SPORTS | PLACE else plural(x) if SMALL.get(plural(x), 0) >= 30 else None
 
 

@@ -6,9 +6,9 @@ A rule is written only where the pattern is nearly always a mistake; the rest is
 Every one is tried on right sentences by tests/rules_on_right.py.
 """
 import json
-import pathlib
 import re
 
+from .tables import table
 from .fix import forms, plural
 from .when import ALWAYS, SAYS_ALWAYS, SAYS_PAST, time_of
 from .words import ACTION, BE, OFTEN
@@ -99,7 +99,7 @@ _small = None
 
 def _small_words():
     global _small
-    _small = _small or set(json.loads(pathlib.Path("out/small.json").read_text()))
+    _small = _small or set(table("small.json"))
     return _small
 
 
@@ -464,7 +464,7 @@ _who = None
 def said_of_it(x):
     """How often the word is said of "it" and not of "I": raining 1.0, hot 0.96, late 0.66, tired 0.0."""
     global _who
-    _who = _who or json.loads(pathlib.Path("out/who.json").read_text())
+    _who = _who or table("who.json")
     return _who.get(x, 0.)
 
 
@@ -545,9 +545,15 @@ def leave_it(words, i, x):
         return True  # it is five years since I left school
     if x in ("REPL:did", "REPL:didn't") and low[i] in ("have", "has", "haven't", "hasn't") and {"what", "which", "who", "that"} & set(low[i + 1:]):
         return True  # I haven't done what I had to do yesterday
+    if x in ("FORM:en", "FORM:ed", "INS:has", "INS:have") and re.search(r"\bsince \w+( \w+)? (is|are|am|'s|'re|'m) (a|an|the|my|your|his|her|our|their|not|so|very)\b", " ".join(low)) and is_base(low[i]):
+        return True  # I know him since he is my neighbour: here since means because
+    if x[:4] == "FORM" and low[i] in ("mine", "yours", "hers", "ours", "theirs"):
+        return True
+    if x == "REPL:is" and low[:3] == ["which", "of", "these"] and low[i] == "are" and "or" not in low[i:]:
+        return True  # which of these pens are hers?
     if x == "DEL" and low[i] in ("have", "has") and "but" in low[i + 1:] and not SAYS_PAST_NEAR.search(" ".join(low[i:low.index("but", i)])):
         return True  # he has lived abroad, but he came back last year
-    if x == "FORM:ing" and low[i] in ADJ:
+    if x == "FORM:ing" and low[i] in ADJ | {"dirty", "open", "empty", "clean", "clear", "quiet", "narrow", "warm", "cool", "dry"} and i and low[i - 1] in NOW_BE | {"was", "were", "very"}:
         return True  # the information is not correct
     if x == "FORM:ed" and is_base(low[i]) and not about_past(low, i):
         return True  # when you come home, call me
@@ -670,7 +676,7 @@ def coat_it_snows(w, low, q):  # put on your coat, it snows
 def these_exercise(w, low, q):  # these exercise are easy
     if low[0] in ("these", "those") and low[2] in ("are", "aren't", "have", "don't", "were") and low[1].isalpha() and not plural_noun(low[1]) and low[1] not in ADJ | LOOKS | KIND | HELPERS | OFTEN | {"present", "all", "both", "who", "which", "that", "here", "there"}:
         many = plural(low[1])
-        if json.loads(pathlib.Path("out/small.json").read_text()).get(many, 0) >= 30:
+        if table("small.json").get(many, 0) >= 30:
             return 1, 2, [many], "cem"
 
 

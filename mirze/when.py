@@ -16,7 +16,7 @@ SAYS_ALWAYS = re.compile(r"\b(every|always|usually|often|sometimes|never|rarely|
 SAYS_PAST = re.compile(r"\b(yesterday|ago|last (night|week|month|year|summer|winter))\b", re.I)
 TOPICS = {3: NOW, 4: NOW, 5: ALWAYS, 6: ALWAYS, 7: ALWAYS}  # the topics of module 1
 # The verb table is made by a machine and holds a few words that are no verbs in a learner's sentence
-NOT_VERBS = set("""my your his her its our their a an the this that these those no some any all both each here there
+NOT_VERBS = set("""yours hers ours theirs mine my your his her its our their a an the this that these those no some any all both each here there
 in on at to of for with from about by up down out off over very so too as if and or but than well just still back
 i you he she it we they me him us them who what where when why how one two ill right open free clean dry cool warm
 busy tired late early home near like""".split()) | OFTEN

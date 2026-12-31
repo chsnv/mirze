@@ -1,8 +1,7 @@
 """Labels → the corrected sentence, and the rule that each correction teaches."""
-import json
-import pathlib
 import re
 
+from .tables import table
 from .words import BE, DAYS, DO, MONTHS, OFTEN, OWN, PREPS, STATIVE, SUBJECT, join, vowel_sound
 
 _forms = None
@@ -11,7 +10,7 @@ LITTLE = {"just", "already", "never", "ever"}
 
 def forms():
     global _forms
-    _forms = _forms or json.loads(pathlib.Path("out/forms.json").read_text())
+    _forms = _forms or table("forms.json")
     return _forms
 
 

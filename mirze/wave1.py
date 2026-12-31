@@ -69,7 +69,7 @@ def done_slips(w, low, q):
     end = n - 1 if low[-1] in END else n
     if "yet" in low:
         i = low.index("yet")
-        if 1 < i < end - 1 and low[i + 1] in THE - {"that"} and {"have", "has", "haven't", "hasn't"} & set(low[:i]) and not {",", "and", "but"} & set(low[i:]):
+        if 1 < i < end - 1 and low[i + 1] in THE - {"that"} and low[i + 2] not in UNIT | {"morning", "evening", "afternoon", "summer", "winter", "spring", "autumn"} and {"have", "has", "haven't", "hasn't"} & set(low[:i]) and not {",", "and", "but"} & set(low[i:]):
             return i, end, [*w[i + 1:end], "yet"], "zerf-yeri"  # have you read yet this book?
         if q and low[0] in ("is", "are") and i == end - 1 and (s := subject(w, low, 1)) and simple(low[1 + s[0]]) in ("leave", "arrive", "come", "eat", "begin", "call"):
             return 0, 1, [HAVE[s[1]]], "perfect-forma"  # are they left yet?
@@ -87,7 +87,7 @@ def done_slips(w, low, q):
             return 2, 4 + s[0], [HAVE[s[1]], *w[3:3 + s[0]], forms()["verbs"][low[3 + s[0]]][2]], "perfect-forma"
         if low[2] in NOW_BE and (s := subject(w, low, 3)) and re.match(r"in (the army|hospital|prison)\b", " ".join(low[3 + s[0]:])):
             return 2, 3 + s[0], [HAVE[s[1]], *w[3:3 + s[0]], "been"], "perfect-forma"
-        if low[2] in ("have", "has") and (s := subject(w, low, 3)) and low[3 + s[0]] in ("in", "at", "here", "there", "ill", "sick", "married"):
+        if low[2] in ("have", "has") and (s := subject(w, low, 3)) and "been" not in low and low[3 + s[0]] in ("in", "at", "here", "there", "ill", "sick", "married"):
             return 3 + s[0], 3 + s[0], ["been"], "perfect-forma"
     k = 2 if low[:2] == ["how", "long"] else 1 if low[0] in ("where", "why", "what", "how") else 0
     if q and k and (s := subject(w, low, k)) and k + s[0] + 1 < n and low[k + s[0]] in ("have", "has") and (simple(low[k + s[0] + 1]) or low[k + s[0] + 1] in ("had", "been")):

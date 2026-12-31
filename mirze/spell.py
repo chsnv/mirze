@@ -11,6 +11,8 @@ import json
 import pathlib
 import re
 
+from . import tables
+
 FILE = pathlib.Path("out/spell.json")
 SHORT = {"dont": "don't", "doesnt": "doesn't", "didnt": "didn't", "isnt": "isn't", "arent": "aren't", "wasnt": "wasn't",
          "werent": "weren't", "cant": "can't", "couldnt": "couldn't", "hasnt": "hasn't", "havent": "haven't", "im": "I'm",
@@ -120,7 +122,7 @@ def known_word(w, words=None):
     """The word that was meant, or None: only when one common word is clearly the nearest."""
     global _words
     if words is None:
-        words = _words = _words or json.loads(pathlib.Path("out/small.json").read_text())
+        words = _words = _words or tables.table("small.json")
     if len(w) < 4 or w in words or not w.isalpha():
         return None
     for end in ("s", "es", "d", "ed", "ing", "er", "ers", "r", "ly", "ness", "able", "ish"):  # a rare form of a word that is known
@@ -142,7 +144,7 @@ def spell(words):
     """→ (words, notes) with the endings put right."""
     global _table
     if _table is None:
-        _table = json.loads(FILE.read_text())
+        _table = tables.table("spell.json")
     out, notes = [], []
     for i, w in enumerate(words):
         new = _table.get(w.lower())
