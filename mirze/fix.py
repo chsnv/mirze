@@ -6,6 +6,7 @@ import re
 from .words import BE, DAYS, DO, MONTHS, OFTEN, OWN, PREPS, STATIVE, SUBJECT, join, vowel_sound
 
 _forms = None
+LITTLE = {"just", "already", "never", "ever"}
 
 
 def forms():
@@ -87,7 +88,7 @@ def fix(words, labels):
             out.append(w)
         elif kind == "SWAP" and i + 1 < len(words):
             out += [words[i + 1], w]
-            notes.append((i, f"{w} {words[i + 1]}", f"{words[i + 1]} {w}", "not-yeri" if w.lower() in ("not", "no") else "zerf-yeri" if words[i + 1].lower() in OFTEN else "sual-sirasi"))
+            notes.append((i, f"{w} {words[i + 1]}", f"{words[i + 1]} {w}", "not-yeri" if w.lower() in ("not", "no") else "zerf-yeri" if words[i + 1].lower() in OFTEN | LITTLE or w.lower() in LITTLE else "sual-sirasi"))
             i += 1
         elif kind != "SWAP":
             new = {"DEL": "", "INS": f"{x} {w}", "REPL": x, "FORM": form(w, x) if kind == "FORM" else ""}[kind]
@@ -137,6 +138,12 @@ def rule(words, i, label):
         return "be-do"
     if x == "not":
         return "no-not"
+    if x == "been" or x in ("has", "have") and kind == "INS" and (w == "been" or "since" in low or w in LITTLE):
+        return "perfect-forma"
+    if x == "ago":
+        return "since-for"
+    if x == "yet":
+        return "zerf-yeri"
     if kind == "INS" and x == "have" or x in DO and w in ("hasn't", "haven't"):
         return "have-inkar"
     if x == "have" and w in ("has", "had") and set(low[:i]) & set(DO):

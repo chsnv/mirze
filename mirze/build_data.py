@@ -14,6 +14,7 @@ import urllib.request
 import spacy
 from lemminflect import getInflection
 
+from . import noise_past, noise_perfect
 from .noise import SAFE_VERB, items, spoil, spoil_a1, spoil_time, with_time
 from .words import LABELS, PLURALS
 
@@ -24,6 +25,8 @@ ID = {l: i for i, l in enumerate(LABELS)}
 WANTED = re.compile(r"\b(than|who|which|how (many|much)|since|yesterday|last|ago|told|every|years?|made a|there (is|are|was|were)|any|some|mine|yours|hers|ours|theirs|these|those|now)\b|\b(am|is|are|isn't|aren't|not|i'm|he's|she's|it's|we're|they're|you're) \w+ing\b|\w's [a-z]+|\?$", re.I)
 RARE = re.compile(r"\b(mine|yours|hers|ours|theirs|since|as an?|(does|doesn't) .*have|(am|is|are) \w+ing .*now|now .*(am|is|are) \w+ing|every (day|week|year|morning|evening)|(always|usually|often|never|sometimes) \w+|(is|are|am) not|(don't|doesn't) have|it'?s? (cold|hot|late|dark|raining|time))\b", re.I)
 # Every fourth sentence there is about Tom or Mary; the model must not think names are only these
+# Each module has its own file and its own mistakes; all are taught together
+MODULES = [(noise_past, "2:"), (noise_perfect, "3:")]
 CITIES = "Baku Ganja Sheki Sumgait Shusha Guba Lankaran Istanbul Ankara Tbilisi London Paris".split()
 MEN = "Ali Samir Rashad Murad Elvin John David Tom Omar Kamran Peter Yusuf".split()
 WOMEN = "Leyla Aysel Nigar Sara Anna Fatima Gunel Mary Emma Zahra Kate Maryam".split()
@@ -31,7 +34,7 @@ WOMEN = "Leyla Aysel Nigar Sara Anna Fatima Gunel Mary Emma Zahra Kate Maryam".s
 
 def held_out():
     """The sentences of the exams: never taught."""
-    return {normal(x) for f_ in ("sentences", "levels", "tricky", "tricky2", "names", "a1", "a1b", "a1c") for l in open(f"tests/{f_}.tsv") if l.strip() and l[0] != "#"
+    return {normal(x) for f_ in ("sentences", "levels", "tricky", "tricky2", "names", "a1", "a1b", "a1c", "m2", "m3") for l in open(f"tests/{f_}.tsv") if l.strip() and l[0] != "#"
             for k in (-2, -1) for x in l.split("\t")[k].split(";")}
 
 
@@ -47,7 +50,7 @@ def sentences(rnd):
         if not re.fullmatch(r"[A-Z][A-Za-z0-9 ,'’:]+[.?!]", t) or not 3 <= t.count(" ") + 1 <= 14 or n in seen or n in held:
             continue
         seen.add(n)
-        if RARE.search(t) or rnd.random() < (.6 if WANTED.search(t) else .14):
+        if RARE.search(t) or any(m.WANTED.search(t) for m, _ in MODULES) or rnd.random() < (.6 if WANTED.search(t) else .14):
             yield t
 
 
@@ -61,9 +64,19 @@ def row(s, rnd):
              "Boston": rnd.choice(CITIES), "Australia": rnd.choice(["Azerbaijan", "Australia", "Turkey"])}
     w = [names.get(x, x) for x in w]
     lab = [ID[x.label] for x in s]
-    if rnd.random() < .3 and w[-1] in ".!":  # learners leave the full stop out
+    if rnd.random() < .3 and w[-1] in ".!" and s[-1].label == "KEEP":  # learners leave the full stop out
         w, lab = w[:-1], lab[:-1]
     return {"w": w, "l": lab}
+
+
+def spoil_module(m, s, rnd, sign):
+    """One mistake from a module. Returns its name or None."""
+    pool = dict(m.MISTAKES)
+    while pool:
+        f = rnd.choices(list(pool), list(pool.values()))[0]
+        del pool[f]
+        if f(s, rnd):
+            return sign + f.__name__
 
 
 def forms(verbs, nouns):
@@ -129,6 +142,20 @@ def main():
                     out.write(json.dumps(bad) + "\n")
                     if rnd.random() < .25:
                         out.write(json.dumps(row(items(doc), rnd)) + "\n")
+            for m, name in [x for x in MODULES for _ in range(3 if x[0].MORE.search(doc.text) else 1)]:
+                s = items(doc)
+                if len(s) > 13:
+                    break
+                if m is noise_past and rnd.random() < .7:
+                    noise_past.with_past(s, rnd)
+                good = row(s, rnd)
+                name = spoil_module(m, s, rnd, name)
+                bad = row(s, rnd) if name else None
+                if name and normal(" ".join(bad["w"])) not in held and normal(" ".join(good["w"])) not in held:
+                    made[name] += 1
+                    out.write(json.dumps(bad) + "\n")
+                    if rnd.random() < .4:
+                        out.write(json.dumps(good) + "\n")
             for _ in range(2):  # topic 8, now or always: the same sentence with a time word, right and wrong
                 s = items(doc)
                 when = with_time(s, rnd)
