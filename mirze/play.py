@@ -13,12 +13,13 @@ warnings.filterwarnings("ignore")
 logging.disable(logging.WARNING)
 
 from .check import Teacher  # noqa: E402
-from .evaluate import same  # noqa: E402
+from .evaluate import same, tricky  # noqa: E402
 from .when import NOW, TOPICS  # noqa: E402
 
 LOG = pathlib.Path("out/my-tests.tsv")
 HELP = """Cümlə yaz və Enter bas.
   imtahan   Mirzəni hazır suallarla yoxla (1-ci modul)
+  çətin     çaşdırıcı suallar: 90 səhv, 40 düzgün cümlə
   mövzu 3   1-ci modulun mövzusunu seç (1-9), mövzu 0 = seçilməyib
   hesab     sənin verdiyin qiymətlər
   kömək     bu yazı
@@ -57,6 +58,22 @@ def exam(t, level="M1"):
     print(f"\nDüz: {good}, səhv: {bad}. Cavabları yuxarıda özün də yoxla.")
 
 
+def hard(t):
+    count, last = {}, ""
+    for kind, asked, answers, out, ok in tricky(t):
+        if kind != last:
+            print(f"\n--- {kind}")
+            last = kind
+        n = count.setdefault(kind, [0, 0])
+        n[0], n[1] = n[0] + ok, n[1] + 1
+        print(f"{'✓' if ok else '✗'} {asked}\n    Mirzə:  {out}" + ("" if ok else f"\n    olmalı: {answers[0]}"))
+    print()
+    for kind, (good, n) in count.items():
+        print(f"  {kind:<20} {good}/{n}")
+    wrong = [v for k, v in count.items() if k != "düzgündür"]
+    print(f"\nSəhv cümlələr: {sum(v[0] for v in wrong)}/{sum(v[1] for v in wrong)} düzəldi. Düzgün cümlələr: {count['düzgündür'][0]}/{count['düzgündür'][1]} toxunulmadı.")
+
+
 def total():
     marks = [l.split("\t")[0] for l in LOG.open()] if LOG.exists() else []
     print(f"  Sənin qiymətin: düz {marks.count('düz')}, səhv {marks.count('səhv')}")
@@ -77,6 +94,8 @@ def main():
                 print(HELP)
             elif word == "imtahan":
                 exam(t)
+            elif word in ("çətin", "cetin"):
+                hard(t)
             elif word.split()[0] in ("mövzu", "movzu") and word.split()[-1].isdigit():
                 topic = int(word.split()[-1])
                 kind = TOPICS.get(topic)

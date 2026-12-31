@@ -6,6 +6,7 @@ Hər versiya 90 səhv cümlə ilə yoxlanır. "İlk cavab" o deməkdir ki, cüml
 
 **11-ci tur, ilk cavab: 90-dan 83.** Eyni suallarda ilk model 78, 8-ci mövzu modeli 84 edib. Qarışıq 8-ci mövzu modeli qədər düzəldir, amma düzgün cümlələrə daha az toxunur.
 
+- Çaşdırıcı test əlavə edildi (`tests/tricky.tsv`). **İlk cavab: 90-dan 40**, 40 düzgün cümlədən 39-na toxunmadı.
 - İki modelin çəkiləri birləşdirildi (`mirze/mix.py`): 25% ümumi model, 75% 8-ci mövzu modeli. Ölçü və sürət dəyişmədi.
 - Düzgün cümlələrə boş yerə toxunma: 2500-dən təxminən 17 (8-ci mövzu modelində 24).
 - "went to home" → "went home", "going to shopping" → "going shopping", "went to cinema" → "went to the cinema".

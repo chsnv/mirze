@@ -21,6 +21,7 @@ Sınaqdadır. İndi A1-in 1-ci modulunu bilir: indiki zaman, 9 mövzu (am / is /
 |---|---|
 | 1-ci modul, 11-ci tur | 90-dan 83 |
 | Onlardan ən çətin mövzu: I am doing, yoxsa I do | 20-dən 15 |
+| Çaşdırıcı test (`tests/tricky.tsv`) | 90-dan 40 |
 | Ümumi imtahan, bütün səviyyələr (`tests/sentences.tsv`) | 90-dan 75 |
 | Düzgün cümlələrə boş yerə toxunur | 2500-dən təxminən 17-nə |
 | Ölçü | 14 MB |
