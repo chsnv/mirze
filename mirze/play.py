@@ -1,10 +1,15 @@
 """Mirzəni özün yoxla: python -m mirze.play
 
 Cümlə yaz, Mirzə cavab versin, sən de: düzdür, ya səhv. Cavabların out/my-tests.tsv faylına yazılır.
+
+python -m mirze.play yeni      quraşdırılmamış yeni modellə (out/namized-0.8)
 """
+import difflib
 import logging
 import os
 import pathlib
+import random
+import re
 import sys
 import warnings
 
@@ -16,9 +21,14 @@ from .check import Teacher  # noqa: E402
 from .evaluate import same, tricky  # noqa: E402
 from .when import NOW, TOPICS  # noqa: E402
 
+NEW = pathlib.Path("out/namized-0.8")
 LOG = pathlib.Path("out/my-tests.tsv")
 HELP = """Cümlə yaz və Enter bas.
-  imtahan   Mirzəni hazır suallarla yoxla (1-ci modul)
+  imtahan   30 qarışıq sual: hər çətinlikdən 3 köhnə, 3 təzə. Hər dəfə başqa suallar, sonda bal
+  təzə      bütün təzə suallar, çətinlik 1-5 (təzə 3: yalnız 3-cü çətinlik)
+  köhnə     Mirzənin artıq gördüyü suallar, çətinlik 1-5 (köhnə 5: yalnız 5-ci)
+            çətinlik: 1 çox asan, 2 sual və inkar, 3 zaman sözü, 4 iki hissəli cümlə, 5 çox səhvli
+  m1        1-ci modulun əvvəlki imtahanı
   çətin     çaşdırıcı suallar: 90 səhv, 40 düzgün cümlə (çətin 2: ikinci test, çətin 3: adlar və hərflər)
   mövzu 3   1-ci modulun mövzusunu seç (1-9), mövzu 0 = seçilməyib
   hesab     sənin verdiyin qiymətlər
@@ -74,15 +84,90 @@ def hard(t, name="tricky"):
     print(f"\nSəhv cümlələr: {sum(v[0] for v in wrong)}/{sum(v[1] for v in wrong)} düzəldi. Düzgün cümlələr: {count['düzgündür'][0]}/{count['düzgündür'][1]} toxunulmadı.")
 
 
+MODULE = {"a1d": 1, "m2b": 2, "m3b": 3}
+
+
+def difficulty(kind, wrong, right):
+    """1 to 5 for the questions that were written without a level."""
+    a, b = same(wrong or right), same(right)
+    changes = sum(op[0] != "equal" for op in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes())
+    text = " ".join(a)
+    if changes >= 3 or len(re.findall(r"[.?!] ", (wrong or right) + " ")) > 1 and changes >= 2:
+        return 5
+    if "yoxsa" in kind or "," in right or re.search(r"\b(when|while|because|but|since i|who|that)\b", text) and not re.match(r"(when|who)\b", text):
+        return 4
+    if changes == 2 or len(a) >= 8 or re.search(r"\b(ago|since|for|now|yesterday|last|already|yet|every)\b", text):
+        return 3
+    return 2 if right.endswith("?") or re.search(r"n't\b|\bnot\b|\bnever\b", right) else 1
+
+
+def questions(old):
+    """→ [(level, module, wrong or None, answers)]"""
+    out = []
+    if old:
+        for name, module in MODULE.items():
+            for line in open(f"tests/{name}.tsv"):
+                kind, wrong, answers = line.rstrip("\n").split("\t")
+                out.append((difficulty(kind, wrong, answers.split(";")[0]), module, wrong, answers.split(";")))
+        for name in ("tricky", "tricky2"):  # sentences with several mistakes
+            for line in open(f"tests/{name}.tsv"):
+                kind, wrong, answers = line.rstrip("\n").split("\t")
+                if kind == "çox səhv":
+                    out.append((5, 1, wrong, answers.split(";")))
+    else:
+        for line in open("tests/seviyye.tsv"):
+            level, module, wrong, answers = line.rstrip("\n").split("\t")
+            out.append((int(level), int(module), wrong, answers.split(";")))
+    return sorted(out, key=lambda x: x[:2])
+
+
+def by_level(t, asked, quiet=False):
+    """Asks, shows every answer, then the result by difficulty and by module. A right sentence has to stay as it is."""
+    levels, modules, kinds, last = {}, {}, {"düz": 0, "susdu": 0, "yanlış": 0, "boş yerə": 0}, 0
+    for level, module, wrong, answers in asked:
+        if level != last and not quiet:
+            print(f"\n--- Çətinlik {level}")
+            last = level
+        q = wrong or answers[0]
+        out, notes = t.check(q)
+        ok = same(out) in [same(a) for a in answers] if wrong else not notes and out == q
+        kinds["düz" if ok else "boş yerə" if not wrong else "susdu" if same(out) == same(q) else "yanlış"] += 1
+        for table, key in ((levels, level), (modules, module)):
+            n = table.setdefault(key, [0, 0])
+            n[0], n[1] = n[0] + ok, n[1] + 1
+        if not quiet:
+            print(f"{'✓' if ok else '✗'} {q}" + ("" if wrong else "   (düzgün cümlə)") + f"\n    Mirzə:  {out}" + ("" if ok else f"\n    olmalı: {answers[0]}"))
+    print()
+    for name, table in (("Çətinlik", levels), ("Modul", modules)):
+        for key in sorted(table):
+            good, n = table[key]
+            print(f"  {name} {key}  {'█' * round(20 * good / n):<20} {good}/{n}")
+    good, n = kinds["düz"], len(asked)
+    print(f"\n  Bal: {round(100 * good / n) if n else 0}/100. Düz {good}/{n}, susdu {kinds['susdu']}, yanlış düzəltdi {kinds['yanlış']}, düzgün cümləyə toxundu {kinds['boş yerə']}.")
+
+
+def mixed():
+    """30 questions: three seen and three new ones of each difficulty."""
+    out = []
+    for level in range(1, 6):
+        for old in (True, False):
+            pool = [q for q in questions(old) if q[0] == level]
+            out += random.sample(pool, min(3, len(pool)))
+    return out
+
+
 def total():
     marks = [l.split("\t")[0] for l in LOG.open()] if LOG.exists() else []
     print(f"  Sənin qiymətin: düz {marks.count('düz')}, səhv {marks.count('səhv')}")
 
 
 def main():
+    folder = NEW if sys.argv[1:] in (["yeni"], ["new"]) else pathlib.Path("out")
+    if not (folder / "mirze.onnx").exists():
+        sys.exit(f"{folder} qovluğunda model yoxdur.")
     print("Mirzə oyanır...", end="", flush=True)
-    t = Teacher(keep=2.)
-    print("\r" + HELP + "\n")
+    t = Teacher(folder, keep=2.)
+    print("\r" + ("YENİ MODEL (quraşdırılmayıb)" if folder == NEW else "Quraşdırılmış model") + "\n" + HELP + "\n")
     topic = 0
     while True:
         try:
@@ -93,6 +178,14 @@ def main():
             if not s or word in ("kömək", "komek", "help"):
                 print(HELP)
             elif word == "imtahan":
+                by_level(t, mixed())
+            elif word.split()[0] in ("təzə", "teze", "köhnə", "kohne", "kohnə", "köhne"):
+                level = word.split()[-1]
+                if level != word.split()[0] and level not in "12345":
+                    print("  Çətinlik 1-dən 5-ə qədərdir, məsələn: təzə 3")
+                else:
+                    by_level(t, [q for q in questions(word[0] == "k") if level not in "12345" or q[0] == int(level)])
+            elif word == "m1":
                 exam(t)
             elif word.split()[0] in ("çətin", "cetin"):
                 hard(t, {"2": "tricky2", "3": "names"}.get(word[-1], "tricky"))

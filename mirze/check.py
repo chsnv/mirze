@@ -47,12 +47,12 @@ NUMBER = {"FORM:s", "FORM:base", *(f"REPL:{x}" for x in ("am", "is", "are", "isn
 
 
 class Teacher:
-    def __init__(self, model="out/mirze.onnx", keep=0., threads=1):
+    def __init__(self, folder="out", keep=0., threads=1):
         o = ort.SessionOptions()
         o.intra_op_num_threads = threads
-        self.net = ort.InferenceSession(model, o, providers=["CPUExecutionProvider"])
-        self.tok = AutoTokenizer.from_pretrained("out/model")
-        names = json.load(open("out/model/config.json"))["id2label"]  # the labels that this very model was taught
+        self.net = ort.InferenceSession(f"{folder}/mirze.onnx", o, providers=["CPUExecutionProvider"])
+        self.tok = AutoTokenizer.from_pretrained(f"{folder}/model")
+        names = json.load(open(f"{folder}/model/config.json"))["id2label"]  # the labels that this very model was taught
         self.names = [names[str(i)] for i in range(len(names))]
         self.keep = keep  # higher: speaks up only when it is more sure
         self.rules = yaml.safe_load(open("rules/az.yaml"))

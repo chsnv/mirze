@@ -68,7 +68,7 @@ python -m mirze.build_data
 python -m mirze.train --minutes 45
 python -m mirze.export
 python -m mirze.evaluate
-python -m mirze.play      # özün cümlə yaz, Mirzəni yoxla
+python -m mirze.play      # özün cümlə yaz, Mirzəni yoxla; içində: imtahan, təzə 1-5, köhnə 1-5
 ```
 
 ## Lisenziya
