@@ -65,6 +65,17 @@ def yet_already(s, r):  # she hasn't called already
         return change(s, i, r.choice(["already", "already", "still"]), "REPL:yet")
 
 
+def yet_for_already(s, r):  # she has yet gone
+    for i in places(s, r, lambda i: s[i].low == "already" and i and s[i - 1].low in ("have", "has")):
+        return change(s, i, "yet", "REPL:already")
+
+
+def long_time(s, r):  # how long time have you had it?
+    for i in places(s, r, lambda i: s[i].low == "long" and i and s[i - 1].low == "how" and s[-1].w == "?" and i + 1 < len(s) and s[i + 1].low in ("have", "has", "did", "do", "does", "is", "are", "will", "can", "was", "were")):
+        s.insert(i + 1, Item("time", "time", "NN", "", None, "DEL"))
+        return True
+
+
 def havent_never(s, r):  # I haven't never been
     for i in places(s, r, lambda i: s[i].low == "never" and i and s[i - 1].low in ("have", "has") and not (i > 1 and s[i - 2].low in HELPER)):
         w = s[i - 1].low
@@ -197,7 +208,7 @@ def first_time(s, r):  # this is the first time I drive a lorry
 
 # Sentences that few have: each is used several times
 MORE = re.compile(r"\b(have|has)\b.*\b(since|for (a long|ages|\w+ (years|months|weeks|days|hours|minutes)))\b|\bhow long (have|has)\b|\bago\b|\bever\b|\byet\b|\bthe (first|second|third|only|last) time\b.*\b(have|has)\b", re.I)
-MISTAKES = {am_finished: 8, did_have_done: 8, just_later: 14, just_before: 10, ever_you: 40, yet_already: 40, havent_never: 14, be_for_been: 6, been_in_to: 60,
+MISTAKES = {am_finished: 8, did_have_done: 8, just_later: 14, just_before: 10, ever_you: 40, yet_already: 40, yet_for_already: 25, long_time: 60, havent_never: 14, be_for_been: 6, been_in_to: 60,
             present_since: 50, no_have: 5, since_long: 20, before_ago: 40, have_seen_yesterday: 20,
             be_little: 24, did_since: 40, since_have: 40, for_clause: 20, first_time: 50}
 WANTED = re.compile(r"\b(have|has|haven't|hasn't)\b.*\b(just|already|yet|ever|never|since|for|been)\b|\btime \w+ (have|has)\b|\bago\b|\w've (just|already|never|been)\b|^(when|what time) did\b", re.I)

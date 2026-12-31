@@ -2,7 +2,7 @@
 import re
 
 from .tables import table
-from .words import BE, DAYS, DO, MONTHS, OFTEN, OWN, PREPS, STATIVE, SUBJECT, join, vowel_sound
+from .words import BE, DAYS, DO, MONTHS, OFTEN, OWN, PREPS, STATIVE, SUBJECT, VERBS, join, vowel_sound
 
 _forms = None
 LITTLE = {"just", "already", "never", "ever"}
@@ -10,7 +10,15 @@ LITTLE = {"just", "already", "never", "ever"}
 
 def forms():
     global _forms
-    _forms = _forms or table("forms.json")
+    if _forms is None:
+        _forms = table("forms.json")
+        for v, (past, third) in VERBS.items():
+            if v in _forms["verbs"]:
+                s, _, _, ing = _forms["verbs"][v]
+                _forms["verbs"][v] = [s, past, third, ing]
+                for x in (past, third):
+                    if x != v:
+                        _forms["base"].setdefault(x, v)
     return _forms
 
 

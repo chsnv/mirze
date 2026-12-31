@@ -30,7 +30,7 @@ LABELS = (["KEEP", "DEL", "SWAP"] + [f"FORM:{f}" for f in FORMS]
           + [f"INS:{w}" for w in INSERT] + [f"REPL:{w}" for w in dict.fromkeys(REPLACE)]
           # new ones go to the end: a model that knows the others goes on from there
           + ["INS:has", "INS:been", "INS:ago", "REPL:been", "REPL:yet", "REPL:a lot of",
-             "INS:by", "INS:being", "REPL:being", "INS:will", "REPL:will", "REPL:won't", "REPL:will be", "REPL:be able to", "INS:be", "INS:very much", "FORM:er", "FORM:est"])
+             "INS:by", "INS:being", "REPL:being", "INS:will", "REPL:will", "REPL:won't", "REPL:will be", "REPL:be able to", "INS:be", "REPL:already", "INS:very much", "FORM:er", "FORM:est"])
 
 UNCOUNTABLE = set("""advice information water milk music homework money furniture luggage baggage bread
 rice sugar salt coffee tea news traffic weather work knowledge research equipment progress help
@@ -38,6 +38,9 @@ butter cheese meat juice hair fun luck software electricity rain snow time""".sp
 # These are said with a number in a café ("two coffees"), so "a coffee" is not taken for a mistake
 SOMETIMES = set("coffee tea water juice time work hair cheese rain snow help".split())
 # Nouns that do not take -s: the common ones, so that the table does not depend on luck
+# Where lemminflect gives a rare form: past, third form
+VERBS = {"get": ("got", "got"), "light": ("lit", "lit"), "wake": ("woke", "woken"), "quit": ("quit", "quit"), "weave": ("wove", "woven"),
+         "redo": ("redid", "redone"), "lean": ("leaned", "leaned"), "smell": ("smelled", "smelled"), "spell": ("spelled", "spelled"), "spoil": ("spoiled", "spoiled")}
 PLURALS = dict(zip(
     "man woman child person foot tooth mouse goose wife knife life leaf shelf half wolf thief gentleman policeman fisherman people sheep fish".split(),
     "men women children people feet teeth mice geese wives knives lives leaves shelves halves wolves thieves gentlemen policemen fishermen people sheep fish".split()))

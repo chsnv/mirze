@@ -6,6 +6,7 @@ import argparse
 import bz2
 import collections
 import json
+import multiprocessing
 import os
 import pathlib
 import random
@@ -119,7 +120,8 @@ def main():
     nlp = spacy.load("en_core_web_sm", exclude=["ner"])
     made, verbs, nouns = collections.Counter(), collections.Counter(), collections.Counter()
     with open(DATA / "train.jsonl", "w") as tr, open(DATA / "dev.jsonl", "w") as dv:
-        for n, doc in enumerate(nlp.pipe(pool, batch_size=512, n_process=a.jobs)):
+        docs = nlp.pipe(pool, batch_size=512, n_process=a.jobs)  # with a name it stays open when something fails: closing it would wait for ever
+        for n, doc in enumerate(docs):
             for t in doc:
                 if t.tag_.startswith("VB") and t.lemma_ not in SAFE_VERB:
                     verbs[t.lemma_.lower()] += 1
@@ -191,7 +193,9 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except Exception:  # the helpers of spaCy would wait for ever and hide the mistake
+    except Exception:  # do not wait for the helpers of spaCy
         traceback.print_exc()
         sys.stderr.flush()
+        for child in multiprocessing.active_children():
+            child.kill()
         os._exit(1)
