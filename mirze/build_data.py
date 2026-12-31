@@ -31,7 +31,7 @@ WOMEN = "Leyla Aysel Nigar Sara Anna Fatima Gunel Mary Emma Zahra Kate Maryam".s
 
 def held_out():
     """The sentences of the exams: never taught."""
-    return {normal(x) for f_ in ("sentences", "levels", "tricky") for l in open(f"tests/{f_}.tsv") if l.strip() and l[0] != "#"
+    return {normal(x) for f_ in ("sentences", "levels", "tricky", "tricky2") for l in open(f"tests/{f_}.tsv") if l.strip() and l[0] != "#"
             for k in (-2, -1) for x in l.split("\t")[k].split(";")}
 
 

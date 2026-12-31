@@ -19,7 +19,7 @@ from .when import NOW, TOPICS  # noqa: E402
 LOG = pathlib.Path("out/my-tests.tsv")
 HELP = """Cümlə yaz və Enter bas.
   imtahan   Mirzəni hazır suallarla yoxla (1-ci modul)
-  çətin     çaşdırıcı suallar: 90 səhv, 40 düzgün cümlə
+  çətin     çaşdırıcı suallar: 90 səhv, 40 düzgün cümlə (çətin 2: ikinci test)
   mövzu 3   1-ci modulun mövzusunu seç (1-9), mövzu 0 = seçilməyib
   hesab     sənin verdiyin qiymətlər
   kömək     bu yazı
@@ -58,9 +58,9 @@ def exam(t, level="M1"):
     print(f"\nDüz: {good}, səhv: {bad}. Cavabları yuxarıda özün də yoxla.")
 
 
-def hard(t):
+def hard(t, name="tricky"):
     count, last = {}, ""
-    for kind, asked, answers, out, ok in tricky(t):
+    for kind, asked, answers, out, ok in tricky(t, name):
         if kind != last:
             print(f"\n--- {kind}")
             last = kind
@@ -88,14 +88,14 @@ def main():
         try:
             s = input("Sən: ").strip()
             word = s.lower()
-            if word in ("çıx", "cix", "exit", "q"):
+            if word in ("çıx", "cıx", "çix", "cix", "exit", "q"):
                 break
             if not s or word in ("kömək", "komek", "help"):
                 print(HELP)
             elif word == "imtahan":
                 exam(t)
-            elif word in ("çətin", "cetin"):
-                hard(t)
+            elif word.split()[0] in ("çətin", "cetin"):
+                hard(t, "tricky2" if word.endswith("2") else "tricky")
             elif word.split()[0] in ("mövzu", "movzu") and word.split()[-1].isdigit():
                 topic = int(word.split()[-1])
                 kind = TOPICS.get(topic)

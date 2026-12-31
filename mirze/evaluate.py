@@ -68,9 +68,9 @@ def module(t, name="M1", show=True, hint=True):
     return r
 
 
-def tricky(t):
+def tricky(t, name="tricky"):
     """The hard exam: sentences that look right or look wrong. → (kind, asked, answers, what Mirzə said, right or not)"""
-    for l in open("tests/tricky.tsv"):
+    for l in open(f"tests/{name}.tsv"):
         kind, wrong, answers = l.rstrip("\n").split("\t")
         answers = answers.split(";")
         out, notes = t.check(wrong or answers[0])

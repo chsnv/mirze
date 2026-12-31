@@ -21,7 +21,7 @@ Sınaqdadır. İndi A1-in 1-ci modulunu bilir: indiki zaman, 9 mövzu (am / is /
 |---|---|
 | 1-ci modul, 11-ci tur | 90-dan 83 |
 | Onlardan ən çətin mövzu: I am doing, yoxsa I do | 20-dən 15 |
-| Çaşdırıcı test (`tests/tricky.tsv`) | 90-dan 40 |
+| Çaşdırıcı test, ilk cavab (`tests/tricky2.tsv`) | 90-dan 71 |
 | Ümumi imtahan, bütün səviyyələr (`tests/sentences.tsv`) | 90-dan 75 |
 | Düzgün cümlələrə boş yerə toxunur | 2500-dən təxminən 17-nə |
 | Ölçü | 14 MB |
@@ -46,6 +46,7 @@ Bilinən problemlər:
 | `mirze/train.py`, `mirze/export.py` | Öyrədir, 8 bitə sıxır |
 | `mirze/mix.py` | İki öyrədilmiş modelin çəkilərini bir modeldə birləşdirir |
 | `mirze/grammar.py` | Dəyişməyən qrammatika qaydaları, kodla |
+| `mirze/tricky.py` | Çaşdırıcı hallar: söz sırası, its / it's, qısa cavab, əvvəlki cümlə |
 | `mirze/when.py` | Zamanı vaxt sözündən və mövzudan seçir |
 | `mirze/spell.py` | Yazı səhvləri |
 | `mirze/fix.py` | Etiketdən düzgün cümləyə və qaydaya |

@@ -62,3 +62,8 @@ have-inkar: { ad: "have-in inkarı", qayda: "\"Yoxumdur\" mənasında don't have
 # --- Zaman seçimi
 zaman-indi: { ad: "İndi gedən iş", qayda: "İş indi gedirsə, am / is / are + fel-ing deyilir. Bunu now, at the moment, look! kimi sözlər göstərir.", misal: "She is coming now." }
 zaman-adet: { ad: "Adət, təkrar olunan iş", qayda: "İş həmişə və ya təkrar olunursa, sadə zaman işlənir, am / is / are yazılmır. Bunu every day, always, usually kimi sözlər göstərir.", misal: "She comes every day." }
+# --- çaşdırıcı hallar
+qisa-cavab: { ad: "Qısa cavab", qayda: "Qısa cavabda sualın köməkçi sözü təkrar olunur: Are you? – I am. Do you? – I do. Have you got? – I have.", misal: "Are you tired? No, I'm not." }
+oxsar-soz: { ad: "Oxşar yazılan sözlər", qayda: "it's = it is, you're = you are, he's = he is, they're = they are, who's = who is. its, your, his, their, whose isə yiyəlik bildirir.", misal: "It's my birthday. The dog eats its food." }
+soz-sirasi: { ad: "Söz sırası", qayda: "İngiliscə sıra belədir: kim, nə edir, nəyi. Fel tamamlıqdan əvvəl gəlir.", misal: "I love you." }
+who-sual: { ad: "Kim? sualı", qayda: "who, what və ya how many özü mübtədadırsa, do / does lazım deyil.", misal: "Who lives here?" }

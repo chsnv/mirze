@@ -431,6 +431,8 @@ def two_nots(w, low, q):  # he never doesn't help me, she hasn't got no friends
 
 
 def thinking_that(w, low, q):  # I am thinking this is a bad idea
+    if low[:2] == ["i'm", "thinking"] and not q and (low[2] in ("that", "this", "it") or low[2] in I_BE) and low[3] in NOW_BE | {"can", "should", "will"} and "now" not in low:
+        return 0, 2, ["I", "think"], "hal-felleri"
     for i in range(1, len(low) - 4):
         if low[i] in NOW_BE and low[i + 1] == "thinking" and low[i - 1] in I_BE and not q and (low[i + 2] in ("that", "this", "it") or low[i + 2] in I_BE) \
                 and low[i + 3] in NOW_BE | {"can", "should", "will"} and "now" not in low:
@@ -526,6 +528,10 @@ def leave_it(words, i, x):
         return True  # the banks open at nine
     if x == "REPL:there" and low[i] == "it" and not {"in", "on", "at", "near", "here", "there", "under", "behind", "between", "next", "opposite"} & set(low[i + 1:]):
         return True  # it is a big park
+    if low[i].endswith("n't") and x[:5] == "REPL:" and not x.endswith("n't"):
+        return True  # never take away the "not": it turns the meaning round
+    if x == "INS:to" and low[:1] in (["here"], ["there"]) and i == 2:
+        return True  # here comes the bus
     if x == "SWAP" and low[i] in I_BE and words[-1] != "?" and nxt.removesuffix("n't") in NOW_BE | {"was", "were"}:
         return True  # no, you aren't
     return False
@@ -876,7 +882,7 @@ def crying(words):
 
 def grammar(words):
     """The same for a text of several sentences. "Look!" stays with what comes after it."""
-    first = crying(words)
+    first = crying(words) or context(words)
     if first:
         a, b, new, rule = first
         rest, notes = grammar(words[:a] + new + words[b:])
@@ -898,7 +904,7 @@ def grammar(words):
 def _grammar(words):
     """→ (words, notes) with the unchanging rules put right."""
     notes = []
-    for _ in range(4):
+    for _ in range(6):
         found = one(words)
         if not found:
             break
@@ -911,3 +917,8 @@ def _grammar(words):
         words = words[:a] + new + words[b:]
         notes.append((a, " ".join(old), " ".join(new), rule))
     return words, notes
+
+
+from .tricky import FIRST, context  # noqa: E402  (that file uses the helpers above)
+
+RULES[:0] = FIRST

@@ -2,6 +2,28 @@
 
 Hər versiya 90 səhv cümlə ilə yoxlanır. "İlk cavab" o deməkdir ki, cümlələr qaydalar dondurulandan sonra verilib, Mirzə onları əvvəl görməyib. Turdan sonra tapılan səhvlər düzəldilir, ona görə köhnə turların indiki nəticəsi daha yüksəkdir və sübut sayılmır.
 
+## 0.6 (2026-12-31): çaşdırıcı suallar
+
+**İkinci çaşdırıcı test, ilk cavab: 90-dan 71.** Eyni suallarda 0.5 versiyası 45 edir. 40 düzgün cümlənin heç birinə toxunmadı.
+
+| Növ | 0.5 | 0.6 |
+|---|---|---|
+| Mübtəda feldən uzaqdır | 8/9 | 8/9 |
+| Aldadıcı isimlər | 9/9 | 9/9 |
+| Qısa cavab | 0/9 | 6/9 |
+| who / what sualları | 5/9 | 8/9 |
+| Zamanı o biri cümlə göstərir | 2/9 | 5/9 |
+| Fikir felləri | 7/9 | 7/9 |
+| have / have got | 6/9 | 9/9 |
+| Bir cümlədə çox səhv | 3/9 | 4/9 |
+| Söz sırası | 4/9 | 8/9 |
+| Oxşar formalar | 1/9 | 7/9 |
+
+- Yeni fayl `mirze/tricky.py`: söz sırası, its / it's, your / you're, "who does live", "don't have got", qısa cavab.
+- Zamanı əvvəlki cümlədən də tapır: "Where's Murad? He sleeps." → "He is sleeping."
+- İnkarı silmir: əvvəl "don't belong" bəzən "does belong" olurdu.
+- Dörd yeni qayda izahı (`rules/az.yaml`), qaralamadır.
+
 ## 0.5 (2026-12-31): qarışıq model
 
 **11-ci tur, ilk cavab: 90-dan 83.** Eyni suallarda ilk model 78, 8-ci mövzu modeli 84 edib. Qarışıq 8-ci mövzu modeli qədər düzəldir, amma düzgün cümlələrə daha az toxunur.
