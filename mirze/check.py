@@ -12,7 +12,7 @@ import yaml
 from transformers import AutoTokenizer
 
 from .fix import fix, forms
-from .grammar import KNOWING, agrees, grammar, said_of_it
+from .grammar import KNOWING, agrees, grammar, leave_it, said_of_it
 from .spell import spell
 from .when import ALWAYS, NOW, RULE, SAYS_PAST, choose, doubtful, time_of
 from .words import ACTION, STATIVE, join, split
@@ -95,6 +95,7 @@ class Teacher:
                 labels = chosen
             labels = ["KEEP" if x in NUMBER and agrees(words, i, x[5:] if x[:5] == "REPL:" else None) else x for i, x in enumerate(labels)]
             labels = ["KEEP" if x == "FORM:ing" and words[i].lower().endswith("ing") and (words[i].lower() in ("having", "doing", "being") or forms()["base"].get(words[i].lower()) or words[i].lower() not in forms()["verbs"]) else x for i, x in enumerate(labels)]  # havinging
+            labels = ["KEEP" if x != "KEEP" and leave_it(words, i, x) else x for i, x in enumerate(labels)]
             new, more = fix(words, labels)
             more = [(i, a, b, RULE[when] if i in places else r) for i, a, b, r in more]
             if not more or new in seen:  # nothing left, or it is turning in a circle

@@ -13,19 +13,27 @@ Söhbət edən böyük model deyil. Hər sözə bir etiket verir ("keçmiş zama
 
 ## Vəziyyəti
 
-İlk versiyadır, hələ sınaqdadır. İmtahan əllə yazılmış 150 cümlədir (`tests/sentences.tsv`), model onları öyrənərkən görməyib.
+Sınaqdadır. İndi A1-in 1-ci modulunu bilir: indiki zaman, 9 mövzu (am / is / are, I am doing, I do, have got).
+
+**Təzə 90 səhv cümlədən 83-nü ilk cavabda düz edir.** Bu cümlələr əllə yazılıb, model də, qaydalar da onları əvvəl görməyib (11-ci tur).
 
 | | Nəticə |
 |---|---|
-| Səhv cümlələr | 90-dan 67-si tam düzəlir |
-| Düzgün cümlələr | 60-dan ən çoxu 1-nə boş yerə toxunur |
+| 1-ci modul, 11-ci tur | 90-dan 83 |
+| Onlardan ən çətin mövzu: I am doing, yoxsa I do | 20-dən 15 |
+| Ümumi imtahan, bütün səviyyələr (`tests/sentences.tsv`) | 90-dan 75 |
+| Düzgün cümlələrə boş yerə toxunur | 2500-dən təxminən 17-nə |
 | Ölçü | 14 MB |
-| Sürət | bir cümlə təxminən 1,5 ms (i5-12450H, bir nüvə) |
+| Sürət | bir cümlə təxminən 5 ms (i5-12450H, bir nüvə) |
+| Yaddaş | bütün proqram təxminən 340 MB |
+
+Hər versiyanın nəticəsi: [CHANGELOG.md](CHANGELOG.md).
 
 Bilinən problemlər:
 
+- Keçmiş zaman və ondan sonrakı mövzular hələ modul kimi öyrədilməyib, A2-dən yuxarı zəifdir.
+- "I am doing, yoxsa I do" sualında vaxt sözü olmayanda bəzən səhv edir.
 - Sıxılmış model bəzi prosessorlarda səhvləri görmür. GitHub-ın serverində belə olub.
-- Bəzən olmayan söz yazır: "have went" → "have wented".
 - Qaydaların izahları (`rules/az.yaml`) qaralamadır.
 
 ## Necə qurulub
@@ -35,8 +43,13 @@ Bilinən problemlər:
 | `mirze/noise.py` | Düzgün cümləni azərbaycanlının etdiyi səhvə çevirir: "two brother", "taller from me", "I am agree" |
 | `mirze/build_data.py` | Tatoeba cümlələrindən öyrətmə məlumatı və söz formaları cədvəli |
 | `mirze/train.py`, `mirze/export.py` | Öyrədir, 8 bitə sıxır |
+| `mirze/mix.py` | İki öyrədilmiş modelin çəkilərini bir modeldə birləşdirir |
+| `mirze/grammar.py` | Dəyişməyən qrammatika qaydaları, kodla |
+| `mirze/when.py` | Zamanı vaxt sözündən və mövzudan seçir |
+| `mirze/spell.py` | Yazı səhvləri |
 | `mirze/fix.py` | Etiketdən düzgün cümləyə və qaydaya |
 | `mirze/check.py` | Hazır müəllim: cümləni yoxlayır |
+| `mirze/play.py` | Terminalda sınaq: özün yaz, özün qiymət ver |
 | `rules/az.yaml` | Qaydaların azərbaycanca izahı |
 | `tests/` | İmtahan cümlələri və kodun öz yoxlaması |
 

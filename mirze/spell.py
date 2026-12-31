@@ -14,7 +14,10 @@ import re
 FILE = pathlib.Path("out/spell.json")
 SHORT = {"dont": "don't", "doesnt": "doesn't", "didnt": "didn't", "isnt": "isn't", "arent": "aren't", "wasnt": "wasn't",
          "werent": "weren't", "cant": "can't", "couldnt": "couldn't", "hasnt": "hasn't", "havent": "haven't", "im": "I'm",
-         "haves": "has", "leaded": "led", "occured": "occurred", "transfered": "transferred", "shinning": "shining"}
+         "haves": "has", "leaded": "led", "occured": "occurred", "transfered": "transferred", "shinning": "shining",
+         # short words, where guessing by letters is not safe
+         "bu": "but", "teh": "the", "adn": "and", "wich": "which", "whit": "with", "scool": "school", "shool": "school", "famly": "family", "frend": "friend",
+         "becouse": "because", "ussualy": "usually", "usualy": "usually", "togather": "together", "peple": "people", "evry": "every", "planing": "planning", "shoping": "shopping"}
 # Real words that look like a slip of another one
 REAL = set("caned canning planing planed griping gripped robing robed barring baring barred bared stares starred staring starring "
            "scared scarred sloping slopping moping mopping coping copping pining pinning tubing dining dinning wining winning "
