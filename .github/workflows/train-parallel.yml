@@ -1,0 +1,122 @@
+# Eight machines learn side by side, each from its own part of the sentences; then their weights are averaged.
+# Twice: learn, average, learn on, average. It goes on from an earlier model, so nothing is learned again from zero.
+# gh workflow run train-parallel.yml -f start="52986936978 52997843971 0.25" -f minutes=12
+name: Train side by side
+on:
+  workflow_dispatch:
+    inputs:
+      start: { description: "Run whose model to go on from, or two runs and the part of the first", required: true }
+      minutes: { description: "How long each machine learns in each of the two rounds", default: "12" }
+      count: { description: "How many right sentences to use", default: "230000" }
+      lr: { description: "Learning rate", default: "0.00015" }
+permissions:
+  contents: read
+  actions: read
+concurrency: train-parallel
+env:
+  TOKENIZERS_PARALLELISM: "false"
+  HF_HUB_DISABLE_PROGRESS_BARS: "1"
+  PYTHONUNBUFFERED: "1"
+  MINUTES: ${{ inputs.minutes }}
+  COUNT: ${{ inputs.count }}
+  START: ${{ inputs.start }}
+  LR: ${{ inputs.lr }}
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements.txt
+      - name: Take the model to go on from
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          read -r a b part <<< "$START"
+          [[ "$a" =~ ^[0-9]+$ ]]
+          gh run download "$a" -n mirze -D from-a
+          if [ -n "$b" ]; then
+            [[ "$b" =~ ^[0-9]+$ ]]
+            gh run download "$b" -n mirze -D from-b
+            mkdir -p out/model
+            cp from-b/model/*.json out/model/
+            python -m mirze.mix from-a/model from-b/model "$part"
+            mv out/model start
+          else
+            mv from-a/model start
+          fi
+      - name: Make the mistakes
+        run: python -m mirze.build_data --count "$COUNT" --jobs "$(nproc)"
+      - name: Learn the spelling of endings
+        run: python -m mirze.spell
+      - run: rm -f data/eng.tsv.bz2
+      - uses: actions/upload-artifact@v4
+        with: { name: data, path: "data\nout/*.json", retention-days: 2 }
+      - uses: actions/upload-artifact@v4
+        with: { name: start-1, path: start, retention-days: 2 }
+  first:
+    needs: data
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    steps: &learn
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: data }
+      - uses: actions/download-artifact@v4
+        with: { name: "${{ github.job == 'first' && 'start-1' || 'start-2' }}", path: start }
+      - name: Teach
+        env:
+          SHARD: ${{ matrix.shard }}
+          BEGIN: ${{ github.job == 'first' && '0' || '0.5' }}
+          END: ${{ github.job == 'first' && '0.5' || '1' }}
+        run: python -m mirze.train --minutes "$MINUTES" --lr "$LR" --start start --shard "$SHARD" --of 8 --begin "$BEGIN" --end "$END"
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ github.job }}-${{ matrix.shard }}", path: out/model, retention-days: 2 }
+  middle:
+    needs: first
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { pattern: "first-*", path: parts }
+      - run: python -m mirze.mix --all parts/*
+      - uses: actions/upload-artifact@v4
+        with: { name: start-2, path: out/model, retention-days: 2 }
+  second:
+    needs: middle
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    steps: *learn
+  finish:
+    needs: second
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: data }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "second-*", path: parts }
+      - run: python -m mirze.mix --all parts/*
+      - run: python -m mirze.export
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mirze
+          path: |
+            out/mirze.onnx
+            out/*.json
+            out/model/tokenizer*.json
+            out/model/config.json
+            out/model/model.safetensors
+          retention-days: 90

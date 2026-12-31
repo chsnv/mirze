@@ -1,6 +1,7 @@
 """Teaches a small encoder to label the words. Stops when the minutes are over.
 
 python -m mirze.train --minutes 40
+python -m mirze.train --minutes 12 --start start --shard 3 --of 8 --begin 0 --end .5      → one of eight that learn side by side
 """
 import argparse
 import json
@@ -60,21 +61,49 @@ def check(model, tok, rows):
     return hit / max(said, 1), hit / max(there, 1)
 
 
+def begin(folder):
+    """A model that has learned already. Labels that it does not know yet start from nothing."""
+    tok = AutoTokenizer.from_pretrained(folder)
+    old = AutoModelForTokenClassification.from_pretrained(folder, use_safetensors=True)
+    knew = {name: int(i) for i, name in old.config.id2label.items()}
+    if [old.config.id2label[i] for i in range(len(knew))] == LABELS:
+        return tok, old
+    model = AutoModelForTokenClassification.from_pretrained(
+        folder, use_safetensors=True, num_labels=len(LABELS), id2label=dict(enumerate(LABELS)), label2id={l: i for i, l in enumerate(LABELS)}, ignore_mismatched_sizes=True)
+    with torch.no_grad():
+        for i, name in enumerate(LABELS):
+            if name in knew:
+                model.classifier.weight[i] = old.classifier.weight[knew[name]]
+                model.classifier.bias[i] = old.classifier.bias[knew[name]]
+            else:
+                model.classifier.weight[i] = 0
+                model.classifier.bias[i] = old.classifier.bias.min()
+    return tok, model
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--minutes", type=float, default=40)
     a.add_argument("--batch", type=int, default=64)
     a.add_argument("--lr", type=float, default=2.5e-4)
     a.add_argument("--threads", type=int, default=0)
+    a.add_argument("--start", help="a folder with a model to go on from")
+    a.add_argument("--shard", type=int, default=0, help="which part of the rows this machine takes")
+    a.add_argument("--of", type=int, default=1, help="how many machines learn side by side")
+    a.add_argument("--begin", type=float, default=0., help="where in the whole plan this round begins, 0 to 1")
+    a.add_argument("--end", type=float, default=1.)
     a = a.parse_args()
     if a.threads:
         torch.set_num_threads(a.threads)
     torch.manual_seed(7)
-    rnd = random.Random(7)
-    tok = AutoTokenizer.from_pretrained(BASE, revision=REVISION)
-    model = AutoModelForTokenClassification.from_pretrained(
-        BASE, revision=REVISION, use_safetensors=True, num_labels=len(LABELS), id2label=dict(enumerate(LABELS)), label2id={l: i for i, l in enumerate(LABELS)})
-    rows, dev = load("data/train.jsonl"), load("data/dev.jsonl")[:3000]
+    rnd = random.Random(7 + a.shard + int(a.begin * 1000))
+    if a.start:
+        tok, model = begin(a.start)
+    else:
+        tok = AutoTokenizer.from_pretrained(BASE, revision=REVISION)
+        model = AutoModelForTokenClassification.from_pretrained(
+            BASE, revision=REVISION, use_safetensors=True, num_labels=len(LABELS), id2label=dict(enumerate(LABELS)), label2id={l: i for i, l in enumerate(LABELS)})
+    rows, dev = load("data/train.jsonl")[a.shard::a.of], load("data/dev.jsonl")[:3000]
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=.01)
     start, step, seen, total, shown = time.time(), 0, 0, 0., 0
     model.train()
@@ -89,7 +118,7 @@ def main():
                 tok.save_pretrained("out/model")
                 return
             for g in opt.param_groups:
-                g["lr"] = a.lr * min(1, (step + 1) / 300) * (1 - done)
+                g["lr"] = a.lr * min(1, (step + 1) / (100 if a.start else 300)) * (1 - a.begin - done * (a.end - a.begin))
             e, lab = encode(tok, b)
             loss = torch.nn.functional.cross_entropy(model(**e).logits.flatten(0, 1), lab.flatten(), ignore_index=-100)
             loss.backward()
