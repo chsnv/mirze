@@ -117,3 +117,50 @@ A1	Düzgün		Look at that bird!
 A1	Düzgün		He has no money.
 A1	Düzgün		My office is near the metro station.
 A1	Düzgün		We like that restaurant.
+# --- A1, 1-ci modul: indiki zaman
+A1.1	am/is/are	I not am tired.	I am not tired.
+A1.1	am/is/are	My parents not at home today.	My parents are not at home today.;My parents aren't at home today.
+A1.1	am/is/are	I'm agree with my brother.	I agree with my brother.
+A1.1	am/is/are sualı	Where your brother is?	Where is your brother?
+A1.1	am/is/are sualı	Your parents are at home?	Are your parents at home?
+A1.1	am/is/are sualı	How old your sister is?	How old is your sister?
+A1.1	am/is/are sualı	Why the shop is closed?	Why is the shop closed?
+A1.1	indi davam edən iş	They waiting for the bus.	They are waiting for the bus.
+A1.1	indi davam edən iş	My brother is wash his car now.	My brother is washing his car now.
+A1.1	indi davam edən iş	Please be quiet, I work now.	Please be quiet, I am working now.
+A1.1	indi davam edən iş	It rains now.	It is raining now.
+A1.1	davam edən iş, sual	What your son is doing?	What is your son doing?
+A1.1	davam edən iş, sual	Why you are crying?	Why are you crying?
+A1.1	sadə indiki	My uncle live in Sheki.	My uncle lives in Sheki.
+A1.1	sadə indiki	Water boil at 100 degrees.	Water boils at 100 degrees.
+A1.1	sadə indiki	The children plays in the yard every evening.	The children play in the yard every evening.
+A1.1	sadə indiki, inkar	My mother don't eat meat.	My mother doesn't eat meat.
+A1.1	sadə indiki, inkar	He not works on Saturday.	He doesn't work on Saturday.
+A1.1	sadə indiki, inkar	She doesn't knows the answer.	She doesn't know the answer.
+A1.1	sadə indiki, inkar	My phone no work.	My phone doesn't work.
+A1.1	sadə indiki, sual	Where your parents live?	Where do your parents live?
+A1.1	sadə indiki, sual	What time the bank opens?	What time does the bank open?
+A1.1	sadə indiki, sual	Does your sister works here?	Does your sister work here?
+A1.1	sadə indiki, sual	Do your brother speak Russian?	Does your brother speak Russian?
+A1.1	hansı indiki zaman	I am going to work by metro every day.	I go to work by metro every day.
+A1.1	hansı indiki zaman	I am not understanding this word.	I don't understand this word.
+A1.1	hansı indiki zaman	She is wanting a new bag.	She wants a new bag.
+A1.1	have	My friend have a big dog.	My friend has a big dog.
+A1.1	have	I am having two sisters.	I have two sisters.
+A1.1	have	Does he has a car?	Does he have a car?
+A1.1	have	He doesn't has a job.	He doesn't have a job.
+A1.1	Düzgün		I'm not tired.
+A1.1	Düzgün		She's a teacher at our school.
+A1.1	Düzgün		Where is the nearest pharmacy?
+A1.1	Düzgün		What are your children doing?
+A1.1	Düzgün		My father works in a hospital.
+A1.1	Düzgün		We are having dinner now.
+A1.1	Düzgün		I am thinking about my exam.
+A1.1	Düzgün		He's got a new phone.
+A1.1	Düzgün		Does your mother drive?
+A1.1	Düzgün		The sun rises in the east.
+A1.1	Düzgün		They're friends.
+A1.1	Düzgün		I always get up early.
+A1.1	Düzgün		Who lives in that house?
+A1.1	Düzgün		Is your brother working today?
+A1.1	Düzgün		My friends and I play football on Sundays.

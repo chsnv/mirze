@@ -61,7 +61,7 @@ def levels(t, show=False):
             ok = same(out) in [same(a) for a in answers]
             all_[level] = all_.get(level, 0) + 1
             good[level] = good.get(level, 0) + ok
-            if not ok and show and level == "A1":
+            if not ok and show and level.startswith("A1"):
                 print(f"  {level} {topic}: {wrong} → {out}")
     print("səviyyələr:", ", ".join(f"{k} {good[k]}/{all_[k]}" for k in all_), f"; düzgün cümlədə boş yerə {alarms}/{right}")
     return good

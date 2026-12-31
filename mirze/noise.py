@@ -9,7 +9,7 @@ import re
 
 from lemminflect import getInflection
 
-from .words import BE, DAYS, MONTHS, OWN, PLURALS, SOMETIMES, SUBJECT, UNCOUNTABLE, split, vowel_sound
+from .words import BE, DAYS, MONTHS, OWN, PLURALS, SOMETIMES, STATIVE, SUBJECT, UNCOUNTABLE, split, vowel_sound
 
 MODAL = set("can could will would shall should may might must can't couldn't won't wouldn't shouldn't".split())
 DID = {"did", "didn't", "do", "don't", "does", "doesn't"}
@@ -29,7 +29,6 @@ TRANSITIVE = {"discuss": "about", "enter": "to", "marry": "with", "answer": "to"
 GERUND = set("like enjoy love hate finish stop mind keep avoid suggest practice consider prefer".split())
 FORM_OF = {"VB": "base", "VBP": "base", "VBZ": "s", "VBD": "ed", "VBN": "en", "VBG": "ing"}
 SUBJ_OBJ = [("i", "me"), ("he", "him"), ("she", "her"), ("we", "us"), ("they", "them")]
-STATIVE = set("know want like need agree believe understand love hate own prefer remember".split())
 SAFE_VERB = set("be have do will would can could may might must shall should".split())
 
 
@@ -69,7 +68,7 @@ def items(doc) -> list[Item] | None:
         out.append(Item(w, t.lemma_.lower(), tag, t.dep_, t.head.i))
         at = start + len(w)
     for it in out:
-        it.head = first.get(it.head, -1)
+        it.head = out[first[it.head]] if it.head in first else None
     return out
 
 
@@ -117,6 +116,14 @@ def before(s, i, skip=("RB", "PRP")):
     return j
 
 
+def helper(s, i):
+    """do / does / did of the verb i, also when the subject stands between them; else the word before it."""
+    for j in range(i):
+        if s[j].low in DID and s[j].head is s[i]:
+            return j
+    return before(s, i)
+
+
 # --- the mistakes. Each takes the sentence and a random source, changes one place, says if it did ---
 
 def places(s, rnd, test):
@@ -131,7 +138,7 @@ def no_s(s, r):  # he go
 
 
 def extra_s(s, r):  # they goes
-    for i in places(s, r, lambda i: i and s[i].tag == "VBP" and verb(s[i]) and s[i - 1].low in {"i", "you", "we", "they"}):
+    for i in places(s, r, lambda i: i and s[i].tag == "VBP" and verb(s[i]) and (s[i - 1].low in {"i", "you", "we", "they"} or s[i - 1].tag == "NNS")):
         return change(s, i, inflect(s[i].lemma, "VBZ"), "FORM:base")
 
 
@@ -156,12 +163,12 @@ def after_helper(s, r):  # didn't went, can goes, to went
     def test(i):
         if s[i].tag != "VB" or not verb(s[i]):
             return False
-        j = before(s, i)
+        j = helper(s, i)
         return j >= 0 and (s[j].low in MODAL | DID or s[j].tag == "TO")
     for i in places(s, r, test):
-        j = before(s, i)
+        j = helper(s, i)
         k = s[j].low
-        tag = "VBD" if k in ("did", "didn't") else "VBZ" if k in ("does", "doesn't") else r.choice(["VBD", "VBZ", "VBG"])
+        tag = "VBD" if k in ("did", "didn't") else r.choice(["VBZ", "VBZ", "VBZ", "VBG"]) if k in ("does", "doesn't") else r.choice(["VBD", "VBZ", "VBG"])
         return change(s, i, inflect(s[i].lemma, tag), "FORM:base")
 
 
@@ -183,6 +190,8 @@ def extra_be(s, r):  # I am agree, he is live
             change(s, i, s[i].lemma, "FORM:s")
         elif r.random() < .4 and s[i].tag == "VBP" and s[i].lemma in STATIVE:
             change(s, i, inflect(s[i].lemma, "VBG"), "FORM:base")
+        if s[i - 1].label == "KEEP" and r.random() < .3:  # I'm agree
+            return change(s, i - 1, ("I" if p == "i" else p) + {"am": "'m", "is": "'s", "are": "'re"}[be], f"REPL:{p}")
         return add(s, i, be)
 
 
@@ -358,11 +367,11 @@ def question_order(s, r):  # where you are from?
 def no_do(s, r):  # where you live? you like tea?
     if s[-1].w != "?":
         return False
-    for i in places(s, r, lambda i: i + 2 < len(s) and s[i].low in ("do", "does", "did") and s[i + 1].low in SUBJECT):
-        do, k = s[i].low, i + 2
-        while k < len(s) and s[k].tag == "RB":
-            k += 1
-        if k < len(s) and s[k].tag == "VB" and verb(s[k]):
+    def test(i):
+        return i + 2 < len(s) and s[i].low in ("do", "does", "did") and s[i].head in s[i + 2:] and s[i + 1].tag not in ("RB", "VB")
+    for i in places(s, r, test):
+        do, k = s[i].low, s.index(s[i].head)
+        if s[k].tag == "VB" and verb(s[k]):
             if do == "did":
                 change(s, k, inflect(s[k].lemma, "VBD"), "FORM:base")
             elif do == "does" and r.random() < .6:
@@ -377,7 +386,10 @@ def negative(s, r):  # he don't, I no like
     def test(i):
         return s[i].low in swap and not (s[i].low in ("have", "do") and s[i].tag == "VB") and not (s[i].low == "don't" and i == 0)
     for i in places(s, r, test):
-        return change(s, i, r.choice(swap[s[i].low]), f"REPL:{s[i].low}")
+        right, wrong = s[i].low, r.choice(swap[s[i].low])
+        if wrong in ("no", "not") and right == "doesn't" and i + 1 < len(s) and s[i + 1].tag == "VB" and verb(s[i + 1]) and r.random() < .5:
+            change(s, i + 1, inflect(s[i + 1].lemma, "VBZ"), "FORM:base")  # he not works
+        return change(s, i, wrong, f"REPL:{right}")
 
 
 def pronoun(s, r):  # me like it, with he
@@ -470,13 +482,104 @@ def no_own(s, r):  # my brother car
         return change(s, i, s[i].w[:-2], "FORM:pos")
 
 
+# --- A1, module 1: the present
+
+def be_after_subject(s, r):  # where your brother is?
+    if s[-1].w != "?":
+        return False
+
+    def subject(i):
+        for j in range(i + 1, len(s) - 1):
+            if s[j].dep in ("nsubj", "nsubjpass") and s[j].low not in SUBJECT and (s[j].head is s[i] or s[j].head is s[i].head):
+                return j
+        return -1
+
+    def test(i):
+        j = subject(i) if s[i].low in BE and i <= 3 else -1
+        return j > 0 and s[j + 1].tag not in ("WP", "WDT", "CC", "POS") and s[j + 1].head is not s[j] and free(s, *range(i, j + 1))
+    for i in places(s, r, test):
+        j, be = subject(i), s[i]
+        del s[i]
+        if i == 0:
+            s[0].w = cap("X", s[0].w)
+        s[i].label = f"INS:{be.low}"
+        s.insert(j, Item(be.low, "be", be.tag, "", None, "DEL"))
+        return True
+
+
+def not_first(s, r):  # I not am tired
+    for i in places(s, r, lambda i: i and s[i].low in BE and i + 2 < len(s) and s[i + 1].low == "not" and s[i - 1].tag in ("PRP", "NN", "NNS", "NNP")):
+        s[i], s[i + 1] = s[i + 1], s[i]
+        s[i].label = "SWAP"
+        return True
+
+
+def short_be(s, r):  # it raining now (it's)
+    be = {"'m": "am", "'s": "is", "'re": "are"}
+
+    def test(i):
+        a, _, b = s[i].low.partition("'")
+        return a in SUBJECT and "'" + b in be and i + 1 < len(s) and s[i + 1].tag in ("VBG", "JJ", "DT", "IN", "PRP$") and s[i + 1].w.isalpha()
+    for i in places(s, r, test):
+        if free(s, i, i + 1):
+            a, _, b = s[i].w.partition("'")
+            s[i].w, s[i + 1].label = a, "INS:" + be["'" + b.lower()]
+            return True
+
+
+def simple_for_now(s, r):  # it rains now
+    if not NOW.search(" ".join(x.w for x in s)) or s[-1].w == "?":
+        return False
+    for i in places(s, r, lambda i: i > 1 and s[i].tag == "VBG" and verb(s[i]) and s[i - 1].low in ("am", "is", "are") and free(s, i - 1)):
+        third = s[i - 1].low == "is"
+        # Two things to do on one word: the verb gets -ing here, and "is" comes when the sentence is read again
+        change(s, i, inflect(s[i].lemma, "VBZ") if third else s[i].lemma, "FORM:ing")
+        del s[i - 1]
+        return True
+
+
+def ing_for_simple(s, r):  # I am understanding you, I am going to work every day, I'm having two sisters
+    routine = re.search(r"\bevery (day|week|month|year|morning|evening|night)\b", " ".join(x.w for x in s), re.I)
+
+    def test(i):
+        if not i or s[i].tag not in ("VBP", "VBZ") or not free(s, i, i - 1) or s[i - 1].tag not in ("PRP", "NN", "NNS", "NNP"):
+            return False
+        if s[i].lemma == "have":
+            return s[i].dep == "ROOT" and i + 1 < len(s) and s[i + 1].tag in ("DT", "CD", "PRP$", "JJ") and not \
+                {"breakfast", "lunch", "dinner", "supper", "party", "fun", "time", "shower", "bath", "drink", "look", "coffee"} & {x.low for x in s[i:i + 5]}
+        return verb(s[i]) and (s[i].lemma in STATIVE or routine)
+
+    def negative(i):
+        return i > 1 and s[i].tag == "VB" and s[i].lemma in STATIVE - {"have"} and s[i - 1].low in ("don't", "doesn't") \
+            and s[i - 2].tag in ("PRP", "NN", "NNS", "NNP") and free(s, i, i - 1)
+    for i in places(s, r, lambda i: test(i) or negative(i)):
+        neg = negative(i)
+        who = s[i - 2 if neg else i - 1]
+        third = s[i].tag == "VBZ" or neg and s[i - 1].low == "doesn't"
+        be = "am" if who.low == "i" else "is" if third else "are"
+        if s[i].lemma == "have":
+            change(s, i, "having", f"REPL:{s[i].low}")
+        elif not change(s, i, inflect(s[i].lemma, "VBG"), "FORM:s" if third and not neg else "FORM:base"):
+            return False
+        if neg:
+            change(s, i - 1, be, f"REPL:{s[i - 1].low}")
+            return add(s, i, "not")
+        return add(s, i, be)
+
+
+def does_has(s, r):  # does he has a car
+    for i in places(s, r, lambda i: s[i].low == "have" and s[i].tag == "VB" and s[helper(s, i)].low in ("does", "doesn't", "did", "didn't")):
+        return change(s, i, "has" if s[helper(s, i)].low.startswith("does") else "had", "REPL:have")
+
+
 # How readily each is tried. Those that few sentences allow come first,
 # otherwise the common ones would crowd them out.
 MISTAKES = {no_s: 10, extra_s: 5, present_for_past: 40, regular_past: 4, after_helper: 4, be_number: 3, extra_be: 9, no_be: 7, a_an: 5,
             no_article: 5, extra_article: 6, no_plural: 40, wrong_plural: 12, extra_plural: 5, many_much: 60, more_taller: 40,
             than_from: 30, no_prep: 14, extra_prep: 6, wrong_prep: 50, since_for: 80, no_ing: 16, perfect: 20, perfect_with_past: 60,
             question_order: 8, no_do: 12, negative: 4, pronoun: 2, relative: 50, say_tell: 15, make_do: 80, adverb: 10,
-            it_for_there: 25, no_it: 30, some_any: 25, my_mine: 120, this_these: 9, no_own: 8}
+            it_for_there: 25, no_it: 30, some_any: 25, my_mine: 120, this_these: 9, no_own: 8,
+            be_after_subject: 25, not_first: 60, short_be: 6, simple_for_now: 150, ing_for_simple: 8, does_has: 40}
 
 
 def spoil(s, rnd, count):

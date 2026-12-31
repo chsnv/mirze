@@ -22,8 +22,9 @@ DATA = pathlib.Path("data")
 ID = {l: i for i, l in enumerate(LABELS)}
 # Rare in the collection, common in a learner's mistakes: more of these are taken
 WANTED = re.compile(r"\b(than|who|which|how (many|much)|since|yesterday|last|ago|told|every|years?|made a|there (is|are|was|were)|any|some|mine|yours|hers|ours|theirs|these|those|now)\b|\w's [a-z]+|\?$", re.I)
-RARE = re.compile(r"\b(mine|yours|hers|ours|theirs|since|as an?|it'?s? (cold|hot|late|dark|raining|time))\b", re.I)
+RARE = re.compile(r"\b(mine|yours|hers|ours|theirs|since|as an?|(does|doesn't) .*have|(am|is|are) \w+ing .*now|now .*(am|is|are) \w+ing|every (day|week|year|morning|evening)|it'?s? (cold|hot|late|dark|raining|time))\b", re.I)
 # Every fourth sentence there is about Tom or Mary; the model must not think names are only these
+CITIES = "Baku Ganja Sheki Sumgait Shusha Guba Lankaran Istanbul Ankara Tbilisi London Paris".split()
 MEN = "Ali Samir Rashad Murad Elvin John David Tom Omar Kamran Peter Yusuf".split()
 WOMEN = "Leyla Aysel Nigar Sara Anna Fatima Gunel Mary Emma Zahra Kate Maryam".split()
 
@@ -52,7 +53,8 @@ def normal(t):
 
 def row(s, rnd):
     w = [x.w for x in s]
-    names = {"Tom": rnd.choice(MEN), "Mary": rnd.choice(WOMEN)}
+    names = {"Tom": rnd.choice(MEN), "Mary": rnd.choice(WOMEN),
+             "Boston": rnd.choice(CITIES), "Australia": rnd.choice(["Azerbaijan", "Australia", "Turkey"])}
     w = [names.get(x, x) for x in w]
     lab = [ID[x.label] for x in s]
     if rnd.random() < .3 and w[-1] in ".!":  # learners leave the full stop out

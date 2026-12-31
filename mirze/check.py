@@ -35,8 +35,13 @@ class Teacher:
 
     def check(self, text):
         words = split(text)
-        right, notes = fix(words, self.labels(words))
-        return join(right), notes
+        notes = []
+        for _ in range(2):  # one word can need two things: "it rains now" → raining → is raining
+            words, more = fix(words, self.labels(words))
+            if not more:
+                break
+            notes += more
+        return join(words), notes
 
 
 if __name__ == "__main__":

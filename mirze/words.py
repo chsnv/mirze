@@ -22,7 +22,7 @@ INSERT = ["a", "an", "the", "to", "at", "in", "on", "for", "of", "with", "about"
 OWN = {"mine": "my", "yours": "your", "hers": "her", "ours": "our", "theirs": "their"}
 REPLACE = (["a", "an", "the"] + BE + DO + ["has", "have", "hasn't", "haven't", "isn't", "aren't", "wasn't", "weren't"]
            + PREPS + ["many", "much", "few", "little", "who", "which", "that", "well", "went",
-                      "i", "me", "my", "he", "him", "she", "her", "we", "us", "our", "they", "them", "their",
+                      "i", "me", "my", "you", "it", "he", "him", "she", "her", "we", "us", "our", "they", "them", "their",
                       "your", "its", "there", "make", "made", "say", "said", "tell", "told",
                       "some", "any", "this", "these", "those", *OWN])
 LABELS = (["KEEP", "DEL", "SWAP"] + [f"FORM:{f}" for f in FORMS]
@@ -39,6 +39,8 @@ PLURALS = dict(zip(
     "men women children people feet teeth mice geese wives knives lives leaves shelves halves wolves thieves gentlemen policemen fishermen people sheep fish".split()))
 DAYS = set("monday tuesday wednesday thursday friday saturday sunday".split())
 MONTHS = set("january february march april june july august september october november december".split())
+# Verbs of knowing, wanting and having: they do not take -ing
+STATIVE = set("know want like need agree believe understand love hate own prefer remember mean belong seem have".split())
 SUBJECT = set("i you he she it we they".split())
 
 

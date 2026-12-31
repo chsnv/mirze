@@ -3,7 +3,7 @@ import json
 import pathlib
 import re
 
-from .words import BE, DAYS, DO, MONTHS, OWN, PREPS, join, vowel_sound
+from .words import BE, DAYS, DO, MONTHS, OWN, PREPS, STATIVE, SUBJECT, join, vowel_sound
 
 _forms = None
 
@@ -87,13 +87,18 @@ def fix(words, labels):
             out.append(w)
         elif kind == "SWAP" and i + 1 < len(words):
             out += [words[i + 1], w]
-            notes.append((i, f"{w} {words[i + 1]}", f"{words[i + 1]} {w}", "sual-sirasi"))
+            notes.append((i, f"{w} {words[i + 1]}", f"{words[i + 1]} {w}", "not-yeri" if w.lower() == "not" else "sual-sirasi"))
             i += 1
         elif kind != "SWAP":
             new = {"DEL": "", "INS": f"{x} {w}", "REPL": x, "FORM": form(w, x) if kind == "FORM" else ""}[kind]
             if new.lower() != w.lower():
                 out += new.split()
-                notes.append((i, w, new, rule(words, i, l)))
+                why = rule(words, i, l)
+                after = words[i + 1].lower() if i + 1 < len(words) else ""
+                if kind == "DEL" and w.lower() in BE + ["not"] and after.endswith("ing") and labels[i + 1] != "KEEP":
+                    stative = after == "having" or forms()["base"].get(after) in STATIVE
+                    why = "hal-felleri" if stative else "indiki-sade"
+                notes.append((i, w, new, why))
             else:
                 out.append(w)
         else:
@@ -103,7 +108,20 @@ def fix(words, labels):
     if out and words[0][:1].isupper():
         out = [x.lower() if k and x != "I" and k < 3 and x == words[0] and not x.isupper() and labels[0] != "KEEP" else x for k, x in enumerate(out)]
         out[0] = out[0][:1].upper() + out[0][1:]
-    return out, notes
+    return out, one_move(words, notes)
+
+
+def one_move(words, notes):
+    """"Where your brother is?": the same word put in and taken out is one mistake, of order."""
+    if words[-1:] != ["?"]:
+        return notes
+    for a in notes:
+        for b in notes:
+            be = b[1].lower()
+            if be in BE and not b[2] and a[2].lower() == f"{be} {a[1]}".lower():
+                moved = (a[0], " ".join(words[a[0]:b[0] + 1]), " ".join([be] + words[a[0]:b[0]]), "sual-sirasi")
+                return [moved if n is a else n for n in notes if n is not b]
+    return notes
 
 
 def rule(words, i, label):
@@ -114,9 +132,11 @@ def rule(words, i, label):
     left = low[max(0, i - 3):i]
     prev = low[i - 1] if i else ""
     nxt = low[i + 1] if i + 1 < len(low) else ""
+    if x == "have" and w in ("has", "had") and set(low[:i]) & set(DO):
+        return "do-dan-sonra"
     if kind == "FORM":
         if x == "base":
-            if set(left) & set(DO):
+            if set(left) & set(DO) or low[-1] == "?" and w.endswith("s"):
                 return "do-dan-sonra"
             if "to" in left[-2:]:
                 return "to-dan-sonra"
@@ -124,7 +144,7 @@ def rule(words, i, label):
                 return "modaldan-sonra"
             return "s-artiq" if w.endswith("s") else "indiki-sade"
         return {"s": "he-she-it-s", "ed": "kecmis-zaman", "en": "perfect-forma", "pl": "cem", "sg": "tek", "ly": "zerf", "pos": "yiyelik-s",
-                "ing": "indiki-davam" if set(left) & set(BE) else "ing-forma"}[x]
+                "ing": "indiki-davam" if set(left) & set(BE) or "now" in low else "ing-forma"}[x]
     if kind == "DEL":
         if w in BE:
             return "artiq-be"
@@ -155,6 +175,10 @@ def rule(words, i, label):
         return "do-uygunluq"
     if x in ("has", "have", "hasn't", "haven't"):
         return "have-has"
+    if x in SUBJECT and "'" in w:
+        return "artiq-be"
+    if x in ("has", "have") and w == "having":
+        return "hal-felleri"
     if x == "there" and w == "it":
         return "there-it"
     if x in ("some", "any"):
