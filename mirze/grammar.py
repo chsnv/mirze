@@ -23,7 +23,7 @@ NOW_BE = {"am", "is", "are"}
 SEEN = set("listen boil ring bark knock paint repair iron prepare fix burn shine sleep rain snow cook eat watch read write cry wait wash run come sing dance laugh shout smile talk clean bake drink swim".split())
 KNOWING = set("remember belong contain recognize recognise mean know understand want need believe own prefer love hate like".split())  # "I'm loving it" is said, so not all of them
 ADJ = set("""tired scared excited pleased surprised married hungry thirsty happy sad ready busy ill sick angry late afraid sure cold hot old young tall short
-rich poor alone alive dead famous nervous bored hungry worried interested sleepy healthy strong lazy polite right wrong""".split())
+rich poor alone alive dead famous nervous bored hungry worried interested sleepy healthy strong lazy polite right wrong correct""".split())
 USUAL = ACTION | KNOWING | set("like love cost fit grow sound taste smell seem hurt matter happen depend own hope miss care last end need spend pass".split())
 WEATHER = set("""cold hot warm late early dark sunny windy cloudy rainy foggy raining snowing important easy difficult hard possible
 impossible necessary interesting dangerous expensive cheap nice good bad very too not a an my""".split())
@@ -514,6 +514,9 @@ def agrees(w, i, new=None):
 LASTING = {"work", "live", "study", "teach", "know", "have", "own", "play", "speak"}
 
 
+SAYS_PAST_NEAR = re.compile(r"\b(yesterday|ago|last \w+|in \d{4}|when)\b")
+
+
 def leave_it(words, i, x):
     """True where the model is known to touch what is right."""
     low = [y.lower() for y in words]
@@ -542,6 +545,10 @@ def leave_it(words, i, x):
         return True  # it is five years since I left school
     if x in ("REPL:did", "REPL:didn't") and low[i] in ("have", "has", "haven't", "hasn't") and {"what", "which", "who", "that"} & set(low[i + 1:]):
         return True  # I haven't done what I had to do yesterday
+    if x == "DEL" and low[i] in ("have", "has") and "but" in low[i + 1:] and not SAYS_PAST_NEAR.search(" ".join(low[i:low.index("but", i)])):
+        return True  # he has lived abroad, but he came back last year
+    if x == "FORM:ing" and low[i] in ADJ:
+        return True  # the information is not correct
     if x == "FORM:ed" and is_base(low[i]) and not about_past(low, i):
         return True  # when you come home, call me
     if x in ("REPL:has", "REPL:have") and low[:2] == ["how", "long"] and i == 2 and (not {"in", "at", "here", "there", "married", "ill"} & set(low[3:]) and not any(base_of(y, 3) or base_of(y, 2) for y in low[3:]) or {"staying", "going", "planning"} & set(low)):
@@ -945,4 +952,6 @@ from .a1 import A1, GOOD, NUMBERS  # noqa: E402
 
 from .past import PAST, about_past  # noqa: E402
 
-RULES[:0] = FIRST + A1 + PAST
+from .wave1 import WAVE1  # noqa: E402
+
+RULES[:0] = FIRST + WAVE1 + A1 + PAST

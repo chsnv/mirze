@@ -10,7 +10,7 @@ from .tricky import END, JOBS
 from .when import SAYS_PAST
 from .words import ACTION, DAYS, MONTHS
 
-SINCE = re.compile(r"\bsince (\d{4}|this morning|yesterday|last \w+|(\w+ )?o'clock|\w+ o'clock|my \w+|" + "|".join(DAYS | MONTHS) + r"|(i|he|she) was (a|little|young|born|\w+ years old)|childhood)\b")
+SINCE = re.compile(r"\bsince (\d{4}|this morning|yesterday|last \w+|(\w+ )?o'clock|\w+ o'clock|my \w+|(his|her|our|their) \w+(?= [.!?])|" + "|".join(DAYS | MONTHS) + r"|(i|he|she) was (a|little|young|born|\w+ years old)|childhood)\b")
 
 UNIT = set("minute minutes hour hours day days week weeks month months year years".split())
 COUNT = set("a an one two three four five six seven eight nine ten twenty few many".split())
