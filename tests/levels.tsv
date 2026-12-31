@@ -291,3 +291,67 @@ M1	9 have / have got		I've got a new job.
 M1	9 have / have got		Has your brother got a bike?
 M1	9 have / have got		We haven't got much time.
 M1	9 have / have got		This room has two windows.
+# --- Gizli imtahan: qaydalar bitəndən sonra yazılıb
+G1	1 am/is/are	My shoes is dirty.	My shoes are dirty.
+G1	1 am/is/are	The weather very bad today.	The weather is very bad today.
+G1	1 am/is/are	We not are ready.	We are not ready.;We aren't ready.
+G1	1 am/is/are	My brother and I am tired.	My brother and I are tired.
+G1	1 am/is/are	Is dark outside.	It is dark outside.
+G1	2 am/is/are sualı	Where your passport is?	Where is your passport?
+G1	2 am/is/are sualı	Your brothers are students?	Are your brothers students?
+G1	2 am/is/are sualı	How old his children are?	How old are his children?
+G1	2 am/is/are sualı	Does your sister ill?	Is your sister ill?
+G1	2 am/is/are sualı	Why the windows are open?	Why are the windows open?
+G1	3 I am doing	My mother is wash the dishes.	My mother is washing the dishes.
+G1	3 I am doing	Somebody knocking at the door.	Somebody is knocking at the door.
+G1	3 I am doing	Listen! The neighbours argue.	Listen! The neighbours are arguing.
+G1	3 I am doing	She is runing in the park.	She is running in the park.
+G1	3 I am doing	We doesn't working today.	We aren't working today.;We are not working today.
+G1	4 are you doing?	Where your friends are going?	Where are your friends going?
+G1	4 are you doing?	What the man is doing?	What is the man doing?
+G1	4 are you doing?	Is your parents waiting for us?	Are your parents waiting for us?
+G1	4 are you doing?	Why are you run?	Why are you running?
+G1	4 are you doing?	Does he sleeping?	Is he sleeping?
+G1	5 I do / he does	Her husband teach maths.	Her husband teaches maths.
+G1	5 I do / he does	The buses leaves every hour.	The buses leave every hour.
+G1	5 I do / he does	He carrys a heavy bag.	He carries a heavy bag.
+G1	5 I do / he does	We drink usually tea in the morning.	We usually drink tea in the morning.
+G1	5 I do / he does	My friends are often go to the cinema.	My friends often go to the cinema.
+G1	6 I don't / he doesn't	Our teacher don't give much homework.	Our teacher doesn't give much homework.
+G1	6 I don't / he doesn't	The lift doesn't works.	The lift doesn't work.
+G1	6 I don't / he doesn't	My wife not drives.	My wife doesn't drive.
+G1	6 I don't / he doesn't	They are not eat meat.	They don't eat meat.
+G1	6 I don't / he doesn't	You doesn't understand me.	You don't understand me.
+G1	7 do you?	When your father comes home?	When does your father come home?
+G1	7 do you?	How many languages you speak?	How many languages do you speak?
+G1	7 do you?	Your brother likes football?	Does your brother like football?
+G1	7 do you?	Do she live alone?	Does she live alone?
+G1	7 do you?	Is she work here?	Does she work here?
+G1	8 doing, yoxsa do	I am hating this weather.	I hate this weather.
+G1	8 doing, yoxsa do	Please wait, I speak on the phone now.	Please wait, I am speaking on the phone now.
+G1	8 doing, yoxsa do	He is usually getting up at six.	He usually gets up at six.
+G1	8 doing, yoxsa do	My sister is loving cats.	My sister loves cats.
+G1	8 doing, yoxsa do	What are you doing every evening?	What do you do every evening?
+G1	9 have / have got	My uncle have three children.	My uncle has three children.
+G1	9 have / have got	Do your sister has a car?	Does your sister have a car?
+G1	9 have / have got	He is have a new phone.	He has a new phone.
+G1	9 have / have got	We hasn't got any bread.	We haven't got any bread.
+G1	9 have / have got	How many brothers you have?	How many brothers do you have?
+G1	1 am/is/are		The banks are closed today.
+G1	1 am/is/are		Is it very late?
+G1	2 am/is/are sualı		How far is the airport?
+G1	2 am/is/are sualı		Who's that man?
+G1	3 I am doing		The phone is ringing.
+G1	3 I am doing		My parents are travelling in Turkey.
+G1	4 are you doing?		Is anybody sitting here?
+G1	4 are you doing?		What are those men looking at?
+G1	5 I do / he does		Leyla speaks four languages.
+G1	5 I do / he does		My feet hurt.
+G1	6 I don't / he doesn't		My car doesn't use much petrol.
+G1	6 I don't / he doesn't		Some people don't eat breakfast.
+G1	7 do you?		How do you usually get to work?
+G1	7 do you?		What does your father do?
+G1	8 doing, yoxsa do		He lives in Baku now.
+G1	8 doing, yoxsa do		We're having lunch, call us later.
+G1	9 have / have got		My flat has a balcony.
+G1	9 have / have got		How many cousins have you got?

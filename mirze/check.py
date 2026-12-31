@@ -11,6 +11,7 @@ import yaml
 from transformers import AutoTokenizer
 
 from .fix import fix
+from .grammar import grammar
 from .spell import spell
 from .when import ALWAYS, NOW, RULE, SAYS_PAST, choose, doubtful, time_of
 from .words import STATIVE, join, split
@@ -44,7 +45,7 @@ class Teacher:
         self.other = None
         when = time_of(text) or topic
         if not when and not SAYS_PAST.search(text):
-            words, _ = spell(split(text))
+            words, _ = grammar(spell(split(text))[0])
             labels = self.labels(words)
             if any(True for _ in doubtful(words, labels)):
                 answers = [self._check(text, w) for w in (NOW, ALWAYS)]
@@ -55,6 +56,8 @@ class Teacher:
 
     def _check(self, text, when):
         words, notes = spell(split(text))
+        words, more = grammar(words)
+        notes += more
         seen = [words]
         for _ in range(2):  # one word can need two things: "it rains now" → raining → is raining
             labels, places = self.labels(words), set()
@@ -69,7 +72,8 @@ class Teacher:
             words = new
             seen.append(words)
             notes += more
-        return join(words), notes
+        words, more = grammar(words)  # once more: the model may have opened the way for a rule
+        return join(words), notes + more
 
 
 if __name__ == "__main__":
