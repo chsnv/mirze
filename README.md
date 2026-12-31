@@ -51,6 +51,9 @@ Bilinən problemlər:
 | `mirze/when.py` | Zamanı vaxt sözündən və mövzudan seçir |
 | `mirze/spell.py` | Yazı səhvləri |
 | `mirze/fix.py` | Etiketdən düzgün cümləyə və qaydaya |
+| `mirze/sense.py` | Dil duyumu: öyrədilməmiş səhvi söz dəyişib yoxlamaqla tapır, cavabı yalnız "əmin deyiləm" olur |
+| `mirze/notebook.py`, `mirze/noise_notebook.py` | Dəftər: təkrarlanan şübhələr təsdiqlənəndən sonra öyrətmə misalına çevrilir |
+| `lessons/defter.tsv` | Dəftərdən təsdiqlənmiş səhv növləri, şagird cümləsi olmadan |
 | `mirze/check.py` | Hazır müəllim: cümləni yoxlayır |
 | `mirze/play.py` | Terminalda sınaq: özün yaz, özün qiymət ver |
 | `rules/az.yaml` | Qaydaların azərbaycanca izahı |
@@ -67,8 +70,9 @@ pip install -r requirements.txt
 python -m mirze.build_data
 python -m mirze.train --minutes 45
 python -m mirze.export
+python -m mirze.sense      # dil duyumu, 23 MB, ayrıca fayldır
 python -m mirze.evaluate
-python -m mirze.play      # özün cümlə yaz, Mirzəni yoxla; içində: imtahan, təzə 1-5, köhnə 1-5
+python -m mirze.play      # özün cümlə yaz, Mirzəni yoxla; içində: imtahan, təzə 1-5, köhnə 1-5, fayl test.txt, dəftər
 ```
 
 ## Lisenziya

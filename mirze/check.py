@@ -3,6 +3,7 @@
 python -m mirze.check "I go to school yesterday."
 """
 import json
+import pathlib
 import re
 import sys
 
@@ -14,6 +15,7 @@ from transformers import AutoTokenizer
 from .fix import fix, forms
 from .grammar import KNOWING, agrees, grammar, leave_it, said_of_it
 from .past import about_past
+from .sense import Sense, apply
 from .spell import spell
 from .when import ALWAYS, NOW, RULE, SAYS_PAST, choose, doubtful, time_of
 from .words import ACTION, STATIVE, as_typed, join, split
@@ -56,6 +58,7 @@ class Teacher:
         self.names = [names[str(i)] for i in range(len(names))]
         self.keep = keep  # higher: speaks up only when it is more sure
         self.rules = yaml.safe_load(open("rules/az.yaml"))
+        self.sense = None  # read when it is first asked to think
 
     def labels(self, words):
         e = self.tok([[w.lower().translate(LATIN) for w in words]], is_split_into_words=True, return_tensors="np")
@@ -69,6 +72,18 @@ class Teacher:
                     out[w] = "KEEP"  # Şəki: no English word
             last = w
         return out
+
+    def think(self, text, level="sure"):
+        """For a sentence in which check finds nothing (more): a mistake that nobody taught → (perhaps right sentence, change) or None.
+        "sure" may be shown to a learner, but only as a doubt; "bold" is for the notebook."""
+        if self.sense is None:
+            file = pathlib.Path("out/sense.npz")
+            self.sense = Sense(file) if file.exists() else False
+        words = split(text)
+        change = self.sense and self.sense.guess([w.lower().replace("\u0307", "") for w in words], level)
+        if not change or any(not w.isascii() for w in change[2].split()):
+            return None
+        return as_typed(text, join(apply(words, change))), change
 
     def check(self, text, topic=None):
         """→ (right sentence, notes). topic: NOW or ALWAYS, what the lesson is about, for sentences without a time word.

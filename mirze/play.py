@@ -18,8 +18,10 @@ warnings.filterwarnings("ignore")
 logging.disable(logging.WARNING)
 
 from .check import Teacher  # noqa: E402
+from . import notebook  # noqa: E402
 from .evaluate import same, tricky  # noqa: E402
 from .when import NOW, TOPICS  # noqa: E402
+from .words import split  # noqa: E402
 
 NEW = max(pathlib.Path("out").glob("namized-*"), default=pathlib.Path("out/namized"))  # the newest model that is not installed
 LOG = pathlib.Path("out/my-tests.tsv")
@@ -31,6 +33,8 @@ HELP = """Cümlə yaz və Enter bas.
   m1        1-ci modulun əvvəlki imtahanı
   çətin     çaşdırıcı suallar: 90 səhv, 40 düzgün cümlə (çətin 2: ikinci test, çətin 3: adlar və hərflər)
   mövzu 3   1-ci modulun mövzusunu seç (1-9), mövzu 0 = seçilməyib
+  fayl test.txt   fayldakı cümlələri bir-bir Mirzəyə ver
+  dəftər    Mirzənin özünün tapdığı, amma ona öyrədilməmiş səhvlər: öyrənsin, ya yox?
   hesab     sənin verdiyin qiymətlər
   kömək     bu yazı
   çıx       bitir"""
@@ -50,7 +54,56 @@ def show(t, sentence, topic):
             print(f"    {wrong} → {new or '(artıqdır)'}" + ("" if told else f": {t.rules[r]['qayda']}"))
     else:
         print("  Mirzə səhv görmür.")
+    doubt = wonder(t, right)
+    if doubt:
+        print(f"  Əmin deyiləm, bəlkə belə olmalıdır: {doubt}")
     return right
+
+
+def wonder(t, sentence):
+    """What it was not taught: the bold guess goes to the notebook, the sure one is told."""
+    bold = t.think(sentence, "bold")
+    if not bold:
+        return None
+    words = split(sentence)
+    p = notebook.pattern(t.sense, words, bold[1])
+    if p and p in {tuple(r) for r in notebook.lines(notebook.NO)}:
+        return None
+    if p:
+        notebook.write(sentence, bold[0], p)
+    sure = t.think(sentence)
+    return sure and sure[0]
+
+
+def file(t, name):
+    path = pathlib.Path(name)
+    if not path.is_file():
+        print(f"  {name} faylı yoxdur.")
+        return
+    n = found = doubts = 0
+    for line in path.read_text(encoding="utf8").split("\n"):
+        line = line.strip()
+        if not re.match(r"[A-Za-z\"']", line):  # an empty line, or a heading such as "1–25: …"
+            continue
+        out, notes = t.check(line)
+        doubt = wonder(t, out)
+        n, found, doubts = n + 1, found + bool(notes), doubts + bool(doubt)
+        print(f"{n:>4} {'səhv' if notes else 'şübhə' if doubt else 'düz':<6}{line}" + (f"\n{'':<11}→ {out}" if notes else "") + (f"\n{'':<11}? {doubt}" if doubt else ""))
+    print(f"\n  {n} cümlə: {found} cümlədə səhv tapdı, {doubts} cümlədə şübhələndi.")
+
+
+def pages(t):
+    all_ = notebook.pages()
+    ready = [x for x in all_ if len(x[1]) >= notebook.ENOUGH]
+    print(f"  Dəftərdə {len(all_)} növ səhv var, {len(ready)} növü ən azı {notebook.ENOUGH} cümlədə təkrarlanıb.")
+    for p, seen in all_[:20]:
+        print(f"\n  {notebook.shown(p)}   ({len(seen)} cümlə)")
+        for a, b in seen[:3]:
+            print(f"      {a}  →  {b}")
+        if len(seen) >= notebook.ENOUGH:
+            mark = input("  Mirzə bunu öyrənsin? (b = bəli, x = səhv fikirdir, Enter = sonra): ").strip().lower()
+            if mark in ("b", "x"):
+                notebook.answer(p, mark == "b")
 
 
 def exam(t, level="M1"):
@@ -195,6 +248,10 @@ def main():
                 topic = int(word.split()[-1])
                 kind = TOPICS.get(topic)
                 print(f"  Mövzu {topic}: " + ("indi gedən iş" if kind == NOW else "adət, təkrar olunan iş" if kind else "zamanı cümlənin özü göstərir"))
+            elif word.split()[0] in ("fayl", "file") and len(word.split()) > 1:
+                file(t, s.split(None, 1)[1])
+            elif word in ("dəftər", "defter"):
+                pages(t)
             elif word == "hesab":
                 total()
             else:

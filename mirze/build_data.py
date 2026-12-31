@@ -14,7 +14,7 @@ import urllib.request
 import spacy
 from lemminflect import getInflection
 
-from . import noise_more, noise_past, noise_perfect
+from . import noise_more, noise_notebook, noise_past, noise_perfect
 from .noise import SAFE_VERB, items, spoil, spoil_a1, spoil_time, with_time
 from .words import LABELS, PLURALS
 
@@ -26,7 +26,7 @@ WANTED = re.compile(r"\b(than|who|which|how (many|much)|since|yesterday|last|ago
 RARE = re.compile(r"\b(mine|yours|hers|ours|theirs|since|as an?|(does|doesn't) .*have|(am|is|are) \w+ing .*now|now .*(am|is|are) \w+ing|every (day|week|year|morning|evening)|(always|usually|often|never|sometimes) \w+|(is|are|am) not|(don't|doesn't) have|it'?s? (cold|hot|late|dark|raining|time))\b", re.I)
 # Every fourth sentence there is about Tom or Mary; the model must not think names are only these
 # Each module has its own file and its own mistakes; all are taught together
-MODULES = [(noise_past, "2:"), (noise_perfect, "3:"), (noise_more, "+:")]
+MODULES = [(noise_past, "2:"), (noise_perfect, "3:"), (noise_more, "+:"), (noise_notebook, "d:")]
 CITIES = "Baku Ganja Sheki Sumgait Shusha Guba Lankaran Istanbul Ankara Tbilisi London Paris".split()
 MEN = "Ali Samir Rashad Murad Elvin John David Tom Omar Kamran Peter Yusuf".split()
 WOMEN = "Leyla Aysel Nigar Sara Anna Fatima Gunel Mary Emma Zahra Kate Maryam".split()
