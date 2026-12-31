@@ -123,7 +123,7 @@ def fourth(w, low, q):
             return i, i + 1, [third(low[i])], "perfect-forma"  # have you ever saw this film?
     if s and not q and s[0] + 2 < n:
         k, have = s[0], HAVE[s[1]]
-        if low[k] in NOW_BE and low[k + 1] in ("never", "already", "just") and (low[k + 2] == "been" or simple(low[k + 2]) in ("leave", "arrive", "come", "eat", "see", "buy")) and "by" not in low:
+        if low[k] in NOW_BE and low[k + 1] in ("never", "already", "just") and (low[k + 2] == "been" or simple(low[k + 2]) in ("leave", "arrive", "come", "eat", "buy") or low[k + 2] == "seen" and low[k - 1] in I_BE) and "by" not in low:
             return k, k + 1, [have], "perfect-forma"  # they are already left
         if low[k:k + 3] == [have, "been", "born"] and low[0] in ("i", "he", "she", "you"):
             return k, k + 2, [WAS[s[1]]], "perfect-ve-vaxt"
@@ -180,4 +180,51 @@ def fourth(w, low, q):
             return i, i + 1, [TWICE[low[i]]], "kecmis-zaman"
 
 
-WAVE1 = [slips, past_slips, done_slips, fourth]
+def fifth(w, low, q):
+    """What the fifth round of module 3 missed."""
+    n, t = len(low), " ".join(low)
+    s = subject(w, low, 0)
+    verbs = forms()["verbs"]
+    if q and low[0] in ("have", "has", "do", "does", "did", "is", "are", "was", "were") and low[1] == "not" and low[2] in I_BE:
+        return 0, 3, [w[0] + "n't", w[2]], "sual-sirasi"  # have not they called you?
+    for i in range(2, n - 1):
+        if low[i] == "before" and low[i + 1] == "ago":
+            return i, i + 1, [], "artiq-onsoz"
+    if q and low[0] in ("have", "has") and "yet" in low[2:n - 2] and "," not in low:
+        i, a = low.index("yet"), subject(w, low, 1)
+        if a and i == 2 + a[0] and simple(low[i - 1]) and low[i + 1] in ("a", "an", "the", "my", "your", "his", "her", "our", "their"):
+            return i, n - 1, [*w[i + 1:n - 1], "yet"], "zerf-yeri"  # has he found yet a job?
+    if low[0] == "when" and (a := subject(w, low, 1)):
+        k = 1 + a[0]
+        if low[k:k + 2] in (["has", "been"], ["have", "been"]) and low[k + 2] in ("a", "at", "young", "little", "small") and "," in low:
+            return k, k + 2, [WAS[a[1]]], "perfect-ve-vaxt"  # when he has been a child
+    for m in ([0] + [i + 1 for i in range(n - 3) if low[i] in (".", "?", "!")]) if low[-1] == "." else []:
+        a = subject(w, low, m)
+        k = m + a[0] if a else n
+        if k + 3 < n and low[k] in NOW_BE and low[k + 1].endswith("ing") and (j := next((i for i in range(k + 2, n - 2) if low[i] == "since"), 0)) and low[-2] in ("hour", "hours", "minutes", "days", "weeks", "months", "years") and n - j in (4, 5) and "." not in low[k:-1]:
+            return k, j + 1, [HAVE[a[1]], "been", *w[k + 1:j], "for"], "since-for"  # I am waiting for you since an hour
+    if not s or q or s[0] + 2 >= n:
+        return None
+    k, have = s[0], HAVE[s[1]]
+    if low[k] == have and simple(low[k + 1]) and low[-2] == "yet" and low[-1] in END and not {"not", "no", "never", "nobody", "nothing", "none", "few", "little", "and", "but", ","} & set(low):
+        return k, n - 1, [w[k], "already", *w[k + 1:n - 2]], "zerf-yeri"  # the shops have closed yet
+    if low[k] in NOW_BE and low[k + 1:k + 4] == ["already", "gone", "to"]:
+        return k, k + 1, [have], "perfect-forma"
+    if low[k] == have + "n't" and (b := simple(low[k + 1])) and re.search(r"\bon (mon|tues|wednes|thurs|fri|satur|sun)day [.!]$", t) and not {"since", "yet", "and", "but"} & set(low):
+        return k, k + 2, ["didn't", b], "perfect-ve-vaxt"  # she hasn't come to work on Tuesday
+    b = base_of(low[k], 0) or (low[k] if is_base(low[k]) else "")
+    if b in ("live", "work", "know", "study", "teach") and low[k] in (b, verbs[b][0]) and re.search(r"\bfor (\w+|a long|many) (years|months|time) [.!]$", t) and not {"every", "usually", "often", "always", "only", "when", "if", "then", "will", "must"} & set(low):
+        return k, k + 1, [have, verbs[b][2]], "perfect-forma"  # she works in this shop for six years
+
+
+def at_one(w, low, q):
+    """Yes, she has eaten at one o'clock."""
+    m = re.search(r"\bat \w+ o'clock [.!]$", " ".join(low))
+    if not m or {"since", "already", "never", "ever", "always", "often", "every"} & set(low[max(0, len(low) - 9):]):
+        return None
+    for i in range(1, len(low) - 4):
+        if low[i] in ("have", "has") and low[i - 1] in I_BE and (b := simple(low[i + 1])) and b not in ("be", "have") and not {",", "."} & set(low[i:-1]):
+            return i, i + 2, [forms()["verbs"][b][1]], "perfect-ve-vaxt"
+
+
+WAVE1 = [slips, past_slips, done_slips, fourth, fifth, at_one]
