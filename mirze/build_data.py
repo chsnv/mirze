@@ -22,7 +22,7 @@ DATA = pathlib.Path("data")
 ID = {l: i for i, l in enumerate(LABELS)}
 # Rare in the collection, common in a learner's mistakes: more of these are taken
 WANTED = re.compile(r"\b(than|who|which|how (many|much)|since|yesterday|last|ago|told|every|years?|made a|there (is|are|was|were)|any|some|mine|yours|hers|ours|theirs|these|those|now)\b|\w's [a-z]+|\?$", re.I)
-RARE = re.compile(r"\b(mine|yours|hers|ours|theirs|since|as an?|(does|doesn't) .*have|(am|is|are) \w+ing .*now|now .*(am|is|are) \w+ing|every (day|week|year|morning|evening)|it'?s? (cold|hot|late|dark|raining|time))\b", re.I)
+RARE = re.compile(r"\b(mine|yours|hers|ours|theirs|since|as an?|(does|doesn't) .*have|(am|is|are) \w+ing .*now|now .*(am|is|are) \w+ing|every (day|week|year|morning|evening)|(always|usually|often|never|sometimes) \w+|(is|are|am) not|(don't|doesn't) have|it'?s? (cold|hot|late|dark|raining|time))\b", re.I)
 # Every fourth sentence there is about Tom or Mary; the model must not think names are only these
 CITIES = "Baku Ganja Sheki Sumgait Shusha Guba Lankaran Istanbul Ankara Tbilisi London Paris".split()
 MEN = "Ali Samir Rashad Murad Elvin John David Tom Omar Kamran Peter Yusuf".split()

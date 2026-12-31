@@ -1,0 +1,104 @@
+"""Spelling of endings: siting → sitting, studyes → studies, dont → don't.
+
+This is plain rule, so no model is needed. The table out/spell.json is made from the
+verb forms and from how often each spelling is met in two million sentences:
+
+python -m mirze.spell
+"""
+import bz2
+import collections
+import json
+import pathlib
+import re
+
+FILE = pathlib.Path("out/spell.json")
+SHORT = {"dont": "don't", "doesnt": "doesn't", "didnt": "didn't", "isnt": "isn't", "arent": "aren't", "wasnt": "wasn't",
+         "werent": "weren't", "cant": "can't", "couldnt": "couldn't", "hasnt": "hasn't", "havent": "haven't", "im": "I'm",
+         "haves": "has", "leaded": "led", "occured": "occurred", "transfered": "transferred", "shinning": "shining"}
+# Real words that look like a slip of another one
+REAL = set("caned canning planing planed griping gripped robing robed barring baring barred bared stares starred staring starring "
+           "scared scarred sloping slopping moping mopping coping copping pining pinning tubing dining dinning wining winning "
+           "testes suites denis filing filling filed filled hoping hopping hoped hopped singeing swingeing dyeing studded marred "
+           "finned tilling tiling tilled tiled pealing peeling wadding wading curing currying furred lopping loping sniping snipping "
+           "striped stripped striping tapping taping tapped taped ratting rating matting mating batting bating canes".split())
+
+
+def wrong_ways(verb, s, ed, en, ing):
+    """The usual slips for each right form."""
+    last, stem = verb[-1], verb[:-1]
+    yield s, {verb + "s", verb + "es", stem + "ys", stem + "is"} if last == "y" else {verb + "s", verb + "es"}
+    ings = {verb + "ing", verb + last + "ing"}
+    if last in "ey":
+        ings |= {stem + "ing", stem + stem[-1:] + "ing"}
+    yield ing, ings
+    if ed.endswith("ed"):
+        eds = {verb + "ed", verb + "d", verb + last + "ed"}
+        yield ed, eds | ({stem + stem[-1:] + "ed", stem + "ed"} if last in "ey" else set())
+    double = re.sub(r"([bdfgklmnprt])\1(e[dn])$", r"\1\2", en)
+    yield en, {double}
+
+
+def build():
+    count = collections.Counter()
+    for line in bz2.open("data/eng.tsv.bz2", "rt", encoding="utf8"):
+        count.update(re.findall(r"[a-z]+", line.split("\t")[-1].lower()))
+    table = {}
+
+    def put(wrong, right):
+        # A spelling that people really use (hoping, travelling) is left alone
+        if wrong != right and count[right] >= 5 and count[wrong] <= 2 and wrong not in REAL and count[wrong] * 25 < count[right]:
+            table.setdefault(wrong, right)
+    for verb, f in json.load(open("out/forms.json"))["verbs"].items():
+        if count[verb] >= 15 and len(verb) > 1:
+            for right, wrongs in wrong_ways(verb, *f):
+                for w in wrongs:
+                    put(w, right)
+    for w in [w for w, n in count.items() if n >= 20]:
+        if w.endswith("ies") and len(w) > 5:
+            put(w[:-3] + "ys", w), put(w[:-3] + "yes", w)
+        elif re.search(r"(ch|sh|x|ss)es$", w):
+            put(w[:-2] + "s", w)
+    FILE.write_text(json.dumps({**table, **SHORT}, separators=(",", ":")))
+    print(len(table), "spellings")
+
+
+def why(wrong, right):
+    """The rule of rules/az.yaml for this slip."""
+    if "'" in right:
+        return "apostrof"
+    if right.endswith("ies") or right.endswith("ied"):
+        return "y-ies"
+    if re.search(r"([a-z])\1(ing|ed|en)$", right) and len(wrong) < len(right):
+        return "qosa-samit"
+    if right.endswith("ing") and wrong.endswith("eing"):
+        return "e-dusur"
+    if right.endswith("es") and wrong == right[:-2] + "s":
+        return "es-sonlugu"
+    return "yazilis"
+
+
+_table = None
+
+
+def spell(words):
+    """→ (words, notes) with the endings put right."""
+    global _table
+    if _table is None:
+        _table = json.loads(FILE.read_text())
+    out, notes = [], []
+    for i, w in enumerate(words):
+        new = _table.get(w.lower())
+        if w.lower() in ("isn't", "aren't") and i and words[i - 1].lower() == "i":
+            out += ["am", "not"]  # "I" has no short form of its own
+            notes.append((i, w, "am not", "i-am-not"))
+        elif new and not (i and w[:1].isupper()):  # a name in the middle stays: Denis
+            new = new[:1].upper() + new[1:] if w[:1].isupper() else new
+            out.append(new)
+            notes.append((i, w, new, why(w.lower(), new.lower())))
+        else:
+            out.append(w)
+    return out, notes
+
+
+if __name__ == "__main__":
+    build()

@@ -3,7 +3,7 @@ import json
 import pathlib
 import re
 
-from .words import BE, DAYS, DO, MONTHS, OWN, PREPS, STATIVE, SUBJECT, join, vowel_sound
+from .words import BE, DAYS, DO, MONTHS, OFTEN, OWN, PREPS, STATIVE, SUBJECT, join, vowel_sound
 
 _forms = None
 
@@ -87,7 +87,7 @@ def fix(words, labels):
             out.append(w)
         elif kind == "SWAP" and i + 1 < len(words):
             out += [words[i + 1], w]
-            notes.append((i, f"{w} {words[i + 1]}", f"{words[i + 1]} {w}", "not-yeri" if w.lower() == "not" else "sual-sirasi"))
+            notes.append((i, f"{w} {words[i + 1]}", f"{words[i + 1]} {w}", "not-yeri" if w.lower() in ("not", "no") else "zerf-yeri" if words[i + 1].lower() in OFTEN else "sual-sirasi"))
             i += 1
         elif kind != "SWAP":
             new = {"DEL": "", "INS": f"{x} {w}", "REPL": x, "FORM": form(w, x) if kind == "FORM" else ""}[kind]
@@ -132,6 +132,13 @@ def rule(words, i, label):
     left = low[max(0, i - 3):i]
     prev = low[i - 1] if i else ""
     nxt = low[i + 1] if i + 1 < len(low) else ""
+    be = set(BE) | {"isn't", "aren't", "wasn't", "weren't"}
+    if x in DO and w in be or x in be and w in DO or kind == "DEL" and w == "not" or x == "not" and kind == "INS":
+        return "be-do"
+    if x == "not":
+        return "no-not"
+    if kind == "INS" and x == "have" or x in DO and w in ("hasn't", "haven't"):
+        return "have-inkar"
     if x == "have" and w in ("has", "had") and set(low[:i]) & set(DO):
         return "do-dan-sonra"
     if kind == "FORM":

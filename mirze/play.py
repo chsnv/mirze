@@ -27,14 +27,15 @@ def show(t, sentence):
     right, notes = t.check(sentence)
     if notes:
         print(f"  Düzgünü: {right}")
-        for _, wrong, new, r in notes:
-            print(f"    {wrong} → {new or '(artıqdır)'}: {t.rules[r]['qayda']}")
+        for k, (_, wrong, new, r) in enumerate(notes):
+            told = any(r == n[3] for n in notes[:k])
+            print(f"    {wrong} → {new or '(artıqdır)'}" + ("" if told else f": {t.rules[r]['qayda']}"))
     else:
         print("  Mirzə səhv görmür.")
     return right
 
 
-def exam(t, level="A1.1"):
+def exam(t, level="M1"):
     good = bad = 0
     for line in open("tests/levels.tsv"):
         if not line.startswith(level + "\t"):

@@ -164,3 +164,130 @@ A1.1	Düzgün		I always get up early.
 A1.1	Düzgün		Who lives in that house?
 A1.1	Düzgün		Is your brother working today?
 A1.1	Düzgün		My friends and I play football on Sundays.
+# --- 1-ci modulun böyük imtahanı: 9 mövzu, hərəsində 10 səhv, 4 düzgün cümlə
+M1	1 am/is/are	My hands is cold.	My hands are cold.
+M1	1 am/is/are	I are a driver.	I am a driver.
+M1	1 am/is/are	This bag very heavy.	This bag is very heavy.
+M1	1 am/is/are	We is from Ganja.	We are from Ganja.
+M1	1 am/is/are	My grandfather no is old.	My grandfather is not old.;My grandfather isn't old.
+M1	1 am/is/are	I isn't hungry.	I am not hungry.;I'm not hungry.
+M1	1 am/is/are	These shoes isn't expensive.	These shoes aren't expensive.
+M1	1 am/is/are	Is cold today.	It is cold today.
+M1	1 am/is/are	My sister and I am at school.	My sister and I are at school.
+M1	1 am/is/are	She not a doctor.	She is not a doctor.;She isn't a doctor.
+M1	1 am/is/are		My keys are on the table.
+M1	1 am/is/are		It isn't far from here.
+M1	1 am/is/are		I'm interested in history.
+M1	1 am/is/are		You're late again.
+M1	2 am/is/are sualı	Your mother is at work?	Is your mother at work?
+M1	2 am/is/are sualı	Where my glasses are?	Where are my glasses?
+M1	2 am/is/are sualı	How much this shirt is?	How much is this shirt?
+M1	2 am/is/are sualı	Are your father a teacher?	Is your father a teacher?
+M1	2 am/is/are sualı	What colour your car is?	What colour is your car?
+M1	2 am/is/are sualı	Why you are angry?	Why are you angry?
+M1	2 am/is/are sualı	Who those people are?	Who are those people?
+M1	2 am/is/are sualı	Where is my books?	Where are my books?
+M1	2 am/is/are sualı	Does she married?	Is she married?
+M1	2 am/is/are sualı	You are hungry?	Are you hungry?
+M1	2 am/is/are sualı		Is this seat free?
+M1	2 am/is/are sualı		How are your parents?
+M1	2 am/is/are sualı		Are these your gloves?
+M1	2 am/is/are sualı		What's your phone number?
+M1	3 I am doing	My father is cook dinner.	My father is cooking dinner.
+M1	3 I am doing	The baby sleeping now.	The baby is sleeping now.
+M1	3 I am doing	She is siting on the floor.	She is sitting on the floor.
+M1	3 I am doing	They are makeing a cake.	They are making a cake.
+M1	3 I am doing	I am learn English this year.	I am learning English this year.
+M1	3 I am doing	The students is writing a test.	The students are writing a test.
+M1	3 I am doing	Look! The bus comes.	Look! The bus is coming.
+M1	3 I am doing	He not listening to me.	He is not listening to me.;He isn't listening to me.
+M1	3 I am doing	We are wait for a taxi.	We are waiting for a taxi.
+M1	3 I am doing	I don't watching TV now.	I am not watching TV now.;I'm not watching TV now.
+M1	3 I am doing		The children are playing outside.
+M1	3 I am doing		She's wearing a green coat.
+M1	3 I am doing		I'm not using the computer.
+M1	3 I am doing		It isn't snowing any more.
+M1	4 are you doing?	You are listening to me?	Are you listening to me?
+M1	4 are you doing?	What you are cooking?	What are you cooking?
+M1	4 are you doing?	Where they are going?	Where are they going?
+M1	4 are you doing?	Is the children sleeping?	Are the children sleeping?
+M1	4 are you doing?	Why your sister is laughing?	Why is your sister laughing?
+M1	4 are you doing?	Do you working today?	Are you working today?
+M1	4 are you doing?	What is he do now?	What is he doing now?
+M1	4 are you doing?	Who you are calling?	Who are you calling?
+M1	4 are you doing?	Is it rain?	Is it raining?
+M1	4 are you doing?	What are your brother reading?	What is your brother reading?
+M1	4 are you doing?		Is the water boiling?
+M1	4 are you doing?		What are they building there?
+M1	4 are you doing?		Why is the baby crying?
+M1	4 are you doing?		Are you enjoying the book?
+M1	5 I do / he does	My sister work in a bank.	My sister works in a bank.
+M1	5 I do / he does	He studys at night.	He studies at night.
+M1	5 I do / he does	She watchs TV every evening.	She watches TV every evening.
+M1	5 I do / he does	My parents lives in a village.	My parents live in a village.
+M1	5 I do / he does	I gets up at seven.	I get up at seven.
+M1	5 I do / he does	The shop close at nine.	The shop closes at nine.
+M1	5 I do / he does	He haves breakfast at eight.	He has breakfast at eight.
+M1	5 I do / he does	She go to work by bus.	She goes to work by bus.
+M1	5 I do / he does	I go always to bed late.	I always go to bed late.
+M1	5 I do / he does	My uncle is drives a taxi.	My uncle drives a taxi.
+M1	5 I do / he does		My cousin plays the piano very well.
+M1	5 I do / he does		Cows eat grass.
+M1	5 I do / he does		He never drinks coffee.
+M1	5 I do / he does		The museum opens at ten.
+M1	6 I don't / he doesn't	My father don't smoke.	My father doesn't smoke.
+M1	6 I don't / he doesn't	I not like cold weather.	I don't like cold weather.;I do not like cold weather.
+M1	6 I don't / he doesn't	She doesn't eats fish.	She doesn't eat fish.
+M1	6 I don't / he doesn't	We doesn't have time.	We don't have time.
+M1	6 I don't / he doesn't	My neighbours doesn't speak English.	My neighbours don't speak English.
+M1	6 I don't / he doesn't	He no plays football.	He doesn't play football.
+M1	6 I don't / he doesn't	I am not like tea.	I don't like tea.;I do not like tea.
+M1	6 I don't / he doesn't	This machine not work.	This machine doesn't work.;This machine does not work.
+M1	6 I don't / he doesn't	I dont know his name.	I don't know his name.
+M1	6 I don't / he doesn't	She isn't drink milk.	She doesn't drink milk.
+M1	6 I don't / he doesn't		They don't go out very often.
+M1	6 I don't / he doesn't		My brother doesn't wear a hat.
+M1	6 I don't / he doesn't		It doesn't matter.
+M1	6 I don't / he doesn't		We don't need any help.
+M1	7 do you?	You like chocolate?	Do you like chocolate?
+M1	7 do you?	Where you live?	Where do you live?
+M1	7 do you?	Does your parents speak English?	Do your parents speak English?
+M1	7 do you?	Do your sister play tennis?	Does your sister play tennis?
+M1	7 do you?	What does this word means?	What does this word mean?
+M1	7 do you?	How often you wash your car?	How often do you wash your car?
+M1	7 do you?	Are you like football?	Do you like football?
+M1	7 do you?	Where does he works?	Where does he work?
+M1	7 do you?	What time you get up?	What time do you get up?
+M1	7 do you?	How much costs this phone?	How much does this phone cost?
+M1	7 do you?		Do your friends live near here?
+M1	7 do you?		What do you do at the weekend?
+M1	7 do you?		Does the train stop here?
+M1	7 do you?		Why do you want this job?
+M1	8 doing, yoxsa do	He is working in a bank every day.	He works in a bank every day.
+M1	8 doing, yoxsa do	I am not knowing her name.	I don't know her name.
+M1	8 doing, yoxsa do	We are needing more milk.	We need more milk.
+M1	8 doing, yoxsa do	Are you understanding me?	Do you understand me?
+M1	8 doing, yoxsa do	My son does his homework now.	My son is doing his homework now.
+M1	8 doing, yoxsa do	I am liking this song.	I like this song.
+M1	8 doing, yoxsa do	She is go to the gym every week.	She goes to the gym every week.
+M1	8 doing, yoxsa do	Be quiet! The baby sleeps now.	Be quiet! The baby is sleeping now.
+M1	8 doing, yoxsa do	What do you do now?	What are you doing now?
+M1	8 doing, yoxsa do	He is believing you.	He believes you.
+M1	8 doing, yoxsa do		I usually walk to work.
+M1	8 doing, yoxsa do		She's speaking to her manager now.
+M1	8 doing, yoxsa do		I don't remember his address.
+M1	8 doing, yoxsa do		He is staying with us this week.
+M1	9 have / have got	She have long hair.	She has long hair.
+M1	9 have / have got	I has got a headache.	I have got a headache.
+M1	9 have / have got	He have got two cars.	He has got two cars.
+M1	9 have / have got	My parents has a small garden.	My parents have a small garden.
+M1	9 have / have got	You have a pen?	Do you have a pen?
+M1	9 have / have got	She hasn't a bicycle.	She doesn't have a bicycle.;She hasn't got a bicycle.
+M1	9 have / have got	Does she has any children?	Does she have any children?
+M1	9 have / have got	I am have a problem.	I have a problem.
+M1	9 have / have got	Our house have five rooms.	Our house has five rooms.
+M1	9 have / have got	They hasn't got a car.	They haven't got a car.
+M1	9 have / have got		I've got a new job.
+M1	9 have / have got		Has your brother got a bike?
+M1	9 have / have got		We haven't got much time.
+M1	9 have / have got		This room has two windows.

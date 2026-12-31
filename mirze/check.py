@@ -11,6 +11,7 @@ import yaml
 from transformers import AutoTokenizer
 
 from .fix import fix
+from .spell import spell
 from .words import join, split
 
 
@@ -37,12 +38,14 @@ class Teacher:
         return out
 
     def check(self, text):
-        words = split(text)
-        notes = []
+        words, notes = spell(split(text))
+        seen = [words]
         for _ in range(2):  # one word can need two things: "it rains now" → raining → is raining
-            words, more = fix(words, self.labels(words))
-            if not more:
+            new, more = fix(words, self.labels(words))
+            if not more or new in seen:  # nothing left, or it is turning in a circle
                 break
+            words = new
+            seen.append(words)
             notes += more
         return join(words), notes
 

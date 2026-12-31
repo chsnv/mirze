@@ -46,3 +46,16 @@ yiyelik-s: { ad: "Yiyəlik: 's", qayda: "Azərbaycan dilindəki \"-ın, -nın\" 
 # --- A1, 1-ci modul
 not-yeri: { ad: "not-ın yeri", qayda: "not sözü am, is, are-dən sonra gəlir, əvvəl yox.", misal: "I am not tired." }
 hal-felleri: { ad: "-ing almayan fellər", qayda: "know, want, like, understand kimi fellər və \"var\" mənasında have -ing ilə işlənmir.", misal: "I want a new bag. I have two sisters." }
+# --- Yazılış
+qosa-samit: { ad: "Son samit ikiləşir", qayda: "Qısa fel bir sait və bir samitlə bitirsə, -ing və -ed qabağında son samit ikiləşir.", misal: "sit → sitting, stop → stopped" }
+e-dusur: { ad: "Sondakı e düşür", qayda: "Felin sonundakı oxunmayan e -ing qabağında düşür.", misal: "make → making" }
+y-ies: { ad: "y → ie", qayda: "Söz samit + y ilə bitirsə, y -s qabağında ie, -ed qabağında i olur. Saitdən sonra dəyişmir: play → plays.", misal: "study → studies, studied" }
+es-sonlugu: { ad: "-s, yoxsa -es", qayda: "Sözün sonu s, x, ch, sh, o olanda -s yox, -es artırılır.", misal: "watch → watches, go → goes" }
+apostrof: { ad: "Qısa forma", qayda: "Qısa formada düşən hərfin yerinə apostrof (') qoyulur.", misal: "do not → don't" }
+i-am-not: { ad: "I am not", qayda: "I ilə isn't və aren't işlənmir, I am not və ya I'm not deyilir.", misal: "I'm not hot." }
+yazilis: { ad: "Yazılış", qayda: "Bu söz belə yazılır.", misal: "write → writing" }
+# --- A1, 1-ci modul, davamı
+be-do: { ad: "am / is / are, yoxsa do / does", qayda: "Sifət, isim və -ing qabağında am, is, are; adi felin qabağında do, does işlənir. İkisi bir yerdə olmur.", misal: "Are you hungry? Do you like tea?" }
+no-not: { ad: "no, yoxsa not", qayda: "Sifətin və felin inkarı not ilə olur, no isə ismin qabağında gəlir.", misal: "He is not old. I have no money." }
+zerf-yeri: { ad: "always, never yeri", qayda: "always, usually, often, never sadə felin qabağında gəlir.", misal: "I always go to bed late." }
+have-inkar: { ad: "have-in inkarı", qayda: "\"Yoxumdur\" mənasında don't have və ya haven't got deyilir.", misal: "I don't have a car." }

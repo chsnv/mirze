@@ -26,6 +26,8 @@ jobs:
       - run: pip install -q -r requirements.txt
       - name: Make the mistakes
         run: python -m mirze.build_data --count "$COUNT" --jobs "$(nproc)"
+      - name: Learn the spelling of endings
+        run: python -m mirze.spell
       - name: Teach
         run: python -m mirze.train --minutes "$MINUTES"
       - name: Make it small
@@ -38,6 +40,7 @@ jobs:
           path: |
             out/mirze.onnx
             out/forms.json
+            out/spell.json
             out/exam.txt
             out/result.json
             out/model/tokenizer*.json

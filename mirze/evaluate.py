@@ -42,6 +42,31 @@ def run(t, show=False):
     return r
 
 
+def module(t, name="M1", show=True):
+    """One module, topic by topic: {topic: [fixed, wrong sentences, false alarms, right sentences]}"""
+    r = {}
+    for l in open("tests/levels.tsv"):
+        if not l.startswith(name + "\t"):
+            continue
+        _, topic, wrong, answers = l.rstrip("\n").split("\t")
+        n, answers = r.setdefault(topic, [0, 0, 0, 0]), answers.split(";")
+        out, notes = t.check(wrong or answers[0])
+        if wrong:
+            ok = same(out) in [same(a) for a in answers]
+            n[0] += ok
+            n[1] += 1
+        else:
+            ok = not notes
+            n[2] += not ok
+            n[3] += 1
+        if not ok and show:
+            print(f"  {topic}: {wrong or answers[0]} → {out}")
+    for topic, n in r.items():
+        print(f"{topic:<24} {n[0]}/{n[1]}   boş yerə {n[2]}/{n[3]}")
+    print(name, "cəmi", *[f"{sum(n[i] for n in r.values())}/{sum(n[i + 1] for n in r.values())}" for i in (0, 2)])
+    return r
+
+
 def levels(t, show=False):
     """The second exam: by level and topic (tests/levels.tsv)."""
     good, all_, alarms, right = {}, {}, 0, 0
@@ -78,6 +103,7 @@ def main():
     if show:
         run(t, True)
     levels(t, show)
+    module(t, show=show)
     s = [x for x, _ in exam()]
     a = time.time()
     for x in s:
