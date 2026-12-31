@@ -139,7 +139,7 @@ def before_ago(s, r):  # we met before two years, since two years
 def have_seen_yesterday(s, r):  # when have you arrived? I haven't gone yesterday, he has died in 1990
     t = text(s)
     when = re.match(r"(when|what time)\b", t, re.I)
-    if not (PAST_TIME.search(t) or when) or re.search(r"\bsince\b", t, re.I):
+    if not (PAST_TIME.search(t) or when or re.search(r"\bon (mon|tues|wednes|thurs|fri|satur|sun)day\b", t, re.I)) or re.search(r"\bsince\b", t, re.I):
         return False
     for i in places(s, r, lambda i: s[i].low in ("did", "didn't") and s[i].head in s[i + 1:] and s[i].head.tag == "VB" and verb(s[i].head) and free(s, s.index(s[i].head))):
         v, w = s[i].head, s[i].low
@@ -156,8 +156,48 @@ def have_seen_yesterday(s, r):  # when have you arrived? I haven't gone yesterda
         return add(s, i, "have" if s[i - 1].tag == "NNS" else "has")
 
 
+def be_little(s, r):  # they are already left, she is never been there
+    for i in haves(s, r, lambda i, j: s[i].low in ("have", "has") and s[i + 1].low in LITTLE):
+        who = s[i - 1].low if i else ""
+        return change(s, i, "is" if s[i].low == "has" else "am" if who == "i" else "are", f"REPL:{s[i].low}")
+
+
+def did_since(s, r):  # I didn't see him since Monday
+    if not LONG.search(text(s)):
+        return False
+    for i in haves(s, r, lambda i, j: s[i].low in ("haven't", "hasn't") and j == i + 1 and verb(s[j])):
+        w, wrong = s[i].low, "didn't" if r.random() < .6 else "don't" if s[i].low == "haven't" else "doesn't"
+        return change(s, done(s, i), s[done(s, i)].lemma, "FORM:en") and change(s, i, wrong, f"REPL:{w}")
+
+
+def since_have(s, r):  # we have been friends since we have met
+    for i in places(s, r, lambda i: s[i].low == "since" and i + 2 < len(s) and s[i + 1].tag == "PRP" and s[i + 2].tag == "VBD" and verb(s[i + 2]) and re.search(r"\b(have|has|haven't|hasn't|'ve)\b", text(s), re.I)):
+        part = inflect(s[i + 2].lemma, "VBN")
+        if not free(s, i + 2) or not part:
+            continue
+        if part != s[i + 2].low:
+            change(s, i + 2, part, "FORM:ed")
+        return add(s, i + 2, "has" if s[i + 1].low in ("he", "she", "it") else "have")
+
+
+def for_clause(s, r):  # they have lived here for they got married
+    for i in places(s, r, lambda i: s[i].low == "since" and i > 2 and i + 2 < len(s) and s[i + 1].tag in ("PRP", "PRP$", "NNP") and any(x.tag == "VBD" for x in s[i + 2:i + 5])):
+        return change(s, i, r.choice(["for", "from"]), "REPL:since")
+
+
+def first_time(s, r):  # this is the first time I drive a lorry
+    if not re.search(r"\bthe (first|second|third|only|last) time\b", text(s), re.I):
+        return False
+    for i in haves(s, r, lambda i, j: s[i].low in ("have", "has") and verb(s[j]) and i and s[i - 1].tag in ("PRP", "NNP") and j - i < 3):
+        w, j = s[i].low, done(s, i)
+        if change(s, j, inflect(s[j].lemma, "VBZ") if w == "has" else s[j].lemma, "FORM:en"):
+            del s[i]
+            return True
+
+
 # Sentences that few have: each is used several times
-MORE = re.compile(r"\b(have|has)\b.*\b(since|for (a long|ages|\w+ (years|months|weeks|days|hours|minutes)))\b|\bhow long (have|has)\b|\bago\b|\bever\b|\byet\b", re.I)
+MORE = re.compile(r"\b(have|has)\b.*\b(since|for (a long|ages|\w+ (years|months|weeks|days|hours|minutes)))\b|\bhow long (have|has)\b|\bago\b|\bever\b|\byet\b|\bthe (first|second|third|only|last) time\b.*\b(have|has)\b", re.I)
 MISTAKES = {am_finished: 8, did_have_done: 8, just_later: 14, just_before: 10, ever_you: 40, yet_already: 40, havent_never: 14, be_for_been: 6, been_in_to: 60,
-            present_since: 40, no_have: 5, since_long: 20, before_ago: 40, have_seen_yesterday: 14}
-WANTED = re.compile(r"\b(have|has|haven't|hasn't)\b.*\b(just|already|yet|ever|never|since|for|been)\b|\bago\b|\w've (just|already|never|been)\b|^(when|what time) did\b", re.I)
+            present_since: 50, no_have: 5, since_long: 20, before_ago: 40, have_seen_yesterday: 20,
+            be_little: 24, did_since: 40, since_have: 40, for_clause: 20, first_time: 50}
+WANTED = re.compile(r"\b(have|has|haven't|hasn't)\b.*\b(just|already|yet|ever|never|since|for|been)\b|\btime \w+ (have|has)\b|\bago\b|\w've (just|already|never|been)\b|^(when|what time) did\b", re.I)

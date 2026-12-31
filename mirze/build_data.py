@@ -142,7 +142,7 @@ def main():
                     out.write(json.dumps(bad) + "\n")
                     if rnd.random() < .25:
                         out.write(json.dumps(row(items(doc), rnd)) + "\n")
-            for m, name in [x for x in MODULES for _ in range(3 if x[0].MORE.search(doc.text) else 1)]:
+            for m, name in [x for x in MODULES for _ in range((5 if x[0] is noise_perfect else 3) if x[0].MORE.search(doc.text) else 1)]:
                 s = items(doc)
                 if len(s) > 13:
                     break

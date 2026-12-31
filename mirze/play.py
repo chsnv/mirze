@@ -2,7 +2,7 @@
 
 Cümlə yaz, Mirzə cavab versin, sən de: düzdür, ya səhv. Cavabların out/my-tests.tsv faylına yazılır.
 
-python -m mirze.play yeni      quraşdırılmamış yeni modellə (out/namized-0.8)
+python -m mirze.play yeni      quraşdırılmamış yeni modellə (ən yeni out/namized-… qovluğu)
 """
 import difflib
 import logging
@@ -21,7 +21,7 @@ from .check import Teacher  # noqa: E402
 from .evaluate import same, tricky  # noqa: E402
 from .when import NOW, TOPICS  # noqa: E402
 
-NEW = pathlib.Path("out/namized-0.8")
+NEW = max(pathlib.Path("out").glob("namized-*"), default=pathlib.Path("out/namized"))  # the newest model that is not installed
 LOG = pathlib.Path("out/my-tests.tsv")
 HELP = """Cümlə yaz və Enter bas.
   imtahan   30 qarışıq sual: hər çətinlikdən 3 köhnə, 3 təzə. Hər dəfə başqa suallar, sonda bal

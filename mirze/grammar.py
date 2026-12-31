@@ -551,6 +551,10 @@ def leave_it(words, i, x):
         return True
     if x == "REPL:is" and low[:3] == ["which", "of", "these"] and low[i] == "are" and "or" not in low[i:]:
         return True  # which of these pens are hers?
+    if x in ("REPL:he", "REPL:she", "REPL:it") and low[i] == x[5:] + "'s" and base_of(nxt, 2) and not SAYS_PAST_NEAR.search(" ".join(low)):
+        return True  # he's put his keys somewhere
+    if x == "DEL" and low[i] in ("have", "has") and base_of(nxt, 2) and not SAYS_PAST_NEAR.search(" ".join(low)) and not {"do", "does", "did", "don't", "doesn't", "didn't", "have", "has", "haven't", "hasn't", "is", "are", "am"} & set(low[:i]):
+        return True  # he has put his keys somewhere
     if x == "DEL" and low[i] in ("have", "has") and "but" in low[i + 1:] and not SAYS_PAST_NEAR.search(" ".join(low[i:low.index("but", i)])):
         return True  # he has lived abroad, but he came back last year
     if x == "FORM:ing" and i and low[i - 1] in ("-", "–", "!") and is_base(low[i]) and nxt in ("in", "on", "here", "back", "with", "to", "and"):

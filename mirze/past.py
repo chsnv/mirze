@@ -19,7 +19,7 @@ HAVE = {"am": "have", "are": "have", "is": "has"}
 # Over in a moment
 MOMENT = set("go break fall see meet hear ring find lose cut burn hurt drop hit steal knock arrive stop start crash happen".split())
 # Goes on for a while
-GOES_ON = set("prepare build wash fish fix carry walk cook ski sleep wait drive read watch play work climb run swim study clean wash travel talk shop dance eat ride jog paint".split())
+GOES_ON = set("prepare build wash fish fix carry walk cook ski sleep wait drive read watch play work climb run swim study clean lift repair travel talk shop dance eat ride jog paint".split())
 OWNED = set("brother sister child children son daughter uncle aunt house car flat dog cat bike bicycle garden farm shop computer phone horse boat".split())
 SAID = re.compile(r"\b(in the \w+th century|yesterday|ago|(?<!the )last (night|week|month|year|summer|winter|spring|autumn|weekend|\w+day)|in (19\d\d|20[012]\d))\b")
 
@@ -298,6 +298,8 @@ def since_when(w, low, q):
     """He works here since January → has worked. → (place, …) or None."""
     whole = subject(w, low, 0)
     for i in range(len(low) - 3, whole[0] - 1 if whole else 0, -1):  # …because we are friends since 2008: only that part
+        if low[i] == "and" and low[i + 1] not in I_BE:
+            continue
         if low[i] in ("because", "but", "and", "so") and "since" in low[i:]:
             r = since_when(w[i + 1:], low[i + 1:], q)
             return r and (r[0] + i + 1, r[1] + i + 1, *r[2:])

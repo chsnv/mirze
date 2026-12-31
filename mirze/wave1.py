@@ -3,14 +3,16 @@ import re
 
 from .fix import forms
 from .grammar import I_BE, NOW_BE, OWNER, base_of, is_base, subject
-from .past import COUNT, GOES_ON, HAVE, UNIT, WAS, about_past, is_past, simple
+from .past import SINCE, COUNT, GOES_ON, HAVE, UNIT, WAS, about_past, is_past, simple, third
 from .tricky import END
-from .words import OFTEN
+from .words import ACTION, OFTEN
 
 NO_MANY = set("bread money furniture advice information homework luggage rice cheese butter".split())
 # He was tired, late…: words that need am / is / are
 STATE = set("late tired ill sick hungry thirsty angry busy asleep ready afraid happy sad".split())
 ONCE = set("buy start call leave arrive come meet die finish move lose find see get begin sell phone".split())
+TWICE = {"hearded": "heard", "wented": "went", "camed": "came", "boughted": "bought", "tooked": "took", "gaved": "gave", "maded": "made", "broked": "broke", "spoked": "spoke",
+         "wroted": "wrote", "tolded": "told", "saided": "said", "thoughted": "thought", "caughted": "caught", "taughted": "taught", "losted": "lost", "sented": "sent", "slepted": "slept"}
 THE = OWNER | {"the", "this", "that", "these", "those"}
 
 
@@ -104,4 +106,78 @@ def done_slips(w, low, q):
         return 1, 3 + s[0], ["were" if s[1] != "is" and s[1] != "am" else "was", *w[2:2 + s[0]]], "perfect-ve-vaxt"  # where have you been last night?
 
 
-WAVE1 = [slips, past_slips, done_slips]
+def fourth(w, low, q):
+    """What the fourth round of fresh exams missed."""
+    n, t = len(low), " ".join(low)
+    s = subject(w, low, 0)
+    verbs = forms()["verbs"]
+    if low[0] == "ever" and low[1] in I_BE and low[2] in ("have", "has") and simple(low[3]):
+        return 0, 3, [HAVE[I_BE[low[1]]], w[1], "ever"], "zerf-yeri"  # ever you have broken a bone?
+    k = 1 if low[0] in ("have", "has") else 0
+    if q and k and (a := subject(w, low, 1)) and low[1 + a[0]] == "yet" and simple(low[2 + a[0]]) and not {",", "what", "that", "who", "how"} & set(low):
+        i, end = 1 + a[0], n - 1
+        return i, end, [*w[i + 1:end], "yet"], "zerf-yeri"  # have you yet paid the bill?
+    if low[0] in ("have", "has") and (a := subject(w, low, 1)):
+        i = 1 + a[0] + (low[1 + a[0]] in ("ever", "never", "already", "just"))
+        if i < n and third(low[i]):
+            return i, i + 1, [third(low[i])], "perfect-forma"  # have you ever saw this film?
+    if s and not q and s[0] + 2 < n:
+        k, have = s[0], HAVE[s[1]]
+        if low[k] in NOW_BE and low[k + 1] in ("never", "already", "just") and (low[k + 2] == "been" or simple(low[k + 2]) in ("leave", "arrive", "come", "eat", "see", "buy")) and "by" not in low:
+            return k, k + 1, [have], "perfect-forma"  # they are already left
+        if low[k:k + 3] == [have, "been", "born"] and low[0] in ("i", "he", "she", "you"):
+            return k, k + 2, [WAS[s[1]]], "perfect-ve-vaxt"
+        if low[k] == "didn't" and is_base(low[k + 1]) and (m := SINCE.search(t)) and not re.search(r"(was|were) ", m[0]) and "because" not in low:
+            return k, k + 2, [have + "n't", verbs[low[k + 1]][2]], "perfect-forma"  # I didn't see him since Monday
+        if low[k] == have and re.search(r"\bon (mon|tues|wednes|thurs|fri|satur|sun)day [.!]$", t) and simple(low[k + 1]) in ONCE | {"go"} and not {"never", "already", "ever", "and", "but"} & set(low):
+            return k, k + 2, [verbs[simple(low[k + 1])][1]], "perfect-ve-vaxt"  # he has sold his car on Friday
+        if low[k] in ("was", "were") and low[k + 1:k + 3] == ["going", "to"] and w[k + 3][:1].isupper() and re.search(r"\b(ago|yesterday|last \w+) [.!]$", t):
+            return k, k + 2, ["went"], "kecmis-zaman"
+        if "and" in low[k + 1:]:  # he put on his coat and goes out
+            i = low.index("and", k + 1)
+            past = is_past(low[k]) or s[1] == "is" and low[k] in ("put", "cut", "hit", "let", "shut", "read")
+            b = base_of(low[i + 1], 0)
+            if past and b in ("go", "come", "sit", "take", "give", "open", "close", "say", "eat", "buy", "get", "make", "run") and not {"now", "every", "always", "usually", "often", "that", "today", "still", "who", "said", ","} & set(low):
+                return i + 1, i + 2, [verbs[b][1]], "kecmis-zaman"
+        if low[k] == "too" and w[k - 1].islower() and "'" not in low[k - 1] and not is_past(low[k + 1]) and not base_of(low[k - 1], 0) and k + 3 == n and low[-1] in END and low[k + 1] not in OFTEN and low[k + 1] not in verbs:
+            return k, k, [WAS[s[1]] if about_past(low) else s[1]], "be-lazim"  # this soup too salty
+    m = re.match(r"(this|it) is the (first|second|third|last|only) time ", t)
+    if m and not q:
+        a = subject(w, low, 5)
+        v = low[5 + a[0]] if a and 5 + a[0] < n else ""
+        b = v if is_base(v) else base_of(v, 0)
+        if b in ACTION | {"see", "drive", "hear", "try", "visit"}:
+            return 5 + a[0], 6 + a[0], [HAVE[a[1]], verbs[b][2]], "perfect-forma"  # this is the first time I drive a lorry
+    if re.match(r"there (is|are) \w+ (kilometres|kilometers|miles|metres|meters|minutes|hours) from\b", t):
+        return 0, 2, ["it", "is"], "there-it"
+    if q and low[:2] == ["it", "is"] and low[2] in ("a", "an") and "near" in low[4:]:
+        return 0, 2, ["is", "there"], "there-it"
+    if q and low[:2] == ["how", "long"] and (a := subject(w, low, 3)):
+        k, have = 3 + a[0], HAVE[a[1]]
+        if low[2] in NOW_BE and low[k] in ("a", "an") and (low[3] in I_BE and low[3] != "it" or w[3][:1].isupper()):
+            return 2, k, [have, *w[3:k], "been"], "perfect-forma"  # how long are you a member?
+        if low[2] in ("do", "does") and low[k] == "have" and low[k + 1] in ("this", "that", "your", "these", "those", "his", "her") and "for" not in low:
+            return 2, k + 1, [have, *w[3:k], "had"], "perfect-forma"  # how long do you have this phone?
+    if q and low[0] in ("what", "where", "who", "how", "why"):
+        a = subject(w, low, 1)
+        if a and low[1 + a[0]] in ("haven't", "hasn't") and simple(low[2 + a[0]]):
+            return 1, 2 + a[0], [HAVE[a[1]] + "n't", *w[1:1 + a[0]]], "sual-sirasi"  # why you haven't called me?
+        a = subject(w, low, 2) if low[1] in ("have", "has") else None
+        if a and (b := simple(low[2 + a[0]])) and b != "be" and re.search(r"\b(yesterday|last (night|week|month|year|summer|weekend|\w+day)) \?$", t):
+            return 1, 3 + a[0], ["did", *w[2:2 + a[0]], b], "perfect-ve-vaxt"  # what have you done last weekend?
+    for i in range(1, n - 2):
+        x = low[i]
+        if x in ("don't", "doesn't", "didn't") and "if" not in low and is_base(low[i + 1]) and low[i + 2] == "something" and low[i + 3:i + 4] in (["."], ["!"]):
+            return i + 2, i + 3, ["anything"], "some-any"
+        if low[i:i + 3] == ["got", "not", "any"] and low[i - 1] in ("have", "has"):
+            return i - 1, i + 2, [low[i - 1] + "n't", "got"], "have-inkar"
+        if x == "since" and low[i + 1] in I_BE and low[i + 2] in ("have", "has") and simple(low[i + 3]) in ONCE | {"forget", "marry"} and {"have", "has", "haven't", "hasn't"} & set(low[:i]):
+            return i + 2, i + 4, [verbs[simple(low[i + 3])][1]], "perfect-ve-vaxt"  # since I have forgotten his birthday
+        if x == "for" and low[i + 1] in I_BE and low[i + 1] not in ("it", "you") and low[i + 2:i + 3] and base_of(low[i + 2], 1) and not is_base(low[i + 2]) and {"have", "has", "haven't", "hasn't"} & set(low[:i]) and "what" not in low:
+            return i, i + 1, ["since"], "since-for"  # they have lived here for they got married
+    for i in range(n):
+        if low[i] in TWICE:
+            return i, i + 1, [TWICE[low[i]]], "kecmis-zaman"
+
+
+WAVE1 = [slips, past_slips, done_slips, fourth]

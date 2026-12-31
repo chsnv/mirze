@@ -37,6 +37,11 @@ def singular(w):
     return w[:-1] if w.endswith("s") and not w.endswith("ss") else w
 
 
+# These three are not in the table of verbs
+HELPING = {"do": ("does", "did", "done", "doing"), "have": ("has", "had", "had", "having"), "be": ("is", "was", "been", "being")}
+HELPING_BASE = {x: b for b, f in HELPING.items() for x in (b, *f)}
+
+
 def form(word, kind):
     w = word.lower()
     if kind == "pos":
@@ -47,6 +52,9 @@ def form(word, kind):
         return singular(w)
     if kind == "ly":
         return w[:-1] + "ily" if w.endswith("y") else w + "ly"
+    if w in HELPING_BASE:
+        b = HELPING_BASE[w]
+        return b if kind == "base" else HELPING[b][["s", "ed", "en", "ing"].index(kind)]
     known = forms()
     base = w if w in known["verbs"] else known["base"].get(w) or unknown_base(w) if kind == "base" else known["base"].get(w, w)
     if kind in ("ed", "en") and base not in known["verbs"] and w.endswith("ed"):
