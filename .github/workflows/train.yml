@@ -42,6 +42,7 @@ jobs:
             out/forms.json
             out/spell.json
             out/small.json
+            out/who.json
             out/exam.txt
             out/result.json
             out/model/tokenizer*.json

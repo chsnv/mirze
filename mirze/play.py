@@ -29,8 +29,9 @@ def show(t, sentence, topic):
     right, notes = t.check(sentence, TOPICS.get(topic))
     if notes:
         if t.other:
-            print("  Vaxt sözü yoxdur, ona görə iki düzgün cavab var:")
-            print(f"    indi gedir:       {right}\n    həmişə olur:      {t.other[0]}")
+            time = right.split()[0] == t.other[0].split()[0]
+            print("  Vaxt sözü yoxdur, ona görə iki düzgün cavab var:" if time else "  İki cür başa düşmək olur:")
+            print(f"    {'indi gedir:   ' if time else 'ondan (hava): '} {right}\n    {'həmişə olur:  ' if time else 'özündən:      '} {t.other[0]}")
         else:
             print(f"  Düzgünü: {right}")
         for k, (_, wrong, new, r) in enumerate(notes):

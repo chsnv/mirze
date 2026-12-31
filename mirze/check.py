@@ -3,6 +3,7 @@
 python -m mirze.check "I go to school yesterday."
 """
 import json
+import re
 import sys
 
 import numpy as np
@@ -11,7 +12,7 @@ import yaml
 from transformers import AutoTokenizer
 
 from .fix import fix, forms
-from .grammar import grammar
+from .grammar import KNOWING, agrees, grammar, said_of_it
 from .spell import spell
 from .when import ALWAYS, NOW, RULE, SAYS_PAST, choose, doubtful, time_of
 from .words import ACTION, STATIVE, join, split
@@ -25,11 +26,15 @@ def long_form(words):
         j = i + 1 + (words[i + 1:i + 2] == ["not"])
         if be in ("m", "re", "s") and who in ("i", "you", "he", "she", "we", "they") and j < len(words):
             v = words[j].lower()
-            if forms()["base"].get(v, v) in ACTION and not v.endswith("ing") and v not in ("put", "left") and forms()["verbs"].get(forms()["base"].get(v, v), [""] * 3)[2] != v:
+            if forms()["base"].get(v, v) in ACTION | KNOWING - {"own", "like", "love", "hate", "mean"} and not v.endswith("ing") and v not in ("put", "left") and forms()["verbs"].get(forms()["base"].get(v, v), [""] * 3)[2] != v:
                 out += [w[:len(who)], {"m": "am", "re": "are", "s": "is"}[be]]
                 continue
         out.append(w)
     return out
+
+
+# Labels that only change who the verb belongs to
+NUMBER = {"FORM:s", "FORM:base", *(f"REPL:{x}" for x in ("am", "is", "are", "isn't", "aren't", "do", "does", "don't", "doesn't", "has", "have", "hasn't", "haven't"))}
 
 
 class Teacher:
@@ -58,6 +63,11 @@ class Teacher:
         """→ (right sentence, notes). topic: NOW or ALWAYS, what the lesson is about, for sentences without a time word.
         self.other: a second right answer when nothing tells the tense, else None."""
         self.other = None
+        m = re.match(r"i (isn't|aren't|is|are) (?:not )?([a-z]+)", text.lower())
+        if m and .75 <= said_of_it(m[2]) < .985:  # "I isn't hot": it isn't hot, or I am not hot
+            answers = [self._check(text, None), self._check(re.sub(m[1], "am not" if "n't" in m[1] else "am", text, count=1), None)]
+            self.other = answers[1]
+            return answers[0]
         when = time_of(text) or topic
         if not when and not SAYS_PAST.search(text):
             words, _ = grammar(long_form(spell(split(text))[0]))
@@ -83,6 +93,8 @@ class Teacher:
                 chosen = choose(words, labels, when)
                 places = {k for i, _, j, base, _ in doubtful(words, labels) if base not in STATIVE for k in range(i, j + 1)}
                 labels = chosen
+            labels = ["KEEP" if x in NUMBER and agrees(words, i, x[5:] if x[:5] == "REPL:" else None) else x for i, x in enumerate(labels)]
+            labels = ["KEEP" if x == "FORM:ing" and words[i].lower().endswith("ing") and (words[i].lower() in ("having", "doing", "being") or forms()["base"].get(words[i].lower()) or words[i].lower() not in forms()["verbs"]) else x for i, x in enumerate(labels)]  # havinging
             new, more = fix(words, labels)
             more = [(i, a, b, RULE[when] if i in places else r) for i, a, b, r in more]
             if not more or new in seen:  # nothing left, or it is turning in a circle

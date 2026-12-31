@@ -23,6 +23,9 @@ REAL = set("caned canning planing planed griping gripped robing robed barring ba
            "striped stripped striping tapping taping tapped taped ratting rating matting mating batting bating canes".split())
 
 
+ABOUT = re.compile(r"\b(i|it)(?:'m|'s| am| is| was)(?: not|n't)?(?: (?:very|so|too|really|still|always|quite|a bit))? ([a-z]+)")
+
+
 def wrong_ways(verb, s, ed, en, ing):
     """The usual slips for each right form."""
     last, stem = verb[-1], verb[:-1]
@@ -59,10 +62,17 @@ def build():
         elif re.search(r"(ch|sh|x|ss)es$", w):
             put(w[:-2] + "s", w)
     # Words that are met without a capital: any other word at the start of a sentence is a name
-    small = collections.Counter()
+    small, big, who = collections.Counter(), collections.Counter(), collections.defaultdict(collections.Counter)
     for line in bz2.open("data/eng.tsv.bz2", "rt", encoding="utf8"):
-        small.update(re.findall(r"\b[a-z]+\b", line.split("\t")[-1]))
-    pathlib.Path("out/small.json").write_text(json.dumps([w for w, n in small.items() if n >= 4], separators=(",", ":")))
+        text = line.rstrip("\n").split("\t")[-1]
+        small.update(re.findall(r"\b[a-z]+\b", text))
+        big.update(x.lower() for x in re.findall(r"\b[A-Z][a-z]+\b", text))
+        for m in ABOUT.finditer(text.lower()):
+            who[m[2]][m[1]] += 1
+    pathlib.Path("out/small.json").write_text(json.dumps({w: n for w, n in small.items() if n >= 3 and big[w] < 20 * n}, separators=(",", ":")))
+    # "raining" is said of "it", "tired" of "I": how often each word goes with "it"
+    who = {w: round(n["it"] / (n["it"] + n["i"]), 3) for w, n in who.items() if n["it"] + n["i"] >= 20}
+    pathlib.Path("out/who.json").write_text(json.dumps(who, separators=(",", ":")))
     FILE.write_text(json.dumps({**table, **SHORT}, separators=(",", ":")))
     print(len(table), "spellings")
 
@@ -82,7 +92,45 @@ def why(wrong, right):
     return "yazilis"
 
 
-_table = None
+_table = _words = None
+
+
+def near(w):
+    """(spelling, how likely the slip) one step away: coffee for cofee, because for becuase."""
+    abc = "abcdefghijklmnopqrstuvwxyz"
+    for i in range(len(w)):
+        rest = w[:i] + w[i + 1:]
+        yield rest, 10 if i and w[i] == w[i - 1] else 1
+        yield w[:i + 1] + w[i] + w[i + 1:], 10
+        if i + 1 < len(w):
+            yield w[:i] + w[i + 1] + w[i] + w[i + 2:], 10
+        for c in abc:
+            yield w[:i] + c + w[i + 1:], 5 if c in "aeiou" and w[i] in "aeiou" else 1
+            yield w[:i] + c + w[i:], 2
+    for c in abc:
+        yield w + c, 2
+
+
+def known_word(w, words=None):
+    """The word that was meant, or None: only when one common word is clearly the nearest."""
+    global _words
+    if words is None:
+        words = _words = _words or json.loads(pathlib.Path("out/small.json").read_text())
+    if len(w) < 4 or w in words or not w.isalpha():
+        return None
+    for end in ("s", "es", "d", "ed", "ing", "er", "ers", "r", "ly", "ness", "able", "ish"):  # a rare form of a word that is known
+        if w.endswith(end) and any(w[:-len(end)] + e in words for e in ("", "e", "y")) and len(w) - len(end) > 2:
+            return None
+    found = collections.Counter()
+    ways, twice = list(near(w)), set()
+    if len(w) > 6:  # tommorow: two slips, both of a doubled letter
+        twice = {(x, 1) for y, p in ways if p == 10 for x, q in near(y) if q == 10}
+        ways += twice
+    for x, p in ways:
+        if words.get(x, 0) >= 60 and (p >= 10 or p > 1 and len(w) > 5 or (x, 1) in twice):
+            found[x] = max(found[x], words[x] * p)
+    best = found.most_common(2)
+    return best[0][0] if best and (len(best) == 1 or best[0][1] >= 6 * best[1][1]) else None
 
 
 def spell(words):
@@ -93,10 +141,9 @@ def spell(words):
     out, notes = [], []
     for i, w in enumerate(words):
         new = _table.get(w.lower())
-        if w.lower() in ("isn't", "aren't") and i and words[i - 1].lower() == "i":
-            out += ["am", "not"]  # "I" has no short form of its own
-            notes.append((i, w, "am not", "i-am-not"))
-        elif new and not (i and w[:1].isupper()):  # a name in the middle stays: Denis
+        if not new and w.islower():
+            new = known_word(w.lower())
+        if new and not (i and w[:1].isupper()):  # a name in the middle stays: Denis
             new = new[:1].upper() + new[1:] if w[:1].isupper() else new
             out.append(new)
             notes.append((i, w, new, why(w.lower(), new.lower())))
