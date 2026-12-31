@@ -9,7 +9,7 @@ import re
 
 from lemminflect import getInflection
 
-from .words import BE, DAYS, MONTHS, OFTEN, OWN, PLURALS, SOMETIMES, STATIVE, SUBJECT, UNCOUNTABLE, split, vowel_sound
+from .words import ACTION, BE, DAYS, MONTHS, OFTEN, OWN, PLURALS, SOMETIMES, STATIVE, SUBJECT, UNCOUNTABLE, split, vowel_sound
 
 MODAL = set("can could will would shall should may might must can't couldn't won't wouldn't shouldn't".split())
 DID = {"did", "didn't", "do", "don't", "does", "doesn't"}
@@ -17,8 +17,8 @@ BE_NOT = {"isn't", "aren't", "wasn't", "weren't"}
 AUX = set(BE) | BE_NOT | MODAL | DID | {"have", "has", "had"}
 NUMBER = set("two three four five six seven eight nine ten twenty many these those several few".split())
 PAST_TIME = re.compile(r"\b(yesterday|last (night|week|month|year|summer|winter|time|monday|friday|sunday)|ago|in (1[89]|200)\d\d?)\b", re.I)
-NOW = re.compile(r"\b(now|at the moment|^look|^listen)\b", re.I)
-ROUTINE = re.compile(r"\b(every (day|week|month|year|morning|evening|night)|always|usually|often|never|sometimes|on \w+days)\b", re.I)
+NOW = re.compile(r"\b(now|at the moment)\b|^(look|listen|quiet|be quiet|be careful|hurry up)\b", re.I)
+ROUTINE = re.compile(r"\b(every (day|week|month|year|morning|evening|night)|always|usually|often|never|sometimes|on \w+days|twice a week|at weekends)\b", re.I)
 NOT = re.compile(r"\b(not|never|no|nobody|nothing|without|\w+n't)\b", re.I)
 VERB_PREP = {"listen": "to", "wait": "for", "look": None, "go": "to", "talk": None, "depend": "on", "belong": "to",
              "ask": "for", "think": "about", "pay": "for", "come": "to", "agree": "with", "arrive": None, "speak": "to",
@@ -617,7 +617,7 @@ def simple_for_now(s, r):  # it rains now
 
 
 def ing_for_simple(s, r):  # I am understanding you, I am going to work every day, I'm having two sisters
-    routine = re.search(r"\bevery (day|week|month|year|morning|evening|night)\b", " ".join(x.w for x in s), re.I)
+    routine = re.search(r"\b(every (day|week|month|year|morning|evening|night)|on \w+days|twice a week|at weekends)\b", " ".join(x.w for x in s), re.I)
 
     def test(i):
         if not i or s[i].tag not in ("VBP", "VBZ") or not free(s, i, i - 1) or s[i - 1].tag not in ("PRP", "NN", "NNS", "NNP"):
@@ -645,6 +645,72 @@ def ing_for_simple(s, r):  # I am understanding you, I am going to work every da
         return add(s, i, be)
 
 
+def ing_with_often(s, r):  # he is usually going to work by bus
+    for i in places(s, r, lambda i: i > 1 and s[i - 1].low in ("usually", "often", "sometimes", "never") and s[i].tag in ("VBP", "VBZ") and verb(s[i])
+                    and s[i - 2].tag in ("PRP", "NN", "NNS", "NNP") and free(s, i - 1, i - 2)):
+        third = s[i].tag == "VBZ"
+        be = "am" if s[i - 2].low == "i" else "is" if third else "are"
+        return change(s, i, inflect(s[i].lemma, "VBG"), "FORM:s" if third else "FORM:base") and add(s, i if r.random() < .25 else i - 1, be)
+
+
+def not_simple_now(s, r):  # he doesn't work now, he is on holiday
+    if not NOW.search(text(s)) or s[-1].w == "?":
+        return False
+    for i in places(s, r, lambda i: i and s[i].low in ("isn't", "aren't") and i + 1 < len(s) and s[i + 1].tag == "VBG" and verb(s[i + 1]) and s[i + 1].lemma != "work" and free(s, i + 1)):  # "it doesn't work now" is right
+        right = s[i].low
+        return change(s, i + 1, s[i + 1].lemma, "FORM:ing") and change(s, i, "doesn't" if right == "isn't" else "don't", f"REPL:{right}")
+
+
+# --- the same sentence with a word that says when: the collection has few of them
+
+OTHER_TIME = re.compile(r"\b(now|moment|today|tonight|tomorrow|yesterday|soon|later|next|last|ago|this (week|month|year|morning|evening)|every|always|usually|often|never|"
+                        r"sometimes|once|twice|when|while|if|until|since|before|after|already|still|just|ever|again|\w+days?|in \d+)\b", re.I)
+NOT_DAILY = STATIVE | set("think see hear feel agree say look hold forget choose find lose stay stop".split())
+SEEN = ["Look", "Listen", "Be careful", "Quiet", "Look"]
+
+
+def with_time(s, r):
+    """Puts "now" with something that is going on, "every day" with something that is done. → now, always or None."""
+    if s[-1].w not in ".?" or len(s) > 11 or any(x.w in ",;:" for x in s) or OTHER_TIME.search(text(s)):
+        return None
+    root = next((x for x in s if x.dep == "ROOT"), None)
+    if not root or not verb(root) or s[0].low == "why" and "n't" in s[1].low:  # why don't you come: an offer
+        return None
+    i = s.index(root)
+    if root.tag == "VBG" and any(x.low in ("am", "is", "are", "isn't", "aren't") and x.head is root for x in s[:i]):
+        if root.lemma == "go" and s[i + 1].low == "to" and s[i + 2:] and s[i + 2].tag == "VB":
+            return None  # "going to buy" is about the future
+        if s[-1].w == "." and s[0].low not in ("i", "we", "you") and r.random() < .35:
+            s[:0] = [Item(x, x.lower(), "UH") for x in r.choice(SEEN).split()] + [Item("!", "!", ".")]
+        else:
+            s[-1:-1] = [Item(x, x, "RB") for x in r.choice(["now", "now", "at the moment", "right now"]).split()]
+        return "now"
+    if root.lemma not in ACTION - NOT_DAILY:
+        return None
+    asked = s[-1].w == "?"
+    if root.tag in ("VBP", "VBZ") and not asked and i and s[i - 1].tag in ("PRP", "NN", "NNS", "NNP") or \
+            root.tag == "VB" and any(x.low in ("do", "does", "don't", "doesn't") and x.head is root for x in s[1 if not asked else 0:i]):
+        if root.tag != "VB" and r.random() < .5:
+            s.insert(i, Item(r.choice(["usually", "usually", "often", "sometimes", "never"]), "usually", "RB"))
+        else:
+            s[-1:-1] = [Item(x, x, "RB") for x in r.choice(["every day", "every day", "every week", "every morning", "every evening", "on Sundays", "on Mondays", "twice a week", "at weekends"]).split()]
+        return "always"
+    return None
+
+
+TENSE = {"now": {simple_for_now: 5, do_now: 5, not_simple_now: 4, no_ing: 2, no_be: 1, short_be: 1}, "always": {ing_for_simple: 5, ing_with_often: 5, be_for_do: 4, extra_be: 1, no_s: 1}}
+
+
+def spoil_time(s, r, when):
+    """One mistake of tense. Returns its name or None."""
+    pool = dict(TENSE[when])
+    while pool:
+        f = r.choices(list(pool), list(pool.values()))[0]
+        del pool[f]
+        if f(s, r):
+            return "8:" + f.__name__
+
+
 def does_has(s, r):  # does he has a car
     for i in places(s, r, lambda i: s[i].low == "have" and s[i].tag == "VB" and s[helper(s, i)].low in ("does", "doesn't", "did", "didn't")):
         return change(s, i, "has" if s[helper(s, i)].low.startswith("does") else "had", "REPL:have")
@@ -657,7 +723,7 @@ MISTAKES = {no_s: 10, extra_s: 5, present_for_past: 40, regular_past: 4, after_h
             than_from: 30, no_prep: 14, extra_prep: 6, wrong_prep: 50, since_for: 80, no_ing: 16, perfect: 20, perfect_with_past: 60,
             question_order: 8, no_do: 12, negative: 4, pronoun: 2, relative: 50, say_tell: 15, make_do: 80, adverb: 10,
             it_for_there: 25, no_it: 30, some_any: 25, my_mine: 120, this_these: 9, no_own: 8,
-            be_after_subject: 25, not_first: 60, short_be: 6, simple_for_now: 150, ing_for_simple: 8, does_has: 40,
+            be_after_subject: 25, not_first: 60, short_be: 6, simple_for_now: 150, ing_for_simple: 8, ing_with_often: 40, not_simple_now: 100, does_has: 40,
             no_for_not: 40, often_after: 25, be_for_do: 12, do_for_be: 14, do_now: 150, havent_a: 60}
 
 

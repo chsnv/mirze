@@ -14,14 +14,14 @@ import urllib.request
 import spacy
 from lemminflect import getInflection
 
-from .noise import SAFE_VERB, items, spoil
+from .noise import SAFE_VERB, items, spoil, spoil_time, with_time
 from .words import LABELS, PLURALS
 
 URL = "https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences.tsv.bz2"
 DATA = pathlib.Path("data")
 ID = {l: i for i, l in enumerate(LABELS)}
 # Rare in the collection, common in a learner's mistakes: more of these are taken
-WANTED = re.compile(r"\b(than|who|which|how (many|much)|since|yesterday|last|ago|told|every|years?|made a|there (is|are|was|were)|any|some|mine|yours|hers|ours|theirs|these|those|now)\b|\w's [a-z]+|\?$", re.I)
+WANTED = re.compile(r"\b(than|who|which|how (many|much)|since|yesterday|last|ago|told|every|years?|made a|there (is|are|was|were)|any|some|mine|yours|hers|ours|theirs|these|those|now)\b|\b(am|is|are|isn't|aren't|not|i'm|he's|she's|it's|we're|they're|you're) \w+ing\b|\w's [a-z]+|\?$", re.I)
 RARE = re.compile(r"\b(mine|yours|hers|ours|theirs|since|as an?|(does|doesn't) .*have|(am|is|are) \w+ing .*now|now .*(am|is|are) \w+ing|every (day|week|year|morning|evening)|(always|usually|often|never|sometimes) \w+|(is|are|am) not|(don't|doesn't) have|it'?s? (cold|hot|late|dark|raining|time))\b", re.I)
 # Every fourth sentence there is about Tom or Mary; the model must not think names are only these
 CITIES = "Baku Ganja Sheki Sumgait Shusha Guba Lankaran Istanbul Ankara Tbilisi London Paris".split()
@@ -29,14 +29,18 @@ MEN = "Ali Samir Rashad Murad Elvin John David Tom Omar Kamran Peter Yusuf".spli
 WOMEN = "Leyla Aysel Nigar Sara Anna Fatima Gunel Mary Emma Zahra Kate Maryam".split()
 
 
+def held_out():
+    """The sentences of the exams: never taught."""
+    return {normal(x) for f_ in ("sentences", "levels") for l in open(f"tests/{f_}.tsv") if l.strip() and l[0] != "#"
+            for k in (-2, -1) for x in l.split("\t")[k].split(";")}
+
+
 def sentences(rnd):
     f = DATA / "eng.tsv.bz2"
     if not f.exists():
         DATA.mkdir(exist_ok=True)
         urllib.request.urlretrieve(URL, f)
-    held = {normal(x) for f_ in ("sentences", "levels") for l in open(f"tests/{f_}.tsv") if l.strip() and l[0] != "#"
-            for k in (-2, -1) for x in l.split("\t")[k].split(";")}
-    seen = set()
+    held, seen = held_out(), set()
     for line in bz2.open(f, "rt", encoding="utf8"):
         t = line.rstrip("\n").split("\t")[-1].replace("’", "'")
         n = normal(t)
@@ -48,7 +52,7 @@ def sentences(rnd):
 
 
 def normal(t):
-    return re.sub(r"[^a-z0-9 ]", "", t.lower()).strip()
+    return " ".join(re.sub(r"[^a-z0-9 ]", "", t.lower()).split())
 
 
 def row(s, rnd):
@@ -93,7 +97,7 @@ def main():
     a.add_argument("--jobs", type=int, default=2)
     a = a.parse_args()
     rnd = random.Random(7)
-    pool = list(sentences(rnd))
+    pool, held = list(sentences(rnd)), held_out()
     rnd.shuffle(pool)
     pool = pool[:a.count]
     nlp = spacy.load("en_core_web_sm", exclude=["ner"])
@@ -116,6 +120,23 @@ def main():
             if names:
                 made.update(names)
                 out.write(json.dumps(row(s, rnd)) + "\n")
+            for _ in range(2):  # topic 8, now or always: the same sentence with a time word, right and wrong
+                s = items(doc)
+                when = with_time(s, rnd)
+                if not when:
+                    break
+                good = row(s, rnd)
+                if normal(" ".join(good["w"])) in held:
+                    continue  # with its new time word it has become a sentence of the exam
+                if rnd.random() < .5:
+                    out.write(json.dumps(good) + "\n")
+                    made["8:right"] += 1
+                name = spoil_time(s, rnd, when)
+                if name:
+                    bad = row(s, rnd)
+                    if normal(" ".join(bad["w"])) not in held:
+                        made[name] += 1
+                        out.write(json.dumps(bad) + "\n")
     pathlib.Path("out").mkdir(exist_ok=True)
     json.dump(forms(verbs, nouns), open("out/forms.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print(len(pool), "sentences;", dict(made.most_common()))
