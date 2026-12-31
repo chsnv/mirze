@@ -37,6 +37,10 @@ def long_form(words):
     return out
 
 
+def says_no(words):
+    return any(x.lower().endswith("n't") or x.lower() in ("not", "no", "never", "nobody", "nothing", "none", "nowhere", "cannot", "without") for x in words)
+
+
 # Labels that only change who the verb belongs to
 NUMBER = {"FORM:s", "FORM:base", *(f"REPL:{x}" for x in ("am", "is", "are", "isn't", "aren't", "do", "does", "don't", "doesn't", "has", "have", "hasn't", "haven't"))}
 
@@ -103,6 +107,8 @@ class Teacher:
             labels = ["KEEP" if x == "FORM:ing" and words[i].lower().endswith("ing") and (words[i].lower() in ("having", "doing", "being") or forms()["base"].get(words[i].lower()) or words[i].lower() not in forms()["verbs"]) else x for i, x in enumerate(labels)]  # havinging
             labels = ["KEEP" if x != "KEEP" and leave_it(words, i, x) else x for i, x in enumerate(labels)]
             new, more = fix(words, labels)
+            if says_no(words) and not says_no(new):  # the "not" got lost: the sentence would say the opposite
+                break
             more = [(i, a, b, RULE[when] if i in places else r) for i, a, b, r in more]
             if not more or new in seen:  # nothing left, or it is turning in a circle
                 break

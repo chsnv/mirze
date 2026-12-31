@@ -14,7 +14,7 @@ import urllib.request
 import spacy
 from lemminflect import getInflection
 
-from .noise import SAFE_VERB, items, spoil, spoil_time, with_time
+from .noise import SAFE_VERB, items, spoil, spoil_a1, spoil_time, with_time
 from .words import LABELS, PLURALS
 
 URL = "https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences.tsv.bz2"
@@ -31,7 +31,7 @@ WOMEN = "Leyla Aysel Nigar Sara Anna Fatima Gunel Mary Emma Zahra Kate Maryam".s
 
 def held_out():
     """The sentences of the exams: never taught."""
-    return {normal(x) for f_ in ("sentences", "levels", "tricky", "tricky2", "names") for l in open(f"tests/{f_}.tsv") if l.strip() and l[0] != "#"
+    return {normal(x) for f_ in ("sentences", "levels", "tricky", "tricky2", "names", "a1", "a1b", "a1c") for l in open(f"tests/{f_}.tsv") if l.strip() and l[0] != "#"
             for k in (-2, -1) for x in l.split("\t")[k].split(";")}
 
 
@@ -120,6 +120,15 @@ def main():
             if names:
                 made.update(names)
                 out.write(json.dumps(row(s, rnd)) + "\n")
+            s = items(doc)
+            if len(s) <= 10 and rnd.random() < .6:  # the other topics of A1, in short sentences
+                name = spoil_a1(s, rnd)
+                bad = row(s, rnd) if name else None
+                if name and normal(" ".join(bad["w"])) not in held:
+                    made[name] += 1
+                    out.write(json.dumps(bad) + "\n")
+                    if rnd.random() < .25:
+                        out.write(json.dumps(row(items(doc), rnd)) + "\n")
             for _ in range(2):  # topic 8, now or always: the same sentence with a time word, right and wrong
                 s = items(doc)
                 when = with_time(s, rnd)

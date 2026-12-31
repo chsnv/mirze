@@ -289,11 +289,11 @@ def short_answer(low, a, b, c, d):
 BUSY = re.compile(r"\b(turn .*(down|off)|be quiet|quiet|shh|don't make|can't talk|can't come|i'm busy|i am busy|not now|go away|leave me|wait)\b")
 
 
-def goes_on(words, low, c, d, extra=()):
+def goes_on(words, low, c, d, extra=(), sure=False):
     """The sentence c:d with its verb in -ing, when it is something that one sees going on."""
     s = subject(words, low, c)
     j = c + s[0] if s else d
-    if not s or j >= d or SAYS_ALWAYS.search(" ".join(low[c:d])):
+    if not s or j >= d or not sure and SAYS_ALWAYS.search(" ".join(low[c:d])):
         return None
     no = low[j] in ("don't", "doesn't")
     v = low[j + no]
@@ -319,6 +319,10 @@ def context(words):
         r = short_answer(low, a, b, c, d)
         if not r and re.match(r"(where's|where is|where are) ", one) and one.endswith("?"):
             r = goes_on(words, low, c, d) if low[c] in I_BE else None
+        if not r and re.match(r"(look at|listen to) ", one):
+            r = goes_on(words, low, c, d, ("wear", "carry", "climb", "jump", "fly", "drive"), sure=not {"every", "always", "usually", "often", "never", "sometimes"} & set(low[c:d]))
+        if not r and re.search(r"\b(call|ring|phone) you (back|later)\b", one) and low[c] in ("i", "we"):
+            r = goes_on(words, low, c, d, ("work", "drive", "study", "eat"))
         if not r and re.search(r"\bcan't (talk|come|answer|speak)\b", one) and low[c] in ("i", "we") and d - c <= 3 and verb_of(low[c + 1]):
             r = goes_on(words, low, c, d, ("work", "drive", "study", "cook", "eat"))
         if not r and re.search(r"\bis a vegetarian\b", one) and low[c + 1:c + 4] in (["isn't", "eating", "meat"], ["isn't", "eating", "fish"]):

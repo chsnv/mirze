@@ -711,6 +711,73 @@ def spoil_time(s, r, when):
             return "8:" + f.__name__
 
 
+# --- the other topics of A1
+
+def there_for_it(s, r):  # there is late, there is far from here
+    for i in places(s, r, lambda i: s[i].low == "it" and i + 2 < len(s) and s[i + 1].low in BE and s[i + 2].tag in ("JJ", "CD", "RB", "NNP", "VBG", "TO")):
+        if i == 0 or s[i - 1].w in ",." or s[i - 1].tag in ("IN", "CC"):
+            return change(s, i, "there", "REPL:it")
+
+
+def a_best(s, r):  # a best student, best student
+    for i in places(s, r, lambda i: s[i].low == "the" and i + 2 < len(s) and s[i + 1].tag in ("JJS", "RBS")):
+        return change(s, i, "a", "REPL:the") if r.random() < .5 else remove(s, i, "INS:the")
+
+
+BARE = set("school work home bed church university breakfast lunch dinner supper football tennis basketball chess".split())
+
+
+def the_school(s, r):  # I go to the school by bus, we have the lunch at one
+    def test(i):
+        return i and s[i].low in BARE and s[i].tag in ("NN", "RB") and (s[i - 1].low in ("to", "at", "in", "after", "before") or s[i - 1].lemma in ("have", "eat", "play", "go", "cook")) \
+            and (i + 1 >= len(s) or s[i + 1].tag not in ("NN", "NNS", "NN$"))
+    for i in places(s, r, test):
+        return add(s, i, "a" if s[i].low in ("breakfast", "lunch", "dinner", "supper") and r.random() < .6 else "the")
+
+
+def no_the(s, r):  # close door, please
+    for i in places(s, r, lambda i: s[i].low == "the" and s[i].tag == "DT" and i + 1 < len(s) and s[i + 1].tag == "NN" and s[i + 1].low not in UNCOUNTABLE | BARE):
+        return remove(s, i, "INS:the")
+
+
+def mine_book(s, r):  # this is mine book, yours car
+    own = {"my": "mine", "your": "yours", "her": "hers", "our": "ours", "their": "theirs"}
+    for i in places(s, r, lambda i: s[i].tag == "PRP$" and s[i].low in own):
+        return change(s, i, own[s[i].low], f"REPL:{s[i].low}")
+
+
+def she_parents(s, r):  # with she parents, what is you name
+    own = {"my": ["me", "i"], "your": ["you"], "her": ["she"], "our": ["we", "us"], "their": ["they", "them"]}
+    for i in places(s, r, lambda i: s[i].tag == "PRP$" and s[i].low in own and i + 1 < len(s) and s[i + 1].tag in ("NN", "NNS")):
+        return change(s, i, r.choice(own[s[i].low]), f"REPL:{s[i].low}")
+
+
+def these_book(s, r):  # I like these picture
+    for i in places(s, r, lambda i: i and s[i].tag == "NNS" and s[i].lemma != s[i].low and s[i - 1].low in ("these", "those", "all", "some", "any", "many", "my", "his", "our")
+                    and (s[i - 1].low in ("these", "those", "many") or i + 1 < len(s) and s[i + 1].low in ("are", "were", "have", "do"))):
+        return change(s, i, s[i].lemma, "FORM:pl")
+
+
+def there_number(s, r):  # there is five people, are there a bank
+    swap = {"is": "are", "are": "is"}
+    for i in places(s, r, lambda i: s[i].low in swap and (i and s[i - 1].tag == "EX" or i + 1 < len(s) and s[i + 1].tag == "EX")):
+        return change(s, i, swap[s[i].low], f"REPL:{s[i].low}")
+
+
+A1 = {a_an: 4, no_article: 5, no_the: 2, extra_article: 4, a_best: 150, the_school: 150, it_for_there: 80, there_for_it: 80, no_it: 10, there_number: 80, no_be: 1,
+      this_these: 25, these_book: 100, no_own: 12, my_mine: 150, mine_book: 5, she_parents: 4, some_any: 40, no_plural: 40, wrong_plural: 30, extra_plural: 8, many_much: 60}
+
+
+def spoil_a1(s, r):
+    """One mistake from the other topics of A1. Returns its name or None."""
+    pool = dict(A1)
+    while pool:
+        f = r.choices(list(pool), list(pool.values()))[0]
+        del pool[f]
+        if f(s, r):
+            return "A1:" + f.__name__
+
+
 def does_has(s, r):  # does he has a car
     for i in places(s, r, lambda i: s[i].low == "have" and s[i].tag == "VB" and s[helper(s, i)].low in ("does", "doesn't", "did", "didn't")):
         return change(s, i, "has" if s[helper(s, i)].low.startswith("does") else "had", "REPL:have")

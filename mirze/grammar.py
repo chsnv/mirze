@@ -530,6 +530,12 @@ def leave_it(words, i, x):
         return True  # it is a big park
     if low[i].endswith("n't") and x[:5] == "REPL:" and not x.endswith("n't"):
         return True  # never take away the "not": it turns the meaning round
+    if x == "FORM:ing" and i and low[i - 1] in OWNER | {"a", "an", "the"} and is_base(low[i]):
+        return True  # your bag is no verb
+    if x == "REPL:there" and low[i] == "it" and low[i + 2:i + 3] in (["a"], ["an"]) and low[i + 3] in GOOD:
+        return True  # it is a nice hotel near the sea
+    if x in ("FORM:sg", "FORM:base") and low[i] in ("coffees", "teas", "waters", "juices") and i and low[i - 1] in NUMBERS:
+        return True  # two coffees, please
     if x == "INS:to" and low[:1] in (["here"], ["there"]) and i == 2:
         return True  # here comes the bus
     if x == "SWAP" and low[i] in I_BE and words[-1] != "?" and nxt.removesuffix("n't") in NOW_BE | {"was", "were"}:
@@ -921,4 +927,6 @@ def _grammar(words):
 
 from .tricky import FIRST, context  # noqa: E402  (that file uses the helpers above)
 
-RULES[:0] = FIRST
+from .a1 import A1, GOOD, NUMBERS  # noqa: E402
+
+RULES[:0] = FIRST + A1
