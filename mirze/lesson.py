@@ -5,7 +5,7 @@ It asks more about the topics where the learner makes mistakes. The answer is kn
 import pathlib
 import random
 
-from .template import fillings, key, make, patterns
+from .template import fillings, key, make, patterns, same
 
 NOTES = pathlib.Path("out/ders.tsv")  # rule, right or wrong: only on this computer
 RIGHT = ("düz", "duz", "düzdür", "duzdur", "düzgündür", "+")
@@ -48,7 +48,7 @@ def answer(t, asked, right, said):
     fine = key(asked) in map(key, right)
     if said.lower().strip(" .!") in RIGHT:
         return fine, "Düzdür, bu cümlədə səhv yoxdur." if fine else "Yox, bu cümlədə səhv var."
-    if key(said) in map(key, right):
+    if same(said, right):
         return True, "Cümlə onsuz da düzgün idi." if fine else "Düzdür!"
     if fine:
         return False, "Bu cümlə düzgün idi, dəyişmək lazım deyildi."
@@ -56,7 +56,7 @@ def answer(t, asked, right, said):
         return False, "Cümlə dəyişməyib, səhv hələ də oradadır."
     better, notes = t.check(said)
     if notes:
-        return False, "Hələ düz deyil. Sənin cümləndə: " + "; ".join(f"{a} → {b or '(artıqdır)'}" for _, a, b, _ in notes)
+        return False, f"Hələ düz deyil. Sənin cümlən belə düzəlir: {better}"
     return None, "Cümləndə səhv görmürəm, amma başqa cavab gözləyirdim. Bunu saymıram."
 
 

@@ -63,8 +63,9 @@ def fillings(pattern):
     """Every way to fill the gaps of one pattern."""
     gaps = set(re.findall(r"\{([^}]+)\}", " ".join([pattern[2], *pattern[3]])))
     who = [w for w in WHO if "S3" not in gaps or w not in MANY] if gaps & {"S", "S3"} else [w for w in WHO if w in MANY] if "Sp" in gaps else [None]
-    do = DO if any(g[0] in "VO" for g in gaps) else [None]
-    made = [m for m in MADE if "T-" not in gaps or not m[2]] if any(g[0] in "TP" for g in gaps) else [None]
+    known = forms()["verbs"].keys() | {"do"}  # a small trial table lacks some
+    do = [d for d in DO if d[0] in known] if any(g[0] in "VO" for g in gaps) else [None]
+    made = [m for m in MADE if m[1] in known and ("T-" not in gaps or not m[2])] if any(g[0] in "TP" for g in gaps) else [None]
     names = [g for g in FREE if g in gaps]
     for w, d, m, free in itertools.product(who, do, made, itertools.product(*(FREE[n] for n in names))):
         words = dict(zip(names, free))
@@ -79,8 +80,17 @@ def fillings(pattern):
             yield words
 
 
-def key(t):
-    return " ".join(long_form(split(t))).lower().replace("won't", "will not").replace("n't", " not")
+def key(t, s="is"):
+    """The sentence without capitals, marks and short forms."""
+    t = " ".join(long_form(split(t))).lower().replace("won't", "will not").replace("can't", "can not").replace("n't", " not")
+    for short, full in (("'m", " am"), ("'re", " are"), ("'ve", " have"), ("'ll", " will"), ("'s", " " + s)):
+        t = re.sub(short + r"\b", full, t)
+    return " ".join(re.sub(r"[^\w ]", " ", t).split())
+
+
+def same(t, answers):
+    """Is it one of the answers? "He's" may be he is or he has."""
+    return bool({key(t), key(t, "has")} & set(map(key, answers)))
 
 
 def make(pattern, words):
@@ -149,8 +159,8 @@ def lessons(r, count):
             found = labels(wrong, right[0])
             if found:
                 yield split(wrong), found
-            if r.random() < .5:
-                yield split(right[0]), ["KEEP"] * len(split(right[0]))
+            for good in right[1:] + right[:r.random() < .5]:  # the second right answers are what it doubts most
+                yield split(good), ["KEEP"] * len(split(good))
 
 
 def form_is(w, x, want):
@@ -169,7 +179,7 @@ def test(folder="out", count=2400, seed=1, part=0, parts=1, teacher=None):
         for module, rule, a, b in rows[:max(1, count // len(patterns()))][part::parts]:
             n = table.setdefault(module, [0, 0, 0, 0])
             out = t.check(a)[0]
-            ok = key(out) in map(key, b) or bool(t.other) and key(t.other[0]) in map(key, b)
+            ok = same(out, b) or bool(t.other) and same(t.other[0], b)
             n[0], n[1] = n[0] + ok, n[1] + 1
             left = t.check(b[0])
             fine = not left[1]

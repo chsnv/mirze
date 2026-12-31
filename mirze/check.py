@@ -133,7 +133,8 @@ class Teacher:
             notes += more
         words, more = grammar(words)  # once more: the model may have opened the way for a rule
         notes += more
-        return (as_typed(text, join(words)) if notes else text), notes  # no mistake: the sentence as it was typed
+        out = as_typed(text, join(words)) if notes else text  # no mistake: the sentence as it was typed
+        return out, notes if out != text else []  # changed there and back again: nothing to tell
 
 
 if __name__ == "__main__":
