@@ -540,6 +540,8 @@ def leave_it(words, i, x):
         return True  # here comes the bus
     if low[0] == "it" and re.search(r"^it (is|was) (\w+ )?\w+ (years|months|weeks|days|time) since", " ".join(low)):
         return True  # it is five years since I left school
+    if x in ("REPL:did", "REPL:didn't") and low[i] in ("have", "has", "haven't", "hasn't") and {"what", "which", "who", "that"} & set(low[i + 1:]):
+        return True  # I haven't done what I had to do yesterday
     if x == "FORM:ed" and is_base(low[i]) and not about_past(low, i):
         return True  # when you come home, call me
     if x in ("REPL:has", "REPL:have") and low[:2] == ["how", "long"] and i == 2 and (not {"in", "at", "here", "there", "married", "ill"} & set(low[3:]) and not any(base_of(y, 3) or base_of(y, 2) for y in low[3:]) or {"staying", "going", "planning"} & set(low)):

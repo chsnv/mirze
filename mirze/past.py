@@ -138,12 +138,12 @@ def have_yesterday(w, low, q):
     if q:
         k = 1 if low[0] == "when" else 2 if low[:2] == ["what", "time"] else 0
         said = k or SAID.search(t) and "since" not in low
-        s = subject(w, low, k + 1) if said and low[k] in ("have", "has") else None
+        s = subject(w, low, k + 1) if said and "about" not in low and low[k] in ("have", "has") else None
         j = k + 1 + s[0] if s else 0
         if s and j < len(low) and low[k + 1] != "i" and not any(is_past(x) or x == "happened" for x in low[j + 1:]) and low[j] != "been" and simple(low[j]) and simple(low[j]) != "have":
             return k, j + 1, ["did", *w[k + 1:j], simple(low[j])], "perfect-ve-vaxt"
         return None
-    if not SAID.search(t) or {"since", "and", "but", ",", "that", "which", "who", "what", "compared", "before"} & set(low):
+    if not SAID.search(t) or {"since", "and", "but", ",", "that", "which", "who", "what", "compared", "before", "about"} & set(low):
         return None
     s = clause(w, low, 0)
     if not s or s[0] + 1 >= len(low) or low[s[0]] not in ("have", "has"):
@@ -158,8 +158,71 @@ def have_yesterday(w, low, q):
         return k, k + 2, ["did" if b == "do" else forms()["verbs"][b][1]], "perfect-ve-vaxt"
 
 
+def when_moment(w, low, q):
+    """We were having dinner when somebody was knocking → knocked. What was she do when… → doing."""
+    if "when" not in low[2:]:
+        return None
+    k = low.index("when", 2)
+    s = clause(w, low, k + 1)
+    if s and s[0] + 1 < len(low) and low[s[0]] in ("was", "were") and base_of(low[s[0] + 1], 3) in (MOMENT | {"call", "phone", "enter", "open"}) - {"go"} \
+            and any(low[i] in ("was", "were") for i in range(k)) and any(base_of(x, 3) or x == "having" for x in low[:k]):
+        return s[0], s[0] + 2, [forms()["verbs"][base_of(low[s[0] + 1], 3)][1]], "kecmis-zaman"
+    if q and low[0] in ("what", "where", "who", "why") and low[1] in ("was", "were") and (s := subject(w, low, 2)) and s[0] <= 2 and is_base(low[2 + s[0]]):
+        return 2 + s[0], 3 + s[0], [forms()["verbs"][low[2 + s[0]]][3]], "indiki-davam"
+
+
+STAYS = {"now", "today", "always", "usually", "often", "never", "still", "every", "can", "will"}
+
+
+def so_then(w, low, q):  # he was tired, so he goes to bed early
+    if q or "so" not in low[2:] or STAYS & set(low):
+        return None
+    i = low.index("so", 2)
+    a, b = clause(w, low, 0), clause(w, low, i + 1)
+    if a and b and low[i - 1] == "," and is_past(low[a[0]]) and low[a[0]] != "had":
+        v = low[b[0]]
+        base = v if is_base(v) else base_of(v, 0)
+        if base in ACTION - {"put", "read", "think"}:
+            return b[0], b[0] + 1, [forms()["verbs"][base][1]], "kecmis-zaman"
+
+
+def today_but(w, low, q):
+    """…, but today he stays at home → is staying. I can't talk now because I drive → am driving."""
+    t = " ".join(low)
+    k = next((i + 2 for i in range(1, len(low) - 3) if low[i:i + 2] == ["but", "today"]), 0)
+    if not k and re.search(r"\b(can't|cannot) \w+( \w+| to \w+)? now because\b", t):
+        k = low.index("because") + 1
+    s = subject(w, low, k) if k and not q else None
+    if s and k + s[0] < len(low):
+        v = low[k + s[0]]
+        base = v if is_base(v) else base_of(v, 0)
+        if base in ACTION - {"think", "feel", "agree"}:
+            return k + s[0], k + s[0] + 1, [s[1], forms()["verbs"][base][3]], "indiki-davam"
+
+
 def small_slips(w, low, q):
     n = len(low)
+    for i in range(1, n - 1):
+        if low[i] in ("was", "were") and low[i + 1] in ("have", "had") and not (q and i < 3):
+            return i, i + 2, ["had"], "kecmis-zaman"
+        if low[i] == "been" and low[i + 1] == "in" and i + 2 < n and w[i + 2][:1].isupper() and low[i + 3:i + 4] == ["yet"]:
+            return i + 1, i + 2, ["to"], "onsoz"
+    if q and low[0] in ("why", "where", "what", "when", "how") and (s := subject(w, low, 1)) and 2 + s[0] < n:
+        k = 1 + s[0]
+        if low[k] in ("isn't", "aren't", "don't", "doesn't", "didn't") and (is_base(low[k + 1]) or low[k + 1] == "have"):  # why your brother isn't have a car
+            do = "didn't" if low[k] == "didn't" else "doesn't" if s[1] == "is" else "don't"
+            return 1, k + 1, [do, *w[1:k]], "sual-sirasi"
+        if low[0] == "what" and low[k] == "did" and (low[k + 1] in END or SAID.match(" ".join(low[k + 1:]))):  # what you did yesterday
+            return 1, k + 1, ["did", *w[1:k], "do"], "sual-do"
+    if low[:2] == ["how", "long"] and low[2] in NOW_BE and (s := subject(w, low, 3)) and 3 + s[0] < n:
+        k = 3 + s[0]
+        if low[k] in ("married", "ill", "sick", "friends") or low[k] in ("a", "an") and low[k + 1] in JOBS | {"pilot", "nurse", "teacher", "doctor", "driver", "student"}:
+            return 2, k, [HAVE[s[1]], *w[3:k], "been"], "perfect-forma"
+    s = subject(w, low, 0)
+    if s and s[0] + 1 < n and not q and low[s[0]] == "been" and not any(x.endswith("'s") for x in low[:s[0] + 1]):  # my parents been married
+        return s[0], s[0], [HAVE[s[1]]], "perfect-forma"
+    if s and s[0] + 1 < n and not q and low[s[0]] == "not" and low[s[0] + 1] in ("at", "in", "here", "ready", "happy", "hungry", "tired", "ill", "sick", "sure", "old", "young", "well", "very") and not about_past(low):
+        return s[0], s[0], [s[1]], "be-lazim"
     if low[:2] == ["what", "did"] and low[2] in ("happen", "happened") and low[3:4] != ["not"]:
         return 1, 3, ["happened"], "who-sual"
     if low[0] == "did" and low[1] in I_BE and low[2] == "to" and is_base(low[3]):
@@ -233,6 +296,12 @@ def plain_past(w, low, q):  # we have a good time at the wedding last Saturday
 
 def since_when(w, low, q):
     """He works here since January → has worked. → (place, …) or None."""
+    for i in range(len(low) - 3, 0, -1):  # …because we are friends since 2008: only that part
+        if low[i] in ("because", "but", "and", "so") and "since" in low[i:]:
+            r = since_when(w[i + 1:], low[i + 1:], q)
+            return r and (r[0] + i + 1, r[1] + i + 1, *r[2:])
+        if low[i] in ("because", "but", "and", "so") and "since" in low[:i]:
+            return since_when(w[:i] + ["."], low[:i] + ["."], q)
     t = " ".join(low)
     m = SINCE.search(t)
     known = re.search(r"\bfor (a long time|ages|(\w+ )?(years|months))\b", t)
@@ -246,6 +315,8 @@ def since_when(w, low, q):
     if low[0] == "it" and v in ("is", "was") and not base_of(low[k + 1], 3):
         return None  # it is ten years since
     base = v if is_base(v) else base_of(v, 0) or base_of(v, 1)
+    if {"have", "has"} & set(low[:k] + low[k + 1:-1]):
+        return None
     if m and base and base not in ("start", "begin", "change", "say"):
         return k, k + 1, [have, forms()["verbs"][base][2]], "perfect-forma"
     if m and v in ("have", "has") and low[k + 1] in ("a", "an", "this", "the", "my", "our", "his", "her"):
@@ -256,4 +327,4 @@ def since_when(w, low, q):
         return k, k + 1, [have, forms()["verbs"][base][2]], "perfect-forma"
 
 
-PAST = [order, small_slips, have_yesterday, have_done, was_when, when_past, while_doing, was_having, since_when, plain_past]
+PAST = [order, when_moment, so_then, today_but, small_slips, have_yesterday, have_done, was_when, when_past, while_doing, was_having, since_when, plain_past]
