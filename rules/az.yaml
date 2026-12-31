@@ -59,3 +59,6 @@ be-do: { ad: "am / is / are, yoxsa do / does", qayda: "Sifət, isim və -ing qab
 no-not: { ad: "no, yoxsa not", qayda: "Sifətin və felin inkarı not ilə olur, no isə ismin qabağında gəlir.", misal: "He is not old. I have no money." }
 zerf-yeri: { ad: "always, never yeri", qayda: "always, usually, often, never sadə felin qabağında gəlir.", misal: "I always go to bed late." }
 have-inkar: { ad: "have-in inkarı", qayda: "\"Yoxumdur\" mənasında don't have və ya haven't got deyilir.", misal: "I don't have a car." }
+# --- Zaman seçimi
+zaman-indi: { ad: "İndi gedən iş", qayda: "İş indi gedirsə, am / is / are + fel-ing deyilir. Bunu now, at the moment, look! kimi sözlər göstərir.", misal: "She is coming now." }
+zaman-adet: { ad: "Adət, təkrar olunan iş", qayda: "İş həmişə və ya təkrar olunursa, sadə zaman işlənir, am / is / are yazılmır. Bunu every day, always, usually kimi sözlər göstərir.", misal: "She comes every day." }

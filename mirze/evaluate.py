@@ -9,6 +9,7 @@ import sys
 import time
 
 from .check import Teacher
+from .when import TOPICS
 
 
 def same(s):
@@ -42,7 +43,7 @@ def run(t, show=False):
     return r
 
 
-def module(t, name="M1", show=True):
+def module(t, name="M1", show=True, hint=True):
     """One module, topic by topic: {topic: [fixed, wrong sentences, false alarms, right sentences]}"""
     r = {}
     for l in open("tests/levels.tsv"):
@@ -50,7 +51,7 @@ def module(t, name="M1", show=True):
             continue
         _, topic, wrong, answers = l.rstrip("\n").split("\t")
         n, answers = r.setdefault(topic, [0, 0, 0, 0]), answers.split(";")
-        out, notes = t.check(wrong or answers[0])
+        out, notes = t.check(wrong or answers[0], TOPICS.get(int(topic.split()[0])) if hint else None)
         if wrong:
             ok = same(out) in [same(a) for a in answers]
             n[0] += ok

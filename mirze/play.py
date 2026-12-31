@@ -14,19 +14,25 @@ logging.disable(logging.WARNING)
 
 from .check import Teacher  # noqa: E402
 from .evaluate import same  # noqa: E402
+from .when import NOW, TOPICS  # noqa: E402
 
 LOG = pathlib.Path("out/my-tests.tsv")
 HELP = """Cümlə yaz və Enter bas.
   imtahan   Mirzəni hazır suallarla yoxla (1-ci modul)
+  mövzu 3   1-ci modulun mövzusunu seç (1-9), mövzu 0 = seçilməyib
   hesab     sənin verdiyin qiymətlər
   kömək     bu yazı
   çıx       bitir"""
 
 
-def show(t, sentence):
-    right, notes = t.check(sentence)
+def show(t, sentence, topic):
+    right, notes = t.check(sentence, TOPICS.get(topic))
     if notes:
-        print(f"  Düzgünü: {right}")
+        if t.other:
+            print("  Vaxt sözü yoxdur, ona görə iki düzgün cavab var:")
+            print(f"    indi gedir:       {right}\n    həmişə olur:      {t.other[0]}")
+        else:
+            print(f"  Düzgünü: {right}")
         for k, (_, wrong, new, r) in enumerate(notes):
             told = any(r == n[3] for n in notes[:k])
             print(f"    {wrong} → {new or '(artıqdır)'}" + ("" if told else f": {t.rules[r]['qayda']}"))
@@ -43,7 +49,7 @@ def exam(t, level="M1"):
         _, topic, wrong, answers = line.rstrip("\n").split("\t")
         answers = answers.split(";")
         asked = wrong or answers[0]
-        out, _ = t.check(asked)
+        out, _ = t.check(asked, TOPICS.get(int(topic.split()[0])))
         ok = same(out) in [same(a) for a in answers]
         good, bad = good + ok, bad + (not ok)
         print(f"{'✓' if ok else '✗'} {asked}\n    Mirzə:  {out}" + ("" if ok else f"\n    olmalı: {answers[0]}"))
@@ -59,6 +65,7 @@ def main():
     print("Mirzə oyanır...", end="", flush=True)
     t = Teacher(keep=2.)
     print("\r" + HELP + "\n")
+    topic = 0
     while True:
         try:
             s = input("Sən: ").strip()
@@ -69,15 +76,19 @@ def main():
                 print(HELP)
             elif word == "imtahan":
                 exam(t)
+            elif word.split()[0] in ("mövzu", "movzu") and word.split()[-1].isdigit():
+                topic = int(word.split()[-1])
+                kind = TOPICS.get(topic)
+                print(f"  Mövzu {topic}: " + ("indi gedən iş" if kind == NOW else "adət, təkrar olunan iş" if kind else "zamanı cümlənin özü göstərir"))
             elif word == "hesab":
                 total()
             else:
-                out = show(t, s)
+                out = show(t, s, topic)
                 mark = input("  Mirzə düz etdi? (b = bəli, x = xeyr, Enter = keç): ").strip().lower()
                 if mark in ("b", "x"):
                     note = input("  Necə olmalı idi? ").strip() if mark == "x" else ""
                     with LOG.open("a") as f:
-                        f.write("\t".join(["düz" if mark == "b" else "səhv", s, out, note]) + "\n")
+                        f.write("\t".join(["düz" if mark == "b" else "səhv", s, out + (f" / {t.other[0]}" if t.other else ""), note]) + "\n")
         except (EOFError, KeyboardInterrupt):
             print()
             break

@@ -12,7 +12,8 @@ from transformers import AutoTokenizer
 
 from .fix import fix
 from .spell import spell
-from .words import join, split
+from .when import ALWAYS, NOW, RULE, SAYS_PAST, choose, doubtful, time_of
+from .words import STATIVE, join, split
 
 
 class Teacher:
@@ -37,11 +38,32 @@ class Teacher:
             last = w
         return out
 
-    def check(self, text):
+    def check(self, text, topic=None):
+        """→ (right sentence, notes). topic: NOW or ALWAYS, what the lesson is about, for sentences without a time word.
+        self.other: a second right answer when nothing tells the tense, else None."""
+        self.other = None
+        when = time_of(text) or topic
+        if not when and not SAYS_PAST.search(text):
+            words, _ = spell(split(text))
+            labels = self.labels(words)
+            if any(True for _ in doubtful(words, labels)):
+                answers = [self._check(text, w) for w in (NOW, ALWAYS)]
+                if answers[0][0] != answers[1][0]:
+                    self.other = answers[1]
+                return answers[0]
+        return self._check(text, when)
+
+    def _check(self, text, when):
         words, notes = spell(split(text))
         seen = [words]
         for _ in range(2):  # one word can need two things: "it rains now" → raining → is raining
-            new, more = fix(words, self.labels(words))
+            labels, places = self.labels(words), set()
+            if when and not SAYS_PAST.search(text):
+                chosen = choose(words, labels, when)
+                places = {k for i, _, j, base, _ in doubtful(words, labels) if base not in STATIVE for k in range(i, j + 1)}
+                labels = chosen
+            new, more = fix(words, labels)
+            more = [(i, a, b, RULE[when] if i in places else r) for i, a, b, r in more]
             if not more or new in seen:  # nothing left, or it is turning in a circle
                 break
             words = new
@@ -55,5 +77,7 @@ if __name__ == "__main__":
     for s in sys.argv[1:]:
         right, notes = t.check(s)
         print(f"Sən:      {s}\nDüzgünü:  {right}")
+        if t.other:
+            print(f"Həm də:   {t.other[0]}")
         for _, wrong, new, r in notes:
             print(f"  {wrong} → {new or '(artıqdır)'}: {t.rules[r]['qayda']}")
