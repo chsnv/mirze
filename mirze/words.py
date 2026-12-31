@@ -12,7 +12,8 @@ so the model itself stays small.
 """
 import re
 
-WORD = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)*(?:(?<=s)['’](?=\s+[a-z]))?|\d+(?:[.,:]\d+)*|[^\w\s]")
+# Letters of any language: Gəncə, Şəki and Günel are words too
+WORD = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*(?:(?<=s)['’](?=\s+[a-z]))?|\d+(?:[.,:]\d+)*|[^\w\s]|_")
 FORMS = ["base", "s", "ed", "en", "ing", "pl", "sg", "ly", "pos"]
 BE = ["am", "is", "are", "was", "were"]
 DO = ["do", "does", "did", "don't", "doesn't", "didn't"]
@@ -59,6 +60,13 @@ def join(words: list[str]) -> str:
     s = " ".join(words)
     s = re.sub(r"\s+([.,!?;:%)\]])", r"\1", s)
     return re.sub(r"([(\[$£€])\s+", r"\1", s)
+
+
+def as_typed(text: str, new: str) -> str:
+    """Hyphens and quotation marks of the new sentence as they were in the text: "well - known" → "well-known"."""
+    for a, b in re.findall(r"(\w+)-(?=(\w+))", text):
+        new = new.replace(f"{a} - {b}", f"{a}-{b}")
+    return re.sub(r'" ([^"]*?) "', r'"\1"', new)
 
 
 def vowel_sound(w: str) -> bool:

@@ -2,6 +2,16 @@
 
 Hər versiya 90 səhv cümlə ilə yoxlanır. "İlk cavab" o deməkdir ki, cümlələr qaydalar dondurulandan sonra verilib, Mirzə onları əvvəl görməyib. Turdan sonra tapılan səhvlər düzəldilir, ona görə köhnə turların indiki nəticəsi daha yüksəkdir və sübut sayılmır.
 
+## 0.7 (2026-12-31): adlar və hərflər
+
+**Ad və hərf testi (`tests/names.tsv`): 18 səhv cümlədən 17, 14 düzgün cümlədən 13.** 0.6 bu testdə 0 və 0 edir, çünki test məhz bu səhvləri yoxlamaq üçün yazılıb. Çaşdırıcı testlər və köhnə turlar dəyişmədi.
+
+- Azərbaycan hərfləri itmir: əvvəl "Gəncə" → "G nc", "Şəki" → "a ki" olurdu.
+- "He's got a new phone" düzgün qalır: əvvəl "He is got" olurdu.
+- "well-known" və dırnaqlar olduğu kimi qalır.
+- Səhv yoxdursa, cümlə yazıldığı kimi qaytarılır.
+- Ölçü sərtləşdi: düzgün cümlə hərfi-hərfinə eyni qalmalıdır. Köhnə ölçü "he is got" kimi pozulmaları görmürdü. 0.5-in birinci çaşdırıcı testdəki nəticəsi buna görə 39 yox, 38-dir (40-dan).
+
 ## 0.6 (2026-12-31): çaşdırıcı suallar
 
 **İkinci çaşdırıcı test, ilk cavab: 90-dan 71.** Eyni suallarda 0.5 versiyası 45 edir. 40 düzgün cümlənin heç birinə toxunmadı.
@@ -28,7 +38,7 @@ Hər versiya 90 səhv cümlə ilə yoxlanır. "İlk cavab" o deməkdir ki, cüml
 
 **11-ci tur, ilk cavab: 90-dan 83.** Eyni suallarda ilk model 78, 8-ci mövzu modeli 84 edib. Qarışıq 8-ci mövzu modeli qədər düzəldir, amma düzgün cümlələrə daha az toxunur.
 
-- Çaşdırıcı test əlavə edildi (`tests/tricky.tsv`). **İlk cavab: 90-dan 40**, 40 düzgün cümlədən 39-na toxunmadı.
+- Çaşdırıcı test əlavə edildi (`tests/tricky.tsv`). **İlk cavab: 90-dan 40**, 40 düzgün cümlədən 38-i olduğu kimi qaldı (əvvəl burada 39 yazılmışdı, 0.7-yə bax).
 - İki modelin çəkiləri birləşdirildi (`mirze/mix.py`): 25% ümumi model, 75% 8-ci mövzu modeli. Ölçü və sürət dəyişmədi.
 - Düzgün cümlələrə boş yerə toxunma: 2500-dən təxminən 17 (8-ci mövzu modelində 24).
 - "went to home" → "went home", "going to shopping" → "going shopping", "went to cinema" → "went to the cinema".

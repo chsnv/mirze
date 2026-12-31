@@ -13,7 +13,7 @@ from .when import TOPICS
 
 
 def same(s):
-    return re.sub(r"[^a-z0-9' ]", "", s.lower()).split()
+    return re.sub(r"[^\w' ]|_", "", s.lower()).split()
 
 
 def exam():
@@ -29,7 +29,7 @@ def run(t, show=False):
         out, notes = t.check(s)
         if [s] == good:
             r["right"] += 1
-            r["alarms"] += bool(notes)
+            r["alarms"] += bool(notes) or out != s
             if notes and show:
                 print("  boş yerə:", s, "→", out)
             continue
@@ -57,7 +57,7 @@ def module(t, name="M1", show=True, hint=True):
             n[0] += ok
             n[1] += 1
         else:
-            ok = not notes
+            ok = not notes and out == answers[0]  # letter by letter
             n[2] += not ok
             n[3] += 1
         if not ok and show:
@@ -74,7 +74,7 @@ def tricky(t, name="tricky"):
         kind, wrong, answers = l.rstrip("\n").split("\t")
         answers = answers.split(";")
         out, notes = t.check(wrong or answers[0])
-        yield kind, wrong or answers[0], answers, out, same(out) in [same(a) for a in answers] if wrong else not notes
+        yield kind, wrong or answers[0], answers, out, same(out) in [same(a) for a in answers] if wrong else not notes and out == answers[0]
 
 
 def levels(t, show=False):
@@ -88,7 +88,7 @@ def levels(t, show=False):
         for a in answers:
             out, notes = t.check(a)
             right += 1
-            alarms += bool(notes)
+            alarms += bool(notes) or out != a
             if notes and show:
                 print("  boş yerə:", a, "→", out)
         if wrong:

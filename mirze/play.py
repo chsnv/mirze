@@ -19,7 +19,7 @@ from .when import NOW, TOPICS  # noqa: E402
 LOG = pathlib.Path("out/my-tests.tsv")
 HELP = """Cümlə yaz və Enter bas.
   imtahan   Mirzəni hazır suallarla yoxla (1-ci modul)
-  çətin     çaşdırıcı suallar: 90 səhv, 40 düzgün cümlə (çətin 2: ikinci test)
+  çətin     çaşdırıcı suallar: 90 səhv, 40 düzgün cümlə (çətin 2: ikinci test, çətin 3: adlar və hərflər)
   mövzu 3   1-ci modulun mövzusunu seç (1-9), mövzu 0 = seçilməyib
   hesab     sənin verdiyin qiymətlər
   kömək     bu yazı
@@ -95,7 +95,7 @@ def main():
             elif word == "imtahan":
                 exam(t)
             elif word.split()[0] in ("çətin", "cetin"):
-                hard(t, "tricky2" if word.endswith("2") else "tricky")
+                hard(t, {"2": "tricky2", "3": "names"}.get(word[-1], "tricky"))
             elif word.split()[0] in ("mövzu", "movzu") and word.split()[-1].isdigit():
                 topic = int(word.split()[-1])
                 kind = TOPICS.get(topic)

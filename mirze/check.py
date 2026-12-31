@@ -15,7 +15,11 @@ from .fix import fix, forms
 from .grammar import KNOWING, agrees, grammar, leave_it, said_of_it
 from .spell import spell
 from .when import ALWAYS, NOW, RULE, SAYS_PAST, choose, doubtful, time_of
-from .words import ACTION, STATIVE, join, split
+from .words import ACTION, STATIVE, as_typed, join, split
+
+
+# The model knows only English letters: it reads Çinarə as "chinara"; the answer keeps the name as it was
+LATIN = str.maketrans({"ə": "a", "ş": "sh", "ç": "ch", "ı": "i", "ğ": "g", "ö": "o", "ü": "u", "\u0307": None})
 
 
 def long_form(words):
@@ -26,7 +30,7 @@ def long_form(words):
         j = i + 1 + (words[i + 1:i + 2] == ["not"])
         if be in ("m", "re", "s") and who in ("i", "you", "he", "she", "we", "they") and j < len(words):
             v = words[j].lower()
-            if forms()["base"].get(v, v) in ACTION | KNOWING - {"own", "like", "love", "hate", "mean"} and not v.endswith("ing") and v not in ("put", "left") and forms()["verbs"].get(forms()["base"].get(v, v), [""] * 3)[2] != v:
+            if forms()["base"].get(v, v) in ACTION | KNOWING - {"own", "like", "love", "hate", "mean"} and not v.endswith("ing") and v not in ("put", "left", "got") and forms()["verbs"].get(forms()["base"].get(v, v), [""] * 3)[2] != v:
                 out += [w[:len(who)], {"m": "am", "re": "are", "s": "is"}[be]]
                 continue
         out.append(w)
@@ -49,13 +53,15 @@ class Teacher:
         self.rules = yaml.safe_load(open("rules/az.yaml"))
 
     def labels(self, words):
-        e = self.tok([[w.lower() for w in words]], is_split_into_words=True, return_tensors="np")
+        e = self.tok([[w.lower().translate(LATIN) for w in words]], is_split_into_words=True, return_tensors="np")
         z = self.net.run(None, {k: e[k].astype(np.int64) for k in ("input_ids", "attention_mask")})[0][0]
         z[:, 0] += self.keep
-        out, last = [], None
+        out, last = ["KEEP"] * len(words), None  # a word that the model cannot read stays as it is
         for t, w in enumerate(e.word_ids(0)):
             if w is not None and w != last:
-                out.append(self.names[int(z[t].argmax())])
+                out[w] = self.names[int(z[t].argmax())]
+                if not words[w].isascii() and (out[w][:4] in ("FORM", "REPL", "DEL", "SWAP") or out[w] in ("INS:a", "INS:an", "INS:the")):
+                    out[w] = "KEEP"  # Şəki: no English word
             last = w
         return out
 
@@ -104,7 +110,8 @@ class Teacher:
             seen.append(words)
             notes += more
         words, more = grammar(words)  # once more: the model may have opened the way for a rule
-        return join(words), notes + more
+        notes += more
+        return (as_typed(text, join(words)) if notes else text), notes  # no mistake: the sentence as it was typed
 
 
 if __name__ == "__main__":
