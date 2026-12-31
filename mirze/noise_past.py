@@ -165,6 +165,13 @@ def was_slept(s, r):  # he was slept when I called
 
 # Sentences that few have: each is used several times
 MORE = re.compile(r"\b(was|were) \w+ing\b.*\b(when|while)\b|\b(when|while)\b.*\b(was|were) \w+ing\b|\bwhen \w+( \w+)? \w+\b.*,", re.I)
-MISTAKES = {is_for_was: 12, was_went: 5, seen_for_saw: 5, not_didnt: 14, were_you_see: 12, did_you_were: 14, did_reading: 25, no_was: 12,
+def is_when(s, r):  # my brother is playing when I came home
+    if not WHEN.search(text(s)) or s[-1].w == "?":
+        return False
+    for i in places(s, r, lambda i: s[i].low in ("was", "were") and i and i + 1 < len(s) and s[i + 1].tag == "VBG" and any(x.tag == "VBD" and x.lemma not in ("be", "have") for x in s)):
+        return change(s, i, "am" if s[i - 1].low == "i" else "is" if s[i].low == "was" else "are", f"REPL:{s[i].low}")
+
+
+MISTAKES = {is_when: 20, is_for_was: 12, was_went: 5, seen_for_saw: 5, not_didnt: 14, were_you_see: 12, did_you_were: 14, did_reading: 25, no_was: 12,
             while_did: 60, was_doing_for_did: 14, when_ringing: 60, was_slept: 14}
 WANTED = re.compile(r"\b(was|were) \w+ing\b.*\b(when|while)\b|\b(when|while)\b.*\b(was|were) \w+ing\b|\bwhen \w+( \w+)? \w+ed\b.*,|\b(wasn't|weren't|didn't|did|was|were)\b.*\b(yesterday|last|ago)\b", re.I)

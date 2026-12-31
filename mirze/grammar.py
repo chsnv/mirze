@@ -362,7 +362,7 @@ def ing_without_be(w, low, q):  # they waiting for the bus, somebody knocking at
     if not s or q or low[0] not in I_BE and any(base_of(x, 1) or base_of(x, 0) for x in low[s[0] + 1:]) or low[0] in ("the", "this", "that", "these", "those") and low[s[0] - 1] not in PERSON:
         return None
     n, v = s[0], low[s[0]]
-    if base_of(v, 3) and (base_of(v, 3) in ACTION or low[0] in I_BE) and v != "lying" and not is_base(v) and not SAYS_PAST.search(" ".join(low)) \
+    if base_of(v, 3) and (base_of(v, 3) in ACTION or low[0] in I_BE) and v != "lying" and not is_base(v) and not SAYS_PAST.search(" ".join(low)) and not ({"when", "while"} & set(low) and about_past(low)) \
             and not set(low[n + 1:]) & (HELPERS | {"had"}):
         return n, n, [s[1]], "be-lazim"
 
@@ -538,6 +538,14 @@ def leave_it(words, i, x):
         return True  # two coffees, please
     if x == "INS:to" and low[:1] in (["here"], ["there"]) and i == 2:
         return True  # here comes the bus
+    if low[0] == "it" and re.search(r"^it (is|was) (\w+ )?\w+ (years|months|weeks|days|time) since", " ".join(low)):
+        return True  # it is five years since I left school
+    if x == "FORM:ed" and is_base(low[i]) and not about_past(low, i):
+        return True  # when you come home, call me
+    if x in ("REPL:has", "REPL:have") and low[:2] == ["how", "long"] and i == 2 and (not {"in", "at", "here", "there", "married", "ill"} & set(low[3:]) and not any(base_of(y, 3) or base_of(y, 2) for y in low[3:]) or {"staying", "going", "planning"} & set(low)):
+        return True  # how long is the film? how long are you staying?
+    if x in ("REPL:isn't", "REPL:aren't") and low[i] in ("don't", "doesn't") and nxt in ("open", "close") and nxt != low[-1]:
+        return True  # the shops don't open on Sunday
     if x == "SWAP" and low[i] in I_BE and next((y for y in low[i:] if y in {".", "?", "!"}), ".") != "?":
         return True  # I can't find my keys. Is there a key on the table?
     if x == "SWAP" and low[i] in I_BE and words[-1] != "?" and nxt.removesuffix("n't") in NOW_BE | {"was", "were"}:
@@ -933,4 +941,6 @@ from .tricky import FIRST, context  # noqa: E402  (that file uses the helpers ab
 
 from .a1 import A1, GOOD, NUMBERS  # noqa: E402
 
-RULES[:0] = FIRST + A1
+from .past import PAST, about_past  # noqa: E402
+
+RULES[:0] = FIRST + A1 + PAST

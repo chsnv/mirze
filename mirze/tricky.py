@@ -319,8 +319,8 @@ def context(words):
         r = short_answer(low, a, b, c, d)
         if not r and re.match(r"(where's|where is|where are) ", one) and one.endswith("?"):
             r = goes_on(words, low, c, d) if low[c] in I_BE else None
-        if not r and one.startswith("whose ") and low[c:c + 2] == ["it", "is"] and d - c == 4 and words[c + 2][:1].isupper() and words[c + 2].isalpha():
-            r = c + 2, c + 3, [words[c + 2] + "'s"], "yiyelik-s"
+        if not r and one.startswith("whose ") and (k := c + (low[c] in ("-", "–")) + (2 if low[c + (low[c] in ("-", "–")):][:2] == ["it", "is"] else 1 if "it's" in low[c:c + 2] else 9)) == d - 2 and words[k][:1].isupper() and words[k].isalpha():
+            r = k, k + 1, [words[k] + "'s"], "yiyelik-s"
         if not r and low[b - 1] == "!" and b - a <= 5 and (s := subject(words, low, a)) and verb_of(low[a + s[0]]) in ("ring", "boil", "burn", "cry", "bark", "knock", "rain", "snow") and a + s[0] == b - 2:
             r = goes_on(words, low, a, b)
         if not r and re.match(r"(look at|listen to) ", one):

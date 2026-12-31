@@ -81,6 +81,14 @@ def there_it(w, low, q):
         k = next((k for k in range(3, n) if low[k] in PLACE), 0)
         if k and k <= 5 and n - 1 - k <= 4 and (low[k] in ("here", "there") or low[k + 1] in START or low[k + 1:k + 2] in (["here"], ["front"]) or w[k + 1][:1].isupper()) and not any(x in forms()["base"] or x == "possible" for x in low[2:k]) and not {"a", "an", "or", "than"} & set(low[k:]) and not set(low[2:k]) & (ADJ - KIND) - {"old", "young"} and not any(x in HELPERS | NOW_BE for x in low[2:k]):
             return 1, 1, ["there"], "there-it"
+    if not q and low[0] == "has" and low[1] in SOME and {"in", "near", "on", "under", "behind"} & set(low[3:6]) and not any(x in I_BE for x in low[1:4]):
+        return 0, 1, ["there", "is" if low[1] in ("a", "an", "one") else "are"], "there-it"  # has a big tree in front of our house
+    if q and low[:2] == ["it", "is"] and low[2] in ("a", "an") and low[-2] in ("here", "near") and n <= 9:
+        return 0, 2, ["is", "there"], "there-it"  # it is a hospital near here?
+    if not q and low[0] in ("in", "on", "near", "at"):
+        i = next((i for i in range(2, min(6, n - 2)) if low[i:i + 2] == ["there", "not"] and low[i + 2] in ("a", "an", "any", "many")), 0)
+        if i:
+            return i + 1, i + 1, ["is" if low[i + 2] in ("a", "an") else "are"], "be-lazim"
     if low[0] in ("there", "there's"):
         k = 1 + (low[0] == "there" and low[1] == "is")
         k += low[k] in ("very", "so", "too", "quite", "really") and low[k + 1] in AIR
@@ -106,7 +114,7 @@ def there_it(w, low, q):
         for i in range(3, min(5, n - 1)):
             if low[i] == "there" and low[i + 1] in NOW_BE:
                 return i, i + 2, [low[i + 1], "there"], "sual-sirasi"
-    if not q and "there" not in low and low[0] in ("in", "on", "near", "under", "behind") and low[1] in OWNER | {"the", "this"}:
+    if not q and "there" not in low and low[0] in ("in", "on", "near", "under", "behind") and low[1] in OWNER | {"the", "this"} and "opinion" not in low[:4]:
         for i in range(3, min(6, n - 2)):
             if low[i] in ("is", "are", "has", "have") and low[i + 1] in SOME | {"any"} and not any(x in HELPERS | END | I_BE.keys() for x in low[2:i]) and (low[i] in NOW_BE or low[i + 1] != "to"):
                 be = low[i] if low[i] in NOW_BE else "is" if low[i + 1] in ("a", "an", "one") else "are"
@@ -145,6 +153,13 @@ def this_these(w, low, q):
 
 def whose_is_it(w, low, q):
     n = len(low)
+    for i in range(n - 1):
+        if low[i] in ("nobody", "nothing") and low[i + 1] == "not":
+            return i + 1, i + 2, [], "no-not"
+        if low[i] in OWNER and low[i + 1] == "hairs" and low[i + 2] == "are":
+            return i + 1, i + 3, ["hair", "is"], "tek"
+        if i and low[i] == "never" and low[i + 1] in NOW_BE and i + 2 < n and low[i + 2] not in END and (s := subject(w, low, 0)) and s[0] == i and not q:
+            return i, i + 2, [low[i + 1], "never"], "zerf-yeri"
     for i in range(n - 1):
         x, nxt = low[i], low[i + 1]
         if x == "the" and nxt in THING - {"name", "birthday", "children", "family", "city", "country", "school", "class", "eyes", "hands"} - PERSON - {"parents", "friends", "wife", "husband"} \

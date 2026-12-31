@@ -11,6 +11,7 @@ import pathlib
 import shutil
 import sys
 
+import torch
 from safetensors.torch import load_file, save_file
 
 
@@ -33,9 +34,13 @@ def main():
             sys.exit("These learned different labels.")
         return average(folders)
     a, b, part = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), float(sys.argv[3])
-    if json.loads((a / "config.json").read_text())["id2label"] != json.loads((b / "config.json").read_text())["id2label"]:
+    la, lb = (list(json.loads((f / "config.json").read_text())["id2label"].values()) for f in (a, b))
+    if lb[:len(la)] != la:
         sys.exit("These two learned different labels.")
     x, y = load_file(a / "model.safetensors"), load_file(b / "model.safetensors")
+    for k in x:  # B may know labels that are newer than A: those come from B alone
+        if x[k].shape != y[k].shape:
+            x[k] = torch.cat([x[k], y[k][len(x[k]):]])
     out = {k: (part * x[k] + (1 - part) * v).contiguous() if v.is_floating_point() else v for k, v in y.items()}
     save_file(out, "out/model/model.safetensors", metadata={"format": "pt"})
 

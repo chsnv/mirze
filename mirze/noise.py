@@ -764,7 +764,14 @@ def there_number(s, r):  # there is five people, are there a bank
         return change(s, i, swap[s[i].low], f"REPL:{s[i].low}")
 
 
-A1 = {a_an: 4, no_article: 5, no_the: 2, extra_article: 4, a_best: 150, the_school: 150, it_for_there: 80, there_for_it: 80, no_it: 10, there_number: 80, no_be: 1,
+def never_is(s, r):  # Rauf never is late
+    for i in places(s, r, lambda i: s[i].low in OFTEN and i > 1 and s[i - 1].low in ("am", "is", "are") and s[i - 2].tag in ("PRP", "NN", "NNS", "NNP") and free(s, i - 1)):
+        s[i], s[i - 1] = s[i - 1], s[i]
+        s[i - 1].label = "SWAP"
+        return True
+
+
+A1 = {never_is: 60, a_an: 4, no_article: 5, no_the: 2, extra_article: 4, a_best: 150, the_school: 150, it_for_there: 80, there_for_it: 80, no_it: 10, there_number: 80, no_be: 1,
       this_these: 25, these_book: 100, no_own: 12, my_mine: 150, mine_book: 5, she_parents: 4, some_any: 40, no_plural: 40, wrong_plural: 30, extra_plural: 8, many_much: 60}
 
 

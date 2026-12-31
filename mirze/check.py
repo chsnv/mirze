@@ -13,6 +13,7 @@ from transformers import AutoTokenizer
 
 from .fix import fix, forms
 from .grammar import KNOWING, agrees, grammar, leave_it, said_of_it
+from .past import about_past
 from .spell import spell
 from .when import ALWAYS, NOW, RULE, SAYS_PAST, choose, doubtful, time_of
 from .words import ACTION, STATIVE, as_typed, join, split
@@ -96,7 +97,7 @@ class Teacher:
         seen = [words]
         for _ in range(2):  # one word can need two things: "it rains now" → raining → is raining
             labels, places = self.labels(words), set()
-            if not SAYS_PAST.search(text):  # "they waiting": without a past time it is "are", not "were"
+            if not SAYS_PAST.search(text) and not about_past([x.lower() for x in words]):  # "they waiting": without a past time it is "are", not "were"
                 labels = [{"INS:was": "INS:is", "INS:were": "INS:are"}.get(x, x) for x in labels]
                 labels = ["INS:am" if x in ("INS:is", "INS:are") and i and words[i - 1].lower() == "i" else x for i, x in enumerate(labels)]
             if when and not SAYS_PAST.search(text):
