@@ -52,7 +52,7 @@ python -m mirze.build_data
 python -m mirze.train --minutes 45
 python -m mirze.export
 python -m mirze.evaluate
-python -m mirze.check "I go to school yesterday."
+python -m mirze.play      # özün cümlə yaz, Mirzəni yoxla
 ```
 
 ## Lisenziya

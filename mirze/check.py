@@ -2,6 +2,7 @@
 
 python -m mirze.check "I go to school yesterday."
 """
+import json
 import sys
 
 import numpy as np
@@ -10,7 +11,7 @@ import yaml
 from transformers import AutoTokenizer
 
 from .fix import fix
-from .words import LABELS, join, split
+from .words import join, split
 
 
 class Teacher:
@@ -19,6 +20,8 @@ class Teacher:
         o.intra_op_num_threads = threads
         self.net = ort.InferenceSession(model, o, providers=["CPUExecutionProvider"])
         self.tok = AutoTokenizer.from_pretrained("out/model")
+        names = json.load(open("out/model/config.json"))["id2label"]  # the labels that this very model was taught
+        self.names = [names[str(i)] for i in range(len(names))]
         self.keep = keep  # higher: speaks up only when it is more sure
         self.rules = yaml.safe_load(open("rules/az.yaml"))
 
@@ -29,7 +32,7 @@ class Teacher:
         out, last = [], None
         for t, w in enumerate(e.word_ids(0)):
             if w is not None and w != last:
-                out.append(LABELS[int(z[t].argmax())])
+                out.append(self.names[int(z[t].argmax())])
             last = w
         return out
 
