@@ -17,7 +17,7 @@ import urllib.request
 import spacy
 from lemminflect import getInflection
 
-from . import noise_future, noise_more, noise_notebook, noise_passive, noise_past, noise_perfect, noise_verbs
+from . import noise_future, noise_more, noise_notebook, noise_passive, noise_past, noise_perfect, noise_verbs, template
 from .noise import SAFE_VERB, items, spoil, spoil_a1, spoil_time, with_time
 from .words import LABELS, PLURALS
 
@@ -180,6 +180,11 @@ def main():
                         out.write(json.dumps(bad) + "\n")
     pathlib.Path("out").mkdir(exist_ok=True)
     json.dump(forms(verbs, nouns), open("out/forms.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    with open(DATA / "train.jsonl", "a") as tr:  # the sentences that Mirzə makes itself; they need the table of forms
+        for words, names in template.lessons(rnd, a.count // 8):
+            if normal(" ".join(words)) not in held:
+                made["şablon"] += 1
+                tr.write(json.dumps({"w": words, "l": [ID[x] for x in names]}) + "\n")
     print(len(pool), "sentences;", dict(made.most_common()))
 
 

@@ -1,0 +1,187 @@
+"""Sentences that Mirzə makes itself, from the patterns in lessons/sablon.txt: the right answer is always known.
+
+python -m mirze.template            how many of them does the model itself correct? (new words only)
+"""
+import functools
+import itertools
+import pathlib
+import random
+import re
+import sys
+import zlib
+
+from .check import long_form
+from .fix import fix, forms, regular
+from .words import LABELS, split
+
+FILE = pathlib.Path("lessons/sablon.txt")
+WHO = "i you we they he she Leyla Murad Nigar Emin my_brother my_sister my_uncle my_parents the_children my_friends".replace("_", "\0").split()
+WHO = [w.replace("\0", " ") for w in WHO]
+MANY = {"i", "you", "we", "they", "my parents", "the children", "my friends"}
+DO = """play football, play chess, read a book, cook dinner, clean the kitchen, wash the car, write a letter, drink tea, eat an apple, watch TV,
+go to the park, visit the museum, buy bread, make a cake, do the housework, speak to the doctor, draw a picture, drive to work, sing a song,
+swim in the sea, take the bus, help the neighbours, study English, open the window, call a friend, sell fruit, teach music, wear a blue coat"""
+DO = [tuple(x.strip().split(" ", 1)) for x in DO.replace("\n", " ").split(",")]
+# thing, verb; "-": would also be right with "from" or without "be" (stolen from my uncle, the window has broken)
+MADE = [("the house", "build", ""), ("the kitchen", "clean", ""), ("the letter", "write", ""), ("the cake", "make", ""), ("the bridge", "repair", ""), ("the door", "paint", ""),
+        ("the rooms", "clean", ""), ("the walls", "paint", ""), ("the cars", "wash", ""), ("the songs", "write", ""), ("the houses", "build", ""), ("the picture", "draw", ""),
+        ("the window", "break", "-"), ("the bike", "steal", "-"), ("the tickets", "sell", "-"), ("the glasses", "break", "-"), ("the letters", "send", "-"), ("the photos", "take", "-")]
+FREE = {"every": ["every day", "every week", "every Sunday"], "past": ["yesterday", "last week", "two days ago"], "soon": ["tomorrow", "next week", "next Monday"],
+        "years": ["five years", "ten years", "a long time"], "year": ["2010", "2015", "Monday"], "food": ["coffee", "fish", "apples"], "A": ["my uncle", "Leyla", "the students"]}
+
+
+@functools.cache
+def patterns():
+    """→ [(module, rule, wrong, [right])]"""
+    rows = [l.strip().split("|") for l in FILE.read_text(encoding="utf8").split("\n") if l.strip() and l[0] != "#"]
+    return [(int(m), rule, wrong, right.split(";")) for m, rule, wrong, right in rows]
+
+
+def agree(who, many):
+    """am / was / do / have that fit, and those that do not."""
+    i = who == "i"
+    right = {"am": "am" if i else "are" if many else "is", "was": "were" if many and not i else "was", "do": "do" if many else "does", "have": "have" if many else "has"}
+    wrong = {"am!": "is" if many else "are", "was!": "was" if right["was"] == "were" else "were", "have!": "has" if many else "have"}
+    return right | wrong
+
+
+def verb(v, many, x):
+    s, past, done, ing = ("does", "did", "done", "doing") if v == "do" else forms()["verbs"][v]
+    out = {x: v, x + "s": s, x + "x": v if many else s, x + "d": past, x + "n": done, x + "g": ing}
+    if past not in (regular(v)[1], v) and v != "do":
+        out[x + "bad"] = regular(v)[1]
+    return out
+
+
+def put(pattern, words):
+    t = re.sub(r"\{([^}]+)\}", lambda m: words[m[1]], pattern)
+    t = re.sub(r"\bi\b", "I", t)
+    return t[0].upper() + t[1:]
+
+
+def fillings(pattern):
+    """Every way to fill the gaps of one pattern."""
+    gaps = set(re.findall(r"\{([^}]+)\}", " ".join([pattern[2], *pattern[3]])))
+    who = [w for w in WHO if "S3" not in gaps or w not in MANY] if gaps & {"S", "S3"} else [w for w in WHO if w in MANY] if "Sp" in gaps else [None]
+    do = DO if any(g[0] in "VO" for g in gaps) else [None]
+    made = [m for m in MADE if "T-" not in gaps or not m[2]] if any(g[0] in "TP" for g in gaps) else [None]
+    names = [g for g in FREE if g in gaps]
+    for w, d, m, free in itertools.product(who, do, made, itertools.product(*(FREE[n] for n in names))):
+        words = dict(zip(names, free))
+        if w:
+            words |= {"S": w, "S3": w, "Sp": w} | agree(w, w in MANY)
+        if d:
+            words |= verb(d[0], w in MANY, "V") | {"O": d[1]}
+        if m:
+            many = m[0].endswith("s")
+            words |= {"T": m[0], "T-": m[0]} | {"T" + k: x for k, x in agree(m[0], many).items()} | verb(m[1], many, "P")
+        if gaps <= set(words):
+            yield words
+
+
+def key(t):
+    return " ".join(long_form(split(t))).lower().replace("won't", "will not").replace("n't", " not")
+
+
+def make(pattern, words):
+    """→ (module, rule, wrong sentence, [right ones]) or None when nothing went wrong ("he cut" → "he cut")."""
+    module, rule, wrong, right = pattern
+    a, b = put(wrong, words), [put(x, words) for x in right]
+    return None if key(a) in map(key, b) else (module, rule, a, b)
+
+
+def every(module=None):
+    for p in patterns():
+        if module in (None, p[0]):
+            yield from filter(None, (make(p, w) for w in fillings(p)))
+
+
+def kept_back(sentence):
+    """One sentence in six is never taught, so that the test has something new to ask."""
+    return zlib.crc32(sentence.encode()) % 6 == 0
+
+
+def labels(wrong, right):
+    """The work of the model for this pair, found by trying: labels with fix(wrong, labels) == right, or None."""
+    a, b = split(wrong), split(right)
+
+    @functools.cache
+    def go(i, j):
+        if i == len(a):
+            return () if j == len(b) else None
+        low, best = a[i].lower(), None
+        ways = []
+        if j < len(b) and low == b[j].lower():
+            ways.append(("KEEP", 1, 1))
+        if i + 1 < len(a) and j + 1 < len(b) and low == b[j + 1].lower() and a[i + 1].lower() == b[j].lower():
+            ways.append(("SWAP", 2, 2))
+        if j + 1 < len(b) and low == b[j + 1].lower() and f"INS:{b[j].lower()}" in LABELS:
+            ways.append((f"INS:{b[j].lower()}", 1, 2))
+        if j < len(b) and low != b[j].lower():
+            for x in ("base", "s", "ing", "ed", "en"):
+                if f"FORM:{x}" in LABELS and form_is(a[i], x, b[j]):
+                    ways.append((f"FORM:{x}", 1, 1))
+            if f"REPL:{b[j].lower()}" in LABELS:
+                ways.append((f"REPL:{b[j].lower()}", 1, 1))
+        ways.append(("DEL", 1, 0))
+        for name, n, m in ways:
+            rest = go(i + n, j + m)
+            if rest is not None:
+                got = (name,) + ("KEEP",) * (n - 1) + rest
+                cost = sum(x != "KEEP" for x in got)
+                if best is None or cost < best[0]:
+                    best = (cost, got)
+        return best and best[1]
+
+    out = go(0, 0)
+    if out and [w.lower() for w in fix(a, list(out))[0]] == [w.lower() for w in b]:
+        return list(out)
+    be = re.sub(r"\b(am|is|are|was|were|being|been) (?=\w+ing\b)", "", right, count=1)  # two things on one word: the ending first
+    return labels(wrong, be) if be != right else None
+
+
+def lessons(r, count):
+    """→ (words, labels) for the training, as many from each pattern: the wrong sentence and now and then the right one."""
+    for p in patterns():
+        rows = [x for x in (make(p, w) for w in fillings(p)) if x and not kept_back(x[2])]
+        r.shuffle(rows)
+        for _, _, wrong, right in rows[:count // len(patterns())]:
+            found = labels(wrong, right[0])
+            if found:
+                yield split(wrong), found
+            if r.random() < .5:
+                yield split(right[0]), ["KEEP"] * len(split(right[0]))
+
+
+def form_is(w, x, want):
+    from .fix import form
+    return form(w, x).lower() == want.lower()
+
+
+def test(folder="out", count=2400, seed=1, part=0, parts=1, teacher=None):
+    """→ {module: [corrected, asked, right ones left alone, right ones]}, [what went wrong]"""
+    from .check import Teacher
+    t, r = teacher or Teacher(folder, keep=2.), random.Random(seed)
+    table, wrong = {}, []
+    for p in patterns():
+        rows = [x for x in (make(p, w) for w in fillings(p)) if x and kept_back(x[2])]
+        r.shuffle(rows)
+        for module, rule, a, b in rows[:max(1, count // len(patterns()))][part::parts]:
+            n = table.setdefault(module, [0, 0, 0, 0])
+            out = t.check(a)[0]
+            ok = key(out) in map(key, b) or bool(t.other) and key(t.other[0]) in map(key, b)
+            n[0], n[1] = n[0] + ok, n[1] + 1
+            left = t.check(b[0])
+            fine = not left[1]
+            n[2], n[3] = n[2] + fine, n[3] + 1
+            if not ok:
+                wrong.append((p[2], a, out, b[0]))
+            if not fine:
+                wrong.append(("DÜZGÜN: " + p[3][0], b[0], left[0], b[0]))
+    return table, wrong
+
+
+if __name__ == "__main__":
+    table, wrong = test(*(sys.argv[1:2] or ["out"]))
+    for m, (a, b, c, d) in sorted(table.items()):
+        print(f"Modul {m}: səhvlərdən {a}/{b} düzəldi, düzgünlərdən {c}/{d} toxunulmadı")

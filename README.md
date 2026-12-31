@@ -53,6 +53,8 @@ Bilinən problemlər:
 | `mirze/fix.py` | Etiketdən düzgün cümləyə və qaydaya |
 | `mirze/sense.py` | Dil duyumu: öyrədilməmiş səhvi söz dəyişib yoxlamaqla tapır, cavabı yalnız "əmin deyiləm" olur |
 | `mirze/notebook.py`, `mirze/noise_notebook.py` | Dəftər: təkrarlanan şübhələr təsdiqlənəndən sonra öyrətmə misalına çevrilir |
+| `mirze/template.py`, `lessons/sablon.txt` | Şablonlar: Mirzə özü cümlə qurur, düzgün cavab əvvəldən bəllidir. Yeni şablon əlavə etmək üçün faylda bir sətir yazmaq bəsdir |
+| `mirze/lesson.py` | `dərs`: Mirzə səhv cümlə verir, düzəlişi yoxlayır, qaydanı deyir, çətinlik çəkilən mövzunu daha çox soruşur |
 | `lessons/defter.tsv` | Dəftərdən təsdiqlənmiş səhv növləri, şagird cümləsi olmadan |
 | `mirze/check.py` | Hazır müəllim: cümləni yoxlayır |
 | `mirze/play.py` | Terminalda sınaq: özün yaz, özün qiymət ver |

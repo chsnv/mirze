@@ -1,0 +1,82 @@
+# Şablon cümlələr: modul | qayda (rules/az.yaml) | səhv cümlə | düzgün cümlə ; başqa düzgün cavab
+# Mirzə mötərizələrin yerinə özü söz qoyur:
+#   {S} istənilən kəs   {S3} he, she, Leyla...   {Sp} I, you, we, they...
+#   {am} {was} {do} {have}  o kəsə uyğun forma   {am!} {was!} {have!}  uyğun olmayan forma
+#   {V} go  {Vs} goes  {Vx} go / goes (kəsə uyğun)  {Vd} went  {Vn} gone  {Vg} going  {Vbad} goed  {O} to the park
+#   {T} the house, the letters...  {T-} yalnız "from", "already" ilə çaşdırmayanlar   {P} {Pd} {Pn}  onun feli   {Tam} {Twas} {Thave}
+#   {every} {past} {soon} {years} {year} {food} {A}
+1|he-she-it-s|{S3} {V} {O} {every}.|{S3} {Vs} {O} {every}.
+1|s-artiq|{Sp} {Vs} {O} {every}.|{Sp} {V} {O} {every}.
+1|do-uygunluq|{S3} don't {V} {O} {every}.|{S3} doesn't {V} {O} {every}.
+1|do-uygunluq|{Sp} doesn't {V} {O} {every}.|{Sp} don't {V} {O} {every}.
+1|do-dan-sonra|{S3} doesn't {Vs} {O} {every}.|{S3} doesn't {V} {O} {every}.
+1|do-dan-sonra|Does {S3} {Vs} {O} {every}?|Does {S3} {V} {O} {every}?
+1|sual-do|What time {S} {Vx} {O}?|What time {do} {S} {V} {O}?
+1|be-do|{am} {S} {V} {O} {every}?|{do} {S} {V} {O} {every}?
+1|artiq-be|{S} {am} {V} {O} {every}.|{S} {Vx} {O} {every}.
+1|be-lazim|{S} {Vg} {O} now.|{S} {am} {Vg} {O} now.
+1|indiki-davam|{S} {am} {V} {O} now.|{S} {am} {Vg} {O} now.
+1|zaman-indi|{S} {Vx} {O} right now.|{S} {am} {Vg} {O} right now.
+1|sual-sirasi|Why {S} {am} {Vg} {O} now?|Why {am} {S} {Vg} {O} now?
+1|be-uygunluq|{S} {am!} at home now.|{S} {am} at home now.
+1|be-lazim|{S} very tired today.|{S} {am} very tired today.
+1|zerf-yeri|{S} {Vx} always {O}.|{S} always {Vx} {O}.
+2|kecmis-zaman|{S} {Vx} {O} {past}.|{S} {Vd} {O} {past}.
+2|kecmis-zaman|{S} {Vbad} {O} {past}.|{S} {Vd} {O} {past}.
+2|do-dan-sonra|{S} didn't {Vd} {O} {past}.|{S} didn't {V} {O} {past}.
+2|do-dan-sonra|Did {S} {Vd} {O} {past}?|Did {S} {V} {O} {past}?
+2|be-do|{was} {S} {V} {O} {past}?|Did {S} {V} {O} {past}?
+2|be-uygunluq|{S} {was!} at home {past}.|{S} {was} at home {past}.
+2|kecmis-zaman|{S} {am} at home {past}.|{S} {was} at home {past}.
+2|artiq-be|{S} {was} {V} {O} {past}.|{S} {Vd} {O} {past}.;{S} {was} {Vg} {O} {past}.
+2|sual-sirasi|Where {S} {was} {past}?|Where {was} {S} {past}?
+2|indiki-davam|{S} {was} {V} {O} when the phone rang.|{S} {was} {Vg} {O} when the phone rang.
+2|be-lazim|{S} {Vg} {O} when the phone rang.|{S} {was} {Vg} {O} when the phone rang.
+2|sual-do|What time {S} {Vd} {O} {past}?|What time did {S} {V} {O} {past}?
+3|perfect-forma|{S} {have} already {V} {O}.|{S} {have} already {Vn} {O}.
+3|perfect-forma|{S} {have} just {Vd} {O}.|{S} {have} just {Vn} {O}.
+3|have-has|{S} {have!} just {Vn} {O}.|{S} {have} just {Vn} {O}.
+3|perfect-ve-vaxt|{S} {have} {Vn} {O} {past}.|{S} {Vd} {O} {past}.
+3|perfect-forma|{S} {have}n't {V} {O} yet.|{S} {have}n't {Vn} {O} yet.
+3|perfect-forma|Did {S} ever {Vn} {O}?|{have} {S} ever {Vn} {O}?;Did {S} ever {V} {O}?
+3|sual-sirasi|Where {S} {have} been?|Where {have} {S} been?
+3|since-for|{S} {have} lived here since {years}.|{S} {have} lived here for {years}.
+3|since-for|{S} {have} lived here for {year}.|{S} {have} lived here since {year}.
+3|perfect-forma|{S} {am} here since {year}.|{S} {have} been here since {year}.
+4|passiv|{T} {Twas} {P} {past}.|{T} {Twas} {Pn} {past}.
+4|passiv|{T} {Twas} {Pd} {past}.|{T} {Twas} {Pn} {past}.
+4|passiv|{T-} {Pn} {past}.|{T-} {Twas} {Pn} {past}.
+4|be-uygunluq|{T} {Twas!} {Pn} {past}.|{T} {Twas} {Pn} {past}.
+4|kecmis-zaman|{T} {Tam} {Pn} {past}.|{T} {Twas} {Pn} {past}.
+4|passiv-by|{T-} {Twas} {Pn} from {A}.|{T-} {Twas} {Pn} by {A}.
+4|sual-sirasi|When {T} {Twas} {Pn}?|When {Twas} {T} {Pn}?
+4|passiv|When did {T} {Pn}?|When {Twas} {T} {Pn}?
+4|passiv|{T} didn't {Pn} {past}.|{T} {Twas} not {Pn} {past}.
+4|passiv|{T-} {Tam} being {P} now.|{T-} {Tam} being {Pn} now.
+4|passiv|{T-} {Tam} been {Pn} now.|{T-} {Tam} being {Pn} now.
+4|passiv|{T} {Thave} been {P}.|{T} {Thave} been {Pn}.
+4|passiv|{T-} {Thave} already {Pn}.|{T-} {Thave} already been {Pn}.
+5|perfect-forma|{S} {have} just {Vbad} {O}.|{S} {have} just {Vn} {O}.
+5|be-do|{do} {S} tired today?|{am} {S} tired today?
+5|be-do|{am} {S} like {food}?|{do} {S} like {food}?
+5|be-do|{S} {do}n't {Vg} {O} now.|{S} {am} not {Vg} {O} now.
+5|be-do|Did {S} tired {past}?|{was} {S} tired {past}?
+5|be-do|{have} {S} {V} {O} {every}?|{do} {S} {V} {O} {every}?
+5|be-do|{am} {S} ever been to Ganja?|{have} {S} ever been to Ganja?
+5|be-do|{S} didn't at home {past}.|{S} {was} not at home {past}.
+6|going-to|{S} going to {V} {O} {soon}.|{S} {am} going to {V} {O} {soon}.
+6|going-to|{S} {am} go to {V} {O} {soon}.|{S} {am} going to {V} {O} {soon}.
+6|going-to|{S} {am} going {V} {O} {soon}.|{S} {am} going to {V} {O} {soon}.
+6|going-to|{S} {am} going to {Vg} {O} {soon}.|{S} {am} going to {V} {O} {soon}.
+6|going-to|{do} {S} going to {V} {O} {soon}?|{am} {S} going to {V} {O} {soon}?
+6|sual-sirasi|When {S} {am} going to {V} {O}?|When {am} {S} going to {V} {O}?
+6|gelecek-will|{S} will {Vs} {O} {soon}.|{S} will {V} {O} {soon}.
+6|gelecek-will|{S} will be {V} {O} {soon}.|{S} will {V} {O} {soon}.;{S} will be {Vg} {O} {soon}.
+6|gelecek-will|{S} will to {V} {O} {soon}.|{S} will {V} {O} {soon}.
+6|gelecek-will|{S} won't to {V} {O} {soon}.|{S} won't {V} {O} {soon}.
+6|gelecek-will|{do} {S} will {V} {O} {soon}?|Will {S} {V} {O} {soon}?
+6|sual-sirasi|When {S} will {V} {O}?|When will {S} {V} {O}?
+6|gelecek-will|{S} {am} will {V} {O} {soon}.|{S} will {V} {O} {soon}.
+6|gelecek-will|{S} {do}n't will {V} {O} {soon}.|{S} won't {V} {O} {soon}.
+6|indiki-davam|{S} {am} {V} {O} {soon}.|{S} {am} {Vg} {O} {soon}.;{S} {am} going to {V} {O} {soon}.
+6|be-lazim|{S} {Vg} {O} {soon}.|{S} {am} {Vg} {O} {soon}.

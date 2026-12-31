@@ -18,7 +18,7 @@ warnings.filterwarnings("ignore")
 logging.disable(logging.WARNING)
 
 from .check import Teacher  # noqa: E402
-from . import notebook  # noqa: E402
+from . import lesson, notebook, template  # noqa: E402
 from .evaluate import same, tricky  # noqa: E402
 from .when import NOW, TOPICS  # noqa: E402
 from .words import split  # noqa: E402
@@ -35,6 +35,8 @@ HELP = """Cümlə yaz və Enter bas.
   mövzu 3   1-ci modulun mövzusunu seç (1-9), mövzu 0 = seçilməyib
   fayl test.txt   fayldakı cümlələri bir-bir Mirzəyə ver
   dəftər    Mirzənin özünün tapdığı, amma ona öyrədilməmiş səhvlər: öyrənsin, ya yox?
+  dərs      Mirzə özü cümlə qurur, səhvi sən tapırsan, qaydanı o deyir. Çətinlik çəkdiyini daha çox soruşur (dərs 4: yalnız 4-cü modul)
+  şablon    Mirzənin özünün imtahanı: qurduğu, amma ona öyrədilməmiş 600 cümlədən neçəsini düzəldir
   hesab     sənin verdiyin qiymətlər
   kömək     bu yazı
   çıx       bitir"""
@@ -252,6 +254,18 @@ def main():
                 file(t, s.split(None, 1)[1])
             elif word in ("dəftər", "defter"):
                 pages(t)
+            elif word.split()[0] in ("dərs", "ders"):
+                number = word.split()[-1]
+                if number.isdigit() and int(number) not in {p[0] for p in template.patterns()}:
+                    print("  Bu modulun şablonları hələ yoxdur.")
+                else:
+                    lesson.run(t, int(number) if number.isdigit() else None)
+            elif word in ("şablon", "sablon"):
+                table, wrong = template.test(folder, 600, seed=random.random(), teacher=t)
+                for m, (a, b, c, d) in sorted(table.items()):
+                    print(f"  Modul {m}: səhv cümlələrdən {a}/{b} düzəldi, düzgün cümlələrdən {c}/{d} toxunulmadı")
+                for _, a, out, right in wrong[:15]:
+                    print(f"  ✗ {a}\n      Mirzə:  {out}\n      olmalı: {right}")
             elif word == "hesab":
                 total()
             else:
