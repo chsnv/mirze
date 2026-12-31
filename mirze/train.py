@@ -1,0 +1,110 @@
+"""Teaches a small encoder to label the words. Stops when the minutes are over.
+
+python -m mirze.train --minutes 40
+"""
+import argparse
+import json
+import random
+import time
+
+import torch
+from transformers import AutoModelForTokenClassification, AutoTokenizer
+
+from .words import LABELS
+
+BASE = "google/electra-small-discriminator"  # Apache-2.0
+# The copy in the safetensors format (data only, runs no code), made by Hugging Face's own converter
+REVISION = "7964615d0e87d3862556bbac0a8f531a3e9f694f"
+
+
+def load(path):
+    return [json.loads(l) for l in open(path)]
+
+
+def batches(rows, size, rnd):
+    """Sentences of about the same length together: less empty work."""
+    rnd.shuffle(rows)
+    for k in range(0, len(rows), size * 50):
+        part = sorted(rows[k:k + size * 50], key=lambda r: len(r["w"]))
+        cut = [part[j:j + size] for j in range(0, len(part), size)]
+        rnd.shuffle(cut)
+        yield from cut
+
+
+def encode(tok, rows, rnd=None):
+    w = [[x.lower() for x in r["w"]] for r in rows]
+    e = tok(w, is_split_into_words=True, padding=True, truncation=True, max_length=48, return_tensors="pt")
+    lab = torch.full_like(e["input_ids"], -100)
+    for b, r in enumerate(rows):
+        last = None
+        for t, word in enumerate(e.word_ids(b)):
+            if word is not None and word != last:
+                lab[b, t] = r["l"][word]
+            last = word
+    return e, lab
+
+
+@torch.no_grad()
+def check(model, tok, rows):
+    """Precision and recall of the labels that change something."""
+    model.eval()
+    hit = said = there = 0
+    for k in range(0, len(rows), 128):
+        e, lab = encode(tok, rows[k:k + 128])
+        p = model(**e).logits.argmax(-1)
+        m = lab >= 0
+        hit += ((p == lab) & m & (lab > 0)).sum().item()
+        said += (m & (p > 0)).sum().item()
+        there += (m & (lab > 0)).sum().item()
+    model.train()
+    return hit / max(said, 1), hit / max(there, 1)
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument("--minutes", type=float, default=40)
+    a.add_argument("--batch", type=int, default=64)
+    a.add_argument("--lr", type=float, default=2.5e-4)
+    a.add_argument("--threads", type=int, default=0)
+    a = a.parse_args()
+    if a.threads:
+        torch.set_num_threads(a.threads)
+    torch.manual_seed(7)
+    rnd = random.Random(7)
+    tok = AutoTokenizer.from_pretrained(BASE, revision=REVISION)
+    model = AutoModelForTokenClassification.from_pretrained(
+        BASE, revision=REVISION, use_safetensors=True, num_labels=len(LABELS), id2label=dict(enumerate(LABELS)), label2id={l: i for i, l in enumerate(LABELS)})
+    rows, dev = load("data/train.jsonl"), load("data/dev.jsonl")[:3000]
+    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=.01)
+    start, step, seen, total, shown = time.time(), 0, 0, 0., 0
+    model.train()
+    print(len(rows), "rows,", sum(p.numel() for p in model.parameters()) // 1000, "k parameters", flush=True)
+    while True:
+        for b in batches(rows, a.batch, rnd):
+            done = (time.time() - start) / (a.minutes * 60)
+            if done >= 1:
+                p, r = check(model, tok, dev)
+                print(f"end: {seen} seen, precision {p:.3f} recall {r:.3f}", flush=True)
+                model.save_pretrained("out/model")
+                tok.save_pretrained("out/model")
+                return
+            for g in opt.param_groups:
+                g["lr"] = a.lr * min(1, (step + 1) / 300) * (1 - done)
+            e, lab = encode(tok, b)
+            loss = torch.nn.functional.cross_entropy(model(**e).logits.flatten(0, 1), lab.flatten(), ignore_index=-100)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.)
+            opt.step()
+            opt.zero_grad()
+            step, seen, total = step + 1, seen + len(b), total + loss.item()
+            if step % 100 == 0:
+                shown += 1
+                text = f"{done:4.0%} {seen} seen loss {total / 100:.4f}"
+                total = 0.
+                if shown % 10 == 0:
+                    text += " precision %.3f recall %.3f" % check(model, tok, dev[:1000])
+                print(text, flush=True)
+
+
+if __name__ == "__main__":
+    main()

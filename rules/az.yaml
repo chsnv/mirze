@@ -1,0 +1,38 @@
+# QARALAMA: izahlar hələ təsdiqlənməyib.
+# Hər qayda: ad (qısa), qayda (bir-iki cümlə), misal.
+do-dan-sonra: { ad: "do / does / did-dən sonra", qayda: "do, does, did və don't, doesn't, didn't-dən sonra fel dəyişmir: adi formada qalır.", misal: "I didn't go." }
+to-dan-sonra: { ad: "to-dan sonra fel", qayda: "to-dan sonra fel adi formada olur.", misal: "I want to go." }
+modaldan-sonra: { ad: "can, must, will-dən sonra", qayda: "can, must, will, should kimi sözlərdən sonra fel adi formada olur.", misal: "She can swim." }
+s-artiq: { ad: "-s artıqdır", qayda: "Felə -s yalnız he, she, it ilə artırılır. I, you, we, they ilə artırılmır.", misal: "They go." }
+indiki-sade: { ad: "Sadə indiki zaman", qayda: "Burada fel sadə formada işlənir.", misal: "I know the answer." }
+he-she-it-s: { ad: "he, she, it → -s", qayda: "İndiki zamanda he, she, it ilə felin sonuna -s və ya -es artırılır.", misal: "He goes to work." }
+kecmis-zaman: { ad: "Keçmiş zaman", qayda: "Hərəkət keçmişdə olub-bitib, ona görə fel keçmiş zamanda olmalıdır.", misal: "I went to school yesterday." }
+perfect-forma: { ad: "have / has-dan sonra", qayda: "have və has-dan sonra felin üçüncü forması gəlir.", misal: "I have seen it." }
+cem: { ad: "Cəm", qayda: "Azərbaycan dilində saydan sonra isim tək qalır, ingiliscədə isə cəm olur.", misal: "two brothers" }
+tek: { ad: "Tək", qayda: "Burada isim tək olmalıdır: a, an, one, every-dən sonra və sayılmayan isimlərdə cəm işlənmir.", misal: "a book, some advice" }
+zerf: { ad: "Necə? sualı", qayda: "Hərəkətin necə edildiyini deyəndə sifət yox, zərf işlənir: good → well, careful → carefully.", misal: "She sings well." }
+indiki-davam: { ad: "am / is / are + -ing", qayda: "İndi davam edən hərəkət üçün am, is, are-dən sonra felə -ing artırılır.", misal: "They are playing now." }
+ing-forma: { ad: "-ing forması", qayda: "enjoy, like, stop kimi fellərdən və ön sözlərdən sonra fel -ing ilə işlənir.", misal: "Thank you for helping me." }
+artiq-be: { ad: "am / is / are artıqdır", qayda: "Sadə zamanda fel özü kifayətdir, qarşısına am, is, are yazılmır.", misal: "I agree." }
+be-lazim: { ad: "am / is / are lazımdır", qayda: "Azərbaycan dilində deyilməsə də, ingiliscə cümlədə am, is, are mütləq olmalıdır.", misal: "She is happy." }
+be-uygunluq: { ad: "am / is / are / was / were seçimi", qayda: "I am / was; he, she, it is / was; you, we, they are / were.", misal: "We were at home." }
+do-uygunluq: { ad: "do, yoxsa does", qayda: "he, she, it ilə does və doesn't, qalanları ilə do və don't işlənir.", misal: "She doesn't like coffee." }
+have-has: { ad: "have, yoxsa has", qayda: "he, she, it ilə has, qalanları ilə have işlənir.", misal: "He has a car." }
+a-an: { ad: "a, yoxsa an", qayda: "Söz samit səslə başlayırsa a, sait səslə başlayırsa an yazılır. Hərfə yox, səsə baxılır.", misal: "a coffee, an apple, an hour" }
+artikl-lazim: { ad: "Artikl lazımdır", qayda: "Tək, sayılan ismin qarşısında a, an və ya the olmalıdır. Peşə deyəndə də a / an yazılır.", misal: "He is a doctor." }
+artiq-artikl: { ad: "Artikl artıqdır", qayda: "Sayılmayan və cəm isimlərin, şəhər adlarının qarşısında a / an / the yazılmır.", misal: "some advice, in Baku" }
+many-much: { ad: "many, yoxsa much", qayda: "Sayılan isimlərlə many və few, sayılmayanlarla much və little işlənir.", misal: "many apples, much water" }
+than: { ad: "than", qayda: "Müqayisədə \"-dan, -dən\" ingiliscə from yox, than olur.", misal: "She is taller than me." }
+artiq-more: { ad: "more artıqdır", qayda: "-er ilə düzələn sifətin qarşısına more, -est ilə düzələnin qarşısına most yazılmır.", misal: "taller, the tallest" }
+perfect-ve-vaxt: { ad: "Vaxt deyilibsə, sadə keçmiş", qayda: "yesterday, last year kimi dəqiq vaxt varsa, have / has yox, sadə keçmiş zaman işlənir.", misal: "I went to London last year." }
+since-for: { ad: "since, yoxsa for", qayda: "Müddət üçün for (for two years), başlanğıc vaxtı üçün since (since 2010) işlənir.", misal: "for five years, since Monday" }
+onsoz-lazim: { ad: "Ön söz lazımdır", qayda: "Bu fel ingiliscədə ön sözlə işlənir.", misal: "listen to music, wait for me" }
+artiq-onsoz: { ad: "Söz artıqdır", qayda: "Bu söz burada lazım deyil: fel birbaşa isimlə işlənir.", misal: "discuss the problem, enter the room" }
+onsoz: { ad: "Başqa ön söz", qayda: "Bu söz birləşməsində ön söz başqadır, birləşməni bütöv yadda saxla.", misal: "depend on, afraid of, good at" }
+vaxt-onsozu: { ad: "Vaxt: at, on, in", qayda: "Saat üçün at, gün üçün on, ay, il və günün hissəsi üçün in işlənir.", misal: "at 9 o'clock, on Monday, in 1995, in the morning" }
+sual-sirasi: { ad: "Sualda söz sırası", qayda: "Sualda are, is, can, do kimi söz mübtədadan əvvəl gəlir.", misal: "Where are you from?" }
+sual-do: { ad: "Sualda do / does / did", qayda: "Sual qurmaq üçün mübtədadan əvvəl do, does və ya did lazımdır.", misal: "Where do you live?" }
+who-which: { ad: "who, which, that", qayda: "Adam üçün who, əşya üçün which işlənir. that hər ikisinə uyğundur.", misal: "the man who called, the book which I bought" }
+say-tell: { ad: "say, yoxsa tell", qayda: "Kimə deyildiyi dərhal gəlirsə, tell işlənir: tell me.", misal: "He told me the truth." }
+make-do: { ad: "make, yoxsa do", qayda: "mistake, decision, noise sözləri make ilə işlənir.", misal: "I made a mistake." }
+evezlik: { ad: "Əvəzliyin forması", qayda: "İşi görən üçün I, he, she, we, they; işin yönəldiyi adam üçün me, him, her, us, them işlənir.", misal: "I gave him my number." }

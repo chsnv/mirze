@@ -1,0 +1,430 @@
+"""Turns a right sentence into the kind a learner writes, and remembers how to undo it.
+
+Every mistake here is one that speakers of Azerbaijani make often: there are no
+articles in Azerbaijani, no "to be" in the present, the noun after a number
+stays singular, and "-dan" becomes "from" ("taller from me").
+"""
+import random
+import re
+
+from lemminflect import getInflection
+
+from .words import BE, DAYS, MONTHS, PLURALS, SOMETIMES, SUBJECT, UNCOUNTABLE, split, vowel_sound
+
+MODAL = set("can could will would shall should may might must can't couldn't won't wouldn't shouldn't".split())
+DID = {"did", "didn't", "do", "don't", "does", "doesn't"}
+BE_NOT = {"isn't", "aren't", "wasn't", "weren't"}
+AUX = set(BE) | BE_NOT | MODAL | DID | {"have", "has", "had"}
+NUMBER = set("two three four five six seven eight nine ten twenty many these those several few".split())
+PAST_TIME = re.compile(r"\b(yesterday|last (night|week|month|year|summer|winter|time|monday|friday|sunday)|ago|in (1[89]|200)\d\d?)\b", re.I)
+VERB_PREP = {"listen": "to", "wait": "for", "look": None, "go": "to", "talk": None, "depend": "on", "belong": "to",
+             "ask": "for", "think": "about", "pay": "for", "come": "to", "agree": "with", "arrive": None, "speak": "to",
+             "worry": "about", "laugh": "at", "explain": "to", "get": "to", "wake": None, "live": "in", "apologize": None,
+             "work": None, "dream": None, "believe": "in", "care": None, "write": "to", "say": "to"}
+TRANSITIVE = {"discuss": "about", "enter": "to", "marry": "with", "answer": "to", "call": "to", "visit": "to",
+              "reach": "to", "help": "to", "phone": "to", "attend": "to", "tell": "to", "ask": "from",
+              "watch": "to", "need": "to", "see": "to", "contact": "with"}
+GERUND = set("like enjoy love hate finish stop mind keep avoid suggest practice consider prefer".split())
+FORM_OF = {"VB": "base", "VBP": "base", "VBZ": "s", "VBD": "ed", "VBN": "en", "VBG": "ing"}
+SUBJ_OBJ = [("i", "me"), ("he", "him"), ("she", "her"), ("we", "us"), ("they", "them")]
+STATIVE = set("know want like need agree believe understand love hate own prefer remember".split())
+SAFE_VERB = set("be have do will would can could may might must shall should".split())
+
+
+def inflect(lemma, tag):
+    r = getInflection(lemma, tag=tag)
+    return r[0] if r else None
+
+
+class Item:
+    __slots__ = ("w", "lemma", "tag", "dep", "head", "label")
+
+    def __init__(self, w, lemma="", tag="", dep="", head=-1, label="KEEP"):
+        self.w, self.lemma, self.tag, self.dep, self.head, self.label = w, lemma, tag, dep, head, label
+
+    @property
+    def low(self):
+        return self.w.lower()
+
+
+def items(doc) -> list[Item] | None:
+    """spaCy cuts "don't" in two; here it stays one word."""
+    out, at, first = [], 0, {}
+    toks = list(doc)
+    text = doc.text
+    for n, w in enumerate(split(text)):
+        start = text.find(w, at)
+        if start < 0:
+            return None
+        inside = [t for t in toks if t.idx >= start and t.idx < start + len(w)]
+        if not inside:
+            return None
+        t = inside[0]
+        for x in inside:
+            first[x.i] = n
+        out.append(Item(w, t.lemma_.lower(), t.tag_, t.dep_, t.head.i))
+        at = start + len(w)
+    for it in out:
+        it.head = first.get(it.head, -1)
+    return out
+
+
+def cap(like: str, w: str) -> str:
+    return w[:1].upper() + w[1:] if like[:1].isupper() and like != "I" else w
+
+
+def free(s, *ii):
+    return all(0 <= i < len(s) and s[i].label == "KEEP" for i in ii)
+
+
+def remove(s, i, label):
+    """Take word i out; the next word is told to put it back."""
+    if not free(s, i, i + 1) or not s[i + 1].w[0].isalnum():
+        return False
+    s[i + 1].label = label
+    if i == 0:
+        s[1].w = cap(s[0].w, s[1].w)
+    del s[i]
+    return True
+
+
+def add(s, i, w):
+    """Put a word that does not belong before word i."""
+    s.insert(i, Item(w, w, "", "", -1, "DEL"))
+    return True
+
+
+def change(s, i, new, label):
+    if not new or new.lower() == s[i].low or not free(s, i):
+        return False
+    s[i].w, s[i].label = cap(s[i].w, new), label
+    return True
+
+
+def verb(it):
+    return it.tag in FORM_OF and it.lemma.isalpha() and it.lemma not in SAFE_VERB and "'" not in it.w
+
+
+def before(s, i, skip=("RB", "PRP")):
+    """The nearest word on the left that is not an adverb or a pronoun."""
+    j = i - 1
+    while j >= 0 and s[j].tag in skip:
+        j -= 1
+    return j
+
+
+# --- the mistakes. Each takes the sentence and a random source, changes one place, says if it did ---
+
+def places(s, rnd, test):
+    p = [i for i in range(len(s)) if s[i].label == "KEEP" and test(i)]
+    rnd.shuffle(p)
+    return p
+
+
+def no_s(s, r):  # he go
+    for i in places(s, r, lambda i: s[i].tag == "VBZ" and verb(s[i])):
+        return change(s, i, s[i].lemma, "FORM:s")
+
+
+def extra_s(s, r):  # they goes
+    for i in places(s, r, lambda i: i and s[i].tag == "VBP" and verb(s[i]) and s[i - 1].low in {"i", "you", "we", "they"}):
+        return change(s, i, inflect(s[i].lemma, "VBZ"), "FORM:base")
+
+
+def present_for_past(s, r):  # I go yesterday
+    if not PAST_TIME.search(" ".join(x.w for x in s)):
+        return False
+    for i in places(s, r, lambda i: s[i].tag == "VBD" and verb(s[i])):
+        third = i and s[i - 1].low in {"he", "she", "it"}
+        return change(s, i, inflect(s[i].lemma, "VBZ") if third and r.random() < .5 else s[i].lemma, "FORM:ed")
+
+
+def regular_past(s, r):  # buyed
+    def test(i):
+        return s[i].tag in ("VBD", "VBN") and verb(s[i]) and not s[i].low.endswith("ed")
+    for i in places(s, r, test):
+        l = s[i].lemma
+        wrong = l + ("d" if l.endswith("e") else "ed")
+        return change(s, i, wrong, "FORM:ed" if s[i].tag == "VBD" else "FORM:en")
+
+
+def after_helper(s, r):  # didn't went, can goes, to went
+    def test(i):
+        if s[i].tag != "VB" or not verb(s[i]):
+            return False
+        j = before(s, i)
+        return j >= 0 and (s[j].low in MODAL | DID or s[j].tag == "TO")
+    for i in places(s, r, test):
+        j = before(s, i)
+        k = s[j].low
+        tag = "VBD" if k in ("did", "didn't") else "VBZ" if k in ("does", "doesn't") else r.choice(["VBD", "VBZ", "VBG"])
+        return change(s, i, inflect(s[i].lemma, tag), "FORM:base")
+
+
+def be_number(s, r):  # we was, there is many
+    swap = {"is": "are", "are": "is", "was": "were", "were": "was", "am": r.choice(["is", "are"]),
+            "isn't": "aren't", "aren't": "isn't", "wasn't": "weren't", "weren't": "wasn't"}
+    for i in places(s, r, lambda i: s[i].low in swap):
+        right = s[i].low
+        return change(s, i, swap[right], f"REPL:{right}")
+
+
+def extra_be(s, r):  # I am agree, he is live
+    for i in places(s, r, lambda i: i and s[i].tag in ("VBP", "VBZ") and verb(s[i]) and s[i - 1].low in SUBJECT):
+        p = s[i - 1].low
+        be = "am" if p == "i" else "is" if p in ("he", "she", "it") else "are"
+        if s[i].tag == "VBZ" and r.random() < .7:
+            change(s, i, s[i].lemma, "FORM:s")
+        elif r.random() < .4 and s[i].tag == "VBP" and s[i].lemma in STATIVE:
+            change(s, i, inflect(s[i].lemma, "VBG"), "FORM:base")
+        return add(s, i, be)
+
+
+def no_be(s, r):  # she happy, I going
+    def test(i):
+        return i and s[i].low in BE and (s[i - 1].low in SUBJECT or s[i - 1].tag in ("NN", "NNP", "NNS")) \
+            and i + 1 < len(s) and s[i + 1].tag in ("JJ", "VBG", "DT", "IN", "RB", "PRP$", "NN")
+    for i in places(s, r, test):
+        return remove(s, i, f"INS:{s[i].low}")
+
+
+def a_an(s, r):  # an coffee, a apple
+    for i in places(s, r, lambda i: s[i].low in ("a", "an")):
+        return change(s, i, "an" if s[i].low == "a" else "a", f"REPL:{s[i].low}")
+
+
+def no_article(s, r):  # I bought car
+    def test(i):
+        if i + 1 < len(s) and s[i + 1].low in UNCOUNTABLE:
+            return False  # "I want coffee" is right too
+        return s[i].low in ("a", "an") or s[i].low == "the" and s[i].tag == "DT" and r.random() < .35
+    for i in places(s, r, test):
+        return remove(s, i, f"INS:{s[i].low}")
+
+
+def extra_article(s, r):  # an advice, a books, the Baku
+    def test(i):
+        if i and (s[i - 1].tag in ("DT", "PRP$", "CD", "JJ", "POS", "NN", "NNP") or s[i - 1].low in NUMBER):
+            return False
+        l = s[i].low
+        return l in UNCOUNTABLE - SOMETIMES or s[i].tag == "NNS" or s[i].tag == "NNP" and i and s[i - 1].low in ("in", "to", "from") \
+            and l not in DAYS | MONTHS
+    for i in places(s, r, test):
+        return add(s, i, "the" if s[i].tag == "NNP" else "an" if vowel_sound(s[i].w) else "a")
+
+
+def no_plural(s, r):  # two brother
+    def test(i):
+        return s[i].tag == "NNS" and i and s[i].lemma != s[i].low and (
+            s[i - 1].low in NUMBER or s[i - 1].w.isdigit() and s[i - 1].w != "1"
+            or i > 1 and s[i - 1].tag == "JJ" and s[i - 2].low in NUMBER)
+    for i in places(s, r, test):
+        return change(s, i, s[i].lemma, "FORM:pl")
+
+
+def wrong_plural(s, r):  # childs, peoples
+    for i in places(s, r, lambda i: s[i].tag == "NNS" and s[i].low in PLURALS.values()):
+        one = next(k for k, v in PLURALS.items() if v == s[i].low)
+        return change(s, i, r.choice([one, s[i].low]) + "s" if s[i].low != "people" else "peoples", "FORM:pl")
+
+
+def extra_plural(s, r):  # a books, informations
+    def test(i):
+        return s[i].tag == "NN" and not s[i].low.endswith("s") and (s[i].low in UNCOUNTABLE - SOMETIMES or i and s[i - 1].low in ("a", "an", "one", "this", "every", "each"))
+    for i in places(s, r, test):
+        return change(s, i, inflect(s[i].lemma, "NNS") if s[i].low not in UNCOUNTABLE else s[i].low + "s", "FORM:sg")
+
+
+def many_much(s, r):  # how much apples
+    swap = {"many": "much", "much": "many", "few": "little", "little": "few"}
+    for i in places(s, r, lambda i: s[i].low in swap and i + 1 < len(s) and s[i + 1].tag in ("NN", "NNS")):
+        if s[i].low == "little" and s[i + 1].tag == "NN" and s[i + 1].low not in UNCOUNTABLE:
+            continue
+        return change(s, i, swap[s[i].low], f"REPL:{s[i].low}")
+
+
+def more_taller(s, r):
+    for i in places(s, r, lambda i: s[i].tag in ("JJR", "RBR", "JJS") and s[i].low.endswith(("er", "est", "better", "worse", "best"))):
+        return add(s, i, "most" if s[i].tag == "JJS" else "more")
+
+
+def than_from(s, r):  # taller from me
+    for i in places(s, r, lambda i: s[i].low == "than"):
+        return change(s, i, r.choice(["from", "from", "then"]), "REPL:than")
+
+
+def no_prep(s, r):  # listen music, wait me
+    def test(i):
+        return s[i].tag in ("IN", "TO", "RP") and i + 1 < len(s) and s[i + 1].tag not in ("VB", ".") and \
+            any(s[j].lemma in VERB_PREP and VERB_PREP[s[j].lemma] in (None, s[i].low) for j in (i - 1, i - 2) if j >= 0)
+    ok = "to at in on for of with about from".split()
+    for i in places(s, r, test):
+        if s[i].low in ok:
+            return remove(s, i, f"INS:{s[i].low}")
+
+
+def extra_prep(s, r):  # discuss about it, enter to the room
+    def test(i):
+        return i and s[i - 1].lemma in TRANSITIVE and s[i - 1].tag in FORM_OF and s[i].tag in ("DT", "PRP", "PRP$", "NNP", "NN", "NNS")
+    for i in places(s, r, test):
+        return add(s, i, TRANSITIVE[s[i - 1].lemma])
+
+
+def wrong_prep(s, r):  # in Monday, married with, interested with
+    fixed = {("married", "to"): "with", ("good", "at"): "in", ("bad", "at"): "in", ("interested", "in"): "with",
+             ("afraid", "of"): "from", ("depend", "on"): "from", ("depends", "on"): "from", ("tired", "of"): "from",
+             ("proud", "of"): "with", ("arrived", "at"): "to", ("arrived", "in"): "to", ("arrive", "at"): "to",
+             ("arrive", "in"): "to", ("different", "from"): "with", ("angry", "with"): "from", ("full", "of"): "with",
+             ("wait", "for"): "to", ("waiting", "for"): "to", ("listen", "to"): "for", ("talk", "about"): "from",
+             ("laugh", "at"): "to", ("smile", "at"): "to", ("shout", "at"): "to", ("happy", "with"): "from"}
+
+    def time(i):
+        n = s[i + 1].low if i + 1 < len(s) else ""
+        n2 = s[i + 2].low if i + 2 < len(s) else ""
+        if s[i].low == "on" and (n in DAYS or n2 in DAYS):
+            return r.choice(["in", "at"])
+        if s[i].low == "in" and (n in MONTHS or re.fullmatch(r"[12]\d{3}", n) or n == "the" and n2 in ("morning", "evening", "afternoon")):
+            return r.choice(["on", "at"])
+        if s[i].low == "at" and (n in ("night", "noon", "midnight", "home", "work", "school") or re.match(r"\d", n) or n2 == "o'clock"):
+            return r.choice(["in", "on"])
+        return None
+    for i in places(s, r, lambda i: i and s[i].low in ("on", "in", "at", "to", "of", "from", "for", "with", "about")):
+        new = fixed.get((s[i - 1].low, s[i].low)) or time(i)
+        if new:
+            return change(s, i, new, f"REPL:{s[i].low}")
+
+
+def since_for(s, r):
+    unit = {"years", "months", "weeks", "days", "hours", "minutes"}
+    for i in places(s, r, lambda i: s[i].low in ("for", "since")):
+        rest = [x.low for x in s[i + 1:i + 4]]
+        if s[i].low == "for" and unit & set(rest) or s[i].low == "since" and s[i].tag == "IN" and rest and re.fullmatch(r"[12]\d{3}|\w+day", rest[0]):
+            return change(s, i, "since" if s[i].low == "for" else "for", f"REPL:{s[i].low}")
+
+
+def no_ing(s, r):  # I enjoy swim, she is work
+    def test(i):
+        if s[i].tag != "VBG" or not verb(s[i]) or not i:
+            return False
+        j = before(s, i)
+        return s[j].low in BE or s[i - 1].lemma in GERUND or s[i - 1].tag == "IN" or s[i - 1].low == "to"
+    for i in places(s, r, test):
+        return change(s, i, s[i].lemma, "FORM:ing")
+
+
+def perfect(s, r):  # have went, has go
+    def test(i):
+        return s[i].tag == "VBN" and verb(s[i]) and s[before(s, i)].low in ("have", "has", "haven't", "hasn't", "had")
+    for i in places(s, r, test):
+        return change(s, i, r.choice([s[i].lemma, inflect(s[i].lemma, "VBD")]), "FORM:en")
+
+
+def perfect_with_past(s, r):  # I have been to London last year
+    if not PAST_TIME.search(" ".join(x.w for x in s)):
+        return False
+    for i in places(s, r, lambda i: i and s[i].tag == "VBD" and verb(s[i]) and s[i - 1].low in SUBJECT):
+        have = "has" if s[i - 1].low in ("he", "she", "it") else "have"
+        if s[i].low == "went" and r.random() < .6:
+            change(s, i, "been", "REPL:went")
+        else:
+            part = inflect(s[i].lemma, "VBN")
+            if part and part != s[i].low:
+                change(s, i, part, "FORM:ed")
+        return add(s, i, have)
+
+
+def question_order(s, r):  # where you are from?
+    if s[-1].w != "?":
+        return False
+    for i in places(s, r, lambda i: i + 2 < len(s) and s[i].low in AUX and s[i + 1].low in SUBJECT and s[i + 1].label == "KEEP"):
+        a, b = s[i], s[i + 1]
+        if i == 0:
+            a.w, b.w = a.low, cap("X", b.w)
+        s[i], s[i + 1] = b, a
+        b.label = "SWAP"
+        return True
+
+
+def no_do(s, r):  # where you live? you like tea?
+    if s[-1].w != "?":
+        return False
+    for i in places(s, r, lambda i: i + 2 < len(s) and s[i].low in ("do", "does", "did") and s[i + 1].low in SUBJECT):
+        do, k = s[i].low, i + 2
+        while k < len(s) and s[k].tag == "RB":
+            k += 1
+        if k < len(s) and s[k].tag == "VB" and verb(s[k]):
+            if do == "did":
+                change(s, k, inflect(s[k].lemma, "VBD"), "FORM:base")
+            elif do == "does" and r.random() < .6:
+                change(s, k, inflect(s[k].lemma, "VBZ"), "FORM:base")
+        return remove(s, i, f"INS:{do}")
+
+
+def negative(s, r):  # he don't, I no like
+    swap = {"doesn't": ["don't", "don't", "not"], "don't": ["doesn't", "no", "not"], "hasn't": ["haven't"], "haven't": ["hasn't"],
+            "has": ["have"], "have": ["has"], "does": ["do"], "do": ["does"]}
+
+    def test(i):
+        return s[i].low in swap and not (s[i].low in ("have", "do") and s[i].tag == "VB") and not (s[i].low == "don't" and i == 0)
+    for i in places(s, r, test):
+        return change(s, i, r.choice(swap[s[i].low]), f"REPL:{s[i].low}")
+
+
+def pronoun(s, r):  # me like it, with he
+    for i in places(s, r, lambda i: s[i].tag in ("PRP", "PRP$")):
+        w = s[i].low
+        for a, b in SUBJ_OBJ:
+            if w == a and s[i].dep in ("nsubj", "nsubjpass") and r.random() < .6:
+                return change(s, i, b, f"REPL:{a}")
+            if w == b and s[i].tag == "PRP" and s[i].dep in ("dobj", "pobj", "dative"):
+                return change(s, i, a, f"REPL:{b}")
+        own = {"my": "me", "his": None, "their": "they", "our": "us", "your": "you", "her": "she", "its": "it's"}
+        if s[i].tag == "PRP$" and own.get(w):
+            return change(s, i, own[w], f"REPL:{w}")
+    return False
+
+
+def relative(s, r):  # the book who, the man which
+    for i in places(s, r, lambda i: i and s[i].tag in ("WDT", "WP") and s[i].low in ("who", "which", "that") and s[i - 1].tag in ("NN", "NNS")):
+        if s[i].low == "that" and s[i - 1].lemma in ("man", "woman", "people", "person", "boy", "girl", "friend", "doctor", "teacher", "child"):
+            continue
+        return change(s, i, "which" if s[i].low == "who" else "who", f"REPL:{s[i].low}")
+
+
+def say_tell(s, r):  # he said me
+    for i in places(s, r, lambda i: s[i].low in ("tell", "told") and i + 1 < len(s) and s[i + 1].tag == "PRP"):
+        return change(s, i, {"tell": "say", "told": "said"}[s[i].low], f"REPL:{s[i].low}")
+
+
+def make_do(s, r):  # do a mistake
+    thing = {"mistake", "mistakes", "decision", "noise", "plan", "plans", "promise"}
+    for i in places(s, r, lambda i: s[i].low in ("make", "made") and any(x.low in thing for x in s[i + 1:i + 4])):
+        return change(s, i, {"make": "do", "made": "did"}[s[i].low], f"REPL:{s[i].low}")
+
+
+def adverb(s, r):  # he speaks good, drive careful
+    for i in places(s, r, lambda i: s[i].tag == "RB" and s[i].dep == "advmod" and i and (s[i].low == "well" and s[i - 1].w.isalpha() or s[i].low.endswith("ly"))):
+        if s[i].low == "well":
+            return change(s, i, "good", "REPL:well")
+        if s[i].low in ("only", "really", "early", "probably", "finally", "usually", "nearly", "hardly", "simply", "family") or len(s[i].w) < 6 or s[i].low.endswith(("ily", "bly")):
+            continue
+        return change(s, i, s[i].low[:-2], "FORM:ly")
+
+
+# How readily each is tried. Those that few sentences allow come first,
+# otherwise the common ones would crowd them out.
+MISTAKES = {no_s: 10, extra_s: 5, present_for_past: 40, regular_past: 4, after_helper: 4, be_number: 3, extra_be: 9, no_be: 7, a_an: 5,
+            no_article: 5, extra_article: 6, no_plural: 40, wrong_plural: 12, extra_plural: 5, many_much: 60, more_taller: 40,
+            than_from: 30, no_prep: 14, extra_prep: 6, wrong_prep: 50, since_for: 80, no_ing: 12, perfect: 20, perfect_with_past: 60,
+            question_order: 8, no_do: 12, negative: 4, pronoun: 2, relative: 50, say_tell: 15, make_do: 80, adverb: 10}
+
+
+def spoil(s, rnd, count):
+    """Makes up to `count` mistakes. Returns their names."""
+    names, pool = [], list(MISTAKES)
+    while pool and len(names) < count:
+        f = rnd.choices(pool, [MISTAKES[x] for x in pool])[0]
+        pool.remove(f)
+        if f(s, rnd):
+            names.append(f.__name__)
+    return names

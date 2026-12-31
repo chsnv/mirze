@@ -1,0 +1,168 @@
+"""Labels → the corrected sentence, and the rule that each correction teaches."""
+import json
+import pathlib
+import re
+
+from .words import BE, DAYS, DO, MONTHS, PREPS, join, vowel_sound
+
+_forms = None
+
+
+def forms():
+    global _forms
+    _forms = _forms or json.loads(pathlib.Path("out/forms.json").read_text())
+    return _forms
+
+
+def plural(w):
+    if w in ("people", "peoples"):
+        return "people"
+    if w in forms()["plurals"]:
+        return forms()["plurals"][w]
+    if re.search(r"[^aeiou]y$", w):
+        return w[:-1] + "ies"
+    return w + ("es" if re.search(r"(s|x|z|ch|sh)$", w) else "s")
+
+
+def singular(w):
+    if w == "people":
+        return "person"
+    for one, many in forms()["plurals"].items():
+        if w in (many, one + "s", many + "s"):
+            return one
+    if w.endswith("ies") and len(w) > 4:
+        return w[:-3] + "y"
+    if re.search(r"(ss|x|z|ch|sh)es$", w):
+        return w[:-2]
+    return w[:-1] if w.endswith("s") and not w.endswith("ss") else w
+
+
+def form(word, kind):
+    w = word.lower()
+    if kind == "pl":
+        return "people" if w == "peoples" else plural(singular(w))
+    if kind == "sg":
+        return singular(w)
+    if kind == "ly":
+        return w[:-1] + "ily" if w.endswith("y") else w + "ly"
+    known = forms()
+    base = w if w in known["verbs"] else known["base"].get(w) or unknown_base(w) if kind == "base" else known["base"].get(w, w)
+    if kind in ("ed", "en") and base not in known["verbs"] and w.endswith("ed"):
+        base = unknown_base(w)  # "arised": the ending is there already
+    if kind == "base":
+        return base
+    f = forms()["verbs"].get(base)
+    n = ["s", "ed", "en", "ing"].index(kind)
+    return f[n] if f else regular(base)[n]
+
+
+def regular(w):
+    """A verb that is not in the table: the ordinary endings."""
+    if re.search(r"[^aeiou]y$", w):
+        return w[:-1] + "ies", w[:-1] + "ied", w[:-1] + "ied", w + "ing"
+    if w.endswith("e"):
+        return w + "s", w + "d", w + "d", (w if w.endswith("ee") else w[:-1]) + "ing"
+    return w + ("es" if re.search(r"(s|x|z|ch|sh|o)$", w) else "s"), w + "ed", w + "ed", w + "ing"
+
+
+def unknown_base(w):
+    """The same the other way: takes the ending off a verb that is not in the table."""
+    for end, new in (("ies", "y"), ("ied", "y"), ("sses", "ss"), ("ches", "ch"), ("shes", "sh"), ("xes", "x"),
+                     ("ing", ""), ("ed", ""), ("s", "")):
+        if w.endswith(end) and len(w) - len(end) > 2 and not w.endswith("ss"):
+            stem = w[:-len(end)] + new
+            return stem if stem in forms()["verbs"] or stem + "e" not in forms()["verbs"] else stem + "e"
+    return w
+
+
+def fix(words, labels):
+    """→ (corrected words, [(place, wrong, right, rule)])"""
+    out, notes, i = [], [], 0
+    while i < len(words):
+        w, l = words[i], labels[i]
+        kind, _, x = l.partition(":")
+        if kind == "KEEP":
+            out.append(w)
+        elif kind == "SWAP" and i + 1 < len(words):
+            out += [words[i + 1], w]
+            notes.append((i, f"{w} {words[i + 1]}", f"{words[i + 1]} {w}", "sual-sirasi"))
+            i += 1
+        elif kind != "SWAP":
+            new = {"DEL": "", "INS": f"{x} {w}", "REPL": x, "FORM": form(w, x) if kind == "FORM" else ""}[kind]
+            if new.lower() != w.lower():
+                out += new.split()
+                notes.append((i, w, new, rule(words, i, l)))
+            else:
+                out.append(w)
+        else:
+            out.append(w)
+        i += 1
+    out = ["I" if x == "i" else x for x in out]
+    if out and words[0][:1].isupper():
+        out = [x.lower() if k and x != "I" and k < 3 and x == words[0] and not x.isupper() and labels[0] != "KEEP" else x for k, x in enumerate(out)]
+        out[0] = out[0][:1].upper() + out[0][1:]
+    return out, notes
+
+
+def rule(words, i, label):
+    """Which rule of rules/az.yaml explains this correction."""
+    kind, _, x = label.partition(":")
+    low = [w.lower() for w in words]
+    w = low[i]
+    left = low[max(0, i - 3):i]
+    prev = low[i - 1] if i else ""
+    nxt = low[i + 1] if i + 1 < len(low) else ""
+    if kind == "FORM":
+        if x == "base":
+            if set(left) & set(DO):
+                return "do-dan-sonra"
+            if "to" in left[-2:]:
+                return "to-dan-sonra"
+            if set(left) & set("can could will would should must may might can't couldn't won't wouldn't shouldn't".split()):
+                return "modaldan-sonra"
+            return "s-artiq" if w.endswith("s") else "indiki-sade"
+        return {"s": "he-she-it-s", "ed": "kecmis-zaman", "en": "perfect-forma", "pl": "cem", "sg": "tek", "ly": "zerf",
+                "ing": "indiki-davam" if set(left) & set(BE) else "ing-forma"}[x]
+    if kind == "DEL":
+        if w in BE:
+            return "artiq-be"
+        if w in ("a", "an", "the"):
+            return "artiq-artikl"
+        if w in ("more", "most"):
+            return "artiq-more"
+        if w in ("have", "has"):
+            return "perfect-ve-vaxt"
+        return "artiq-onsoz"
+    if kind == "INS":
+        return ("artikl-lazim" if x in ("a", "an", "the") else "be-lazim" if x in BE else "sual-do" if x in DO else "onsoz-lazim")
+    if x in ("a", "an") and w in ("a", "an"):
+        return "a-an"
+    if x in ("many", "much", "few", "little"):
+        return "many-much"
+    if x == "than":
+        return "than"
+    if x == "went":
+        return "perfect-ve-vaxt"
+    if x in ("since", "for") and w in ("since", "for"):
+        return "since-for"
+    if x in BE or x in ("isn't", "aren't", "wasn't", "weren't"):
+        return "be-uygunluq"
+    if x in DO:
+        return "do-uygunluq"
+    if x in ("has", "have", "hasn't", "haven't"):
+        return "have-has"
+    if x in ("who", "which", "that"):
+        return "who-which"
+    if x in ("say", "said", "tell", "told"):
+        return "say-tell"
+    if x in ("make", "made"):
+        return "make-do"
+    if x == "well":
+        return "zerf"
+    if x in PREPS:
+        return "vaxt-onsozu" if nxt in DAYS | MONTHS or re.match(r"\d", nxt) or nxt in ("night", "noon", "the") and w in ("in", "on", "at") else "onsoz"
+    return "evezlik"
+
+
+def show(words):
+    return join(words)

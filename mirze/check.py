@@ -1,0 +1,48 @@
+"""The finished teacher: a sentence → what is wrong, the right sentence, the rule in Azerbaijani.
+
+python -m mirze.check "I go to school yesterday."
+"""
+import sys
+
+import numpy as np
+import onnxruntime as ort
+import yaml
+from transformers import AutoTokenizer
+
+from .fix import fix
+from .words import LABELS, join, split
+
+
+class Teacher:
+    def __init__(self, model="out/mirze.onnx", keep=0., threads=1):
+        o = ort.SessionOptions()
+        o.intra_op_num_threads = threads
+        self.net = ort.InferenceSession(model, o, providers=["CPUExecutionProvider"])
+        self.tok = AutoTokenizer.from_pretrained("out/model")
+        self.keep = keep  # higher: speaks up only when it is more sure
+        self.rules = yaml.safe_load(open("rules/az.yaml"))
+
+    def labels(self, words):
+        e = self.tok([[w.lower() for w in words]], is_split_into_words=True, return_tensors="np")
+        z = self.net.run(None, {k: e[k].astype(np.int64) for k in ("input_ids", "attention_mask")})[0][0]
+        z[:, 0] += self.keep
+        out, last = [], None
+        for t, w in enumerate(e.word_ids(0)):
+            if w is not None and w != last:
+                out.append(LABELS[int(z[t].argmax())])
+            last = w
+        return out
+
+    def check(self, text):
+        words = split(text)
+        right, notes = fix(words, self.labels(words))
+        return join(right), notes
+
+
+if __name__ == "__main__":
+    t = Teacher(keep=1.)
+    for s in sys.argv[1:]:
+        right, notes = t.check(s)
+        print(f"Sən:      {s}\nDüzgünü:  {right}")
+        for _, wrong, new, r in notes:
+            print(f"  {wrong} → {new or '(artıqdır)'}: {t.rules[r]['qayda']}")

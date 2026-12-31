@@ -1,0 +1,121 @@
+"""Right sentences (Tatoeba, CC BY 2.0 FR) → training data and the table of word forms.
+
+python -m mirze.build_data --count 300000
+"""
+import argparse
+import bz2
+import collections
+import json
+import pathlib
+import random
+import re
+import urllib.request
+
+import spacy
+from lemminflect import getInflection
+
+from .noise import SAFE_VERB, items, spoil
+from .words import LABELS, PLURALS
+
+URL = "https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences.tsv.bz2"
+DATA = pathlib.Path("data")
+ID = {l: i for i, l in enumerate(LABELS)}
+# Rare in the collection, common in a learner's mistakes: more of these are taken
+WANTED = re.compile(r"\b(than|who|which|how (many|much)|since|yesterday|last|ago|told|every|years?|made a)\b|\?$", re.I)
+# Every fourth sentence there is about Tom or Mary; the model must not think names are only these
+MEN = "Ali Samir Rashad Murad Elvin John David Tom Omar Kamran Peter Yusuf".split()
+WOMEN = "Leyla Aysel Nigar Sara Anna Fatima Gunel Mary Emma Zahra Kate Maryam".split()
+
+
+def sentences(rnd):
+    f = DATA / "eng.tsv.bz2"
+    if not f.exists():
+        DATA.mkdir(exist_ok=True)
+        urllib.request.urlretrieve(URL, f)
+    held = {normal(l.split("\t")[k]) for l in open("tests/sentences.tsv") if l.strip() and l[0] != "#" for k in range(2)}
+    seen = set()
+    for line in bz2.open(f, "rt", encoding="utf8"):
+        t = line.rstrip("\n").split("\t")[-1].replace("’", "'")
+        n = normal(t)
+        if not re.fullmatch(r"[A-Z][A-Za-z0-9 ,'’:]+[.?!]", t) or not 3 <= t.count(" ") + 1 <= 14 or n in seen or n in held:
+            continue
+        seen.add(n)
+        if rnd.random() < (.6 if WANTED.search(t) else .14):
+            yield t
+
+
+def normal(t):
+    return re.sub(r"[^a-z0-9 ]", "", t.lower()).strip()
+
+
+def row(s, rnd):
+    w = [x.w for x in s]
+    names = {"Tom": rnd.choice(MEN), "Mary": rnd.choice(WOMEN)}
+    w = [names.get(x, x) for x in w]
+    lab = [ID[x.label] for x in s]
+    if rnd.random() < .3 and w[-1] in ".!":  # learners leave the full stop out
+        w, lab = w[:-1], lab[:-1]
+    return {"w": w, "l": lab}
+
+
+def forms(verbs, nouns):
+    """The table that turns FORM:x into a word.."""
+    table, back = {}, {}
+    for lemma, n in verbs.most_common():
+        if n < 2 or not lemma.isalpha():
+            continue
+        f = [(getInflection(lemma, tag=t) or [""])[0] for t in ("VBZ", "VBD", "VBN", "VBG")]
+        if not all(f):
+            continue
+        table[lemma] = f
+        for x in [lemma, *f, lemma + ("d" if lemma.endswith("e") else "ed")]:
+            back.setdefault(x, lemma)
+    irregular = dict(PLURALS)
+    for (lemma, plural), n in nouns.most_common():
+        if n >= 3 and lemma != plural and plural not in regular_plural(lemma):
+            irregular.setdefault(lemma, plural)
+    return {"verbs": table, "base": {k: v for k, v in back.items() if k != v}, "plurals": irregular}
+
+
+def regular_plural(w):
+    if re.search(r"[^aeiou]y$", w):
+        return (w[:-1] + "ies",)
+    return (w + "es",) if re.search(r"(s|x|z|ch|sh)$", w) else (w + "s",)
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument("--count", type=int, default=300_000)
+    a.add_argument("--jobs", type=int, default=2)
+    a = a.parse_args()
+    rnd = random.Random(7)
+    pool = list(sentences(rnd))
+    rnd.shuffle(pool)
+    pool = pool[:a.count]
+    nlp = spacy.load("en_core_web_sm", exclude=["ner"])
+    made, verbs, nouns = collections.Counter(), collections.Counter(), collections.Counter()
+    with open(DATA / "train.jsonl", "w") as tr, open(DATA / "dev.jsonl", "w") as dv:
+        for n, doc in enumerate(nlp.pipe(pool, batch_size=512, n_process=a.jobs)):
+            for t in doc:
+                if t.tag_.startswith("VB") and t.lemma_ not in SAFE_VERB:
+                    verbs[t.lemma_.lower()] += 1
+                elif t.tag_ == "NNS":
+                    nouns[t.lemma_.lower(), t.lower_] += 1
+            s = items(doc)
+            if not s:
+                continue
+            out = dv if n % 60 == 0 else tr
+            if rnd.random() < .55:
+                out.write(json.dumps(row(s, rnd)) + "\n")
+                s = items(doc)
+            names = spoil(s, rnd, 2 if rnd.random() < .25 else 1)
+            if names:
+                made.update(names)
+                out.write(json.dumps(row(s, rnd)) + "\n")
+    pathlib.Path("out").mkdir(exist_ok=True)
+    json.dump(forms(verbs, nouns), open("out/forms.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    print(len(pool), "sentences;", dict(made.most_common()))
+
+
+if __name__ == "__main__":
+    main()

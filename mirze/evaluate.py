@@ -1,0 +1,64 @@
+"""The exam: sentences written by hand, never seen in training.
+
+python -m mirze.evaluate            → table, and what went wrong
+"""
+import json
+import re
+import resource
+import sys
+import time
+
+from .check import Teacher
+
+
+def same(s):
+    return re.sub(r"[^a-z0-9' ]", "", s.lower()).split()
+
+
+def exam():
+    for l in open("tests/sentences.tsv"):
+        if l.strip() and l[0] != "#":
+            wrong, right = l.rstrip("\n").split("\t")
+            yield wrong, right.split(";")
+
+
+def run(t, show=False):
+    r = dict(fixed=0, touched=0, wrong=0, first20=0, alarms=0, right=0)
+    for n, (s, good) in enumerate(exam()):
+        out, notes = t.check(s)
+        if [s] == good:
+            r["right"] += 1
+            r["alarms"] += bool(notes)
+            if notes and show:
+                print("  boş yerə:", s, "→", out)
+            continue
+        ok = same(out) in [same(g) for g in good]
+        r["wrong"] += 1
+        r["fixed"] += ok
+        r["touched"] += bool(notes)
+        r["first20"] += ok and n < 20
+        if not ok and show:
+            print("  düzəlmədi:", s, "→", out)
+    return r
+
+
+def main():
+    t = Teacher()
+    show = "-q" not in sys.argv
+    for keep in (0., 1., 2., 3.):
+        t.keep = keep
+        r = run(t)
+        print(f"keep {keep}: düzəldi {r['fixed']}/{r['wrong']} (ilk 20-dən {r['first20']}), nəsə tapdı {r['touched']}, düzgün cümlədə boş yerə {r['alarms']}/{r['right']}")
+    t.keep = 1.
+    if show:
+        run(t, True)
+    s = [x for x, _ in exam()]
+    a = time.time()
+    for x in s:
+        t.check(x)
+    print(f"bir cümlə: {(time.time() - a) / len(s) * 1000:.1f} ms, bir nüvə; proqramın bütün yaddaşı {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e3:.0f} MB")
+    json.dump(run(t), open("out/result.json", "w"))
+
+
+if __name__ == "__main__":
+    main()
