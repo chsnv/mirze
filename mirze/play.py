@@ -187,6 +187,8 @@ def main():
                     by_level(t, [q for q in questions(word[0] == "k") if level not in "12345" or q[0] == int(level)])
             elif word == "m1":
                 exam(t)
+            elif word.split()[0] in ("çətin", "cetin") and word.split()[-1] in ("4", "5"):
+                print(f"  çətin testi üç dənədir: çətin, çətin 2, çətin 3. Çətinlik {word[-1]} üçün yaz: təzə {word[-1]} və ya köhnə {word[-1]}")
             elif word.split()[0] in ("çətin", "cetin"):
                 hard(t, {"2": "tricky2", "3": "names"}.get(word[-1], "tricky"))
             elif word.split()[0] in ("mövzu", "movzu") and word.split()[-1].isdigit():

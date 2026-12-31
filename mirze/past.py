@@ -296,7 +296,8 @@ def plain_past(w, low, q):  # we have a good time at the wedding last Saturday
 
 def since_when(w, low, q):
     """He works here since January → has worked. → (place, …) or None."""
-    for i in range(len(low) - 3, 0, -1):  # …because we are friends since 2008: only that part
+    whole = subject(w, low, 0)
+    for i in range(len(low) - 3, whole[0] - 1 if whole else 0, -1):  # …because we are friends since 2008: only that part
         if low[i] in ("because", "but", "and", "so") and "since" in low[i:]:
             r = since_when(w[i + 1:], low[i + 1:], q)
             return r and (r[0] + i + 1, r[1] + i + 1, *r[2:])

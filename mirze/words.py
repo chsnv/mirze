@@ -68,6 +68,9 @@ def as_typed(text: str, new: str) -> str:
     """Hyphens and quotation marks of the new sentence as they were in the text: "well - known" → "well-known"."""
     for a, b in re.findall(r"(\w+)-(?=(\w+))", text):
         new = new.replace(f"{a} - {b}", f"{a}-{b}")
+    if text[:1].isupper():  # every sentence begins with a capital letter, and so do the days
+        new = re.sub(r"([.?!] )([a-z])", lambda m: m[1] + m[2].upper() if not re.search(r"\b\w\. $", new[:m.end(1)]) else m[0], new)
+    new = re.sub(r"\b(" + "|".join(DAYS) + r")(s?)\b", lambda m: m[1].capitalize() + m[2], new)
     return re.sub(r'" ([^"]*?) "', r'"\1"', new)
 
 

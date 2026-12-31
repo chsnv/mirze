@@ -553,6 +553,8 @@ def leave_it(words, i, x):
         return True  # which of these pens are hers?
     if x == "DEL" and low[i] in ("have", "has") and "but" in low[i + 1:] and not SAYS_PAST_NEAR.search(" ".join(low[i:low.index("but", i)])):
         return True  # he has lived abroad, but he came back last year
+    if x == "FORM:ing" and i and low[i - 1] in ("-", "–", "!") and is_base(low[i]) and nxt in ("in", "on", "here", "back", "with", "to", "and"):
+        return True  # the café is open - come in!
     if x == "FORM:ing" and low[i] in ADJ | {"dirty", "open", "empty", "clean", "clear", "quiet", "narrow", "warm", "cool", "dry"} and i and low[i - 1] in NOW_BE | {"was", "were", "very"}:
         return True  # the information is not correct
     if x == "FORM:ed" and is_base(low[i]) and not about_past(low, i):
