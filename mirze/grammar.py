@@ -164,7 +164,7 @@ def after_do(w, low, q):  # she doesn't eats, does he works, what does this word
         b = base_of(low[j], 0) or (base_of(low[j], 1) if x in ("did", "didn't") and low[j] not in ("bore", "ground", "wound", "lay", "used") else None)
         if low[j] in ("has", "had"):
             b = "have"
-        if b and not is_base(low[j]) and not (q and "n't" in x and plural_noun(low[j])):
+        if b and not is_base(low[j]) and not (q and "n't" in x and (not i or low[i - 1] in WH)):  # why don't dogs like cats?
             return j, j + 1, [b], "do-dan-sonra"
 
 
