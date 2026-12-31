@@ -3,7 +3,8 @@ in the table, tomorrow is going to rain, we have much homework."""
 import re
 
 from .noise import MODAL, NOT, Item, change, free, places, text
-from .words import UNCOUNTABLE
+from .fix import compare
+from .words import UNCOUNTABLE, vowel_sound
 
 WEATHER = re.compile(r"\bit(?:'s| is|'ll| will) (?:going to |probably )?(?:rain|snow|raining|snowing)\b", re.I)
 TIMES = ["Tomorrow", "Tomorrow", "Tomorrow", "Tonight", "Today", "This evening", "Next week", "On Sunday", "On Friday", "In the evening"]
@@ -17,9 +18,43 @@ def says_much(t):
     return bool(MUCH.search(t)) and not NOT.search(t) and not t.endswith("?") and not re.search(r"\b(so|too|very|how|as|if|hardly|that) much\b", t, re.I)
 
 
-def put_to(s, i):
-    s.insert(i, Item("to", "to", "", "", -1, "DEL"))
+def put(s, i, w):
+    s.insert(i, Item(w, w, "", "", -1, "DEL"))
     return True
+
+
+def put_to(s, i):
+    return put(s, i, "to")
+
+
+def we_teacher(s, r):  # we are a teacher, they are doctor
+    for i in places(s, r, lambda i: s[i].tag == "NNS" and s[i].dep == "attr" and 1 < i < 4 and s[i - 1].low in ("are", "were", "not", "aren't") and (s[0].low in ("we", "they") or s[0].tag == "NNS" or s[1].tag == "NNS")):
+        one = s[i].lemma
+        if one != s[i].low and change(s, i, one, "FORM:pl"):
+            return put(s, i, "an" if vowel_sound(one) else "a") if r.random() < .6 else True
+
+
+def have_years(s, r):  # I have 15 years old
+    for i in places(s, r, lambda i: s[i].low in ("am", "is", "are", "was", "were") and [x.low for x in s[i + 2:i + 4]] in (["years", "old"], ["year", "old"])):
+        w, who = s[i].low, s[i - 1].low if i else s[i + 1].low
+        return change(s, i, "had" if w[0] == "w" else "has" if w == "is" else "have", f"REPL:{w}")
+
+
+def more_tall(s, r):  # more tall than me, the most tall
+    for i in places(s, r, lambda i: s[i].tag in ("JJR", "JJS") and s[i].low.endswith(("er", "est", "better", "worse", "best", "worst")) and s[i].low not in ("other", "rather", "best")):
+        adj, best = {"better": "good", "worse": "bad", "worst": "bad"}.get(s[i].low, s[i].lemma), s[i].tag == "JJS"
+        if i == 0 or adj == s[i].low or adj.endswith("er") and not adj.endswith("ever") or compare(adj, best) != s[i].low or adj in ("eld", "det", "for", "inn", "low" if best else ""):
+            continue
+        return change(s, i, adj, "FORM:est" if best else "FORM:er") and put(s, i, "most" if best else "more")
+
+
+def very_like(s, r):  # I very like chocolate
+    for i in places(s, r, lambda i: s[i].low == "very" and i > 2 and i == len(s) - 3 and s[i + 1].low == "much" and s[-1].w in ".!" and free(s, i, i + 1, i + 2)):
+        k = 0 if NOT.search(text(s)) else next((k for k in range(1, i) if s[k].lemma in ("like", "love", "enjoy", "want", "miss", "hate") and s[k].tag in ("VBP", "VBZ", "VBD") and s[k - 1].low not in ("n't", "not")), 0)
+        if k and free(s, k):
+            del s[i:i + 2]
+            s[-1].label = "INS:very much"
+            return put(s, k, "very")
 
 
 def can_to(s, r):  # she can to swim, must I to go?
@@ -85,13 +120,14 @@ def much_homework(s, r):  # we have much homework
         return change(s, i, "much", "REPL:a lot of")
 
 
-MORE = re.compile(r"^let's\b|\bborn\b|\bon (the|my|your|his|her|our|their|this|that) (table|desk|floor|wall|sofa|shelf|chair|bench|plate|roof|carpet)\b|^it('s| is|'ll| will) (going to )?(rain|snow)|\ba lot of (" + "|".join(sorted(UNCOUNTABLE)) + r")\b", re.I)
+MORE = re.compile(r"^let's\b|\bborn\b|\bon (the|my|your|his|her|our|their|this|that) (table|desk|floor|wall|sofa|shelf|chair|bench|plate|roof|carpet)\b|^it('s| is|'ll| will) (going to )?(rain|snow)|\ba lot of (" + "|".join(sorted(UNCOUNTABLE)) + r")\b|^(we|they) (are|were) \w+s\b|\b(am|is|are|was) \w+ years old\b|\b\w+(er|est) (than|in)\b|\b(like|love|enjoy)s? .* very much\b", re.I)
 WANTED = MORE
 
 
 def times(t):
     """How many times a sentence is used: only about 170 speak of rain or snow in this way."""
-    return 14 if WEATHER.match(t) else 3 if MORE.search(t) else 1
+    return 14 if WEATHER.match(t) else 10 if re.match(r"(we|they) (are|were) (not )?\w+s\b", t, re.I) else 6 if re.search(r"\b(like|love|enjoy)s? .* very much\b", t) else 3 if MORE.search(t) else 1
 
 
-MISTAKES = {can_to: 10, dont_to: 10, lets_to: 40, am_born: 60, in_table: 30, tomorrow_rains: 90, much_homework: 60}
+MISTAKES = {can_to: 10, dont_to: 10, lets_to: 40, am_born: 60, in_table: 30, tomorrow_rains: 90, much_homework: 60,
+            we_teacher: 60, have_years: 60, more_tall: 30, very_like: 90}

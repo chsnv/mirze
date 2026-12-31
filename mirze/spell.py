@@ -16,7 +16,7 @@ from . import tables
 FILE = pathlib.Path("out/spell.json")
 SHORT = {"dont": "don't", "doesnt": "doesn't", "didnt": "didn't", "isnt": "isn't", "arent": "aren't", "wasnt": "wasn't",
          "werent": "weren't", "cant": "can't", "couldnt": "couldn't", "hasnt": "hasn't", "havent": "haven't", "im": "I'm",
-         "haves": "has", "hes": "he's", "shes": "she's", "theyre": "they're", "youre": "you're", "ive": "I've", "thats": "that's", "whats": "what's", "wheres": "where's", "leaded": "led", "planed": "planned", "occured": "occurred", "transfered": "transferred", "shinning": "shining",
+         "haves": "has", "hes": "he's", "shes": "she's", "theyre": "they're", "youre": "you're", "ive": "I've", "thats": "that's", "whats": "what's", "wheres": "where's", "leaded": "led", "flied": "flew", "planed": "planned", "occured": "occurred", "transfered": "transferred", "shinning": "shining",
          # short words, where guessing by letters is not safe
          "tomatos": "tomatoes", "potatos": "potatoes", "childrens": "children", "bu": "but", "teh": "the", "adn": "and", "wich": "which", "whit": "with", "scool": "school", "shool": "school", "famly": "family", "frend": "friend",
          "becouse": "because", "ussualy": "usually", "usualy": "usually", "togather": "together", "peple": "people", "evry": "every", "planing": "planning", "shoping": "shopping"}

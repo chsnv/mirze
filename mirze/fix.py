@@ -42,8 +42,21 @@ HELPING = {"do": ("does", "did", "done", "doing"), "have": ("has", "had", "had",
 HELPING_BASE = {x: b for b, f in HELPING.items() for x in (b, *f)}
 
 
+def compare(w, best):
+    """tall → taller, the tallest"""
+    if w in ("good", "bad", "far"):
+        return {"good": ("better", "best"), "bad": ("worse", "worst"), "far": ("further", "furthest")}[w][best]
+    if re.search(r"[^aeiou]y$", w):
+        w = w[:-1] + "i"
+    elif re.search(r"[^aeiou][aeiou][^aeiouwxy]$", w) and len(w) < 5:
+        w += w[-1]
+    return w + ("est" if best else "er")[w.endswith("e"):]
+
+
 def form(word, kind):
     w = word.lower()
+    if kind in ("er", "est"):
+        return compare(w, kind == "est")
     if kind == "pos":
         return word + "'s"
     if kind == "pl":
@@ -151,6 +164,24 @@ def rule(words, i, label):
         return "modaldan-sonra"
     if x in ("was", "were") and nxt == "born":
         return "kecmis-zaman"
+    third = nxt in forms()["base"] and any(f[2] == nxt for f in [forms()["verbs"][forms()["base"][nxt]]])
+    is_third = w in forms()["base"] and forms()["verbs"][forms()["base"][w]][2] == w
+    if x == "by":
+        return "passiv-by"
+    if x == "being" or kind == "REPL" and x in BE and w in ("did", "do", "does", "has", "have", "didn't") and third or kind == "INS" and x in BE and is_third:
+        return "passiv"
+    if kind == "FORM" and x == "en" and set(left[-2:]) & {*BE, "being", "been", "isn't", "aren't", "wasn't", "weren't"} and not set(left) & {"have", "has"} - ({"have", "has"} if "been" in left else set()):
+        return "passiv"
+    if x in BE and w in ("have", "has", "had") and ("years" in low or "year" in low) and "old" in low:
+        return "yas"
+    if x in ("er", "est"):
+        return "artiq-more"
+    if x == "very much" or kind == "DEL" and w == "very":
+        return "soz-sirasi"
+    if x in ("will", "won't", "will be", "be able to"):
+        return "gelecek-will"
+    if (w == "going" or nxt == "going" or low[i + 2:i + 3] == ["going"]) and "to" in low[i:i + 4] or prev == "going" and x == "to" or low[max(0, i - 2):i] == ["going", "to"]:
+        return "going-to"
     if x == "a lot of":
         return "a-lot-of"
     if x == "been" or x in ("has", "have") and kind == "INS" and (w == "been" or "since" in low or w in LITTLE):

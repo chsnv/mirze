@@ -68,3 +68,9 @@ qisa-cavab: { ad: "Qısa cavab", qayda: "Qısa cavabda sualın köməkçi sözü
 oxsar-soz: { ad: "Oxşar yazılan sözlər", qayda: "it's = it is, you're = you are, he's = he is, they're = they are, who's = who is. its, your, his, their, whose isə yiyəlik bildirir.", misal: "It's my birthday. The dog eats its food." }
 soz-sirasi: { ad: "Söz sırası", qayda: "İngiliscə sıra belədir: kim, nə edir, nəyi. Fel tamamlıqdan əvvəl gəlir.", misal: "I love you." }
 who-sual: { ad: "Kim? sualı", qayda: "who, what və ya how many özü mübtədadırsa, do / does lazım deyil.", misal: "Who lives here?" }
+# --- Passiv və gələcək zaman (4-cü və 6-cı modul)
+passiv: { ad: "Passiv: is made, was made", qayda: "İşi kimin gördüyü yox, nəyin edildiyi deyiləndə am / is / are / was / were + felin üçüncü forması işlənir.", misal: "This house was built in 1990." }
+passiv-by: { ad: "Kim tərəfindən? by", qayda: "Passivdə işi görən by ilə deyilir.", misal: "The letter was written by my father." }
+going-to: { ad: "be going to", qayda: "Qabaqcadan qurulmuş planı deyəndə am / is / are + going to + adi fel işlənir.", misal: "I am going to buy a car." }
+gelecek-will: { ad: "will", qayda: "Gələcək haqqında fikir, vəd və indi verilən qərar will + adi fel ilə deyilir. İnkarı won't olur.", misal: "I think it will be cold tomorrow." }
+yas: { ad: "Yaş", qayda: "Yaş have ilə yox, am / is / are ilə deyilir.", misal: "I am 15 years old." }

@@ -29,7 +29,8 @@ REPLACE = (["a", "an", "the"] + BE + DO + ["has", "have", "hasn't", "haven't", "
 LABELS = (["KEEP", "DEL", "SWAP"] + [f"FORM:{f}" for f in FORMS]
           + [f"INS:{w}" for w in INSERT] + [f"REPL:{w}" for w in dict.fromkeys(REPLACE)]
           # new ones go to the end: a model that knows the others goes on from there
-          + ["INS:has", "INS:been", "INS:ago", "REPL:been", "REPL:yet", "REPL:a lot of"])
+          + ["INS:has", "INS:been", "INS:ago", "REPL:been", "REPL:yet", "REPL:a lot of",
+             "INS:by", "INS:being", "REPL:being", "INS:will", "REPL:will", "REPL:won't", "REPL:will be", "REPL:be able to", "INS:be", "INS:very much", "FORM:er", "FORM:est"])
 
 UNCOUNTABLE = set("""advice information water milk music homework money furniture luggage baggage bread
 rice sugar salt coffee tea news traffic weather work knowledge research equipment progress help
