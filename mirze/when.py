@@ -8,11 +8,11 @@ The model finds that something is wrong there; this file chooses the tense:
 import re
 
 from .fix import forms
-from .words import OFTEN, STATIVE, SUBJECT
+from .words import ACTION, OFTEN, STATIVE, SUBJECT
 
 NOW, ALWAYS = "now", "always"
 SAYS_NOW = re.compile(r"\b(now|at the moment|at present|currently|today|tonight|tomorrow|this (week|month|year|morning|afternoon|evening))\b|^(look|listen|be quiet|quiet)\b", re.I)
-SAYS_ALWAYS = re.compile(r"\b(every|always|usually|often|sometimes|never|rarely|seldom|normally|generally|(once|twice|times) an? \w+|on (mon|tues|wednes|thurs|fri|satur|sun)days|at (the )?weekends?)\b", re.I)
+SAYS_ALWAYS = re.compile(r"\b(every|always|usually|often|sometimes|never|rarely|seldom|normally|generally|(once|twice|times) an? \w+|on (mon|tues|wednes|thurs|fri|satur|sun)days|at (the )?weekends?|very well|fluently)\b", re.I)
 SAYS_PAST = re.compile(r"\b(yesterday|ago|last (night|week|month|year|summer|winter))\b", re.I)
 TOPICS = {3: NOW, 4: NOW, 5: ALWAYS, 6: ALWAYS, 7: ALWAYS}  # the topics of module 1
 # The verb table is made by a machine and holds a few words that are no verbs in a learner's sentence
@@ -20,6 +20,7 @@ NOT_VERBS = set("""my your his her its our their a an the this that these those 
 in on at to of for with from about by up down out off over very so too as if and or but than well just still back
 i you he she it we they me him us them who what where when why how one two ill right open free clean dry cool warm
 busy tired late early home near like""".split()) | OFTEN
+PEOPLE = set("sister brother father mother friend friends son daughter uncle aunt parents children teacher doctor wife husband".split())
 RULE = {NOW: "zaman-indi", ALWAYS: "zaman-adet"}
 
 
@@ -30,14 +31,16 @@ def time_of(text):
 
 def doubtful(words, labels):
     """(be, not or None, verb) where be stands with a verb that has no -ing, and the model is not content."""
+    from .grammar import subject  # that file needs this one
     low, known = [w.lower() for w in words], forms()
     for i, w in enumerate(low):
         be = w.removesuffix("n't")
         if be not in ("am", "is", "are"):
             continue
         j, no = i + 1, None
-        question = words[-1] == "?" and i <= 3 and j < len(low) and low[j] in SUBJECT
-        j += question
+        s = subject(words, low, j) if words[-1] == "?" and i <= 3 and j < len(low) else None
+        question = bool(s)
+        j += s[0] if s else 0
         while j < len(low) and (low[j] == "not" or low[j] in OFTEN):
             no = j if low[j] == "not" else no
             j += 1
@@ -49,7 +52,10 @@ def doubtful(words, labels):
             continue
         if v == known["verbs"].get(base, ["", "", ""])[2] and base not in ("come", "become", "run"):
             continue  # "the books are read every day" is right
-        if any(labels[k] != "KEEP" for k in range(i, j + 1)):
+        before = low[i - 1] if i else ""
+        named = i and any((s := subject(words, low, k)) and k + s[0] == i for k in range(i))
+        sure = be == "is" and named and v != base and base in ACTION or base in ACTION and (question or before in SUBJECT - {"it"} or before in PEOPLE)  # they are eat, she is not drink
+        if sure or any(labels[k] != "KEEP" for k in range(i, j + 1)):
             yield i, no, j, base, question
 
 

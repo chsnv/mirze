@@ -58,6 +58,11 @@ def build():
             put(w[:-3] + "ys", w), put(w[:-3] + "yes", w)
         elif re.search(r"(ch|sh|x|ss)es$", w):
             put(w[:-2] + "s", w)
+    # Words that are met without a capital: any other word at the start of a sentence is a name
+    small = collections.Counter()
+    for line in bz2.open("data/eng.tsv.bz2", "rt", encoding="utf8"):
+        small.update(re.findall(r"\b[a-z]+\b", line.split("\t")[-1]))
+    pathlib.Path("out/small.json").write_text(json.dumps([w for w, n in small.items() if n >= 4], separators=(",", ":")))
     FILE.write_text(json.dumps({**table, **SHORT}, separators=(",", ":")))
     print(len(table), "spellings")
 

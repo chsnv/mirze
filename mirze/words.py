@@ -12,7 +12,7 @@ so the model itself stays small.
 """
 import re
 
-WORD = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)*|\d+(?:[.,:]\d+)*|[^\w\s]")
+WORD = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)*(?:(?<=s)['’](?=\s+[a-z]))?|\d+(?:[.,:]\d+)*|[^\w\s]")
 FORMS = ["base", "s", "ed", "en", "ing", "pl", "sg", "ly", "pos"]
 BE = ["am", "is", "are", "was", "were"]
 DO = ["do", "does", "did", "don't", "doesn't", "didn't"]
@@ -41,6 +41,12 @@ DAYS = set("monday tuesday wednesday thursday friday saturday sunday".split())
 MONTHS = set("january february march april june july august september october november december".split())
 # Verbs of knowing, wanting and having: they do not take -ing
 STATIVE = set("know want like need agree believe understand love hate own prefer remember mean belong seem have".split())
+# Things people do, whose plain form is neither an adjective nor a usual noun after "is"
+ACTION = set("""go come eat cook sleep read write speak listen learn study teach watch wear carry bring buy sell pay wash clean
+live stay leave arrive wait sit stand run swim sing cry laugh smile think ask answer explain help play drive ride fly travel
+build make take give send open close start finish begin stop use find lose win meet visit call get put drink smoke dance draw
+paint repair fix grow hear see feel argue shout bark fight jump climb fall knock ring move talk tell say work rain snow
+look try spend save earn hold follow enjoy agree shine boil bake wake forget choose prepare practise practice walk""".split())
 OFTEN = set("always usually often sometimes never rarely seldom".split())
 SUBJECT = set("i you he she it we they".split())
 

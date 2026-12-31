@@ -41,6 +41,7 @@ jobs:
             out/mirze.onnx
             out/forms.json
             out/spell.json
+            out/small.json
             out/exam.txt
             out/result.json
             out/model/tokenizer*.json

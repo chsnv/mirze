@@ -10,11 +10,26 @@ import onnxruntime as ort
 import yaml
 from transformers import AutoTokenizer
 
-from .fix import fix
+from .fix import fix, forms
 from .grammar import grammar
 from .spell import spell
 from .when import ALWAYS, NOW, RULE, SAYS_PAST, choose, doubtful, time_of
-from .words import STATIVE, join, split
+from .words import ACTION, STATIVE, join, split
+
+
+def long_form(words):
+    """I'm not eat → I am not eat: the rules and the tense chooser look at whole words."""
+    out = []
+    for i, w in enumerate(words):
+        who, _, be = w.lower().partition("'")
+        j = i + 1 + (words[i + 1:i + 2] == ["not"])
+        if be in ("m", "re", "s") and who in ("i", "you", "he", "she", "we", "they") and j < len(words):
+            v = words[j].lower()
+            if forms()["base"].get(v, v) in ACTION and not v.endswith("ing") and v not in ("put", "left") and forms()["verbs"].get(forms()["base"].get(v, v), [""] * 3)[2] != v:
+                out += [w[:len(who)], {"m": "am", "re": "are", "s": "is"}[be]]
+                continue
+        out.append(w)
+    return out
 
 
 class Teacher:
@@ -45,7 +60,7 @@ class Teacher:
         self.other = None
         when = time_of(text) or topic
         if not when and not SAYS_PAST.search(text):
-            words, _ = grammar(spell(split(text))[0])
+            words, _ = grammar(long_form(spell(split(text))[0]))
             labels = self.labels(words)
             if any(True for _ in doubtful(words, labels)):
                 answers = [self._check(text, w) for w in (NOW, ALWAYS)]
@@ -56,11 +71,14 @@ class Teacher:
 
     def _check(self, text, when):
         words, notes = spell(split(text))
-        words, more = grammar(words)
+        words, more = grammar(long_form(words))
         notes += more
         seen = [words]
         for _ in range(2):  # one word can need two things: "it rains now" → raining → is raining
             labels, places = self.labels(words), set()
+            if not SAYS_PAST.search(text):  # "they waiting": without a past time it is "are", not "were"
+                labels = [{"INS:was": "INS:is", "INS:were": "INS:are"}.get(x, x) for x in labels]
+                labels = ["INS:am" if x in ("INS:is", "INS:are") and i and words[i - 1].lower() == "i" else x for i, x in enumerate(labels)]
             if when and not SAYS_PAST.search(text):
                 chosen = choose(words, labels, when)
                 places = {k for i, _, j, base, _ in doubtful(words, labels) if base not in STATIVE for k in range(i, j + 1)}

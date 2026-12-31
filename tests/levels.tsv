@@ -355,3 +355,542 @@ G1	8 doing, yoxsa do		He lives in Baku now.
 G1	8 doing, yoxsa do		We're having lunch, call us later.
 G1	9 have / have got		My flat has a balcony.
 G1	9 have / have got		How many cousins have you got?
+# --- 2-ci tur, gizli
+G2	1	The streets is empty tonight.	The streets are empty tonight.
+G2	1	My phone broken.	My phone is broken.
+G2	1	Aysel and Murad is married.	Aysel and Murad are married.
+G2	1	You isn't alone.	You aren't alone.;You are not alone.
+G2	1	I no am a student.	I am not a student.;I'm not a student.
+G2	1	Her eyes blue.	Her eyes are blue.
+G2	1	Is not easy to find a job.	It is not easy to find a job.
+G2	1	The tea are too hot.	The tea is too hot.
+G2	1	We're a tired after work.	We're tired after work.;We are tired after work.
+G2	1	My favourite colours is red and black.	My favourite colours are red and black.
+G2	2	Your sister is a nurse?	Is your sister a nurse?
+G2	2	What your job is?	What is your job?
+G2	2	Is your friends from Turkey?	Are your friends from Turkey?
+G2	2	How your mother is?	How is your mother?
+G2	2	Where the nearest bank is?	Where is the nearest bank?
+G2	2	Do you afraid of dogs?	Are you afraid of dogs?
+G2	2	Why Murad is so quiet?	Why is Murad so quiet?
+G2	2	How tall you are?	How tall are you?
+G2	2	Are this seat free?	Is this seat free?
+G2	2	What time is now?	What time is it now?
+G2	3	The dog is bark at the postman.	The dog is barking at the postman.
+G2	3	Our neighbours moving to a new flat.	Our neighbours are moving to a new flat.
+G2	3	I am studing for my exam.	I am studying for my exam.
+G2	3	Leyla are talking on the phone.	Leyla is talking on the phone.
+G2	3	He is no wearing a jacket.	He is not wearing a jacket.;He isn't wearing a jacket.
+G2	3	Look! That man steals a bike.	Look! That man is stealing a bike.
+G2	3	My parents are have lunch.	My parents are having lunch.
+G2	3	It is snow outside.	It is snowing outside.
+G2	3	You standing on my foot.	You are standing on my foot.
+G2	3	I working at home this week.	I am working at home this week.
+G2	4	Why everybody is looking at me?	Why is everybody looking at me?
+G2	4	Are you wait for the bus?	Are you waiting for the bus?
+G2	4	What Aysel is doing?	What is Aysel doing?
+G2	4	Does the baby crying?	Is the baby crying?
+G2	4	Your parents are watching TV?	Are your parents watching TV?
+G2	4	Where are you go?	Where are you going?
+G2	4	What you are talking about?	What are you talking about?
+G2	4	Is they coming with us?	Are they coming with us?
+G2	4	Which book you are reading?	Which book are you reading?
+G2	4	Who is wash the car?	Who is washing the car?
+G2	5	My little brother want to be a pilot.	My little brother wants to be a pilot.
+G2	5	Leyla teach English at a school.	Leyla teaches English at a school.
+G2	5	Bees makes honey.	Bees make honey.
+G2	5	He trys to help everybody.	He tries to help everybody.
+G2	5	The film start at eight.	The film starts at eight.
+G2	5	My wife and I drinks tea every morning.	My wife and I drink tea every morning.
+G2	5	She does her homework always in the evening.	She always does her homework in the evening.
+G2	5	It take two hours by train.	It takes two hours by train.
+G2	5	My aunt never eat meat.	My aunt never eats meat.
+G2	5	I am get up early every day.	I get up early every day.
+G2	6	The children doesn't want to sleep.	The children don't want to sleep.
+G2	6	Murad don't like his new job.	Murad doesn't like his new job.
+G2	6	I amn't know the answer.	I don't know the answer.
+G2	6	We not go out very often.	We don't go out very often.
+G2	6	This key don't open the door.	This key doesn't open the door.
+G2	6	My father doesn't drives at night.	My father doesn't drive at night.
+G2	6	She no understand English.	She doesn't understand English.
+G2	6	They aren't live here.	They don't live here.
+G2	6	It doesn't matters.	It doesn't matter.
+G2	6	He does not has breakfast.	He does not have breakfast.;He doesn't have breakfast.
+G2	7	You want some tea?	Do you want some tea?
+G2	7	What you do in the evening?	What do you do in the evening?
+G2	7	How much money you need?	How much money do you need?
+G2	7	Does Murad plays the guitar?	Does Murad play the guitar?
+G2	7	Why she wants to leave?	Why does she want to leave?
+G2	7	What time starts the film?	What time does the film start?
+G2	7	Do your brother live with you?	Does your brother live with you?
+G2	7	Which sport you like?	Which sport do you like?
+G2	7	Is your father smoke?	Does your father smoke?
+G2	7	Where does your friends live?	Where do your friends live?
+G2	8	I am believing in God.	I believe in God.
+G2	8	Turn off the TV, nobody watches it now.	Turn off the TV, nobody is watching it now.
+G2	8	Our shop is opening at nine every morning.	Our shop opens at nine every morning.
+G2	8	Are you needing help?	Do you need help?
+G2	8	She is always go to bed at ten.	She always goes to bed at ten.
+G2	8	I can't talk now, I drive.	I can't talk now, I am driving.;I can't talk now, I'm driving.
+G2	8	Is he knowing your address?	Does he know your address?
+G2	8	At the moment I read a very good book.	At the moment I am reading a very good book.
+G2	8	How often are you going to the gym?	How often do you go to the gym?
+G2	8	We are not wanting any trouble.	We don't want any trouble.
+G2	9	Leyla have a lot of friends.	Leyla has a lot of friends.
+G2	9	Have your sister got a car?	Has your sister got a car?
+G2	9	I not have a computer.	I don't have a computer.
+G2	9	You got a pen?	Have you got a pen?
+G2	9	The house haves a big garden.	The house has a big garden.
+G2	9	He don't have any money.	He doesn't have any money.
+G2	9	Is he have a job?	Does he have a job?
+G2	9	My children has blue eyes.	My children have blue eyes.
+G2	9	How many rooms your flat has?	How many rooms does your flat have?
+G2	9	She is having a big nose.	She has a big nose.
+# --- 3-cü tur, gizli
+G3	1	These apples is sour.	These apples are sour.
+G3	1	Our flat small but comfortable.	Our flat is small but comfortable.
+G3	1	I am agree with you.	I agree with you.
+G3	1	Nigar and I am best friends.	Nigar and I are best friends.
+G3	1	The hospital no is far from here.	The hospital is not far from here.;The hospital isn't far from here.
+G3	1	Is very windy today.	It is very windy today.
+G3	1	My grandparents is in the village.	My grandparents are in the village.
+G3	1	He are at the dentist's.	He is at the dentist's.
+G3	1	We not hungry.	We are not hungry.;We aren't hungry.
+G3	1	Your hands is dirty.	Your hands are dirty.
+G3	2	Where is my shoes?	Where are my shoes?
+G3	2	What the matter is?	What is the matter?
+G3	2	Rashad is your cousin?	Is Rashad your cousin?
+G3	2	Does the soup hot?	Is the soup hot?
+G3	2	Who that woman is?	Who is that woman?
+G3	2	How far the station is?	How far is the station?
+G3	2	Are your uncle rich?	Is your uncle rich?
+G3	2	Why the children are so noisy?	Why are the children so noisy?
+G3	2	They are from Georgia?	Are they from Georgia?
+G3	2	When is your exams?	When are your exams?
+G3	3	My son is do his homework.	My son is doing his homework.
+G3	3	The kettle boiling.	The kettle is boiling.
+G3	3	Nigar is siting next to the window.	Nigar is sitting next to the window.
+G3	3	Listen! Somebody plays the violin.	Listen! Somebody is playing the violin.
+G3	3	We are not go anywhere tonight.	We are not going anywhere tonight.;We aren't going anywhere tonight.
+G3	3	I writing an email to my boss.	I am writing an email to my boss.
+G3	3	The workers is repairing the road.	The workers are repairing the road.
+G3	3	He don't sleeping, he is reading.	He isn't sleeping, he is reading.;He is not sleeping, he is reading.
+G3	3	The sun shining today.	The sun is shining today.
+G3	3	My wife is prepareing dinner.	My wife is preparing dinner.
+G3	4	Why Nigar is crying?	Why is Nigar crying?
+G3	4	What is your parents doing in the garden?	What are your parents doing in the garden?
+G3	4	You are leaving already?	Are you leaving already?
+G3	4	Do they playing outside?	Are they playing outside?
+G3	4	Is your wife cook dinner?	Is your wife cooking dinner?
+G3	4	Where the boys are running?	Where are the boys running?
+G3	4	How you are feeling today?	How are you feeling today?
+G3	4	What are they build over there?	What are they building over there?
+G3	4	Who you are waiting for?	Who are you waiting for?
+G3	4	Are Rashad working today?	Is Rashad working today?
+G3	5	Rashad drive a big lorry.	Rashad drives a big lorry.
+G3	5	My grandmother make delicious plov.	My grandmother makes delicious plov.
+G3	5	These trains goes to Ganja.	These trains go to Ganja.
+G3	5	She teachs children with problems.	She teaches children with problems.
+G3	5	The sun rise in the east.	The sun rises in the east.
+G3	5	We visits our relatives in summer.	We visit our relatives in summer.
+G3	5	He play never computer games.	He never plays computer games.
+G3	5	Everybody know this song.	Everybody knows this song.
+G3	5	My cousins plays basketball very well.	My cousins play basketball very well.
+G3	5	A vegetarian don't eat meat.	A vegetarian doesn't eat meat.
+G3	6	I doesn't remember your name.	I don't remember your name.
+G3	6	My grandfather not hear very well.	My grandfather doesn't hear very well.
+G3	6	Nigar isn't eat breakfast.	Nigar doesn't eat breakfast.
+G3	6	The shops doesn't open on Sunday.	The shops don't open on Sunday.
+G3	6	We no need your help.	We don't need your help.
+G3	6	It don't rain much here.	It doesn't rain much here.
+G3	6	You are not understand the problem.	You don't understand the problem.
+G3	6	My sister doesn't likes loud music.	My sister doesn't like loud music.
+G3	6	Rashad doesnt speak German.	Rashad doesn't speak German.
+G3	6	They don't lives together.	They don't live together.
+G3	7	You drink coffee in the morning?	Do you drink coffee in the morning?
+G3	7	How long takes the journey?	How long does the journey take?
+G3	7	Where Rashad works?	Where does Rashad work?
+G3	7	Does your neighbours have a dog?	Do your neighbours have a dog?
+G3	7	When you usually have lunch?	When do you usually have lunch?
+G3	7	Do Nigar speak Turkish?	Does Nigar speak Turkish?
+G3	7	What means your name?	What does your name mean?
+G3	7	Does the shop sells bread?	Does the shop sell bread?
+G3	7	Why your son doesn't go to school?	Why doesn't your son go to school?
+G3	7	Are you play chess?	Do you play chess?
+G3	8	I think you are right now, I am thinking so.	I think you are right now, I think so.
+G3	8	The kettle boils now, turn it off.	The kettle is boiling now, turn it off.
+G3	8	Rashad is visiting his grandmother every Sunday.	Rashad visits his grandmother every Sunday.
+G3	8	I am not remembering your name.	I don't remember your name.
+G3	8	Hurry up! The taxi waits outside.	Hurry up! The taxi is waiting outside.
+G3	8	This coat is belonging to Nigar.	This coat belongs to Nigar.
+G3	8	What does Nigar do now? Is she sleeping?	What is Nigar doing now? Is she sleeping?
+G3	8	Water is boiling at 100 degrees.	Water boils at 100 degrees.
+G3	8	We are often eating fish.	We often eat fish.
+G3	8	Do you listen to me now?	Are you listening to me now?
+G3	9	This town have three schools.	This town has three schools.
+G3	9	Rashad and Nigar has two daughters.	Rashad and Nigar have two daughters.
+G3	9	I hasn't got a key.	I haven't got a key.
+G3	9	Has you got a minute?	Have you got a minute?
+G3	9	Does your car has air conditioning?	Does your car have air conditioning?
+G3	9	My phone not has a camera.	My phone doesn't have a camera.
+G3	9	What car your brother has?	What car does your brother have?
+G3	9	I'm have a cold.	I have a cold.
+G3	9	A spider have eight legs.	A spider has eight legs.
+G3	9	They haven't a big house.	They don't have a big house.
+G3	1		Nigar isn't at home this evening.
+G3	1		My favourite season is spring.
+G3	1		The boxes are too heavy for me.
+G3	2		Which bus is this?
+G3	2		Are you and Rashad good friends?
+G3	3		Everybody is waiting for you.
+G3	3		I'm not feeling very well today.
+G3	3		The kids are having a great time.
+G3	4		Who is your sister talking to?
+G3	4		Is it still raining?
+G3	5		The first train leaves at six.
+G3	5		Nigar and her husband live abroad.
+G3	5		People often ask me this question.
+G3	6		My parents don't have a car.
+G3	6		He doesn't always tell the truth.
+G3	7		How much does a ticket cost?
+G3	7		What do these words mean?
+G3	7		Does anybody know the answer?
+G3	8		Prices are going up every year.
+G3	8		I live with my parents now.
+G3	8		She thinks you are right.
+G3	9		Has Nigar got a passport?
+G3	9		I have a shower every morning.
+G3	9		Do we have enough time?
+# --- 4-cü tur, gizli
+G4	1	The windows is dirty.	The windows are dirty.
+G4	1	Elchin not at work today.	Elchin is not at work today.;Elchin isn't at work today.
+G4	1	My bags is very heavy.	My bags are very heavy.
+G4	1	I afraid of spiders.	I am afraid of spiders.;I'm afraid of spiders.
+G4	1	Is late, let's go home.	It is late, let's go home.
+G4	1	The food in this restaurant are very good.	The food in this restaurant is very good.
+G4	1	You and Elchin is very similar.	You and Elchin are very similar.
+G4	1	This chairs is not comfortable.	These chairs are not comfortable.;This chair is not comfortable.
+G4	1	She a good singer.	She is a good singer.
+G4	1	We am ready to start.	We are ready to start.
+G4	2	Elchin is ready?	Is Elchin ready?
+G4	2	How the weather is today?	How is the weather today?
+G4	2	Do they late again?	Are they late again?
+G4	2	Where is the children?	Where are the children?
+G4	2	What your favourite film is?	What is your favourite film?
+G4	2	Why is you so sad?	Why are you so sad?
+G4	2	How heavy this box is?	How heavy is this box?
+G4	2	It is cold outside?	Is it cold outside?
+G4	2	Who your teacher is?	Who is your teacher?
+G4	2	Is your hands clean?	Are your hands clean?
+G4	3	The birds singing in the trees.	The birds are singing in the trees.
+G4	3	Elchin is cut the grass.	Elchin is cutting the grass.
+G4	3	I am not joke.	I am not joking.;I'm not joking.
+G4	3	My neighbour playing loud music again.	My neighbour is playing loud music again.
+G4	3	The plane is landing now, but we doesn't landing yet.	The plane is landing now, but we aren't landing yet.;The plane is landing now, but we are not landing yet.
+G4	3	She is lieing on the sofa.	She is lying on the sofa.
+G4	3	Look! Those boys fight.	Look! Those boys are fighting.
+G4	3	We is looking for a cheap hotel.	We are looking for a cheap hotel.
+G4	3	He drinking tea with his friends.	He is drinking tea with his friends.
+G4	3	I am not enjoy this party.	I am not enjoying this party.;I'm not enjoying this party.
+G4	4	What Elchin and Aysel are talking about?	What are Elchin and Aysel talking about?
+G4	4	Is anybody listen to me?	Is anybody listening to me?
+G4	4	Why the dog is barking?	Why is the dog barking?
+G4	4	Does she wearing glasses?	Is she wearing glasses?
+G4	4	Are the phone ringing?	Is the phone ringing?
+G4	4	What you are looking for?	What are you looking for?
+G4	4	Where is Elchin go?	Where is Elchin going?
+G4	4	You are having a good time?	Are you having a good time?
+G4	4	Why are the people run?	Why are the people running?
+G4	4	Who is they waiting for?	Who are they waiting for?
+G4	5	Elchin speak three languages.	Elchin speaks three languages.
+G4	5	My mother watch the news every night.	My mother watches the news every night.
+G4	5	Cats likes milk.	Cats like milk.
+G4	5	The baby cry a lot.	The baby cries a lot.
+G4	5	Our lessons finishes at three.	Our lessons finish at three.
+G4	5	He goes usually to bed at midnight.	He usually goes to bed at midnight.
+G4	5	My father is comes home at six.	My father comes home at six.
+G4	5	Elchin play football on Saturdays.	Elchin plays football on Saturdays.
+G4	5	I am often forget people's names.	I often forget people's names.
+G4	5	The museum close at five.	The museum closes at five.
+G4	6	Elchin don't work on Sundays.	Elchin doesn't work on Sundays.
+G4	6	My shoes doesn't fit me.	My shoes don't fit me.
+G4	6	I not believe him.	I don't believe him.
+G4	6	This bus doesn't goes to the centre.	This bus doesn't go to the centre.
+G4	6	She no want to talk to me.	She doesn't want to talk to me.
+G4	6	We are not live in a big city.	We don't live in a big city.
+G4	6	He never doesn't help me.	He never helps me.
+G4	6	My parents not use the internet.	My parents don't use the internet.
+G4	6	The heating don't work in this room.	The heating doesn't work in this room.
+G4	6	You don't needs a ticket.	You don't need a ticket.
+G4	7	Where Elchin comes from?	Where does Elchin come from?
+G4	7	Your wife works on Saturdays?	Does your wife work on Saturdays?
+G4	7	How long you stay there every summer?	How long do you stay there every summer?
+G4	7	What does you want for dinner?	What do you want for dinner?
+G4	7	Does this train stops at Ganja?	Does this train stop at Ganja?
+G4	7	Why do he always arrive late?	Why does he always arrive late?
+G4	7	What kind of films you like?	What kind of films do you like?
+G4	7	How much cost these shoes?	How much do these shoes cost?
+G4	7	Are you go to school by bus?	Do you go to school by bus?
+G4	7	What time your lesson starts?	What time does your lesson start?
+G4	8	Elchin is playing tennis every weekend.	Elchin plays tennis every weekend.
+G4	8	Look, it snows!	Look, it is snowing!;Look, it's snowing!
+G4	8	I'm not knowing this man.	I don't know this man.
+G4	8	My brother cooks dinner at the moment.	My brother is cooking dinner at the moment.
+G4	8	The shop is usually opening at eight.	The shop usually opens at eight.
+G4	8	Are you believing his story?	Do you believe his story?
+G4	8	They are needing our help.	They need our help.
+G4	8	Be quiet, please! I work.	Be quiet, please! I am working.;Be quiet, please! I'm working.
+G4	8	Where do you go now?	Where are you going now?
+G4	8	She is speaks English very well.	She speaks English very well.
+G4	9	Elchin have two brothers.	Elchin has two brothers.
+G4	9	Our cat have green eyes.	Our cat has green eyes.
+G4	9	Has your parents got a car?	Have your parents got a car?
+G4	9	I no have money.	I don't have money.
+G4	9	Does Elchin has any brothers?	Does Elchin have any brothers?
+G4	9	These houses has no gardens.	These houses have no gardens.
+G4	9	She hasn't got no friends.	She hasn't got any friends.
+G4	9	How many children he has?	How many children does he have?
+G4	9	We are have a big kitchen.	We have a big kitchen.
+G4	9	You has got beautiful eyes.	You have got beautiful eyes.
+G4	1		Elchin and I are neighbours.
+G4	1		This soup isn't very hot.
+G4	2		What colour are her eyes?
+G4	2		Is there a problem?
+G4	3		The boys are swimming in the river.
+G4	3		I'm looking for my keys.
+G4	4		How is your new job going?
+G4	4		Are they still waiting outside?
+G4	5		Most shops close at seven.
+G4	5		My friend always pays for the coffee.
+G4	6		Elchin doesn't know my address.
+G4	6		I don't often eat out.
+G4	7		Which floor do you live on?
+G4	7		Who lives next door?
+G4	8		I usually drive, but today I'm walking.
+G4	8		She works in a bank now.
+G4	8		The film is getting boring.
+G4	9		Her brother has a good job.
+G4	9		Have you got any change?
+G4	9		We have breakfast at eight every day.
+# --- 5-ci tur, gizli
+G5	1	The plates is on the table.	The plates are on the table.
+G5	1	Her boyfriend very jealous.	Her boyfriend is very jealous.
+G5	1	I not am from this city.	I am not from this city.
+G5	1	Their house are next to the river.	Their house is next to the river.
+G5	1	Is a beautiful day today.	It is a beautiful day today.
+G5	1	My knees is sore.	My knees are sore.
+G5	1	Samira and her sister is twins.	Samira and her sister are twins.
+G5	1	You no are my boss.	You are not my boss.;You aren't my boss.
+G5	1	He interested in politics.	He is interested in politics.
+G5	1	The lessons isn't difficult.	The lessons aren't difficult.
+G5	2	Why your hands are so cold?	Why are your hands so cold?
+G5	2	Where Samira is today?	Where is Samira today?
+G5	2	Does your brother angry with me?	Is your brother angry with me?
+G5	2	How much these oranges are?	How much are these oranges?
+G5	2	Is Samira and Kamran married?	Are Samira and Kamran married?
+G5	2	What your parents' names are?	What are your parents' names?
+G5	2	This water is safe to drink?	Is this water safe to drink?
+G5	2	When your birthday is?	When is your birthday?
+G5	2	Are it far from here?	Is it far from here?
+G5	2	How old the building is?	How old is the building?
+G5	3	Samira is cleans the kitchen now.	Samira is cleaning the kitchen now.
+G5	3	My friends waiting for me downstairs.	My friends are waiting for me downstairs.
+G5	3	We are leave tomorrow morning.	We are leaving tomorrow morning.
+G5	3	The cat are sleeping on my bed.	The cat is sleeping on my bed.
+G5	3	I am puting my coat on.	I am putting my coat on.
+G5	3	He isn't listen to the teacher.	He isn't listening to the teacher.
+G5	3	Listen! That woman sings beautifully.	Listen! That woman is singing beautifully.
+G5	3	The men is moving the piano.	The men are moving the piano.
+G5	3	Kamran making coffee for everybody.	Kamran is making coffee for everybody.
+G5	3	They don't playing, they are fighting.	They aren't playing, they are fighting.;They are not playing, they are fighting.
+G5	4	What Samira is cooking?	What is Samira cooking?
+G5	4	Are you make a cake?	Are you making a cake?
+G5	4	Why this man is following us?	Why is this man following us?
+G5	4	Does it snowing in Baku?	Is it snowing in Baku?
+G5	4	Where is your children playing?	Where are your children playing?
+G5	4	The guests are leaving?	Are the guests leaving?
+G5	4	What are Samira wearing?	What is Samira wearing?
+G5	4	Who Kamran is talking to?	Who is Kamran talking to?
+G5	4	What is you looking at?	What are you looking at?
+G5	4	How long you are staying here?	How long are you staying here?
+G5	5	Kamran sell old cars.	Kamran sells old cars.
+G5	5	The post office open at nine.	The post office opens at nine.
+G5	5	These shoes costs a lot of money.	These shoes cost a lot of money.
+G5	5	My niece crys all the time.	My niece cries all the time.
+G5	5	We goes to the seaside every summer.	We go to the seaside every summer.
+G5	5	Doctors works very hard.	Doctors work very hard.
+G5	5	Samira is lives in a small town.	Samira lives in a small town.
+G5	5	He loses always his keys.	He always loses his keys.
+G5	5	My boss usually arrive before me.	My boss usually arrives before me.
+G5	5	Kamran fixs computers.	Kamran fixes computers.
+G5	6	Samira don't drink coffee.	Samira doesn't drink coffee.
+G5	6	My car no start in cold weather.	My car doesn't start in cold weather.
+G5	6	The baby doesn't sleeps at night.	The baby doesn't sleep at night.
+G5	6	I'm not eat meat.	I don't eat meat.
+G5	6	Most people doesn't know this.	Most people don't know this.
+G5	6	We not watch much TV.	We don't watch much TV.
+G5	6	He isn't need a doctor.	He doesn't need a doctor.
+G5	6	This phone don't work.	This phone doesn't work.
+G5	6	Samira and Kamran doesn't eat out.	Samira and Kamran don't eat out.
+G5	6	She not speaks to her neighbours.	She doesn't speak to her neighbours.
+G5	7	Where you buy your clothes?	Where do you buy your clothes?
+G5	7	How often Samira visits you?	How often does Samira visit you?
+G5	7	Does your children like vegetables?	Do your children like vegetables?
+G5	7	Your father speaks English?	Does your father speak English?
+G5	7	What does Kamran does?	What does Kamran do?
+G5	7	What this sign means?	What does this sign mean?
+G5	7	Is Samira like cooking?	Does Samira like cooking?
+G5	7	How many hours you sleep?	How many hours do you sleep?
+G5	7	Do everybody know the rules?	Does everybody know the rules?
+G5	7	What time closes the supermarket?	What time does the supermarket close?
+G5	8	Samira is brushing her teeth every morning.	Samira brushes her teeth every morning.
+G5	8	Don't make noise, the baby sleeps.	Don't make noise, the baby is sleeping.
+G5	8	What do you think about? You look worried.	What are you thinking about? You look worried.
+G5	8	I am thinking this is a bad idea.	I think this is a bad idea.
+G5	8	She is hating her job.	She hates her job.
+G5	8	Kamran has a shower at the moment.	Kamran is having a shower at the moment.
+G5	8	How often are you washing your hair?	How often do you wash your hair?
+G5	8	Do you want tea? I make some now.	Do you want tea? I am making some now.;Do you want tea? I'm making some now.
+G5	8	We are always have lunch together.	We always have lunch together.
+G5	8	Is this bag belonging to you?	Does this bag belong to you?
+G5	9	Kamran have got a new girlfriend.	Kamran has got a new girlfriend.
+G5	9	My flat haven't got a balcony.	My flat hasn't got a balcony.
+G5	9	Do he have a driving licence?	Does he have a driving licence?
+G5	9	Samira hasn't a passport.	Samira doesn't have a passport.;Samira hasn't got a passport.
+G5	9	What colour eyes she has?	What colour eyes does she have?
+G5	9	I am having a new bicycle.	I have a new bicycle.
+G5	9	Some birds has very long legs.	Some birds have very long legs.
+G5	9	Have Kamran got your number?	Has Kamran got your number?
+G5	9	You not have an appointment.	You don't have an appointment.
+G5	9	Her parents has a shop.	Her parents have a shop.
+G5	1		Both my sisters are teachers.
+G5	1		It's nearly midnight.
+G5	2		Whose umbrella is this?
+G5	2		Am I late?
+G5	3		The company is losing a lot of money.
+G5	3		Kamran is still sleeping.
+G5	4		Why are you wearing my coat?
+G5	4		Is Samira coming to the party?
+G5	5		This road goes to the airport.
+G5	5		My parents call me every Sunday.
+G5	6		Samira doesn't look happy.
+G5	6		We don't usually work on Fridays.
+G5	7		Does this bus go to the station?
+G5	7		What time do your children go to bed?
+G5	8		I'm tired, I want to go home now.
+G5	8		He is always losing his keys.
+G5	8		Do you believe me now?
+G5	9		She's having a baby in May.
+G5	9		This table has only three legs.
+G5	9		Have we got any milk?
+# --- 6-cı tur, gizli
+G6	1	My teeth is white.	My teeth are white.
+G6	1	This exercise very easy.	This exercise is very easy.
+G6	1	Farid no is my cousin.	Farid is not my cousin.;Farid isn't my cousin.
+G6	1	The roads is wet.	The roads are wet.
+G6	1	Is dangerous to swim here.	It is dangerous to swim here.
+G6	1	Those people is tourists.	Those people are tourists.
+G6	1	I very happy today.	I am very happy today.
+G6	1	My husband are a pilot.	My husband is a pilot.
+G6	1	Farid and I am neighbours.	Farid and I are neighbours.
+G6	1	You is right.	You are right.
+G6	2	Where my umbrella is?	Where is my umbrella?
+G6	2	Is these seats free?	Are these seats free?
+G6	2	Farid is at the office?	Is Farid at the office?
+G6	2	What size your shoes are?	What size are your shoes?
+G6	2	Does the baby hungry?	Is the baby hungry?
+G6	2	How long the film is?	How long is the film?
+G6	2	Why you are always late?	Why are you always late?
+G6	2	Who is those girls?	Who are those girls?
+G6	2	Your bag is heavy?	Is your bag heavy?
+G6	2	What nationality you are?	What nationality are you?
+G6	3	Farid is wait at the station.	Farid is waiting at the station.
+G6	3	The water boiling.	The water is boiling.
+G6	3	The children is makeing a snowman.	The children are making a snowman.
+G6	3	I'm write a letter to my friend.	I'm writing a letter to my friend.;I am writing a letter to my friend.
+G6	3	My mother talking on the phone.	My mother is talking on the phone.
+G6	3	We not are watching this film.	We are not watching this film.
+G6	3	Look! It rains.	Look! It is raining.
+G6	3	She are washing her hair.	She is washing her hair.
+G6	3	You are drive too fast.	You are driving too fast.
+G6	3	The phone doesn't ringing.	The phone isn't ringing.
+G6	4	What your brother is eating?	What is your brother eating?
+G6	4	Is Farid work today?	Is Farid working today?
+G6	4	Why are she crying?	Why is she crying?
+G6	4	Do your friends coming tonight?	Are your friends coming tonight?
+G6	4	Where this bus is going?	Where is this bus going?
+G6	4	You are using this chair?	Are you using this chair?
+G6	4	Why Farid is wearing a suit?	Why is Farid wearing a suit?
+G6	4	What are you read?	What are you reading?
+G6	4	Who is sit in my chair?	Who is sitting in my chair?
+G6	4	Is your parents staying at a hotel?	Are your parents staying at a hotel?
+G6	5	Farid wear glasses.	Farid wears glasses.
+G6	5	My uncle and aunt lives in London.	My uncle and aunt live in London.
+G6	5	This shop sell fresh bread.	This shop sells fresh bread.
+G6	5	She kiss her children every night.	She kisses her children every night.
+G6	5	The boys plays outside after school.	The boys play outside after school.
+G6	5	I drink never coffee at night.	I never drink coffee at night.
+G6	5	Our train leave at ten.	Our train leaves at ten.
+G6	5	Farid enjoyes his work.	Farid enjoys his work.
+G6	5	My brother is wants a new phone.	My brother wants a new phone.
+G6	5	Birds flies south in winter.	Birds fly south in winter.
+G6	6	Farid not eat fish.	Farid doesn't eat fish.
+G6	6	I doesn't have time today.	I don't have time today.
+G6	6	These boots doesn't belong to me.	These boots don't belong to me.
+G6	6	My mum doesn't works on Fridays.	My mum doesn't work on Fridays.
+G6	6	We aren't know the way.	We don't know the way.
+G6	6	He no like his boss.	He doesn't like his boss.
+G6	6	The door don't close.	The door doesn't close.
+G6	6	You not listen to my advice.	You don't listen to my advice.
+G6	6	I'm not smoke.	I don't smoke.
+G6	6	Farid doesn't has a sister.	Farid doesn't have a sister.
+G6	7	What you think about this idea?	What do you think about this idea?
+G6	7	Does your lessons start at nine?	Do your lessons start at nine?
+G6	7	Where your aunt lives?	Where does your aunt live?
+G6	7	Do Farid play the piano?	Does Farid play the piano?
+G6	7	How often you call your parents?	How often do you call your parents?
+G6	7	Does it takes a long time?	Does it take a long time?
+G6	7	You know his address?	Do you know his address?
+G6	7	Why she is hate me?	Why does she hate me?
+G6	7	How much cost a ticket to Sheki?	How much does a ticket to Sheki cost?
+G6	7	Are they speak English?	Do they speak English?
+G6	8	Farid is getting up at seven every day.	Farid gets up at seven every day.
+G6	8	I am preferring tea to coffee.	I prefer tea to coffee.
+G6	8	Wait a minute, I look for my keys.	Wait a minute, I am looking for my keys.;Wait a minute, I'm looking for my keys.
+G6	8	The children do their homework now.	The children are doing their homework now.
+G6	8	Are you wanting some water?	Do you want some water?
+G6	8	My parents are usually spending the summer in Guba.	My parents usually spend the summer in Guba.
+G6	8	Where is Farid? He repairs his car now.	Where is Farid? He is repairing his car now.
+G6	8	Is Farid understanding English?	Does Farid understand English?
+G6	8	He is never eat breakfast.	He never eats breakfast.
+G6	8	What are you doing on Sundays?	What do you do on Sundays?
+G6	9	Farid have a cold.	Farid has a cold.
+G6	9	My parents hasn't got a computer.	My parents haven't got a computer.
+G6	9	Do your flat have a lift?	Does your flat have a lift?
+G6	9	We has got a lot of work.	We have got a lot of work.
+G6	9	Every room have a television.	Every room has a television.
+G6	9	He not have a car.	He doesn't have a car.
+G6	9	What kind of car Farid has?	What kind of car does Farid have?
+G6	9	I am having three brothers.	I have three brothers.
+G6	9	Has your friends got any money?	Have your friends got any money?
+G6	9	She is has a beautiful voice.	She has a beautiful voice.
+G6	1		The shops aren't open yet.
+G6	1		Farid is afraid of flying.
+G6	2		Are all your friends here?
+G6	2		What's wrong with your car?
+G6	3		The police are looking for him.
+G6	3		My English is getting better.
+G6	4		Where are all those people going?
+G6	4		What is the teacher saying?
+G6	5		The Earth goes round the sun.
+G6	5		Farid and his son look alike.
+G6	6		It doesn't cost much.
+G6	6		My friends don't believe me.
+G6	7		How do you spell your name?
+G6	7		Who wants an ice cream?
+G6	8		Farid usually wears jeans, but today he is wearing a suit.
+G6	8		I hear you have a new job now.
+G6	8		My sister is studying medicine in Turkey.
+G6	9		Everybody has problems.
+G6	9		They haven't got any children.
+G6	9		Does this hotel have a pool?

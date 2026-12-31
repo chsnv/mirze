@@ -5,11 +5,13 @@ These need no model. Each function looks at the words and gives back
 A rule is written only where the pattern is nearly always a mistake; the rest is left to the model.
 Every one is tried on right sentences by tests/rules_on_right.py.
 """
+import json
+import pathlib
 import re
 
 from .fix import forms
-from .when import SAYS_ALWAYS, SAYS_PAST
-from .words import BE, OFTEN
+from .when import ALWAYS, SAYS_ALWAYS, SAYS_PAST, time_of
+from .words import ACTION, BE, OFTEN
 
 I_BE = {"i": "am", "you": "are", "we": "are", "they": "are", "he": "is", "she": "is", "it": "is"}
 THIRD = {"he", "she", "it"}
@@ -18,10 +20,11 @@ START = OWNER | {"the", "this", "that", "these", "those"}
 WH = {"where", "why", "when", "who", "what", "how"}
 NOW_BE = {"am", "is", "are"}
 # Work that one sees going on: with "now" it is the -ing form ("he lives here now" is right, so "live" is not here)
-SEEN = set("sleep rain snow cook eat watch read write cry wait wash run come sing dance laugh shout smile talk clean bake drink swim".split())
-KNOWING = set("know understand want need believe own prefer".split())  # "I'm loving it" is said, so not all of them
+SEEN = set("listen boil ring bark knock paint repair iron prepare fix burn shine sleep rain snow cook eat watch read write cry wait wash run come sing dance laugh shout smile talk clean bake drink swim".split())
+KNOWING = set("remember belong contain recognize recognise mean know understand want need believe own prefer love hate like".split())  # "I'm loving it" is said, so not all of them
 ADJ = set("""married hungry thirsty happy sad ready busy ill sick angry late afraid sure cold hot old young tall short
 rich poor alone alive dead famous nervous bored hungry worried interested sleepy healthy strong lazy polite right wrong""".split())
+USUAL = ACTION | KNOWING | set("like love cost fit grow sound taste smell seem hurt matter happen depend own hope miss care last end need spend pass".split())
 WEATHER = set("""cold hot warm late early dark sunny windy cloudy rainy foggy raining snowing important easy difficult hard possible
 impossible necessary interesting dangerous expensive cheap nice good bad very too not a an my""".split())
 NO_VERB = set("""this his its us yes as is was has does news always sometimes perhaps besides less glasses clothes thanks
@@ -49,8 +52,12 @@ def is_base(w):
     return w in forms()["verbs"] and w not in _other and w not in NO_VERB and w not in OFTEN and w not in BE and w not in ("be", "have", "do")
 
 
+NOT_MANY = set("sometimes species diabetes mumps measles rhinoceros netherlands news maths physics bus gas boss class glass dress address business series its this his is was has yes us always perhaps tennis".split())
+
+
 def plural_noun(w):
-    return w in ("people", "children", "men", "women", "parents") or w in _plurals()
+    return w in ("people", "children", "parents", "police") or w.endswith("men") or w in _plurals() or \
+        w.isalpha() and w.endswith("s") and not w.endswith(("ss", "us", "is", "ics")) and len(w) > 3 and w not in NOT_MANY
 
 
 _many = None
@@ -76,6 +83,58 @@ def phrase(low, i):
     return 0
 
 
+def is_noun(x):
+    """Good enough after "which" and "what": not a verb, not a small word."""
+    f = forms()
+    return x.isalpha() and x not in HELPERS | {"if", "about", "of", "else", "on", "in", "kind", "not", "so", "ever"} and x not in I_BE and x not in START \
+        and not (x in f["base"] and x not in ("book", "books", "sport", "sports", "films", "colour", "color", "drink", "drinks")) or x in ("book", "film", "colour", "sport")
+
+
+ONE = {"somebody", "someone", "everybody", "everyone", "nobody", "anybody", "anyone", "something", "everything", "nothing"}
+KIND = set("favourite favorite old new little big young younger older elder best small good first other red black white blue green english".split())
+PERSON = set("""sister brother father mother friend son daughter uncle aunt cousin teacher doctor neighbour neighbor wife husband boss boy girl
+man woman baby child student grandfather grandmother grandson dad mum mom colleague dog cat manager driver""".split())
+_small = None
+
+
+def _small_words():
+    global _small
+    _small = _small or set(json.loads(pathlib.Path("out/small.json").read_text()))
+    return _small
+
+
+def is_name(word):
+    return word.isalpha() and word[:1].isupper() and len(word) > 2 and not word.endswith("s") and word.lower() not in _small_words()
+
+
+def subject(w, low, k):
+    """(how many words, am / is / are) of the subject that starts at k, or None."""
+    if k >= len(low):
+        return None
+    x = low[k]
+    n, be = 0, ""
+    if x in I_BE:
+        n, be = 1, I_BE[x]
+    elif x in ONE:
+        n, be = 1, "is"
+    elif x in START and k + 1 < len(low):
+        n = 3 if (low[k + 1] in KIND or low[k + 1].endswith(("'s", "s'"))) and k + 2 < len(low) and low[k + 2].isalpha() and low[k + 2] not in HELPERS else 2
+        noun = low[k + n - 1]
+        if not noun.isalpha() or noun in HELPERS or noun in I_BE or noun in OFTEN | {"and", "or", "of", "not", "no", "very", "to", "keep", "all", "in", "on", "at", "for", "with"} \
+                or noun not in PERSON and is_base(noun) and (x in ("this", "that") and noun in ACTION | {"feel", "sound", "taste", "smell", "seem", "mean", "make", "want"} or n == 3):
+            return None
+        be = "are" if x in ("these", "those") or plural_noun(noun) else "is"
+    elif is_name(w[k]):
+        n, be = 1, "is"
+    elif k == 0 and plural_noun(x) and x in _small_words() and not base_of(x, 0) and x not in HELPERS:
+        n, be = 1, "are"
+    if n and k + n + 1 < len(low) and low[k + n] == "and" and x != "it":
+        more = (1, "is") if low[k + n + 1] in PERSON else subject(w, low, k + n + 1)  # my uncle and aunt
+        if more:
+            return n + 1 + more[0], "are"
+    return (n, be) if n else None
+
+
 # --- questions
 
 def question_with_be(w, low, q):  # where my glasses are? your mother is at work?
@@ -88,37 +147,62 @@ def question_with_be(w, low, q):  # where my glasses are? your mother is at work
             k = 2  # how old, how much
         elif low[0] == "what" and len(low) > 4 and low[1] not in START | set(I_BE) and low[2] in START | set(I_BE):
             k = 2  # what colour your car is
+    if low[0] in ("which", "what") and is_noun(low[1]) and subject(w, low, 2):
+        k = 2  # which book you are reading
     n = phrase(low, k)
-    if not n or k + n >= len(low) or low[k + n] not in NOW_BE | {"was", "were"}:
+    if not n and (s := subject(w, low, k)) and (k or low[0] in ONE or is_name(w[0])):
+        n = s[0]  # why everybody is, what Aysel is
+    if k == 2 and low[1] in HELPERS or n > 1 and set(low[k:k + n]) & set(I_BE):
+        return None
+    if not n or k + n >= len(low) or low[k + n] not in NOW_BE | {"was", "were"} or "of" in low[:3] or not k and k + n + 1 >= len(low) - 1:
         return None
     if set(low[k + n + 1:]) & (NOW_BE | {"what", "who", "how", "why", "where"}):
         return None  # two sentences in one
-    new = [low[k + n]] + ([w[k].lower() if k == 0 and w[k] != "I" else w[k]] + w[k + 1:k + n])
+    new = [low[k + n]] + ([w[k].lower() if k == 0 and w[k] != "I" and not is_name(w[0]) else w[k]] + w[k + 1:k + n])
     return k, k + n + 1, new, "sual-sirasi"
 
 
-def question_without_do(w, low, q):  # where you live? why she cries?
-    if not q or {",", ".", "!"} & set(low) or low[0] not in ("where", "why", "when", "how", "what"):
+def negative_question(w, low, q):  # why your son doesn't go to school?
+    if q and low[0] in ("why", "where", "who", "what") and (s := subject(w, low, 1)):
+        n = 1 + s[0]
+        if low[n] in ("don't", "doesn't", "isn't", "aren't", "can't", "won't", "didn't") and "," not in low and not set(low[n + 1:]) & HELPERS:
+            return 1, n + 1, [low[n], *w[1:n]], "sual-sirasi"
+
+
+def question_without_do(w, low, q):  # where you live? why your son cries? your brother likes football?
+    kind = low[:3] in (["what", "kind", "of"], ["what", "sort", "of"])
+    if not q or not kind and "of" in low or {",", ".", "!", ";", "hell", "heck", "fuck", "devil"} & set(low) or "?" in low[:-1]:
         return None
-    k = 1
-    if low[0] == "how":
-        k = 2 if low[1] in ("often", "much", "many", "long", "far") else 1
-    elif low[0] == "what":
-        if low[1] != "time":
-            return None
-        k = 2
-    if k + 3 < len(low) and low[k] in START and low[k] not in ("this", "that") and not set(low[k + 1:]) & HELPERS:
-        many, v = plural_noun(low[k + 1]), low[k + 2]
-        b = v if many and is_base(v) else base_of(v, 0) if not many else None
-        if b and v not in _past_too(b) and (many or not is_base(v)):
-            return k, k + 3, ["do" if many else "does", w[k], w[k + 1], b], "sual-do"
-    if k + 1 >= len(low) or low[k] not in I_BE or set(low[k + 1:]) & HELPERS:
+    k = 0
+    if low[0] in ("where", "why", "when", "how", "what", "who"):
+        k = 1
+        if low[0] == "how" and low[1] in ("often", "much", "many", "long", "far"):
+            k = 2
+            if low[1] in ("much", "many") and not subject(w, low, 2):
+                k = 3  # how many languages you speak
+        elif low[0] == "what" and low[1] in ("time", "kind", "colour", "color", "languages", "language", "sport", "music", "food"):
+            k = 2
+    if low[0] in ("which", "what") and k < 2 and not subject(w, low, 1) and is_noun(low[1]):
+        k = 2  # which sport you like
+    if kind:
+        k = 4  # what kind of car Farid has
+    s = subject(w, low, k)
+    if not s:
         return None
-    third, v = low[k] in THIRD, low[k + 1]
+    n, be = s
+    v = low[k + n]
+    if k and (v in ("do", "does") and not is_base(low[k + n + 1]) and low[k + n + 1] not in ("not", "have") or v in ("has", "have") and k + n + 1 == len(low) - 1) \
+            and not set(low[:k + n] + low[k + n + 1:]) & HELPERS:
+        return k, k + n + 1, ["does" if be == "is" else "do", *w[k:k + n], "do" if v in ("do", "does") else "have"], "sual-do"  # what you do in the evening?
+    if set(low) & HELPERS:
+        return None
     b = v if is_base(v) else base_of(v, 0)
-    if not b or v in _past_too(b):
+    if not b or v in _past_too(b) or k == 0 and b not in USUAL or k + n + 1 == len(low) - 1 and k == 0 and v == "know":
         return None
-    return k, k + 2, ["does" if third else "do", w[k], b], "sual-do"
+    if n > 1 and v != b and be == "are" or k == 0 and low[1] in ("know", "see", "mean", "say", "think"):
+        return None  # "you know what?"
+    first = w[k].lower() if k == 0 and not is_name(w[k]) and w[k] != "I" else w[k]
+    return k, k + n + 1, ["does" if be == "is" else "do", first, *w[k + 1:k + n], b], "sual-do"
 
 
 def _past_too(b):
@@ -130,14 +214,20 @@ def _past_too(b):
 def cost_mean(w, low, q):  # how much costs this phone? what means this word?
     if not q:
         return None
+    if low[:3] == ["what", "time", "is"] and low[3] in ("now", "?"):
+        return 2, 3, ["is", "it"], "it-lazim"
+    if low[:2] == ["what", "time"] and base_of(low[2], 0) in ("start", "open", "close", "finish", "begin", "leave", "arrive", "come") and (s := subject(w, low, 3)) and 3 + s[0] == len(low) - 1:
+        return 2, len(w) - 1, ["do" if s[1] == "are" else "does", *w[3:-1], base_of(low[2], 0)], "sual-do"
+    if low[:3] in (["how", "long", "takes"], ["how", "long", "take"]) and (s := subject(w, low, 3)) and 3 + s[0] == len(low) - 1:
+        return 2, len(w) - 1, ["do" if s[1] == "are" else "does", *w[3:-1], "take"], "sual-do"
     for start, verbs in ((["how", "much"], ("cost", "costs")), (["what"], ("mean", "means"))):
         k = len(start)
         if low[:k] == start and len(low) > k + 2 and low[k] in verbs and (low[k + 1] in START | {"a", "an", "it"}):
-            subject = w[k + 1:-1]
-            if len(subject) > 4:
+            thing = w[k + 1:-1]
+            if len(thing) > 4:
                 return None
             many = plural_noun(low[len(low) - 2]) or low[k + 1] in ("these", "those")
-            return k, len(w) - 1, ["do" if many else "does", *subject, verbs[0]], "sual-do"
+            return k, len(w) - 1, ["do" if many else "does", *thing, verbs[0]], "sual-do"
 
 
 # --- do and be
@@ -148,13 +238,12 @@ def after_do(w, low, q):  # she doesn't eats, does he works, what does this word
             continue
         j = i + 1
         if j < len(low) and "n't" not in x:
-            if not q or i and low[i - 1] not in WH | {"time", "often", "much", "many", "long", "and", "so"}:
+            if not q or i and low[i - 1] not in WH | {"time", "often", "much", "many", "long", "and", "so"} and low[0] not in WH | {"which"}:
                 continue
             if low[j] in I_BE:
                 j += 1
-            elif low[j] in START and j + 2 < len(low) and low[j + 2] not in ("and", "of", "in", "that", "who") and q \
-                    and x == "does" and not plural_noun(low[j + 1]):
-                j += 2
+            elif (s := subject(w, low, j)) and (x == "does" and s[1] == "is" or low[j + s[0]] in ("has", "does")) and low[j + s[0]] not in ("and", "of", "in", "that", "who"):
+                j += s[0]
             else:
                 continue
         while j < len(low) and low[j] in OFTEN | {"really", "still"}:
@@ -164,34 +253,32 @@ def after_do(w, low, q):  # she doesn't eats, does he works, what does this word
         b = base_of(low[j], 0) or (base_of(low[j], 1) if x in ("did", "didn't") and low[j] not in ("bore", "ground", "wound", "lay", "used") else None)
         if low[j] in ("has", "had"):
             b = "have"
+        elif low[j] == "does" and j > i + 1:
+            b = "do"
         if b and not is_base(low[j]) and not (q and "n't" in x and (not i or low[i - 1] in WH)):  # why don't dogs like cats?
             return j, j + 1, [b], "do-dan-sonra"
 
 
-def do_with_ing(w, low, q):  # do you working? I don't watching. Does she married?
+def do_with_ing(w, low, q):  # do you working? I don't watching. Does your sister ill?
     for i, x in enumerate(low[:-1]):
         if x not in ("do", "does", "don't", "doesn't"):
             continue
-        j = i + 1
         asked = "n't" not in x
         if asked:
-            if low[j] not in I_BE or not q or i and low[i - 1] not in WH | {"time", "often"}:
+            s = subject(w, low, i + 1) if q and (not i or low[i - 1] in WH | {"time", "often"}) else None
+            if not s:
                 continue
-            who, j = low[j], j + 1
+            be, j = s[1], i + 1 + s[0]
         else:
-            who = low[i - 1] if i else ""
-            if who in I_BE and i > 1 and low[i - 2] == "and":
-                who = "we"
+            s = next((s for k in range(i) if (s := subject(w, low, k)) and k + s[0] == i), None)
+            be, j = s[1] if s else "is" if x == "doesn't" else "are", i + 1
         if j >= len(low):
             continue
-        be = I_BE.get(who, "is" if x.startswith("does") else "are")
         b = base_of(low[j], 3)
         if b and (b in KNOWING or SAYS_ALWAYS.search(" ".join(low))):
             return j, j + 1, [b], "do-dan-sonra"
-        if (b or low[j] in ADJ) and not is_base(low[j]) and (asked or who):
-            if asked:
-                return i, i + 1, [be], "be-do"
-            return i, i + 1, ([be, "not"] if be == "am" else [be + "n't"]), "be-do"
+        if (b or low[j] in ADJ) and not is_base(low[j]) and (asked or s):
+            return i, i + 1, [be] if asked else [be, "not"] if be == "am" else [be + "n't"], "be-do"
 
 
 def be_with_knowing(w, low, q):  # I am not understanding, are you wanting, she isn't know, I am not like tea
@@ -200,8 +287,8 @@ def be_with_knowing(w, low, q):  # I am not understanding, are you wanting, she 
         if be not in NOW_BE:
             continue
         j, asked = i + 1, False
-        if q and i <= 3 and low[j] in I_BE:
-            asked, j = True, j + 1
+        if q and i <= 3 and (s := subject(w, low, j)) and j + s[0] + 1 < len(low):
+            asked, j = True, j + s[0]
         no = "n't" in x or low[j] == "not"
         if low[j] == "not":
             j += 1
@@ -209,18 +296,21 @@ def be_with_knowing(w, low, q):  # I am not understanding, are you wanting, she 
             continue
         v = low[j]
         b = base_of(v, 3) or base_of(v, 0) or v
+        if v in ("loving", "hating", "liking") and low[j + 1] in ("it", "every", "this", "that", "."):
+            continue
         if v == "like":
             nxt = w[j + 1]  # "are you like him?" is right, "are you like football?" is not
             if not (asked or no) or nxt.lower() not in THINGS:
                 continue
-        elif b not in KNOWING or v == "own" or v.endswith("ing") and not low[j + 1].isalpha() or low[j + 1] in ("and", "or", "but", "of"):
+        elif b not in KNOWING or v in ("own", "love", "hate", "mean") or v.endswith("ing") and not low[j + 1].isalpha() or low[j + 1] in ("and", "or", "but", "of"):
             continue
         if not asked and not (low[i - 1] in I_BE or i > 1 and low[i - 2] in START):
             continue  # "wisdom is knowing the way"
         third = be == "is"
         do = "does" if third else "do"
         if asked:
-            return i, j + 1, [do, w[i + 1], b], "hal-felleri"
+            who = [x if i or x == "I" or is_name(x) else x.lower() for x in w[i + 1:j]]
+            return i, j + 1, [do, *who, b], "hal-felleri"
         if no:
             return i, j + 1, [do + "n't", b], "hal-felleri"
         s = forms()["verbs"][b][0] if third else b
@@ -232,42 +322,86 @@ animals sport sports school english maths history cold hot winter summer spring 
 swimming reading cooking dancing travelling traveling shopping singing running coffee cola bread rice eggs sweets cakes""".split())
 
 
-def be_have(w, low, q):  # I am have a problem
+MEALS = {"breakfast", "lunch", "dinner", "supper", "party", "fun", "shower", "bath", "rest", "break"}
+
+
+def be_have(w, low, q):  # I am have a problem, is he have a job?
+    who, _, be = low[0].partition("'")
+    if who in I_BE and be in ("m", "s", "re") and low[1] == "have":
+        return (1, 2, ["having"], "zaman-indi") if MEALS & set(low) else (0, 2, [who, "has" if who in THIRD else "have"], "artiq-be")
+    if q and low[0] in NOW_BE and (s := subject(w, low, 1)) and low[1 + s[0]] == "have" and not MEALS & set(low):
+        return 0, 1, ["does" if s[1] == "is" else "do"], "be-do"
+    if not q and MEALS & set(low) and time_of(" ".join(low)) != ALWAYS:
+        for i in range(1, len(low) - 1):
+            if low[i] in NOW_BE and low[i + 1] in ("have", "has") and low[i - 1] not in ("do", "does", "what", "all"):
+                return i + 1, i + 2, ["having"], "zaman-indi"
     for i in range(1, len(low) - 1):
-        if low[i] in NOW_BE and low[i + 1] in ("have", "has") and low[i - 1] not in ("what", "all") and not q:
+        if low[i] in NOW_BE and low[i + 1] in ("have", "has") and low[i - 1] not in ("what", "all", "do", "does") and not q:
             return i, i + 2, ["has" if low[i] == "is" else "have"], "artiq-be"
 
 
-MINE = set("sister sisters brother brothers son sons daughter daughters car cars house flat dog dogs cat cats bike bicycle phone computer garden".split())
+MINE = set("eyes hair nose ears face legs arms hands head beard moustache family job problem sister sisters brother brothers son sons daughter daughters car cars house flat dog dogs cat cats bike bicycle phone computer garden".split())
 
 
 def having(w, low, q):  # I am having two sisters
     for i in range(1, len(low) - 2):
-        if low[i] in NOW_BE and low[i + 1] == "having" and low[i - 1] in I_BE and not q and MINE & set(low[i + 2:i + 5]):
+        if low[i] in NOW_BE and low[i + 1] == "having" and any((s := subject(w, low, k)) and k + s[0] == i for k in range(i)) and not q and not {"problem", "problems", "cut", "done"} & set(low) and MINE & set(low[i + 2:i + 5]):
             return i, i + 2, ["has" if low[i] == "is" else "have"], "hal-felleri"
 
 
 def im_agree(w, low, q):  # I'm agree with you
     who, _, be = low[0].partition("'")
-    if who in I_BE and be in ("m", "s", "re") and low[1] in KNOWING | {"agree", "like", "live", "go"} - {"own", "like"}:
+    if who in I_BE and be in ("m", "s", "re") and low[1] in (KNOWING | {"agree", "live", "go"}) - {"own", "like", "love", "hate"}:
         return 0, 2, [who, forms()["verbs"][low[1]][0] if who in THIRD else low[1]], "artiq-be"
     if low[0] in I_BE and low[1] == I_BE[low[0]] and low[2] == "agree":
         return 1, 3, ["agrees" if low[0] in THIRD else "agree"], "artiq-be"
 
 
-def ing_without_be(w, low, q):  # they waiting for the bus
-    if low[0] in I_BE and base_of(low[1], 3) and low[1] != "lying" and not is_base(low[1]) and not SAYS_PAST.search(" ".join(low)) and not set(low[2:]) & NOW_BE:
-        return 1, 1, [I_BE[low[0]]], "be-lazim"
+def ing_without_be(w, low, q):  # they waiting for the bus, somebody knocking at the door
+    s = subject(w, low, 0)
+    if not s or q or low[0] not in I_BE and any(base_of(x, 1) or base_of(x, 0) for x in low[s[0] + 1:]) or low[0] in ("the", "this", "that", "these", "those") and low[s[0] - 1] not in PERSON:
+        return None
+    n, v = s[0], low[s[0]]
+    if base_of(v, 3) and (base_of(v, 3) in ACTION or low[0] in I_BE) and v != "lying" and not is_base(v) and not SAYS_PAST.search(" ".join(low)) \
+            and not set(low[n + 1:]) & (HELPERS | {"had"}):
+        return n, n, [s[1]], "be-lazim"
 
 
 def no_with_verb(w, low, q):  # I no like, my phone no work
-    n = 1 if low[0] in I_BE else 2 if low[0] in OWNER else 0
-    if n and not q and low[n] == "no" and n + 2 <= len(low):
+    s = subject(w, low, 0)
+    n = s[0] if s and low[0] not in ONE | {"the", "this", "that", "these", "those"} else 0
+    if n and not q and low[n] in ("no", "not") and n + 2 <= len(low):
         v = low[n + 1]
         b = v if is_base(v) else base_of(v, 0)
         if b:
-            third = low[0] in THIRD if n == 1 else not plural_noun(low[1])
+            third = s[1] == "is"
             return n, n + 2, ["doesn't" if third else "don't", b], "do-uygunluq"
+
+
+def you_got(w, low, q):  # you got a pen?
+    if q and low[0] in ("you", "we", "they") and low[1] == "got" and low[2] in ("a", "an", "any", "some"):
+        return 0, 1, ["have", low[0]], "sual-sirasi"
+
+
+def is_no(w, low, q):  # he is no wearing a jacket
+    for i in range(1, len(low) - 1):
+        if low[i] == "no" and low[i - 1] in NOW_BE and (base_of(low[i + 1], 3) in ACTION or low[i + 1] in ADJ) \
+                and any((s := subject(w, low, k)) and k + s[0] == i - 1 and low[k] != "it" for k in range(i)):
+            return i, i + 1, ["not"], "no-not"
+
+
+LOOKS = ADJ | set("""broken open closed empty full dirty clean cheap expensive heavy light dark blue green red black white brown big small
+long new beautiful ugly nice good bad easy difficult boring interesting delicious tasty wet dry free tall""".split())
+
+
+def no_be(w, low, q):  # my phone broken, her eyes blue
+    s = subject(w, low, 0)
+    if q or not s or low[0] in ONE | {"this", "that", "these", "those"} or low[0] in I_BE and base_of(low[1], 1) or low[s[0]] == "closed" and low[0] == "the":
+        return None
+    j = s[0]
+    j += low[j] in ("very", "so", "too")
+    if j + 2 >= len(low) - 1 and low[j] in LOOKS and (j + 1 == len(low) - 1 or low[j + 1] in ("today", "now")):
+        return s[0], s[0], [s[1]], "be-lazim"
 
 
 def havent_a(w, low, q):  # she hasn't a bicycle
@@ -278,8 +412,52 @@ def havent_a(w, low, q):  # she hasn't a bicycle
 
 # --- not, it, always
 
+def im_knowing(w, low, q):  # I'm not knowing this man
+    who, _, be = low[0].partition("'")
+    j = 1 + (low[1] == "not")
+    b = base_of(low[j], 3)
+    if who in I_BE and be in ("m", "s", "re") and b in KNOWING and low[j] not in ("loving", "liking", "hating", "meaning") and low[j + 1].isalpha() and low[j + 1] not in ("and", "or", "but", "of"):
+        third = who in THIRD
+        return 0, j + 1, [who, *(["doesn't" if third else "don't", b] if j == 2 else [forms()["verbs"][b][0] if third else b])], "hal-felleri"
+
+
+def two_nots(w, low, q):  # he never doesn't help me, she hasn't got no friends
+    for i in range(1, len(low) - 2):
+        if low[i] == "never" and low[i + 1] in ("don't", "doesn't") and is_base(low[i + 2]):
+            return i + 1, i + 3, [forms()["verbs"][low[i + 2]][0] if low[i + 1] == "doesn't" else low[i + 2]], "some-any"
+        if low[i] == "no" and low[i + 1].isalpha() and low[i + 1] not in ("one", "longer", "matter", "more", "idea") and low[i - 1] in ("got", "have", "want", "need", "know", "eat", "drink") \
+                and any(x.endswith("n't") for x in low[max(0, i - 3):i]):
+            return i, i + 1, ["any"], "some-any"
+
+
+def thinking_that(w, low, q):  # I am thinking this is a bad idea
+    for i in range(1, len(low) - 4):
+        if low[i] in NOW_BE and low[i + 1] == "thinking" and low[i - 1] in I_BE and not q and (low[i + 2] in ("that", "this", "it") or low[i + 2] in I_BE) \
+                and low[i + 3] in NOW_BE | {"can", "should", "will"} and "now" not in low:
+            return i, i + 2, ["thinks" if low[i] == "is" else "think"], "hal-felleri"
+
+
+def has_shower(w, low, q):  # he has a shower at the moment
+    s = subject(w, low, 0)
+    text = " ".join(low)
+    if s and not q and low[s[0]] in ("has", "have") and MEALS & set(low[s[0] + 1:s[0] + 4]) and re.search(r"\b(at the moment|now)\b", text) and not SAYS_ALWAYS.search(text):
+        return s[0], s[0] + 1, [s[1], "having"], "zaman-indi"
+
+
+def timetable(w, low, q):  # the post office open at nine
+    for j in range(2, min(5, len(low) - 2)):
+        if low[j] in ("open", "close", "start", "finish", "begin", "leave", "arrive") and low[j + 1] == "at" and low[0] in START and not q \
+                and all(x.isalpha() and x not in HELPERS | {"to", "and", "not"} | set(I_BE) for x in low[1:j]) and not plural_noun(low[j - 1]) and low[0] not in ("these", "those"):
+            return j, j + 1, [forms()["verbs"][low[j]][0]], "he-she-it-s"
+
+
+def go_now(w, low, q):  # I go now, I make some now
+    if not q and low[0] in ("i", "we") and low[-2] == "now" and low[1] in ("go", "leave", "come", "make", "bring", "call") and len(low) < 8:
+        return 1, 2, [I_BE[low[0]], forms()["verbs"][low[1]][3]], "zaman-indi"
+
+
 def not_before_be(w, low, q):  # I not am tired, my father no is old
-    n = phrase(low, 0) if low[0] in I_BE else 2 if low[0] in START and len(low) > 4 else 0
+    n = (subject(w, low, 0) or (0,))[0]
     if n and n + 2 < len(low) and low[n] in ("no", "not") and low[n + 1] in BE:
         return n, n + 2, [w[n + 1], "not"], "not-yeri"
 
@@ -296,89 +474,155 @@ def and_i_am(w, low, q):  # my sister and I am
 
 
 def often_place(w, low, q):  # I go always to bed late
-    if low[0] in I_BE and len(low) > 4 and low[2] in ("always", "usually", "never") and low[3].isalpha() \
-            and low[1] not in ("promise", "promised", "swore", "swear", "left", "know", "hate", "love", "vowed", "decided") and not (low[2] == "never" and low[3] == "to"):
-        v = low[1]
-        if is_base(v) or base_of(v, 0) or base_of(v, 1) and v not in ("dared", "had"):
-            return 1, 3, [low[2], w[1]], "zerf-yeri"
+    n = (subject(w, low, 0) or (0,))[0]
+    if n and not q and (is_base(low[n]) or base_of(low[n], 0) or low[n] in ("do", "does", "have", "has")) and not set(low[n + 1:]) & {",", "that", "who", "and", "but", "is", "are"}:
+        for j in range(n + 2, min(n + 7, len(low) - 1)):
+            if low[j] in ("always", "usually", "never", "often") and low[j + 1] in ("in", "at", "on", "after", "before") and low[j - 1] not in HELPERS | {"not", "very", "to"}:
+                return n, j + 1, [low[j], *w[n:j]], "zerf-yeri"  # she does her homework always in the evening
+    if n and len(low) > n + 3 and low[n + 1] in ("always", "usually", "never") and low[n + 2].isalpha() \
+            and low[n] not in ("promise", "promised", "swore", "swear", "left", "know", "hate", "love", "vowed", "decided") and not (low[n + 1] == "never" and low[n + 2] == "to"):
+        v = low[n]
+        b = v if is_base(v) else base_of(v, 0) or base_of(v, 1)
+        if b and v not in ("dared", "had") and (n == 1 or b in ACTION | KNOWING and not is_base(low[n + 2]) and not base_of(low[n + 2], 0) and not base_of(low[n + 2], 1)):
+            return n, n + 2, [low[n + 1], w[n]], "zerf-yeri"
 
 
 # --- who does it
 
-def agree(w, low, q):  # he go, I gets, they is, my parents lives
-    if q or len(low) < 3 or "-" in low[:4]:
+GROUP = {"family", "team", "police", "staff", "class", "government", "rest", "majority", "number", "couple", "pair", "lot", "rich", "poor"}
+
+
+def agree(w, low, q):  # he go, I gets, they is, my parents lives, Leyla have
+    if q or len(low) < 3 or "-" in low[:5]:
         return None
-    who, v = low[0], low[1]
-    if who in I_BE:
-        if v in NOW_BE and v != I_BE[who]:
-            return 1, 2, [I_BE[who]], "be-uygunluq"
-        if v in ("isn't", "aren't") and who != "i" and v != I_BE[who] + "n't":
-            return 1, 2, [I_BE[who] + "n't"], "be-uygunluq"
-        if who in THIRD and v == "have" or who not in THIRD and v in ("has", "haves"):
-            return 1, 2, ["has" if who in THIRD else "have"], "have-has"
-        if who in THIRD and is_base(v) and v not in _past_too(v):
-            return 1, 2, [forms()["verbs"][v][0]], "he-she-it-s"
-        b = base_of(v, 0)
-        if who not in THIRD and b and not is_base(v):
-            return 1, 2, [b], "s-artiq"
-    elif who in START and plural_noun(v) and v not in ("fish", "sheep", "data", "series") and not is_base(low[2]):
-        b = base_of(low[2], 0)
-        if b and len(low) > 3 and low[3] in ("in", "at", "to", "a", "an", "the", "my", "their", "his", "her", "very", "every", "from", "with", "on"):
-            return 2, 3, [b], "s-artiq"
+    b = base_of(low[1], 0)
+    if plural_noun(low[0]) and low[0] in _small_words() and b in USUAL and low[2].isalpha() and low[2] not in HELPERS and not is_base(low[1]):
+        return 1, 2, [b], "s-artiq"  # cats likes milk
+    s = subject(w, low, 0)
+    if not s or s[0] >= len(low) - 1:
+        return None
+    (n, be), who, noun = s, low[0], low[s[0] - 1]
+    v, nxt, plain = low[n], low[n + 1], n == 1 and who in I_BE
+    if low[0] == "the" and (noun in GROUP or noun in ("dead", "best", "old", "young", "sick") or n == 2 and w[1][:1].isupper()) or noun in GROUP | {"fish", "sheep", "data", "series", "media"}:
+        return None
+    if v in NOW_BE and v != be and (plain or be == "are" or who in OWNER or is_name(w[0])):
+        return n, n + 1, [be], "be-uygunluq"
+    if v in ("isn't", "aren't") and be != "am" and v != be + "n't":
+        return n, n + 1, [be + "n't"], "be-uygunluq"
+    if v in ("don't", "doesn't") and v != ("doesn't" if be == "is" else "don't"):
+        return n, n + 1, ["doesn't" if be == "is" else "don't"], "do-uygunluq"
+    if v in ("haven't", "hasn't") and nxt == "got" and v != ("hasn't" if be == "is" else "haven't"):
+        return n, n + 1, ["hasn't" if be == "is" else "haven't"], "have-has"
+    if be == "is" and v == "have" and nxt != "to" or be != "is" and v in ("has", "haves"):
+        return n, n + 1, ["has" if be == "is" else "have"], "have-has"
+    if v in OFTEN and n + 2 < len(low):
+        n, v, nxt = n + 1, nxt, low[n + 2]
+    if be == "is" and is_base(v) and v not in _past_too(v) and (plain or who in ("nobody", "everything", "nothing") or v in USUAL
+                                                               and (noun in PERSON or is_name(w[0])) and nxt not in HELPERS):
+        return n, n + 1, [forms()["verbs"][v][0]], "he-she-it-s"
+    b = base_of(v, 0)
+    if be != "is" and b and not is_base(v) and (plain or b in USUAL and nxt not in HELPERS and not plural_noun(nxt) and (nxt.isalpha() or who in OWNER)):
+        return n, n + 1, [b], "s-artiq"
 
 
 # --- now or always
 
 def seen_now(w, low, q):  # the baby sleeps now, look! the bus comes
     text = " ".join(low)
-    if q or not re.search(r"\bnow\b|^(look|listen|quiet|be quiet) !", text) or SAYS_ALWAYS.search(text) or "now and then" in text or "better" in low:
+    look = re.search(r"^(look|listen|quiet|be quiet|hurry up) [!,.]", text)
+    moment = re.search(r"\bat the moment\b", text)
+    if q or not look and not moment and low[0] not in ("don't", "please", "shh", "wait") and not re.search(r"\bnow\b", text) or SAYS_ALWAYS.search(text) or "now and then" in text or "better" in low:
         return None
-    k = low.index("!") + 1 if "!" in low[:-1] else 0
-    n = 1 if k < len(low) and low[k] in I_BE else 2 if k < len(low) and low[k] in START else 0
-    if not n or k + n >= len(low):
+    starts = [0] + [i + 1 for i, x in enumerate(low[:-1]) if x in "!,."]
+    k = starts[-1]
+    for a, b in zip(starts, starts[1:]):
+        if "now" in low[a:b] and subject(w, low, a) and not {"can't", "busy"} & set(low[a:b]):
+            k = a  # the kettle boils now, turn it off
+            break
+    if low[:3] == ["at", "the", "moment"]:
+        k = max(k, 3)
+    s = subject(w, low, k)
+    if not s or k + s[0] >= len(low):
         return None
-    v = low[k + n]
+    n, be = s
+    busy = {"can't", "wait", "busy", "later", "quiet"} & set(low[:k])  # I can't talk now, I drive
+    hush = k and low[0] in ("don't", "please", "shh")  # don't make noise, the baby sleeps
+    v, nxt = low[k + n], low[k + n + 1] if k + n + 1 < len(low) else ""
     homework = v in ("do", "does") and "homework" in low
-    b = "do" if homework else v if v in SEEN else base_of(v, 0)
-    if b not in SEEN and not homework or v in _past_too(b):
+    b = "do" if homework else v if is_base(v) else base_of(v, 0)
+    if not (look or moment or busy or hush or "now" in low[k:]):
         return None
-    third = v != b or v == "does"
-    be = I_BE[low[k]] if n == 1 else "is" if third else "are"
-    return k + n, k + n + 1, [be, forms()["verbs"][b][3] if b != "do" else "doing"], "zaman-indi"
+    fits = homework or b in SEEN or b == "speak" and nxt in ("on", "to", "with") or b == "look" and nxt == "for" or moment and b in ACTION - {"live", "think", "see", "hear"} or busy and b in ACTION - {"see", "live", "think", "say"} \
+        or look and (n > 1 or b in ACTION) and b not in KNOWING | {"work", "say", "look", "see", "hear", "think", "get", "make", "mean", "seem", "feel", "cost", "be", "have"}
+    if not b or not fits or v in _past_too(b) and not moment:
+        return None
+    return k + n, k + n + 1, [be, "doing" if homework else forms()["verbs"][b][3]], "zaman-indi"
 
 
 def asked_now(w, low, q):  # what do you do now? what is he do now?
-    if not q or low[0] != "what" or "now" not in low or len(low) < 6:
+    if not q or "now" not in low:
         return None
-    if low[2] in ("you", "he", "she", "they") and low[3] == "do" and low[1] in ("do", "does", "am", "is", "are") and low[4] == "now":
-        return 1, 4, [I_BE[low[2]], w[2], "doing"], "zaman-indi"
+    k = 1 if low[0] in WH else 0
+    s = subject(w, low, k + 1) if low[k] in ("do", "does", "am", "is", "are") else None
+    if not s or low[k + 1] in ("i", "we"):  # "what do we do now?" is right
+        return None
+    j = k + 1 + s[0]
+    if low[j] == "do" and low[0] == "what" and low[j + 1] == "now" or low[0] == "where" and low[j] in ("go", "run", "walk", "drive", "travel") or low[j] in SEEN and (low[k] in ("do", "does") or is_base(low[j])):
+        who = [x if i or x == "I" or is_name(x) else x.lower() for i, x in enumerate(w[k + 1:j])]
+        return k, j + 1, [s[1], *who, "doing" if low[j] == "do" else forms()["verbs"][low[j]][3]], "zaman-indi"
 
 
-HELPERS = NOW_BE | {"was", "were", "do", "does", "did", "can", "will", "would", "should", "could", "must", "has", "have", "had"}
+HELPERS = NOW_BE | {"was", "were", "do", "does", "did", "can", "will", "would", "should", "could", "must", "might", "may", "shall", "cannot", "has", "have", "had"}
+def always_true(w, low, q):  # water is boiling at 100 degrees
+    if not q and "degrees" in low and "now" not in low and (s := subject(w, low, 0) or ((1, "is") if low[0] in ("water", "ice", "iron", "gold", "milk") else None)):
+        n = s[0]
+        b = base_of(low[n + 1], 3)
+        if low[n] == s[1] and b in ("boil", "freeze", "melt", "burn"):
+            return n, n + 2, [forms()["verbs"][b][0] if s[1] == "is" else b], "zaman-adet"
+
+
 GROWING = {"getting", "becoming", "growing", "changing", "increasing", "rising", "improving", "going", "dying", "learning"}
 
 
-def every_day(w, low, q):  # he is working in a bank every day
+def every_day(w, low, q):  # he is working in a bank every day, he is usually getting up, what are you doing every evening?
     text = " ".join(low)
-    if q or not re.search(r"\bevery (day|week|month|year|morning|evening|night)\b", text) or re.search(r"\b(this|these|now|until|more|lately|better|while|when)\b", text):
+    every = re.search(r"\bevery (day|week|month|year|morning|evening|night|summer|winter|weekend|\w+day)\b", text)
+    every = every or q and re.search(r"\bon (mon|tues|wednes|thurs|fri|satur|sun)days\b", text)
+    if re.search(r"\b(this|these|now|until|more|lately|better|while|when)\b", text) or not (every or {"usually", "often"} & set(low)):
         return None
-    if low[0] in I_BE and low[1] == I_BE[low[0]]:
-        i = 1
-    elif low[0] in OWNER and len(low) > 4 and low[2] in ("is", "are"):
-        i = 2
-    else:
+    if q:
+        k = 2 if low[:2] == ["how", "often"] else 1 if low[0] in WH else 0
+        every = every or k == 2  # how often are you going
+        s = subject(w, low, k + 1) if low[k] in NOW_BE else None
+        if not every or not s or k + 1 + s[0] >= len(low):
+            return None
+        j = k + 1 + s[0]
+        b = "do" if low[j] == "doing" else base_of(low[j], 3)
+        if low[j] == "going" and (low[j + 1] != "to" or not is_base(low[j + 2])):
+            b = "go"
+        elif not b or low[j] in GROWING:
+            return None
+        return k, j + 1, ["does" if s[1] == "is" else "do", *[x if i or x == "I" or is_name(x) else x.lower() for i, x in enumerate(w[k + 1:j])], b], "zaman-adet"
+    s = subject(w, low, 0)
+    if not s or s[0] + 2 >= len(low) or low[s[0]] != s[1]:
         return None
-    b = base_of(low[i + 1], 3)
-    if low[i + 1] == "going" and low[i + 2] == "to" and (not is_base(low[i + 3]) or low[i + 3] == "work" and low[i + 4] in ("by", "every", "on", "with", "at", "in")):
+    i, often = s[0], []
+    j = i + 1
+    if low[j] in ("usually", "often"):
+        often, j = [low[j]], j + 1
+    elif not every:
+        return None
+    b = "do" if low[j] == "doing" else base_of(low[j], 3)
+    if low[j] == "going" and low[j + 1] == "to" and low[j + 2] not in ("be", "have", "do") and (not is_base(low[j + 2]) or low[j + 2] == "work" and low[j + 3] in ("by", "every", "on", "with", "at", "in")):
         b = "go"
-    elif low[i + 1] in GROWING:
+    elif low[j] in GROWING and low[j:j + 2] != ["getting", "up"]:
         return None
     if b:
-        return i, i + 2, [forms()["verbs"][b][0] if low[i] == "is" else b], "zaman-adet"
+        return i, j + 1, [*often, ("does" if b == "do" else forms()["verbs"][b][0]) if s[1] == "is" else b], "zaman-adet"
 
 
-RULES = [question_with_be, question_without_do, cost_mean, after_do, do_with_ing, be_with_knowing, be_have, having, im_agree, ing_without_be, no_with_verb, havent_a, not_before_be,
-         no_it, and_i_am, often_place, agree, seen_now, asked_now, every_day]
+RULES = [question_with_be, negative_question, question_without_do, cost_mean, after_do, do_with_ing, be_with_knowing, be_have, having, you_got, is_no, no_be, im_agree, im_knowing, thinking_that, has_shower, timetable, go_now, two_nots, ing_without_be, no_with_verb, havent_a, not_before_be,
+         no_it, and_i_am, often_place, agree, seen_now, asked_now, always_true, every_day]
 
 
 def one(words, rules=None):
@@ -399,6 +643,22 @@ def one(words, rules=None):
 
 
 def grammar(words):
+    """The same for a text of several sentences. "Look!" stays with what comes after it."""
+    parts, a = [], 0
+    for i, x in enumerate(words[:-1]):
+        if x in ".?!" and i - a > 1 and not {"quiet", "hurry", "look", "listen", "wait"} & {y.lower() for y in words[a:i]}:
+            parts.append(words[a:i + 1])
+            a = i + 1
+    parts.append(words[a:])
+    out, notes = [], []
+    for p in parts:
+        new, more = _grammar(p)
+        notes += [(i + len(out), x, y, r) for i, x, y, r in more]
+        out += new
+    return out, notes
+
+
+def _grammar(words):
     """→ (words, notes) with the unchanging rules put right."""
     notes = []
     for _ in range(4):
