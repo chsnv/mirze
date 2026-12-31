@@ -18,13 +18,15 @@ PLACE = {"in", "on", "at", "near", "under", "behind", "between", "next", "opposi
 AIR = set("cold hot warm sunny windy cloudy rainy foggy dark late early far raining snowing".split())
 # Things that a person has, and words for the family
 THING = set("""book books bag bags car cars house houses flat phone phones pen pens room rooms name job dog cat coat jacket hat shoes shirt dress computer
-laptop bike bicycle key keys umbrella watch glasses desk chair table parents children family wife husband birthday garden office school class lesson city
+laptop bike bicycle key keys umbrella watch glasses desk chair table parents children family wife husband birthday garden bedroom kitchen garage office school class lesson city
 country food money hair eyes hands friends pencil notebook camera ball toys clothes letter address number tea coffee homework""".split()) | PERSON
 MINE_OF = {"my": "mine", "your": "yours", "her": "hers", "our": "ours", "their": "theirs", "me": "mine", "you": "yours", "him": "his", "us": "ours", "them": "theirs"}
 MY_OF = {"i": "my", "me": "my", "mine": "my", "you": "your", "yours": "your", "he": "his", "she": "her", "hers": "her", "we": "our", "ours": "our", "they": "their", "theirs": "their",
          "her's": "her", "our's": "our", "your's": "your", "their's": "their", "yours'": "your"}
 NOT_COUNTED = set("advice information music homework money furniture luggage baggage bread equipment weather traffic news software electricity luck".split())
 BEST = set("best worst biggest smallest tallest oldest youngest longest shortest largest highest cheapest fastest richest nicest hottest coldest".split())
+LANDS = set("azerbaijan turkey georgia russia iran germany france italy spain england london baku paris istanbul ganja ankara moscow europe asia".split())
+FAMILY = set("brother sister mother father wife husband son daughter parents".split())
 GOOD = set("nice good beautiful great lovely lovely popular famous big small new old bad cheap expensive very wonderful quiet".split())
 
 
@@ -34,7 +36,7 @@ def article(w, low, q):
         x, nxt, then = low[i], low[i + 1], low[i + 2] if i + 2 < n else "."
         if x in ("a", "an") and nxt != "and" and not (i and w[i] == "A") and len(nxt) > 2 and nxt.isalpha() and nxt.isascii() and not w[i + 1].isupper() and nxt in _small_words() and nxt[0] != "h":
             right = "an" if vowel_sound(nxt) else "a"
-            if x != right and not re.match(r"(uni|us|ur|ut|uk|ub|eu|ew)", nxt):
+            if x != right and not re.match(r"(uni|una|us|ur|ut|uk|ub|eu|ew)", nxt):
                 return i, i + 1, [right], "a-an"
         if x == "a" and nxt in ("hour", "honest") or x == "an" and re.match(r"(uni(form|versity|on|t)|euro|use)", nxt):
             return i, i + 1, ["an" if x == "a" else "a"], "a-an"
@@ -49,6 +51,14 @@ def article(w, low, q):
         if x == "to" and nxt == "the" and then == "work" and i and low[i - 1] in ("go", "goes", "going", "went", "come", "comes") and (i + 3 >= n or low[i + 3] in END | {"by", "at", "every", "on", "with", "and"}):
             return i + 1, i + 2, [], "artiq-artikl"
         if x == "a" and nxt in ("capital", "end", "beginning", "top") and then == "of" and i and low[i - 1] in ("is", "at", "what's", "it's") and (nxt != "capital" or w[i + 3][:1].isupper()):
+            return i, i + 1, ["the"], "artikl-lazim"
+        if x == "the" and nxt in LANDS and w[i + 1][:1].isupper() and then in END | NOW_BE | {"has", "in", "and", "last", "every", "for", "with"}:
+            return i, i + 1, [], "artiq-artikl"
+        if x == "to" and nxt == "the" and then == "school" and i and low[i - 1] in ("go", "goes", "going", "went") and i + 3 < n and low[i + 3] in ("by", "every"):
+            return i + 1, i + 2, [], "artiq-artikl"
+        if (x in ("off", "on") and i and low[i - 1] in ("turn", "switch") and nxt in ("light", "tv", "radio", "computer") or x in ("open", "close") and i < 3 and nxt in ("door", "window")) and then in END:
+            return i + 1, i + 1, ["the"], "artikl-lazim"
+        if x == "a" and nxt == "most" and then.isalpha() and "in" in low[i + 4:]:
             return i, i + 1, ["the"], "artikl-lazim"
         if x in ("the", "a", "an") and nxt in OWNER - {"her"}:
             return i, i + 1, [], "artiq-artikl"
@@ -69,19 +79,25 @@ def there_it(w, low, q):
     n = len(low)
     if q and low[0] in ("is", "are") and low[1] in ("a", "an", "any", "many") and low[2] != "of":
         k = next((k for k in range(3, n) if low[k] in PLACE), 0)
-        if k and k <= 5 and n - 1 - k <= 4 and (low[k] in ("here", "there") or low[k + 1] in START or low[k + 1:k + 2] == ["here"] or w[k + 1][:1].isupper()) and not any(x in forms()["base"] or x == "possible" for x in low[2:k]) and not {"a", "an", "or", "than"} & set(low[k:]) and not set(low[2:k]) & (ADJ - KIND) - {"old", "young"} and not any(x in HELPERS | NOW_BE for x in low[2:k]):
+        if k and k <= 5 and n - 1 - k <= 4 and (low[k] in ("here", "there") or low[k + 1] in START or low[k + 1:k + 2] in (["here"], ["front"]) or w[k + 1][:1].isupper()) and not any(x in forms()["base"] or x == "possible" for x in low[2:k]) and not {"a", "an", "or", "than"} & set(low[k:]) and not set(low[2:k]) & (ADJ - KIND) - {"old", "young"} and not any(x in HELPERS | NOW_BE for x in low[2:k]):
             return 1, 1, ["there"], "there-it"
     if low[0] in ("there", "there's"):
         k = 1 + (low[0] == "there" and low[1] == "is")
         k += low[k] in ("very", "so", "too", "quite", "really") and low[k + 1] in AIR
         if low[k] in AIR | DAYS and low[k + 1] in END | PLACE | {"today", "now", "outside", "from", "to", "this", "again", "tonight"} or low[k + 1] == "o'clock":
             return 0, 1 + (k > 1 and low[1] == "is"), ["it", "is"], "there-it"
+        if low[0] == "there" and low[1] == "not" and low[2] in ("a", "an", "any", "many", "enough"):
+            return 1, 2, ["is" if low[2] in ("a", "an") else "are" if low[2] == "many" or plural_noun(low[3]) else "is", "not"], "be-lazim"
+        if low[1] == "is" and low[2] in NUMBERS - {"one"} and plural_noun(low[3]):
+            return 1, 2, ["are"], "be-uygunluq"
         if low[1] in ("have", "has") and low[2] in SOME:
             return 1, 2, ["is" if low[2] in ("a", "an", "one") else "are"], "there-it"
         if q and low[1] in NOW_BE and not {",", ".", "and", ":", "-"} & set(low):
             return 0, 2, [low[1], "there"], "sual-sirasi"
         if low[1] in NOW_BE and low[2] in GOOD | {"important", "difficult", "easy", "hard", "possible", "impossible", "dangerous", "interesting"} and low[3] == "to":
             return 0, 2, ["it", "is"], "there-it"
+    if low[:4] == ["how", "far", "there", "is"] or low[:4] == ["how", "far", "is", "there"]:
+        return 2, 4, ["is", "it"], "it-lazim"
     if low[:4] == ["what", "time", "is", "there"] and low[4] in ("?", "now"):
         return 3, 4, ["it"], "it-lazim"
     if q and low[0] in ("has", "have") and low[1] in ("a", "an", "any") and {"in", "near", "here", "on"} & set(low[3:6]) and not {"been", "got", "ever"} & set(low) and not any(x in forms()["base"] for x in low[3:]):
@@ -132,8 +148,8 @@ def whose_is_it(w, low, q):
     for i in range(n - 1):
         x, nxt = low[i], low[i + 1]
         if x == "the" and nxt in THING - {"name", "birthday", "children", "family", "city", "country", "school", "class", "eyes", "hands"} - PERSON - {"parents", "friends", "wife", "husband"} \
-                and low[i + 2:i + 3] == ["of"] and i + 5 <= n and low[i + 3] in OWNER and low[i + 4] in PERSON and (i + 5 == n or low[i + 5] in END | NOW_BE | {"was", "were", "in", "on", "and"}):
-            return i, i + 5, [low[i + 3], low[i + 4] + "'s", nxt], "yiyelik-s"
+                and low[i + 2:i + 3] == ["of"] and i + 5 <= n and low[i + 3] in OWNER and low[i + 4] in PERSON | {"parents", "friends"} and (i + 5 == n or low[i + 5] in END | NOW_BE | {"was", "were", "in", "on", "and"}):
+            return i, i + 5, [low[i + 3], low[i + 4] + ("'" if low[i + 4].endswith("s") and low[i + 4] != "boss" else "'s"), nxt], "yiyelik-s"
         if x == "the" and nxt in THING - {"boss"} and low[i + 2:i + 3] == ["of"] and i + 3 < n and low[i + 3] in ("i", "me", "you", "he", "him", "she", "her", "we", "us", "they", "them") and (i + 4 == n or low[i + 4] in END | NOW_BE):
             return i, i + 4, [{"him": "his", "her": "her", "us": "our", "them": "their"}.get(low[i + 3]) or MY_OF[low[i + 3]], nxt], "my-mine"
         if x.endswith("s's") and plural_noun(x[:-2]) and x[:-3] in PERSON | {"parent", "neighbour", "friend"}:
@@ -146,6 +162,10 @@ def whose_is_it(w, low, q):
             return i, i + 1, [MINE_OF[MY_OF[x]]], "my-mine"
         if x in ("you", "she", "he", "they", "we", "i") and i and not (low[i - 1] == "of" and i > 1 and low[i - 2] in NUMBERS | {"both", "all", "some", "most", "any", "none", "many", "each"}) and (nxt == "name" and low[i - 1] in ("is", "'s", "what's") or nxt in THING - {"name", "watch", "book", "phone", "dress", "house", "number", "address", "hands", "eyes", "table", "coat", "water", "food"} \
                 and low[i - 1] in ("with", "in", "of", "from", "at", "near", "love", "loves", "like", "likes", "is", "are")) and not (q and low[i - 1] in NOW_BE and nxt != "name"):
+            return i, i + 1, [MY_OF[x]], "my-mine"
+        if x in ("him", "them", "us", "he", "they", "we") and nxt in FAMILY and i and (low[i - 1] in ("like", "know", "love", "see", "with", "is", "are", "of", "for", "to") or low[i - 1] == "and" and i > 1 and low[i - 2] in I_BE and x == low[i - 2]):
+            return i, i + 1, [{"him": "his", "them": "their", "us": "our"}.get(x) or MY_OF[x]], "my-mine"
+        if q and x in ("they", "we", "you") and nxt in ("names", "name") and low[i - 1] in NOW_BE and i:
             return i, i + 1, [MY_OF[x]], "my-mine"
         if x in ("friend", "friends") and nxt == "of" and i and not {"make", "made", "making"} & set(low) and low[i + 2] in ("me", "you", "him", "her", "us", "them") and low[i - 1] in SOME | {"good", "old", "best", "close"} and (i + 3 == n or low[i + 3] in END):
             return i + 2, i + 3, [MINE_OF[low[i + 2]]], "my-mine"
@@ -176,12 +196,18 @@ def nothing_twice(w, low, q):  # I didn't see nobody, I don't want something
             for k in range(max(0, i - 2), i):
                 if (low[k].endswith("n't") or low[k] == "never") and not END & set(low[k:i]) and not {"but", "that", "know", "think", "if", "because", "say"} & set(low[k + 2:i]) and low[i + 1] not in ("but",):
                     return i, i + 1, [ANY[low[i]]], "some-any"
+        if low[i] in ("somebody", "someone") and low[i - 2:i] in (["don't", "know"], ["doesn't", "know"]) and low[i + 1] in END | {"here", "there", "in"} and "if" not in low:
+            return i, i + 1, [ANY_OF_SOME[low[i]]], "some-any"
         if low[i] in ANY_OF_SOME and low[i + 1] in END and not q and low[i - 1] in ("want", "need", "have", "see", "buy", "hear", "eat") and low[i - 2] in ("don't", "doesn't", "didn't") and "if" not in low and "when" not in low:
             return i, i + 1, [ANY_OF_SOME[low[i]]], "some-any"
 
 
 def not_counted(w, low, q):  # a good advice, informations
     for i, x in enumerate(low[:-1]):
+        if x in NUMBERS - {"one"} and low[i + 2] in END | PLACE - {"next", "around"} | {"and", "but"} and low[i + 1] not in ("times", "fish", "sheep", "per", "anyway", "euro", "hundred", "thousand", "million", "billion", "dozen", "fifteen", "thirty", "forty", "fifty", "twenty", "ten", "five") and len(low[i + 1]) > 2 and ((many := one_and_many(low[i + 1])) or low[i + 1] in ("bus", "person")):
+            return i + 1, i + 2, [many or {"bus": "buses", "person": "people"}[low[i + 1]]], "cem"
+        if low[i:i + 4] == ["a", "lot", "of", "works"]:
+            return i + 3, i + 4, ["work"], "tek"
         if x == "much" and (low[i + 1] in ("people", "children", "friends", "books") or low[i + 1][-1:] == "s" and low[i + 1][:-1] in THING | {"apple", "egg", "student", "day", "language", "question", "word", "flower", "country", "mistake", "shop"}) and low[i + 1] not in ("glasses",) and (not i or low[i - 1] not in ("as", "very", "pretty", "that")):
             return i, i + 1, ["many"], "many-much"
         if x == "many" and low[i + 1] in NOT_COUNTED | {"time", "water", "work", "help", "milk", "rice", "sugar", "salt"} - {"bread"} and low[i + 2] in END | {"do", "does", "in", "on", "for", "today", "is", "have", "at"} and low[i - 1] != "the":
@@ -206,6 +232,11 @@ def now_or_always(w, low, q):
         j = k + 1 + s[0] if s else 0
         if s and low[j] in ("usually", "often", "normally") and (b := "have" if low[j + 1] == "having" else base_of(low[j + 1], 3)):
             return k, j + 2, ["does" if s[1] == "is" else "do", *w[k + 1:j], low[j], b], "zaman-adet"
+        s = subject(w, low, k + 1) if low[k] in ("do", "does") else None
+        j = k + 1 + s[0] if s else 0
+        if s and not SAYS_ALWAYS.search(text) and (low[j] == "enjoy" and low[j + 1] in ("the", "this", "your") and low[j + 2] in ("party", "film", "meal", "concert", "game", "food", "music", "trip")
+                                                   or k and low[j] in ("wear", "carry", "drive", "cook", "eat") and "today" in low[j:]):
+            return k, j + 1, [s[1], *w[k + 1:j], known[low[j]][3]], "zaman-indi"
         return None
     if s and (low[s[0]:s[0] + 2] == [s[1], "not"] or low[s[0]] in ("isn't", "aren't")):
         j = s[0] + 1 + (low[s[0] + 1] == "not")
@@ -215,6 +246,8 @@ def now_or_always(w, low, q):
         who, _, be = low[0].partition("'")
         if not i and who in I_BE and be in ("m", "s", "re") and low[1] == "not" and low[2] in ("usually", "often", "normally") and (b := base_of(low[3], 3)):
             return 0, 4, [who, "doesn't" if I_BE[who] == "is" else "don't", low[2], b], "zaman-adet"
+    if s and low[s[0]] == s[1] and low[s[0] + 1] == "always" and (b := base_of(low[s[0] + 2], 3)) in ("eat", "drink", "read", "go", "wash", "get", "watch") and re.search(r"\b(in the (morning|evening|afternoon)|at (night|\w+ o'clock))\b", text):
+        return s[0], s[0] + 3, ["always", known[b][0] if s[1] == "is" else b], "zaman-adet"
     if s and low[s[0]] == s[1] and low[s[0] + 1] == "speaking" and low[s[0] + 3:s[0] + 4] == ["languages"] and "now" not in low:
         return s[0], s[0] + 2, ["speaks" if s[1] == "is" else "speak"], "zaman-adet"
     if re.search(r"\bevery (\w+ )?(minutes?|hours?)\b", text) and not re.search(r"\b(now|today|this|these days|at the moment)\b", text):

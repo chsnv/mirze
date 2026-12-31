@@ -538,6 +538,8 @@ def leave_it(words, i, x):
         return True  # two coffees, please
     if x == "INS:to" and low[:1] in (["here"], ["there"]) and i == 2:
         return True  # here comes the bus
+    if x == "SWAP" and low[i] in I_BE and next((y for y in low[i:] if y in {".", "?", "!"}), ".") != "?":
+        return True  # I can't find my keys. Is there a key on the table?
     if x == "SWAP" and low[i] in I_BE and words[-1] != "?" and nxt.removesuffix("n't") in NOW_BE | {"was", "were"}:
         return True  # no, you aren't
     return False
@@ -918,7 +920,9 @@ def _grammar(words):
         old = words[a:b]
         big = a == 0 and words[0][:1].isupper()
         new = ["I" if x == "i" else x for x in new]
-        if big:
+        if big and not new:  # the Azerbaijan is → Azerbaijan is
+            words = words[:b] + [words[b][:1].upper() + words[b][1:]] + words[b + 1:]
+        elif big:
             new = [new[0][:1].upper() + new[0][1:]] + new[1:]
         words = words[:a] + new + words[b:]
         notes.append((a, " ".join(old), " ".join(new), rule))

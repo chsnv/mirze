@@ -319,6 +319,10 @@ def context(words):
         r = short_answer(low, a, b, c, d)
         if not r and re.match(r"(where's|where is|where are) ", one) and one.endswith("?"):
             r = goes_on(words, low, c, d) if low[c] in I_BE else None
+        if not r and one.startswith("whose ") and low[c:c + 2] == ["it", "is"] and d - c == 4 and words[c + 2][:1].isupper() and words[c + 2].isalpha():
+            r = c + 2, c + 3, [words[c + 2] + "'s"], "yiyelik-s"
+        if not r and low[b - 1] == "!" and b - a <= 5 and (s := subject(words, low, a)) and verb_of(low[a + s[0]]) in ("ring", "boil", "burn", "cry", "bark", "knock", "rain", "snow") and a + s[0] == b - 2:
+            r = goes_on(words, low, a, b)
         if not r and re.match(r"(look at|listen to) ", one):
             r = goes_on(words, low, c, d, ("wear", "carry", "climb", "jump", "fly", "drive"), sure=not {"every", "always", "usually", "often", "never", "sometimes"} & set(low[c:d]))
         if not r and re.search(r"\b(call|ring|phone) you (back|later)\b", one) and low[c] in ("i", "we"):
@@ -340,6 +344,12 @@ def context(words):
             r = c + 1, c + 3, [s_form(v)], "zaman-adet"
         if r:
             return r
+    for i in range(3, len(low) - 2):  # he isn't reading now, he watches TV
+        if low[i] == "," and low[i + 1] in ("he", "she", "they", "i", "we") and re.search(r"\b(now|at the moment)$", " ".join(low[:i])) and any(x.endswith("n't") or x == "not" for x in low[:i]) and "can't" not in low[:i]:
+            end = next((k for k in range(i + 1, len(low)) if low[k] in {".", "!", "?"}), len(low))
+            r = goes_on(words, low, i + 1, end)
+            if r:
+                return r
     for i in range(1, len(low) - 3):  # I usually drink coffee, but today I drink tea
         if low[i] == "but":
             j = i + 1
