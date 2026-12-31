@@ -29,7 +29,7 @@ REPLACE = (["a", "an", "the"] + BE + DO + ["has", "have", "hasn't", "haven't", "
 LABELS = (["KEEP", "DEL", "SWAP"] + [f"FORM:{f}" for f in FORMS]
           + [f"INS:{w}" for w in INSERT] + [f"REPL:{w}" for w in dict.fromkeys(REPLACE)]
           # new ones go to the end: a model that knows the others goes on from there
-          + ["INS:has", "INS:been", "INS:ago", "REPL:been", "REPL:yet"])
+          + ["INS:has", "INS:been", "INS:ago", "REPL:been", "REPL:yet", "REPL:a lot of"])
 
 UNCOUNTABLE = set("""advice information water milk music homework money furniture luggage baggage bread
 rice sugar salt coffee tea news traffic weather work knowledge research equipment progress help

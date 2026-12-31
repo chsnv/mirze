@@ -14,7 +14,7 @@ import urllib.request
 import spacy
 from lemminflect import getInflection
 
-from . import noise_past, noise_perfect
+from . import noise_more, noise_past, noise_perfect
 from .noise import SAFE_VERB, items, spoil, spoil_a1, spoil_time, with_time
 from .words import LABELS, PLURALS
 
@@ -26,7 +26,7 @@ WANTED = re.compile(r"\b(than|who|which|how (many|much)|since|yesterday|last|ago
 RARE = re.compile(r"\b(mine|yours|hers|ours|theirs|since|as an?|(does|doesn't) .*have|(am|is|are) \w+ing .*now|now .*(am|is|are) \w+ing|every (day|week|year|morning|evening)|(always|usually|often|never|sometimes) \w+|(is|are|am) not|(don't|doesn't) have|it'?s? (cold|hot|late|dark|raining|time))\b", re.I)
 # Every fourth sentence there is about Tom or Mary; the model must not think names are only these
 # Each module has its own file and its own mistakes; all are taught together
-MODULES = [(noise_past, "2:"), (noise_perfect, "3:")]
+MODULES = [(noise_past, "2:"), (noise_perfect, "3:"), (noise_more, "+:")]
 CITIES = "Baku Ganja Sheki Sumgait Shusha Guba Lankaran Istanbul Ankara Tbilisi London Paris".split()
 MEN = "Ali Samir Rashad Murad Elvin John David Tom Omar Kamran Peter Yusuf".split()
 WOMEN = "Leyla Aysel Nigar Sara Anna Fatima Gunel Mary Emma Zahra Kate Maryam".split()
@@ -34,7 +34,7 @@ WOMEN = "Leyla Aysel Nigar Sara Anna Fatima Gunel Mary Emma Zahra Kate Maryam".s
 
 def held_out():
     """The sentences of the exams: never taught."""
-    return {normal(x) for f_ in ("sentences", "levels", "seviyye", "tricky", "tricky2", "names", "a1", "a1b", "a1c", "m2", "m3", "m2b", "m3b", "a1d", "a1e", "m2c", "m3c", "a1f", "m2d", "m3d") for l in open(f"tests/{f_}.tsv") if l.strip() and l[0] != "#"
+    return {normal(x) for f_ in ("sentences", "levels", "seviyye", "tricky", "tricky2", "names", "a1", "a1b", "a1c", "m2", "m3", "m2b", "m3b", "a1d", "a1e", "m2c", "m3c", "a1f", "m2d", "m3d", "yeddi") for l in open(f"tests/{f_}.tsv") if l.strip() and l[0] != "#"
             for k in (-2, -1) for x in l.split("\t")[k].split(";")}
 
 
@@ -47,7 +47,7 @@ def sentences(rnd):
     for line in bz2.open(f, "rt", encoding="utf8"):
         t = line.rstrip("\n").split("\t")[-1].replace("’", "'")
         n = normal(t)
-        if not re.fullmatch(r"[A-Z][A-Za-z0-9 ,'’:]+[.?!]", t) or not 3 <= t.count(" ") + 1 <= 14 or n in seen or n in held:
+        if not re.fullmatch(r"[A-Z][A-Za-z0-9 ,'’:]+[.?!]", t) or not 3 <= t.count(" ") + 1 <= 14 or n in seen or n in held or noise_more.says_much(t):
             continue
         seen.add(n)
         if RARE.search(t) or any(m.WANTED.search(t) for m, _ in MODULES) or rnd.random() < (.6 if WANTED.search(t) else .14):
@@ -142,7 +142,7 @@ def main():
                     out.write(json.dumps(bad) + "\n")
                     if rnd.random() < .25:
                         out.write(json.dumps(row(items(doc), rnd)) + "\n")
-            for m, name in [x for x in MODULES for _ in range((5 if x[0] is noise_perfect else 3) if x[0].MORE.search(doc.text) else 1)]:
+            for m, name in [x for x in MODULES for _ in range(noise_more.times(doc.text) if x[0] is noise_more else (5 if x[0] is noise_perfect else 3) if x[0].MORE.search(doc.text) else 1)]:
                 s = items(doc)
                 if len(s) > 13:
                     break

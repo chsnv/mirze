@@ -145,6 +145,14 @@ def rule(words, i, label):
         return "be-do"
     if x == "not":
         return "no-not"
+    if kind == "DEL" and w == "to" and prev in ("don't", "doesn't", "didn't"):
+        return "do-dan-sonra"
+    if kind == "DEL" and w == "to" and set(left) & {*"can could will would shall should may might must can't couldn't won't wouldn't shouldn't".split(), "let's"}:
+        return "modaldan-sonra"
+    if x in ("was", "were") and nxt == "born":
+        return "kecmis-zaman"
+    if x == "a lot of":
+        return "a-lot-of"
     if x == "been" or x in ("has", "have") and kind == "INS" and (w == "been" or "since" in low or w in LITTLE):
         return "perfect-forma"
     if x == "ago":

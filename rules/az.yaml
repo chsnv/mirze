@@ -22,6 +22,7 @@ a-an: { ad: "a, yoxsa an", qayda: "Söz samit səslə başlayırsa a, sait səsl
 artikl-lazim: { ad: "Artikl lazımdır", qayda: "Tək, sayılan ismin qarşısında a, an və ya the olmalıdır. Peşə deyəndə də a / an yazılır.", misal: "He is a doctor." }
 artiq-artikl: { ad: "Artikl artıqdır", qayda: "Sayılmayan və cəm isimlərin, şəhər adlarının qarşısında a / an / the yazılmır.", misal: "some advice, in Baku" }
 many-much: { ad: "many, yoxsa much", qayda: "Sayılan isimlərlə many və few, sayılmayanlarla much və little işlənir.", misal: "many apples, much water" }
+a-lot-of: { ad: "a lot of, yoxsa much", qayda: "Təsdiq cümləsində much yox, a lot of deyilir. much inkar və sual cümləsində işlənir.", misal: "I have a lot of homework. I don't have much time." }
 than: { ad: "than", qayda: "Müqayisədə \"-dan, -dən\" ingiliscə from yox, than olur.", misal: "She is taller than me." }
 artiq-more: { ad: "more artıqdır", qayda: "-er ilə düzələn sifətin qarşısına more, -est ilə düzələnin qarşısına most yazılmır.", misal: "taller, the tallest" }
 perfect-ve-vaxt: { ad: "Vaxt deyilibsə, sadə keçmiş", qayda: "yesterday, last year kimi dəqiq vaxt varsa, have / has yox, sadə keçmiş zaman işlənir.", misal: "I went to London last year." }
