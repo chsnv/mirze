@@ -1,0 +1,119 @@
+# səviyyə <TAB> mövzu <TAB> səhv <TAB> düzgün cavablar (; ilə). Səhv yeri boşdursa, cümlə düzgündür. Model bunları öyrənərkən görmür.
+A1	İndiki zaman: he/she -s	My brother play tennis.	My brother plays tennis.
+A1	İndiki zaman: he/she -s	The bus stop here.	The bus stops here.
+A1	am/is/are	These shoes is new.	These shoes are new.
+A1	am/is/are	Your keys on the table.	Your keys are on the table.
+A1	İndi davam edən iş	She is cook dinner now.	She is cooking dinner now.
+A1	İndi davam edən iş	Look! It raining.	Look! It is raining.
+A1	Sadə keçmiş	We watch a film last night.	We watched a film last night.
+A1	Sadə keçmiş	She taked my umbrella.	She took my umbrella.
+A1	Sual və inkar	What time you get up?	What time do you get up?
+A1	Sual və inkar	He doesn't works on Fridays.	He doesn't work on Fridays.
+A1	there is / it is	It is a bank near my house.	There is a bank near my house.
+A1	there is / it is	Is hot today.	It is hot today.
+A1	Cəm və sayılmayan	She has two childs.	She has two children.
+A1	Cəm və sayılmayan	I bought some breads.	I bought some bread.
+A1	a / an / the	My aunt is nurse.	My aunt is a nurse.
+A1	a / an / the	Sun is very bright today.	The sun is very bright today.
+A1	some / any	I don't have some milk.	I don't have any milk.
+A1	some / any	There isn't no sugar.	There isn't any sugar.;There is no sugar.
+A1	Yiyəlik: 's, my, mine	This book is my.	This book is mine.
+A1	this / these	This shoes are expensive.	These shoes are expensive.
+A1	this / these	Do you like these picture?	Do you like this picture?;Do you like these pictures?
+A2	going to	I am going visit my parents tomorrow.	I am going to visit my parents tomorrow.
+A2	going to	She going to buy a car.	She is going to buy a car.
+A2	can / must / should	You should to rest.	You should rest.
+A2	can / must / should	He cans drive.	He can drive.
+A2	Müqayisə	This road is longer that the other one.	This road is longer than the other one.
+A2	Müqayisə	He is the most tall boy in the class.	He is the tallest boy in the class.
+A2	Müqayisə	Baku is biggest city in the country.	Baku is the biggest city in the country.
+A2	as ... as / enough / too	I am not as old than you.	I am not as old as you.
+A2	as ... as / enough / too	He is not enough old to drive.	He is not old enough to drive.
+A2	Zərf və söz sırası	I go always to work by bus.	I always go to work by bus.
+A2	Zərf və söz sırası	She drives very careful.	She drives very carefully.
+A2	Zərf və söz sırası	I like very much tea.	I like tea very much.
+A2	Vaxt ön sözləri	My birthday is on July.	My birthday is in July.
+A2	Vaxt ön sözləri	The lesson starts in 10:30.	The lesson starts at 10:30.
+B1	Present perfect	I have lost my phone yesterday.	I lost my phone yesterday.
+B1	Present perfect	She has never ate sushi.	She has never eaten sushi.
+B1	Present perfect	I know him since 2015.	I have known him since 2015.
+B1	for / since	He has been ill since a week.	He has been ill for a week.
+B1	Keçmişdə davam edən iş	While I walked home, it was start to rain.	While I was walking home, it started to rain.
+B1	Keçmişdə davam edən iş	I was read a book when you called.	I was reading a book when you called.
+B1	used to	I am used to live in Ganja when I was a child.	I used to live in Ganja when I was a child.
+B1	used to	He use to smoke.	He used to smoke.
+B1	if cümlələri	If I will see him, I will tell him.	If I see him, I will tell him.
+B1	if cümlələri	If I would have money, I would buy a car.	If I had money, I would buy a car.
+B1	if cümlələri	When you will come home, call me.	When you come home, call me.
+B1	Məchul növ	This house built in 1990.	This house was built in 1990.
+B1	Məchul növ	My bike was stole last week.	My bike was stolen last week.
+B1	Məchul növ	English is speak all over the world.	English is spoken all over the world.
+B1	-ing və ya to	I decided going home.	I decided to go home.
+B1	-ing və ya to	He avoided to answer me.	He avoided answering me.
+B1	-ing və ya to	She made me to wait.	She made me wait.
+B1	Dolayı nitq	She said me that she was ill.	She told me that she was ill.
+B1	Dolayı nitq	He asked where was I from.	He asked where I was from.
+B1	who / which / whose	The people which live here are kind.	The people who live here are kind.
+B1	who / which / whose	This is the man who his car was stolen.	This is the man whose car was stolen.
+B1	Fel + ön söz	I am looking my keys.	I am looking for my keys.
+B1	Fel + ön söz	She is interested about music.	She is interested in music.
+B1	Quyruq suallar	You are a student, isn't it?	You are a student, aren't you?
+B1	-ed / -ing sifətləri	I am very boring today.	I am very bored today.
+B1	-ed / -ing sifətləri	The film was interested.	The film was interesting.
+B1	each / every / all	Every students passed the exam.	Every student passed the exam.
+B1	both / neither	Both of my parents is teachers.	Both of my parents are teachers.
+B2	Past perfect	When I arrived, the train has already left.	When I arrived, the train had already left.
+B2	I wish	I wish I have more time.	I wish I had more time.
+B2	Üçüncü şərt	If I knew it, I would have come yesterday.	If I had known it, I would have come yesterday.
+B2	must have / should have	You should have told me earlier it.	You should have told me it earlier.;You should have told me earlier.
+B2	must have / should have	He must have forget his keys.	He must have forgotten his keys.
+B2	although / despite	Despite it was raining, we went out.	Although it was raining, we went out.
+B2	although / despite	Although the rain, we went out.	Despite the rain, we went out.;In spite of the rain, we went out.
+B2	so / such	It was so good film.	It was such a good film.
+B2	so / such	He is such tall that he can touch the ceiling.	He is so tall that he can touch the ceiling.
+C1	Tərs söz sırası	Never I have seen such a thing.	Never have I seen such a thing.
+C1	Tərs söz sırası	Not only he sings, but he also dances.	Not only does he sing, but he also dances.
+C1	Subjunctive	They suggested that he goes to a doctor.	They suggested that he go to a doctor.;They suggested that he should go to a doctor.
+C1	İştirak cümlələri	Feeling tired, so I went to bed.	Feeling tired, I went to bed.
+C1	Uyğunluq	The number of cars are growing.	The number of cars is growing.
+A1	there is / it is	It is a big park behind our school.	There is a big park behind our school.
+A1	there is / it is	It are three rooms in our flat.	There are three rooms in our flat.
+A1	there is / it is	In my city is a big mosque.	In my city there is a big mosque.;There is a big mosque in my city.
+A1	it lazımdır	Is very cold in winter here.	It is very cold in winter here.
+A1	it lazımdır	Is five o'clock now.	It is five o'clock now.
+A1	it lazımdır	I think is a good idea.	I think it is a good idea.
+A1	some / any	We don't have some eggs.	We don't have any eggs.
+A1	some / any	I have any friends in Ganja.	I have some friends in Ganja.
+A1	some / any	She doesn't want no help.	She doesn't want any help.
+A1	Yiyəlik: 's, my, mine	That blue bag is her.	That blue bag is hers.
+A1	Yiyəlik: 's, my, mine	Is this umbrella your?	Is this umbrella yours?
+A1	Yiyəlik: 's, my, mine	My sister room is very small.	My sister's room is very small.
+A1	Yiyəlik: 's, my, mine	This is Leyla phone.	This is Leyla's phone.
+A1	this / these	That books are old.	Those books are old.
+A1	this / these	This are my parents.	These are my parents.
+A1	this / these	I like these song.	I like this song.;I like these songs.
+A1	İndi davam edən iş	The baby is sleep now.	The baby is sleeping now.
+A1	İndi davam edən iş	Listen! Somebody is sing.	Listen! Somebody is singing.
+A1	İndi davam edən iş	What are you do at the moment?	What are you doing at the moment?
+A1	am/is/are	My friends is at school.	My friends are at school.
+A1	İndiki zaman: he/she -s	The shop open at eight.	The shop opens at eight.
+A1	Düzgün		It is a big park.
+A1	Düzgün		It is a present for my sister.
+A1	Düzgün		Would you like some tea?
+A1	Düzgün		Do you have any questions?
+A1	Düzgün		I have some bread and some cheese.
+A1	Düzgün		There aren't any chairs in the room.
+A1	Düzgün		This is my book and that is yours.
+A1	Düzgün		Her phone is new, but mine is old.
+A1	Düzgün		My father's car is very old.
+A1	Düzgün		The school bus is late today.
+A1	Düzgün		These apples are from our garden.
+A1	Düzgün		This tea is too hot.
+A1	Düzgün		Is it cold outside?
+A1	Düzgün		It is Friday today.
+A1	Düzgün		She is making dinner now.
+A1	Düzgün		I am at home now.
+A1	Düzgün		Look at that bird!
+A1	Düzgün		He has no money.
+A1	Düzgün		My office is near the metro station.
+A1	Düzgün		We like that restaurant.

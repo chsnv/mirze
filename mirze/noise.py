@@ -9,7 +9,7 @@ import re
 
 from lemminflect import getInflection
 
-from .words import BE, DAYS, MONTHS, PLURALS, SOMETIMES, SUBJECT, UNCOUNTABLE, split, vowel_sound
+from .words import BE, DAYS, MONTHS, OWN, PLURALS, SOMETIMES, SUBJECT, UNCOUNTABLE, split, vowel_sound
 
 MODAL = set("can could will would shall should may might must can't couldn't won't wouldn't shouldn't".split())
 DID = {"did", "didn't", "do", "don't", "does", "doesn't"}
@@ -17,6 +17,8 @@ BE_NOT = {"isn't", "aren't", "wasn't", "weren't"}
 AUX = set(BE) | BE_NOT | MODAL | DID | {"have", "has", "had"}
 NUMBER = set("two three four five six seven eight nine ten twenty many these those several few".split())
 PAST_TIME = re.compile(r"\b(yesterday|last (night|week|month|year|summer|winter|time|monday|friday|sunday)|ago|in (1[89]|200)\d\d?)\b", re.I)
+NOW = re.compile(r"\b(now|at the moment|^look|^listen)\b", re.I)
+NOT = re.compile(r"\b(not|never|no|nobody|nothing|without|\w+n't)\b", re.I)
 VERB_PREP = {"listen": "to", "wait": "for", "look": None, "go": "to", "talk": None, "depend": "on", "belong": "to",
              "ask": "for", "think": "about", "pay": "for", "come": "to", "agree": "with", "arrive": None, "speak": "to",
              "worry": "about", "laugh": "at", "explain": "to", "get": "to", "wake": None, "live": "in", "apologize": None,
@@ -62,7 +64,9 @@ def items(doc) -> list[Item] | None:
         t = inside[0]
         for x in inside:
             first[x.i] = n
-        out.append(Item(w, t.lemma_.lower(), t.tag_, t.dep_, t.head.i))
+        # "brother's" (his) and "it's" (it is) look alike, so the first gets a tag of its own
+        tag = "NN$" if any(x.tag_ == "POS" for x in inside[1:]) else t.tag_
+        out.append(Item(w, t.lemma_.lower(), tag, t.dep_, t.head.i))
         at = start + len(w)
     for it in out:
         it.head = first.get(it.head, -1)
@@ -170,6 +174,8 @@ def be_number(s, r):  # we was, there is many
 
 
 def extra_be(s, r):  # I am agree, he is live
+    if NOW.search(" ".join(x.w for x in s)):
+        return False  # "she is cook now" lacks -ing, it has no word too many
     for i in places(s, r, lambda i: i and s[i].tag in ("VBP", "VBZ") and verb(s[i]) and s[i - 1].low in SUBJECT):
         p = s[i - 1].low
         be = "am" if p == "i" else "is" if p in ("he", "she", "it") else "are"
@@ -181,7 +187,11 @@ def extra_be(s, r):  # I am agree, he is live
 
 
 def no_be(s, r):  # she happy, I going
+    past = PAST_TIME.search(" ".join(x.w for x in s))
+
     def test(i):
+        if s[i].low in ("was", "were") and not past:
+            return False  # without a time nobody could tell that it was the past
         return i and s[i].low in BE and (s[i - 1].low in SUBJECT or s[i - 1].tag in ("NN", "NNP", "NNS")) \
             and i + 1 < len(s) and s[i + 1].tag in ("JJ", "VBG", "DT", "IN", "RB", "PRP$", "NN")
     for i in places(s, r, test):
@@ -204,7 +214,7 @@ def no_article(s, r):  # I bought car
 
 def extra_article(s, r):  # an advice, a books, the Baku
     def test(i):
-        if i and (s[i - 1].tag in ("DT", "PRP$", "CD", "JJ", "POS", "NN", "NNP") or s[i - 1].low in NUMBER):
+        if i and (s[i - 1].tag in ("DT", "PRP$", "CD", "JJ", "POS", "NN", "NNP", "NN$") or s[i - 1].low in NUMBER):
             return False
         l = s[i].low
         return l in UNCOUNTABLE - SOMETIMES or s[i].tag == "NNS" or s[i].tag == "NNP" and i and s[i - 1].low in ("in", "to", "from") \
@@ -411,12 +421,62 @@ def adverb(s, r):  # he speaks good, drive careful
         return change(s, i, s[i].low[:-2], "FORM:ly")
 
 
+# --- A1 ---
+
+def it_for_there(s, r):  # it is a bank near my house
+    for i in places(s, r, lambda i: s[i].tag == "EX" and i + 1 < len(s) and s[i + 1].low in BE):
+        if len(s) > 6 or s[i + 1].low in ("are", "were"):
+            return change(s, i, "it", "REPL:there")
+
+
+def no_it(s, r):  # is hot today
+    if s[-1].w == "?":
+        return False
+    for i in places(s, r, lambda i: s[i].low == "it" and i + 2 < len(s) and s[i + 1].low in ("is", "was") and s[i + 2].tag in ("JJ", "VBG", "RB", "CD", "DT", "NN")):
+        if i == 0 or s[i - 1].w in ",." or s[i - 1].tag in ("IN", "CC", "VBP", "VB"):
+            return remove(s, i, "INS:it")
+
+
+def some_any(s, r):  # I don't have some milk, there isn't no sugar
+    def left(i):
+        return " ".join(x.w for x in s[:i])
+    for i in places(s, r, lambda i: s[i].low in ("some", "any") and s[i].tag == "DT"):
+        negative = NOT.search(left(i))
+        if s[i].low == "any" and negative:
+            return change(s, i, r.choice(["some", "some", "no"]), "REPL:any")
+        if s[i].low == "some" and not negative and s[-1].w != "?" and not re.search(r"\bif\b", left(i), re.I):
+            return change(s, i, "any", "REPL:some")
+
+
+def my_mine(s, r):  # this book is my
+    for i in places(s, r, lambda i: s[i].low in OWN and (not i or s[i - 1].tag not in ("DT", "JJ", "PRP$"))):
+        return change(s, i, OWN[s[i].low], f"REPL:{s[i].low}")
+
+
+def this_these(s, r):  # this shoes, these is my keys
+    swap = {"this": "these", "these": "this", "that": "those", "those": "that"}
+
+    def test(i):
+        if s[i].low not in swap or s[i].tag != "DT" or i + 1 >= len(s):
+            return False
+        n = s[i + 1]
+        return n.tag in ("NN", "NNS") or n.low in BE or n.tag == "JJ" and i + 2 < len(s) and s[i + 2].tag in ("NN", "NNS")
+    for i in places(s, r, test):
+        return change(s, i, swap[s[i].low], f"REPL:{s[i].low}")
+
+
+def no_own(s, r):  # my brother car
+    for i in places(s, r, lambda i: s[i].tag == "NN$" and s[i].low.endswith("'s") and i + 1 < len(s) and s[i + 1].w.isalpha()):
+        return change(s, i, s[i].w[:-2], "FORM:pos")
+
+
 # How readily each is tried. Those that few sentences allow come first,
 # otherwise the common ones would crowd them out.
 MISTAKES = {no_s: 10, extra_s: 5, present_for_past: 40, regular_past: 4, after_helper: 4, be_number: 3, extra_be: 9, no_be: 7, a_an: 5,
             no_article: 5, extra_article: 6, no_plural: 40, wrong_plural: 12, extra_plural: 5, many_much: 60, more_taller: 40,
-            than_from: 30, no_prep: 14, extra_prep: 6, wrong_prep: 50, since_for: 80, no_ing: 12, perfect: 20, perfect_with_past: 60,
-            question_order: 8, no_do: 12, negative: 4, pronoun: 2, relative: 50, say_tell: 15, make_do: 80, adverb: 10}
+            than_from: 30, no_prep: 14, extra_prep: 6, wrong_prep: 50, since_for: 80, no_ing: 16, perfect: 20, perfect_with_past: 60,
+            question_order: 8, no_do: 12, negative: 4, pronoun: 2, relative: 50, say_tell: 15, make_do: 80, adverb: 10,
+            it_for_there: 25, no_it: 30, some_any: 25, my_mine: 120, this_these: 9, no_own: 8}
 
 
 def spoil(s, rnd, count):

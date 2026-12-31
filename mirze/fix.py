@@ -3,7 +3,7 @@ import json
 import pathlib
 import re
 
-from .words import BE, DAYS, DO, MONTHS, PREPS, join, vowel_sound
+from .words import BE, DAYS, DO, MONTHS, OWN, PREPS, join, vowel_sound
 
 _forms = None
 
@@ -30,7 +30,7 @@ def singular(w):
     for one, many in forms()["plurals"].items():
         if w in (many, one + "s", many + "s"):
             return one
-    if w.endswith("ies") and len(w) > 4:
+    if w.endswith("ies") and len(w) > 4 and w not in ("movies", "cookies", "zombies"):
         return w[:-3] + "y"
     if re.search(r"(ss|x|z|ch|sh)es$", w):
         return w[:-2]
@@ -39,6 +39,8 @@ def singular(w):
 
 def form(word, kind):
     w = word.lower()
+    if kind == "pos":
+        return word + "'s"
     if kind == "pl":
         return "people" if w == "peoples" else plural(singular(w))
     if kind == "sg":
@@ -121,7 +123,7 @@ def rule(words, i, label):
             if set(left) & set("can could will would should must may might can't couldn't won't wouldn't shouldn't".split()):
                 return "modaldan-sonra"
             return "s-artiq" if w.endswith("s") else "indiki-sade"
-        return {"s": "he-she-it-s", "ed": "kecmis-zaman", "en": "perfect-forma", "pl": "cem", "sg": "tek", "ly": "zerf",
+        return {"s": "he-she-it-s", "ed": "kecmis-zaman", "en": "perfect-forma", "pl": "cem", "sg": "tek", "ly": "zerf", "pos": "yiyelik-s",
                 "ing": "indiki-davam" if set(left) & set(BE) else "ing-forma"}[x]
     if kind == "DEL":
         if w in BE:
@@ -133,6 +135,8 @@ def rule(words, i, label):
         if w in ("have", "has"):
             return "perfect-ve-vaxt"
         return "artiq-onsoz"
+    if kind == "INS" and x == "it":
+        return "it-lazim"
     if kind == "INS":
         return ("artikl-lazim" if x in ("a", "an", "the") else "be-lazim" if x in BE else "sual-do" if x in DO else "onsoz-lazim")
     if x in ("a", "an") and w in ("a", "an"):
@@ -151,6 +155,14 @@ def rule(words, i, label):
         return "do-uygunluq"
     if x in ("has", "have", "hasn't", "haven't"):
         return "have-has"
+    if x == "there" and w == "it":
+        return "there-it"
+    if x in ("some", "any"):
+        return "some-any"
+    if x in OWN:
+        return "my-mine"
+    if w in ("this", "these", "those", "that") and x in ("this", "these", "those", "that"):
+        return "this-these"
     if x in ("who", "which", "that"):
         return "who-which"
     if x in ("say", "said", "tell", "told"):

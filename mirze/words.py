@@ -13,16 +13,18 @@ so the model itself stays small.
 import re
 
 WORD = re.compile(r"[A-Za-z]+(?:['’][A-Za-z]+)*|\d+(?:[.,:]\d+)*|[^\w\s]")
-FORMS = ["base", "s", "ed", "en", "ing", "pl", "sg", "ly"]
+FORMS = ["base", "s", "ed", "en", "ing", "pl", "sg", "ly", "pos"]
 BE = ["am", "is", "are", "was", "were"]
 DO = ["do", "does", "did", "don't", "doesn't", "didn't"]
 PREPS = "to at in on for of with about from by than since".split()
 INSERT = ["a", "an", "the", "to", "at", "in", "on", "for", "of", "with", "about", "from",
-          "am", "is", "are", "was", "were", "do", "does", "did"]
+          "am", "is", "are", "was", "were", "do", "does", "did", "it"]
+OWN = {"mine": "my", "yours": "your", "hers": "her", "ours": "our", "theirs": "their"}
 REPLACE = (["a", "an", "the"] + BE + DO + ["has", "have", "hasn't", "haven't", "isn't", "aren't", "wasn't", "weren't"]
            + PREPS + ["many", "much", "few", "little", "who", "which", "that", "well", "went",
                       "i", "me", "my", "he", "him", "she", "her", "we", "us", "our", "they", "them", "their",
-                      "your", "its", "there", "make", "made", "say", "said", "tell", "told"])
+                      "your", "its", "there", "make", "made", "say", "said", "tell", "told",
+                      "some", "any", "this", "these", "those", *OWN])
 LABELS = (["KEEP", "DEL", "SWAP"] + [f"FORM:{f}" for f in FORMS]
           + [f"INS:{w}" for w in INSERT] + [f"REPL:{w}" for w in dict.fromkeys(REPLACE)])
 

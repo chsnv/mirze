@@ -42,6 +42,31 @@ def run(t, show=False):
     return r
 
 
+def levels(t, show=False):
+    """The second exam: by level and topic (tests/levels.tsv)."""
+    good, all_, alarms, right = {}, {}, 0, 0
+    for l in open("tests/levels.tsv"):
+        if not l.strip() or l[0] == "#":
+            continue
+        level, topic, wrong, answers = l.rstrip("\n").split("\t")
+        answers = answers.split(";")
+        for a in answers:
+            out, notes = t.check(a)
+            right += 1
+            alarms += bool(notes)
+            if notes and show:
+                print("  boş yerə:", a, "→", out)
+        if wrong:
+            out, _ = t.check(wrong)
+            ok = same(out) in [same(a) for a in answers]
+            all_[level] = all_.get(level, 0) + 1
+            good[level] = good.get(level, 0) + ok
+            if not ok and show and level == "A1":
+                print(f"  {level} {topic}: {wrong} → {out}")
+    print("səviyyələr:", ", ".join(f"{k} {good[k]}/{all_[k]}" for k in all_), f"; düzgün cümlədə boş yerə {alarms}/{right}")
+    return good
+
+
 def main():
     t = Teacher()
     show = "-q" not in sys.argv
@@ -52,6 +77,7 @@ def main():
     t.keep = 1.
     if show:
         run(t, True)
+    levels(t, show)
     s = [x for x, _ in exam()]
     a = time.time()
     for x in s:

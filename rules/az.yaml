@@ -36,3 +36,10 @@ who-which: { ad: "who, which, that", qayda: "Adam üçün who, əşya üçün wh
 say-tell: { ad: "say, yoxsa tell", qayda: "Kimə deyildiyi dərhal gəlirsə, tell işlənir: tell me.", misal: "He told me the truth." }
 make-do: { ad: "make, yoxsa do", qayda: "mistake, decision, noise sözləri make ilə işlənir.", misal: "I made a mistake." }
 evezlik: { ad: "Əvəzliyin forması", qayda: "İşi görən üçün I, he, she, we, they; işin yönəldiyi adam üçün me, him, her, us, them işlənir.", misal: "I gave him my number." }
+# --- A1
+there-it: { ad: "there is, yoxsa it is", qayda: "Bir şeyin harada olduğunu ilk dəfə deyəndə there is (tək) və ya there are (cəm) işlənir.", misal: "There is a bank near my house." }
+it-lazim: { ad: "it lazımdır", qayda: "İngiliscə cümlə mübtədasız olmur: hava, saat, məsafə haqqında danışanda it yazılır.", misal: "It is hot today." }
+some-any: { ad: "some, yoxsa any", qayda: "Təsdiq cümləsində some, inkar cümləsində any işlənir. Bir cümlədə iki inkar olmur.", misal: "I have some milk. I don't have any milk." }
+my-mine: { ad: "my, yoxsa mine", qayda: "Yanında isim varsa my, your, her, isim yoxdursa mine, yours, hers işlənir.", misal: "This is my book. This book is mine." }
+this-these: { ad: "this / these, that / those", qayda: "Tək isimlə this və that, cəm isimlə these və those işlənir.", misal: "this shoe, these shoes" }
+yiyelik-s: { ad: "Yiyəlik: 's", qayda: "Azərbaycan dilindəki \"-ın, -nın\" ingiliscədə adın sonuna 's artırmaqla deyilir.", misal: "my brother's car" }

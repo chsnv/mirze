@@ -21,7 +21,8 @@ URL = "https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences.tsv.
 DATA = pathlib.Path("data")
 ID = {l: i for i, l in enumerate(LABELS)}
 # Rare in the collection, common in a learner's mistakes: more of these are taken
-WANTED = re.compile(r"\b(than|who|which|how (many|much)|since|yesterday|last|ago|told|every|years?|made a)\b|\?$", re.I)
+WANTED = re.compile(r"\b(than|who|which|how (many|much)|since|yesterday|last|ago|told|every|years?|made a|there (is|are|was|were)|any|some|mine|yours|hers|ours|theirs|these|those|now)\b|\w's [a-z]+|\?$", re.I)
+RARE = re.compile(r"\b(mine|yours|hers|ours|theirs|since|as an?|it'?s? (cold|hot|late|dark|raining|time))\b", re.I)
 # Every fourth sentence there is about Tom or Mary; the model must not think names are only these
 MEN = "Ali Samir Rashad Murad Elvin John David Tom Omar Kamran Peter Yusuf".split()
 WOMEN = "Leyla Aysel Nigar Sara Anna Fatima Gunel Mary Emma Zahra Kate Maryam".split()
@@ -32,7 +33,8 @@ def sentences(rnd):
     if not f.exists():
         DATA.mkdir(exist_ok=True)
         urllib.request.urlretrieve(URL, f)
-    held = {normal(l.split("\t")[k]) for l in open("tests/sentences.tsv") if l.strip() and l[0] != "#" for k in range(2)}
+    held = {normal(x) for f_ in ("sentences", "levels") for l in open(f"tests/{f_}.tsv") if l.strip() and l[0] != "#"
+            for k in (-2, -1) for x in l.split("\t")[k].split(";")}
     seen = set()
     for line in bz2.open(f, "rt", encoding="utf8"):
         t = line.rstrip("\n").split("\t")[-1].replace("’", "'")
@@ -40,7 +42,7 @@ def sentences(rnd):
         if not re.fullmatch(r"[A-Z][A-Za-z0-9 ,'’:]+[.?!]", t) or not 3 <= t.count(" ") + 1 <= 14 or n in seen or n in held:
             continue
         seen.add(n)
-        if rnd.random() < (.6 if WANTED.search(t) else .14):
+        if RARE.search(t) or rnd.random() < (.6 if WANTED.search(t) else .14):
             yield t
 
 
@@ -62,8 +64,8 @@ def forms(verbs, nouns):
     """The table that turns FORM:x into a word.."""
     table, back = {}, {}
     for lemma, n in verbs.most_common():
-        if n < 2 or not lemma.isalpha():
-            continue
+        if n < 2 or not lemma.isalpha() or lemma in back:
+            continue  # "went" is sometimes taken for a verb of its own; "go" was there first
         f = [(getInflection(lemma, tag=t) or [""])[0] for t in ("VBZ", "VBD", "VBN", "VBG")]
         if not all(f):
             continue
