@@ -77,7 +77,7 @@ def own(who):
     mine = {"i": "mine", "you": "yours", "we": "ours", "they": "theirs", "he": "his", "she": "hers"}
     himself = {"i": "myself", "you": "yourself", "we": "ourselves", "they": "themselves", "he": "himself", "she": "herself"}[h]
     bad = {"i": "meself", "you": "youself", "we": "ourself", "they": "theirselves", "he": "hisself", "she": "sheself"}[h]
-    name = who if who in MANY else who + "'s"
+    name = who + ("'" if who in MANY and who[-1] == "s" else "'s")  # my friends' coats
     return {"my": my.get(who, name), "mine": mine.get(who, name), "self": himself, "selfx": bad}
 
 
@@ -124,6 +124,8 @@ def fillings(pattern):
             words["Mn"] = {"can": "can't", "must": "mustn't", "should": "shouldn't"}[words["M"]]
         if w:
             words |= {"S": w, "S2": w, "S3": w, "Sp": w} | agree(w, w in MANY) | reply(w, w in MANY) | own(w)
+            if re.search(r"\{S[23p]?\}", pattern[3][0]):  # my friends took off their coats; but Nigar room → Nigar's room
+                words |= {k: own(words["p"])[k] for k in ("my", "mine")}
         if d:
             words |= verb(d[0], w in MANY, "V") | {"O": d[1]}
         if m:
