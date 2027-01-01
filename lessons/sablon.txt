@@ -3579,7 +3579,7 @@
 10|who-sual|What does make you {Sd}?|What makes you {Sd}?
 10|who-sual|Who does teach you English?|Who teaches you English?
 14|ozum|Did you hurt you?|Did you hurt yourself?
-14|ozum|{S} hurt {him} when {p} fell.|{S} hurt {self} when {p} fell.
+14|ozum|My brother hurt him when he fell off his bike.|My brother hurt himself when he fell off his bike.
 14|ozum|I cut me with a knife.|I cut myself with a knife.
 14|ozum|I burned me when I was cooking.|I burned myself when I was cooking.
 14|ozum|We enjoyed us at the {Shw}.|We enjoyed ourselves at the {Shw}.
