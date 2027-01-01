@@ -343,6 +343,16 @@ def tells_us_always(w, low, q):  # she tells us always stories, all the day at h
         if low[i] == "its" and (low[i + 1] in ("a", "an", "raining", "snowing", "not") or low[i + 1:i + 3] == ["going", "to"]):
             return i, i + 1, ["It's" if w[i][0] == "I" else "it's"], "apostrof"
 
+def good_travel(w, low, q):  # have a good travel; he felt off his bike; they are at home always
+    n = len(low)
+    for i in range(1, n - 1):
+        if low[i] == "travel" and low[i - 1] in ("good", "nice", "great", "safe", "long", "short", "bad") and low[i + 1] in (".", "!", "?", "to", "from", "and", ",", "last", "yesterday", "by"):
+            return i, i + 1, ["trip"], "have-sey"
+        if low[i] == "felt" and (low[i + 1] == "off" or low[i + 1] == "down" and ({"the", "stairs", "hurt", "broke", "cut"} & set(low[i + 2:i + 4])) or low[i + 1:i + 3] == ["out", "of"]):
+            return i, i + 1, ["fell"], "kecmis-zaman"
+        if not q and i < n - 3 and low[i] in NOW_BE | {"was", "were"} and low[i + 1:i + 4] in (["at", "home", "always"], ["at", "home", "often"], ["at", "work", "always"], ["at", "home", "never"]) and (s := subject(w, low, 0)) and s[0] == i:
+            return i + 1, i + 4, [w[i + 3], w[i + 1], w[i + 2]], "zerf-yeri"
+
 LIKE_WARM = set("warm cold hot dark long short big small old fat thin late loud hungry busy easy cheap fast slow tall strong weak light wet dry cool".split())
 
-WAVE1 = [slips, past_slips, done_slips, fourth, fifth, at_one, turned, another, childrens, enjoyed, whose_it_is, tells_us_always]
+WAVE1 = [slips, past_slips, done_slips, fourth, fifth, at_one, turned, another, childrens, enjoyed, whose_it_is, tells_us_always, good_travel]

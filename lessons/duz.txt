@@ -1,0 +1,66 @@
+# Right sentences that Mirzə used to spoil. modul|cümlə, the same gaps as in sablon.txt. Nothing is to be changed in them.
+4|The new shop opened {past}.
+4|A new cinema opened in our street {past}.
+4|The shop opens at nine and closes at six.
+4|The door opened and {A} came in.
+4|The door closed behind {A}.
+4|The {Shw} started at eight and finished at ten.
+4|The {Shw} starts at seven.
+4|My cup broke {past}.
+4|The {Ntr} stopped near the bridge.
+4|The price of bread has changed.
+4|The weather changed in the afternoon.
+4|The bag filled with water.
+4|The dog barked all night.
+4|The birds sang in the garden.
+4|The glass fell and broke.
+4|The ice melted in the sun.
+4|{S3} cooked dinner and it tasted very good.
+4|The {Nns} arrived {past}.
+4|The {Shw} ended {past}.
+11|{S3} always does what I tell {obj} to do.
+11|Do what the doctor tells you.
+11|Can you tell me the time, please?
+11|{S3} tells good stories.
+11|{S3} says {p} {am} tired.
+11|Did you hear me?
+11|I can hear them in the next room.
+21|Take your coat, it is windy outside.
+21|Take an umbrella, it is raining.
+21|{S} took {my} {Ck} and left.
+21|My brother and I get on very well.
+21|Do you get on with your neighbours?
+21|{S3} woke up and sat up.
+21|{S3} sat on the sofa and read a newspaper.
+21|Put the {Nns} on the table.
+20|{S} wrote {my} name on the box.
+20|There is a picture on the box.
+20|We walked between the houses.
+20|{S} left for {City} {past}.
+20|{S3} arrived in {City} {past}.
+20|We sat in front of the cinema and waited.
+12|I want what you have.
+12|This {Nn} isn't doing what I want it to do.
+16|Do you know these people?
+16|Read these sentences.
+16|Follow this street and turn left.
+15|{S3} {am} at work.
+15|{S3} went to bed early.
+15|Children like sweets.
+15|Clean water is important.
+18|I am not doing anything at the moment.
+18|The girl looked tired but happy.
+18|The boy came home looking scared.
+18|{A} came in, smiled and sat down.
+1|I need help.
+1|Be careful with that {Nn}.
+1|Be quiet, please.
+1|My family is very big.
+1|The people in this town are very friendly.
+2|{S3} ran home and told {my} mother everything.
+2|We lived in {City} for {years}.
+17|I think {S3} {am} very clever.
+17|{S3} {am} busy today.
+12|Have you got change for a ticket?
+16|Learn these words.
+16|Read this text.

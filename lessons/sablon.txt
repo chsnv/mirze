@@ -4414,3 +4414,96 @@
 14|yiyelik-s|My parents bedroom is upstairs.|My parents' bedroom is upstairs.
 14|yiyelik-s|The students books are on the table.|The students' books are on the table.
 14|yiyelik-s|My neighbours dogs are very big.|My neighbours' dogs are very big.
+21|get-up|I usually get up my bed at seven.|I usually get out of my bed at seven.
+21|take-off|{S3} put in {my} coat and went out.|{S3} put on {my} coat and went out.
+21|take-off|{S3} put up {my} {Ck} and left.|{S3} put on {my} {Ck} and left.
+21|onsoz-lazim|This form is long, please fill it on.|This form is long, please fill it in.
+21|onsoz-lazim|Please fill on this form.|Please fill in this form.
+21|down-away|I was very tired but I carried out walking.|I was very tired but I carried on walking.
+21|down-away|{S} {was} tired but {p} carried out working.|{S} {was} tired but {p} carried on working.
+21|down-away|Carry up, don't stop!|Carry on, don't stop!
+21|down-away|{S3} fell of {my} chair.|{S3} fell off {my} chair.
+21|down-away|My mother looks my children after.|My mother looks after my children.
+21|down-away|Who looks your baby after when you work?|Who looks after your baby when you work?
+21|down-away|When are you coming from {City} back?|When are you coming back from {City}?
+21|down-away|{S} came from {City} back {past}.|{S} came back from {City} {past}.
+21|down-away|{S} went to {City} back {past}.|{S} went back to {City} {past}.
+21|down-away|Look at! There is a car coming.|Look out! There is a car coming.
+21|down-away|Look up! The plate is very hot.|Look out! The plate is very hot.
+21|down-away|We checked at the hotel at six.|We checked in at the hotel at six.
+21|down-away|You must check out at the airport two hours before the flight.|You must check in at the airport two hours before the flight.
+21|kecmis-zaman|{S} woke up late and get up quickly.|{S} woke up late and got up quickly.
+21|kecmis-zaman|{S} put on {my} {Ck} and go out {past}.|{S} put on {my} {Ck} and went out {past}.
+21|kecmis-zaman|The {Ntr} broke down and we walk home {past}.|The {Ntr} broke down and we walked home {past}.
+21|turn-on|Turn of the TV and go to bed.|Turn off the TV and go to bed.
+21|down-away|The alarm went of at six.|The alarm went off at six.
+21|down-away|Don't give down, try again!|Don't give up, try again!
+21|down-away|Slow up, you are driving too fast!|Slow down, you are driving too fast!
+21|down-away|Please write up my phone number.|Please write down my phone number.
+21|down-away|I don't know this word, I will look it out in the dictionary.|I don't know this word, I will look it up in the dictionary.
+11|say-tell|{S3} told that {p} {was} ill.|{S3} said that {p} {was} ill.
+11|not-to|{S3} told me to don't worry about it.|{S3} told me not to worry about it.
+11|not-to|{S3} told us to don't wait for {him}.|{S3} told us not to wait for {him}.
+11|not-to|The doctor told me to don't eat fish.|The doctor told me not to eat fish.
+11|not-to|My mother told me don't be late.|My mother told me not to be late.
+11|not-to|{S3} asked me don't tell anybody.|{S3} asked me not to tell anybody.
+11|not-to|I told the children to don't shout.|I told the children not to shout.
+11|basqasinin-sozu|{S3} said {p} has to work late that evening.|{S3} said {p} had to work late that evening.
+11|basqasinin-sozu|They told us they live in a big house at that time.|They told us they lived in a big house at that time.
+11|basqasinin-sozu|{S3} said that {p} can't come, so we went alone.|{S3} said that {p} couldn't come, so we went alone.
+11|basqasinin-sozu|{S3} said {p} will help me, but {p} didn't.|{S3} said {p} would help me, but {p} didn't.
+11|basqasinin-sozu|The boy said he is looking for his dog and ran away.|The boy said he was looking for his dog and ran away.
+11|basqasinin-sozu|I thought you are at work, so I didn't call.|I thought you were at work, so I didn't call.
+11|basqasinin-sozu|We didn't know that {S3} {am} ill.|We didn't know that {S3} {was} ill.
+4|passiv|The room cleans every morning by {A}.|The room is cleaned every morning by {A}.
+4|passiv|The office was cleaning when I arrived.|The office was being cleaned when I arrived.
+4|passiv|My car was repairing, so I went by bus.|My car was being repaired, so I went by bus.
+4|passiv|The school is painting this week, you can't go in.|The school is being painted this week, you can't go in.
+4|passiv|A new school is building in our street now.|A new school is being built in our street now.
+4|passiv|The windows have just been clean.|The windows have just been cleaned.
+4|passiv|The cups have already been wash.|The cups have already been washed.
+4|passiv|My {Nn} has just been repair.|My {Nn} has just been repaired.
+4|passiv|The house was sell last year for a lot of money.|The house was sold last year for a lot of money.
+4|passiv|The {Nn} was sell {past} for a lot of money.|The {Nn} was sold {past} for a lot of money.
+4|passiv|The tickets were sell in one day.|The tickets were sold in one day.
+4|passiv|The bag was lose on the way home.|The bag was lost on the way home.
+4|passiv|The money was give to the children.|The money was given to the children.
+4|passiv|This song is sing at every wedding.|This song is sung at every wedding.
+4|passiv|{S} {was} tell to wait outside.|{S} {was} told to wait outside.
+9|qisa-cavab|I thought the film was boring but my friends weren't.|I thought the film was boring but my friends didn't.
+9|qisa-cavab|I think it is too expensive but my wife isn't.|I think it is too expensive but my wife doesn't.
+9|qisa-cavab|{S} liked the {Shw} but {A} wasn't.|{S} liked the {Shw} but {A} didn't.
+9|qisa-cavab|It snowed a lot last night. Was it?|It snowed a lot last night. Did it?
+9|qisa-cavab|It rained a lot last night. Was it?|It rained a lot last night. Did it?
+9|qisa-cavab|We went to {City} {past}. Were you?|We went to {City} {past}. Did you?
+9|qisa-cavab|My sister can already read. Is she?|My sister can already read. Can she?
+9|qisa-cavab|I have seen this {Shw}. Did you?|I have seen this {Shw}. Have you?
+9|too-either|My sister doesn't like {food} and I don't like too.|My sister doesn't like {food} and I don't either.
+9|too-either|{S3} can't swim and I can't swim too.|{S3} can't swim and I can't swim either.
+9|too-either|{S3} didn't call and didn't write too.|{S3} didn't call and didn't write either.
+13|go-for|We are going to a walk after dinner.|We are going for a walk after dinner.
+13|go-for|{S} {am} going to a swim.|{S} {am} going for a swim.
+13|go-for|{S} went to a run in the park.|{S} went for a run in the park.
+13|make-do|{S3} had lunch and then made the ironing.|{S3} had lunch and then did the ironing.
+13|make-do|{S3} makes the shopping {every}.|{S3} does the shopping {every}.
+13|make-do|First {S3} did the beds, then {p} made the washing.|First {S3} made the beds, then {p} did the washing.
+13|get-sey|{S3} got to the car and drove away.|{S3} got into the car and drove away.;{S3} got in the car and drove away.
+18|zerf-yeri|{S3} {am} late often for work.|{S3} {am} often late for work.
+18|zerf-yeri|{S3} {am} at work still.|{S3} {am} still at work.
+18|still-yet|Is still your brother at university?|Is your brother still at university?
+18|still-yet|Are still your parents in {City}?|Are your parents still in {City}?
+18|still-yet|{S3} {have} already not left.|{S3} {have} not left yet.
+18|sifet-yeri|My uncle has a car very old.|My uncle has a very old car.
+18|sifet-yeri|They live in a flat very small.|They live in a very small flat.
+18|sifet-yeri|It was a {Shw} very long.|It was a very long {Shw}.
+18|kime|{S3} showed {my} photos us.|{S3} showed us {my} photos.
+18|kime|{S3} gave {my} number me.|{S3} gave me {my} number.
+18|sona|I drink in the morning two cups of tea.|I drink two cups of tea in the morning.
+18|sona|We saw on the way home {A}.|We saw {A} on the way home.
+10|what-how|What kind music do you like?|What kind of music do you like?
+10|what-how|What one do you prefer, the red or the blue?|Which one do you prefer, the red or the blue?
+10|what-how|What one is your {Nn}, this or that?|Which one is your {Nn}, this or that?
+10|dolayi-sual|Do you know how long is the {Shw}?|Do you know how long the {Shw} is?
+10|dolayi-sual|Can you tell me how much is this {Nn}?|Can you tell me how much this {Nn} is?
+10|dolayi-sual|I don't know where are my {Ck}.|I don't know where my {Ck} are.
+10|dolayi-sual|I wonder when will {S3} come back.|I wonder when {S3} will come back.

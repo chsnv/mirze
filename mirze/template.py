@@ -107,6 +107,12 @@ def patterns():
     return [(int(m), rule, wrong, right.split(";")) for m, rule, wrong, right in rows]
 
 
+def untouched():
+    """→ [(module, sentence)]: right ones that it used to spoil."""
+    rows = [l.strip().split("|") for l in FILE.with_name("duz.txt").read_text(encoding="utf8").split("\n") if l.strip() and l[0] != "#"]
+    return [(int(m), t) for m, t in rows]
+
+
 def agree(who, many):
     """am / was / do / have that fit, and those that do not."""
     i = who == "i"
@@ -426,6 +432,7 @@ WEIGHT = {**dict.fromkeys((14, 20, 21), 1.7), **dict.fromkeys((9, 18), 2.1), **d
 
 def single(r, count):
     total = sum(WEIGHT.get(p[0], 1) for p in patterns())
+    yield from left_alone(r, min(round(count / total), 120))
     for p in patterns():
         rows = [(w, x) for w in fillings(p) for x in [make(p, w)] if x]
         rows = [(w, x) for w, x in rows if len(rows) < 12 or not kept_back(x[2])]  # of a handful none can be spared
@@ -442,6 +449,16 @@ def single(r, count):
                 yield split(wrong), found
             for good in right[1:] + right[:r.random() < .5]:  # the second right answers are what it doubts most
                 yield split(good), ["KEEP"] * len(split(good))
+
+
+def left_alone(r, each):
+    """The right sentences of lessons/duz.txt, with other words each time; nothing in them is to be changed."""
+    for module, text in untouched():
+        rows = [w for w in fillings((module, "", text, [text])) if not kept_back(put(text, w))] or [next(fillings((module, "", text, [text])))]
+        for _ in range(each):
+            w = r.choice(rows)
+            w = split(put(text, wider(r, w) if r.random() < .7 else w))
+            yield w, ["KEEP"] * len(w)
 
 
 def form_is(w, x, want):
