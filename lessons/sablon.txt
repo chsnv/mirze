@@ -607,7 +607,7 @@
 14|evezlik|I saw they in {City} {past}.|I saw them in {City} {past}.
 14|evezlik|Do you know she? She is {Job}.|Do you know her? She is {Job}.
 14|evezlik|Do you know he? He is {Job}.|Do you know him? He is {Job}.
-14|evezlik|This is {A}. Do you know {S3}?|This is {A}. Do you know {him}?
+14|evezlik|Who is {S3}? Do you know {p}?|Who is {S3}? Do you know {him}?
 14|evezlik|He {Nn} is new.|His {Nn} is new.
 14|evezlik|She {Nn} is very old.|Her {Nn} is very old.
 14|evezlik|They {Nn} is big.|Their {Nn} is big.
@@ -717,7 +717,7 @@
 19|because-so|Because {S} {was} tired, so {p} went to bed.|Because {S} {was} tired, {p} went to bed.
 19|because-so|I didn't buy the {Nn} because of it was {Lg}.|I didn't buy the {Nn} because it was {Lg}.
 19|because-so|{S} stayed at home because the rain.|{S} stayed at home because of the rain.
-19|because-so|Is {S2} at home and at work?|Is {S2} at home or at work?
+19|because-so|{am} {S2} at home and at work?|{am} {S2} at home or at work?
 19|kecmis-zaman|When {S} {was} a child, {p} {like} {Gm}.|When {S} {was} a child, {p} liked {Gm}.
 19|kecmis-zaman|When {S} {was} a child, {p} {livex} in {City}.|When {S} {was} a child, {p} lived in {City}.
 19|kecmis-zaman|When we was children, we live in {City}.|When we were children, we lived in {City}.
@@ -740,7 +740,7 @@
 21|get-up|Stand on, please.|Stand up, please.
 21|get-up|What time {do} {S2} wake {every}?|What time {do} {S2} wake up {every}?
 21|get-up|Yesterday {S} get on at seven.|Yesterday {S} got up at seven.
-21|get-up|{S} always wake up {A} at seven.|{S} always wakes {A} up at seven.;{S} always wake {A} up at seven.
+21|get-up|{S3} always wake up {A} at seven.|{S3} always wakes {A} up at seven.
 21|get-up|The {Shw} was boring, but we went to watching.|The {Shw} was boring, but we went on watching.
 21|get-up|Don't stop! Go to, please.|Don't stop! Go on, please.
 21|get-up|Who picked you from {far} {past}?|Who picked you up from {far} {past}?
@@ -922,9 +922,10 @@
 17|zerf|{S} answered the questions easy.|{S} answered the questions easily.
 17|zerf|{S} did {Dw} quick.|{S} did {Dw} quickly.
 17|zerf|{S} slept bad {past}.|{S} slept badly {past}.
-17|zerf|{S} speaks English very bad.|{S} speaks English very badly.;{S} speak English very badly.
-17|enough-too|{S} {am}n't enough {Aj} to win.|{S} {am}n't {Aj} enough to win.
-17|enough-too|{S} {am}n't enough old for drive.|{S} {am}n't old enough to drive.
+17|zerf|{S3} speaks English very bad.|{S3} speaks English very badly.
+17|zerf|{Sp} speak English very bad.|{Sp} speak English very badly.
+17|enough-too|{S2} {am}n't enough {Aj} to win.|{S2} {am}n't {Aj} enough to win.
+17|enough-too|{S2} {am}n't enough old for drive.|{S2} {am}n't old enough to drive.
 17|sifet-yeri|We have a {Nn} {Col}.|We have a {Col} {Nn}.
 17|sifet-feel|We have a small but {Lg} {Nn}. It looks nicely.|We have a small but {Lg} {Nn}. It looks nice.
 15|artiq-artikl|It was a hard work.|It was hard work.
@@ -965,7 +966,7 @@
 10|dolayi-sual|Can you tell me where is {far} and how far is it?|Can you tell me where {far} is and how far it is?
 10|sual-do|Where went {A} {past}?|Where did {A} go {past}?
 9|too-either|I {am} tired and {S2} {have} tired too.|I am tired and {S2} {am} tired too.
-9|qisa-cavab|Did {A} {V} {O}? Yes, they {Vd}.|Did {A} {V} {O}? Yes, they did.
+9|qisa-cavab|Did my friends {V} {O}? Yes, they {Vd}.|Did my friends {V} {O}? Yes, they did.
 9|sual-sonlugu|{S2} {have}n't got a {Nn}, {do}n't {p}?|{S2} {have}n't got a {Nn}, {have} {p}?
 3|perfect-forma|{S} {have} already just {Vn} {O}.|{S} {have} just {Vn} {O}.
 3|since-for|{S} {have} been ill for last Friday.|{S} {have} been ill since last Friday.
@@ -1047,7 +1048,8 @@
 3|since-for|{S} {am} knowing {A} since {years}.|{S} {have} known {A} for {years}.
 3|perfect-forma|{S} know {A} for {years}.|{S} {have} known {A} for {years}.
 4|passiv|{Gm} plays in many countries.|{Gm} is played in many countries.
-4|passiv|{food} sold in this shop every day.|{food} is sold in this shop every day.;{food} are sold in this shop every day.
+4|passiv|Coffee sold in this shop every day.|Coffee is sold in this shop every day.
+4|passiv|Apples sold in this shop every day.|Apples are sold in this shop every day.
 4|passiv|Where {was} {S2} borned?|Where {was} {S2} born?
 4|passiv|Where {was!} {S2} borned?|Where {was} {S2} born?
 4|kecmis-zaman|{T-} {Tam} {Pn} in 2010.|{T-} {Twas} {Pn} in 2010.
@@ -1174,7 +1176,7 @@
 19|sert-zaman|When {S} will be older, {p} will understand.|When {S} {am} older, {p} will understand.
 19|sert-zaman|When {S} will be at home, {p} will call you.|When {S} {am} at home, {p} will call you.
 19|sert-zaman|If {S} {getx} up late, {p} miss the {Ntr}.|If {S} {getx} up late, {p} will miss the {Ntr}.
-19|sert-zaman|I wait until {S2} will come.|I will wait until {S2} come.;I will wait until {S2} comes.
+19|sert-zaman|I wait until {S3} will come.|I will wait until {S3} comes.
 19|sert-zaman|We will wait until the {Ntr} will come.|We will wait until the {Ntr} comes.
 19|because-so|{S3} is rich so {p} isn't happy.|{S3} is rich but {p} isn't happy.
 19|because-so|It was {J} so {S} didn't wear a coat.|It was {J} but {S} didn't wear a coat.
@@ -1231,7 +1233,7 @@
 9|so-neither|{S3} is tired. So I am.|{S3} is tired. So am I.
 9|so-neither|{A} went home early. So {S} did.|{A} went home early. So did {S}.
 9|so-neither|{A} {Vd} {O}. So {S} did.|{A} {Vd} {O}. So did {S}.
-9|so-neither|I like {food}. So {p} do.|I like {food}. So do {p}.
+9|so-neither|I like {food}. So {p} {do}.|I like {food}. So {do} {p}.
 9|so-neither|{S3} can swim. So I can.|{S3} can swim. So can I.
 9|so-neither|{S3} can't swim. Neither {p} can.|{S3} can't swim. Neither can {p}.
 9|so-neither|{A} didn't come. Neither {S} did.|{A} didn't come. Neither did {S}.
@@ -1342,7 +1344,8 @@
 3|perfect-forma|Did {S} ever be in {City}?|{have} {S} ever been in {City}?
 4|passiv|English speaks in many countries.|English is spoken in many countries.
 4|passiv|French speaks in this country.|French is spoken in this country.
-4|passiv|{food} eats in many countries.|{food} is eaten in many countries.;{food} are eaten in many countries.
+4|passiv|Rice eats in many countries.|Rice is eaten in many countries.
+4|passiv|Apples eat in many countries.|Apples are eaten in many countries.
 4|passiv|Rice grows by farmers.|Rice is grown by farmers.
 4|passiv|Cheese makes from milk.|Cheese is made from milk.
 4|passiv|Bread makes from flour.|Bread is made from flour.
