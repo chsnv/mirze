@@ -141,6 +141,8 @@ def unknown_base(w):
                      ("ing", ""), ("ed", ""), ("s", "")):
         if w.endswith(end) and len(w) - len(end) > 2 and not w.endswith("ss"):
             stem = w[:-len(end)] + new
+            if stem[-1:] == stem[-2:-1] and stem not in forms()["verbs"] and stem[:-1] in forms()["verbs"]:
+                return stem[:-1]  # digged: dig
             return stem if stem in forms()["verbs"] or stem + "e" not in forms()["verbs"] else stem + "e"
     return w
 

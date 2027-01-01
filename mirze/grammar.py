@@ -232,6 +232,11 @@ def cost_mean(w, low, q):  # how much costs this phone? what means this word?
 
 # --- do and be
 
+def dont_ing(w, low, q):  # don't worrying about it
+    if low[0] == "don't" and low[1].endswith("ing") and (b := forms()["base"].get(low[1])) and b != low[1]:
+        return 1, 2, [b], "emr"
+
+
 def after_do(w, low, q):  # she doesn't eats, does he works, what does this word means
     for i, x in enumerate(low):
         if x not in ("do", "does", "did", "don't", "doesn't", "didn't"):
@@ -517,6 +522,7 @@ LASTING = {"work", "live", "study", "teach", "know", "have", "own", "play", "spe
 SAYS_PAST_NEAR = re.compile(r"\b(yesterday|ago|last \w+|in \d{4}|when)\b")
 
 
+SWITCH = set("light lights lamp tv television radio computer music it them oven cooker fan heating heater phone laptop machine engine gas water tap".split())
 WOULD = {"would", "wouldn't", "could", "couldn't", "might"}
 
 
@@ -550,6 +556,16 @@ def leave_it(words, i, x):
         return True  # I haven't done what I had to do yesterday
     if x in ("FORM:en", "FORM:ed", "INS:has", "INS:have") and re.search(r"\bsince \w+( \w+)? (is|are|am|'s|'re|'m) (a|an|the|my|your|his|her|our|their|not|so|very)\b", " ".join(low)) and is_base(low[i]):
         return True  # I know him since he is my neighbour: here since means because
+    if x == "FORM:pos" and i + 1 < len(words) and words[i + 1][:1].isupper() and nxt != "i":
+        return True  # this is my sister Aygun
+    if x in ("INS:a", "INS:an", "REPL:a") and i and words[i][:1].isupper() and low[i] != "i" and (nxt in {".", "?", "!", ",", "yesterday", "last", "today", "and", "at", "in", "on", "two", "is", "has"}) and not low[i].endswith(("an", "ish", "ese", "ek")):
+        return True  # I saw Tural yesterday
+    if x in ("REPL:aren't", "REPL:isn't") and not i and low[0] == "don't":
+        return True  # don't worry
+    if x[:10] in ("REPL:turn ", "REPL:turne") and low[i][:4] in ("open", "clos", "shut") and not SWITCH & set(low[i + 1:i + 5]):
+        return True  # he opened the tin
+    if x == "INS:up" and i and low[i - 1] in ("grow", "grows", "grew", "grown", "growing") and low[i] not in ("in", "on", "there", "here", "with", "near", "abroad", "and", ".", "?"):
+        return True  # the children grew very fast
     if x[:4] == "FORM" and low[i] in ("mine", "yours", "hers", "ours", "theirs"):
         return True
     if x == "REPL:is" and low[:3] == ["which", "of", "these"] and low[i] == "are" and "or" not in low[i:]:
@@ -882,7 +898,7 @@ def every_day(w, low, q):  # he is working in a bank every day, he is usually ge
         return i, j + 1, [*often, ("does" if b == "do" else forms()["verbs"][b][0]) if s[1] == "is" else b], "zaman-adet"
 
 
-RULES = [i_or_it, question_with_be, negative_question, question_without_do, cost_mean, after_do, do_with_ing, be_with_knowing, be_have, having, you_got, is_no, no_be, im_agree, im_knowing, thinking_that, has_shower, timetable, go_now, two_nots, ing_without_be, no_with_verb, havent_a, not_before_be,
+RULES = [dont_ing, i_or_it, question_with_be, negative_question, question_without_do, cost_mean, after_do, do_with_ing, be_with_knowing, be_have, having, you_got, is_no, no_be, im_agree, im_knowing, thinking_that, has_shower, timetable, go_now, two_nots, ing_without_be, no_with_verb, havent_a, not_before_be,
          no_it, and_i_am, often_place, agree, agree_later, is_likes, asked_many, are_name, has_a, seen_now, asked_now, always_true, every_day, tasting_good, these_questions, never_cleaning, usually_is_working, speaks_languages, not_now, coat_it_snows, these_exercise, on_yesterday, are_always_have, go_home, to_the_cinema]
 
 

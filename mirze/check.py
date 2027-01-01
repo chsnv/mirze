@@ -110,7 +110,8 @@ class Teacher:
             words, _ = grammar(long_form(spell(split(text))[0]))
             labels = self.labels(words)
             if any(True for _ in doubtful(words, labels)):
-                answers = [self._check(text, w) for w in (NOW, ALWAYS)]
+                do = any(x in ("REPL:do", "REPL:does", "REPL:don't", "REPL:doesn't") for x in labels)  # the model's own choice comes first
+                answers = [self._check(text, w) for w in ((ALWAYS, NOW) if do else (NOW, ALWAYS))]
                 if answers[0][0] != answers[1][0]:
                     self.other = answers[1]
                 return answers[0]
@@ -135,6 +136,9 @@ class Teacher:
             no = [w.lower().endswith("n't") for w in words]  # "didn't at home" → was + not: both or neither
             labels = ["KEEP" if x != "KEEP" and leave_it(words, i, x) and not (no[i] and x[:5] == "REPL:" and labels[i + 1:i + 2] == ["INS:not"]) else x for i, x in enumerate(labels)]
             labels = ["KEEP" if x == "INS:not" and i and no[i - 1] and labels[i - 1] == "KEEP" else x for i, x in enumerate(labels)]
+            for i, x in enumerate(labels[1:], 1):  # cows are eating → cows eat: not "are eat"
+                if x == "FORM:base" and words[i].lower().endswith("ing") and words[i - 1].lower() in ("am", "is", "are") and labels[i - 1] == "KEEP":
+                    labels[i - 1] = "DEL"
             new, more = fix(words, labels)
             if says_no(words) and not says_no(new):  # the "not" got lost: the sentence would say the opposite
                 break

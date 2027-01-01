@@ -149,7 +149,7 @@ def spell(words):
     """→ (words, notes) with the endings put right."""
     global _table
     if _table is None:
-        _table = tables.table("spell.json")
+        _table = {**tables.table("spell.json"), **SHORT}
     out, notes = [], []
     for i, w in enumerate(words):
         new = _table.get(w.lower())
