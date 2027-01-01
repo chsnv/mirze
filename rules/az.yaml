@@ -73,6 +73,7 @@ passiv: { ad: "Passiv: is made, was made", qayda: "İşi kimin gördüyü yox, n
 passiv-by: { ad: "Kim tərəfindən? by", qayda: "Passivdə işi görən by ilə deyilir.", misal: "The letter was written by my father." }
 going-to: { ad: "be going to", qayda: "Qabaqcadan qurulmuş planı deyəndə am / is / are + going to + adi fel işlənir.", misal: "I am going to buy a car." }
 gelecek-will: { ad: "will", qayda: "Gələcək haqqında fikir, vəd və indi verilən qərar will + adi fel ilə deyilir. İnkarı won't olur.", misal: "I think it will be cold tomorrow." }
+be-hungry: { ad: "I am hungry, I am right", qayda: "Ac, susuz olmaq, üşümək, haqlı olmaq, qorxmaq ingiliscə be ilə deyilir, have ilə yox.", misal: "I am cold. You are right." }
 yas: { ad: "Yaş", qayda: "Yaş have ilə yox, am / is / are ilə deyilir.", misal: "I am 15 years old." }
 # --- 7, 8, 9-cu modullar
 modal-do: { ad: "can, must, should ilə do işlənmir", qayda: "can, must, should sualda özü əvvələ keçir, inkarda özü n't alır. do, does əlavə olunmur.", misal: "Can you swim? I can't drive." }

@@ -329,6 +329,20 @@ def whose_it_is(w, low, q):  # the house of Murad is big, the husband of my sist
         return 1, j + 1, [low[j], *w[1:j]], "sual-sirasi"
 
 
+TELLS = {x for v in ("tell tells told", "give gives gave", "help helps helped", "ask asks asked", "show shows showed", "bring brings brought", "buy buys bought", "send sends sent", "make makes made") for x in v.split()}
+
+
+def tells_us_always(w, low, q):  # she tells us always stories, all the day at home; its going to rain
+    n = len(low)
+    for i in range(1, n - 3):
+        if low[i] in TELLS and low[i + 1] in ("me", "you", "him", "her", "us", "them") and low[i + 2] in ("always", "usually", "never") and low[i + 3].isalpha() and low[i + 3] not in ("and", "but", "when", "if", "because", "to"):
+            s = subject(w, low, 0)
+            if not q and s and s[0] == i:
+                return i, i + 3, [w[i + 2], w[i], w[i + 1]], "zerf-yeri"
+    for i in range(n - 1):
+        if low[i] == "its" and (low[i + 1] in ("a", "an", "raining", "snowing", "not") or low[i + 1:i + 3] == ["going", "to"]):
+            return i, i + 1, ["It's" if w[i][0] == "I" else "it's"], "apostrof"
+
 LIKE_WARM = set("warm cold hot dark long short big small old fat thin late loud hungry busy easy cheap fast slow tall strong weak light wet dry cool".split())
 
-WAVE1 = [slips, past_slips, done_slips, fourth, fifth, at_one, turned, another, childrens, enjoyed, whose_it_is]
+WAVE1 = [slips, past_slips, done_slips, fourth, fifth, at_one, turned, another, childrens, enjoyed, whose_it_is, tells_us_always]

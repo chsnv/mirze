@@ -4252,3 +4252,165 @@
 7|let-make|Let's going home, I am tired.|Let's go home, I am tired.
 7|let-make|Let's don't wait for {him}.|Let's not wait for {him}.
 7|let-make|Let's not to go out {soon}.|Let's not go out {soon}.
+20|vaxt-onsozu|The {Shw} is in the first of June.|The {Shw} is on the first of June.
+20|vaxt-onsozu|Our lesson is in the tenth of May at two o'clock.|Our lesson is on the tenth of May at two o'clock.
+20|vaxt-onsozu|{S} {was} born in the third of April.|{S} {was} born on the third of April.
+20|vaxt-onsozu|{S} left school on the age of sixteen.|{S} left school at the age of sixteen.
+20|vaxt-onsozu|{S} learned to drive in the age of twenty.|{S} learned to drive at the age of twenty.
+20|vaxt-onsozu|{S} came home on the end of the week.|{S} came home at the end of the week.
+20|vaxt-onsozu|On the beginning of the {Shw} I was tired.|At the beginning of the {Shw} I was tired.
+20|vaxt-onsozu|I am busy on the moment, can you call me later?|I am busy at the moment, can you call me later?
+20|vaxt-onsozu|We always eat together on lunch time.|We always eat together at lunch time.
+20|yer-sozleri|There is some {food} on the cupboard, open the door and take it.|There is some {food} in the cupboard, open the door and take it.
+20|yer-sozleri|The {Nns} are on the box under my bed.|The {Nns} are in the box under my bed.
+20|yer-sozleri|Who is that man on this photo?|Who is that man in this photo?
+20|yer-sozleri|I saw the news on a newspaper this morning.|I saw the news in a newspaper this morning.
+20|yer-sozleri|Look in the moon, it is beautiful tonight.|Look at the moon, it is beautiful tonight.
+20|yer-sozleri|Look on the sky, it is very dark.|Look at the sky, it is very dark.
+20|yer-sozleri|Don't look to me, look to the teacher.|Don't look at me, look at the teacher.
+20|yer-sozleri|{S} left {my} {Nn} in the bus {past}.|{S} left {my} {Nn} on the bus {past}.
+20|yer-sozleri|{S} left {my} {Ck} in the train {past}.|{S} left {my} {Ck} on the train {past}.
+20|yer-sozleri|{S} met {A} in the plane to {City}.|{S} met {A} on the plane to {City}.
+20|yer-sozleri|We live on 25 Park Street.|We live at 25 Park Street.
+20|yer-sozleri|My uncle works in a farm.|My uncle works on a farm.
+20|yer-sozleri|The children ran out the classroom when the bell rang.|The children ran out of the classroom when the bell rang.
+20|yer-sozleri|{S} walked out the room without a word.|{S} walked out of the room without a word.
+20|yer-sozleri|There is a small bridge on the river.|There is a small bridge over the river.
+20|yer-sozleri|We walked along of the river for an hour.|We walked along the river for an hour.
+20|yer-sozleri|We live next the station.|We live next to the station.
+20|yer-sozleri|{S} {was} standing in front the {Kino}.|{S} {was} standing in front of the {Kino}.
+20|yer-sozleri|What is the difference of these two words?|What is the difference between these two words?
+20|yer-sozleri|The shop is among the bank and the post office.|The shop is between the bank and the post office.
+20|onsoz|My father is angry to me because I came home late.|My father is angry with me because I came home late.
+20|onsoz|{S} {was} angry to {A} because {p} forgot the {Nns}.|{S} {was} angry with {A} because {p} forgot the {Nns}.
+20|onsoz|{S} {have} applied to a job at the hospital.|{S} {have} applied for a job at the hospital.
+20|onsoz|I want to apply to this job.|I want to apply for this job.
+20|onsoz|I paid ten dollars to this {Nn}.|I paid ten dollars for this {Nn}.
+20|onsoz|How much did you pay to these {Ck}?|How much did you pay for these {Ck}?
+20|onsoz|Who paid to the tickets?|Who paid for the tickets?
+20|onsoz|Can you wait on me? I am nearly ready.|Can you wait for me? I am nearly ready.
+20|onsoz|{S} waited to {A} for an hour.|{S} waited for {A} for an hour.
+20|onsoz|{S} {am} waiting to the {Ntr}.|{S} {am} waiting for the {Ntr}.
+20|onsoz|Don't worry for the {Unc}.|Don't worry about the {Unc}.
+20|onsoz|My mother worries for me.|My mother worries about me.
+20|onsoz|{S} dreamed from {A} last night.|{S} dreamed about {A} last night.;{S} dreamed of {A} last night.
+20|onsoz|{S} {was} thinking for {my} holiday.|{S} {was} thinking about {my} holiday.
+20|onsoz|What do you think for this {Nn}?|What do you think about this {Nn}?;What do you think of this {Nn}?
+20|onsoz|I spend a lot of money for {food}.|I spend a lot of money on {food}.
+20|onsoz|{S} spent all {my} money for clothes.|{S} spent all {my} money on clothes.
+20|onsoz|It was very kind from you to help us.|It was very kind of you to help us.
+20|onsoz|{S} {am} proud from {my} daughter.|{S} {am} proud of {my} daughter.
+20|onsoz|{S} {am} proud with {my} son.|{S} {am} proud of {my} son.
+20|onsoz|{S} {am} ready to the exam.|{S} {am} ready for the exam.
+20|onsoz|{S} {am} late to the {Shw}.|{S} {am} late for the {Shw}.
+20|onsoz|This shop is famous with its bread.|This shop is famous for its bread.
+20|onsoz|{S} {am} worried for the exam.|{S} {am} worried about the exam.
+20|onsoz|{S} {am} similar with {my} brother.|{S} {am} similar to {my} brother.
+20|onsoz|Translate this sentence in English, please.|Translate this sentence into English, please.
+20|onsoz|{S} helped me to my homework.|{S} helped me with my homework.
+20|onsoz|I agree about you.|I agree with you.
+20|onsoz|Smoking is bad to your health.|Smoking is bad for your health.
+20|onsoz|This is a present to {A}.|This is a present for {A}.
+20|onsoz|{S} invited us for the party.|{S} invited us to the party.
+20|onsoz|{S} explained the rule for {A}.|{S} explained the rule to {A}.
+20|onsoz|{S} showed the {Nns} for {A}.|{S} showed the {Nns} to {A}.
+20|onsoz|What is wrong about your {Nn}?|What is wrong with your {Nn}?
+20|onsoz|{S} covered the table by a white cloth.|{S} covered the table with a white cloth.
+13|be-hungry|I have cold, can you close the window?|I am cold, can you close the window?
+13|be-hungry|{S} {have} cold and {p} {have} no coat.|{S} {am} cold and {p} {have} no coat.
+13|be-hungry|{S} {have} hungry, let's eat something.|{S} {am} hungry, let's eat something.
+13|be-hungry|{S} {have} thirsty, is there any water?|{S} {am} thirsty, is there any water?
+13|be-hungry|{S} had hungry after the match.|{S} {was} hungry after the match.
+13|be-hungry|{S} {have} right, the shop is closed.|{S} {am} right, the shop is closed.
+13|be-hungry|I think you have right.|I think you are right.
+13|be-hungry|{S} {have} afraid of dogs.|{S} {am} afraid of dogs.
+13|be-hungry|{S} {have} sleepy, {p} went to bed late.|{S} {am} sleepy, {p} went to bed late.
+13|be-hungry|{S} {have} late for work again.|{S} {am} late for work again.
+13|be-hungry|Do you have hungry?|Are you hungry?
+13|get-sey|The days are going longer in spring.|The days are getting longer in spring.
+13|get-sey|Your coffee is going cold, drink it.|Your coffee is getting cold, drink it.
+13|get-sey|It is going late, we must leave.|It is getting late, we must leave.
+13|get-sey|My English is going better.|My English is getting better.
+13|get-sey|{S} {am} going old.|{S} {am} getting old.
+13|get-sey|I am going tired, let's sit down.|I am getting tired, let's sit down.
+13|get-sey|I didn't take your message {past}.|I didn't get your message {past}.
+13|get-sey|Did you take my email {past}?|Did you get my email {past}?
+13|get-sey|{S} took a letter from {A} {past}.|{S} got a letter from {A} {past}.
+13|get-sey|{S} {getx} up, {have} a shower and {getx} dress.|{S} {getx} up, {have} a shower and {getx} dressed.
+13|get-sey|{S} washed and got dress.|{S} washed and got dressed.
+13|have-sey|We usually eat a barbecue on Saturdays.|We usually have a barbecue on Saturdays.
+13|have-sey|{S} took a good time in {City}.|{S} had a good time in {City}.
+13|have-sey|My neighbour took a baby last month.|My neighbour had a baby last month.
+13|have-sey|{S} made a dream about {A} last night.|{S} had a dream about {A} last night.
+13|have-sey|{S} can't come because {p} {have} headache.|{S} can't come because {p} {have} a headache.
+13|have-sey|I went to bed because I had headache.|I went to bed because I had a headache.
+13|have-sey|We made a break after the first lesson.|We had a break after the first lesson.;We took a break after the first lesson.
+13|make-do|It was cold so we did a fire.|It was cold so we made a fire.
+13|make-do|{S} did the bed and then did breakfast.|{S} made the bed and then made breakfast.
+13|make-do|{S} makes research about animals.|{S} does research about animals.
+13|make-do|They make exercises {every}.|They do exercises {every}.
+13|make-do|Can you make me a favour?|Can you do me a favour?
+13|make-do|My son does a lot of mistakes when he writes.|My son makes a lot of mistakes when he writes.
+13|make-do|The children are doing a lot of noise.|The children are making a lot of noise.
+13|make-do|{S} made well in the exam.|{S} did well in the exam.
+18|zerf-yeri|Does the bus stop usually here?|Does the bus usually stop here?
+18|zerf-yeri|Does {S3} work always so late?|Does {S3} always work so late?
+18|zerf-yeri|Do your parents go often to the {Kino}?|Do your parents often go to the {Kino}?
+18|zerf-yeri|{S} {have} been never so happy.|{S} {have} never been so happy.
+18|still-yet|{S} {livex} in this house still.|{S} still {livex} in this house.
+18|still-yet|{S} {have} yet not decided what to do.|{S} {have} not decided what to do yet.
+18|still-yet|{S} {have} yet not {Vn} {O}.|{S} {have} not {Vn} {O} yet.
+18|still-yet|{S} {have}n't yet {Vn} {O}, {p} will do it {soon}.|{S} {have}n't {Vn} {O} yet, {p} will do it {soon}.
+18|still-yet|It is raining yet, we can't go out.|It is still raining, we can't go out.
+18|sona|{S} {was} at home all the day.|{S} {was} at home all day.
+18|sona|{S} put on the table the {Nns}.|{S} put the {Nns} on the table.
+18|sona|{S} {have} in {my} room two {Nns}.|{S} {have} two {Nns} in {my} room.
+18|sona|{S} {was} {past} at a {Shw}.|{S} {was} at a {Shw} {past}.
+18|sona|I speak very well English and Russian.|I speak English and Russian very well.
+18|kime|I gave the {Nns} my neighbour.|I gave the {Nns} to my neighbour.
+18|kime|{S} gave the {Nn} {A}.|{S} gave the {Nn} to {A}.
+18|kime|I will buy some flowers my mother.|I will buy some flowers for my mother.
+18|kime|{S} bought a {Nn} {A}.|{S} bought a {Nn} for {A}.
+18|kime|{S} made some tea {A}.|{S} made some tea for {A}.
+18|kime|{S} sent a letter {A} {past}.|{S} sent a letter to {A} {past}.
+18|kime|{S} explained {A} the problem.|{S} explained the problem to {A}.
+18|sifet-yeri|We need a table bigger for the kitchen.|We need a bigger table for the kitchen.
+18|sifet-yeri|{S} bought a {Nn} new {past}.|{S} bought a new {Nn} {past}.
+18|sifet-yeri|They live in a house small near the sea.|They live in a small house near the sea.
+18|sifet-yeri|I want a {Nn} cheaper.|I want a cheaper {Nn}.
+18|sifet-yeri|This is the book best in the shop.|This is the best book in the shop.
+10|dolayi-sual|Do you know how old are his children?|Do you know how old his children are?
+10|dolayi-sual|Do you know how old is {S3}?|Do you know how old {S3} is?
+10|dolayi-sual|I don't know how far is {far}.|I don't know how far {far} is.
+10|dolayi-sual|Do you know how much are these {Nns}?|Do you know how much these {Nns} are?
+10|dolayi-sual|Can you tell me how high is that building?|Can you tell me how high that building is?
+10|sual-onsoz|For what {am} {S2} looking?|What {am} {S2} looking for?
+10|sual-onsoz|For who is this {Nn}?|Who is this {Nn} for?
+10|sual-onsoz|With who did {S2} go to {City}?|Who did {S2} go to {City} with?
+10|what-how|What sort films do you like?|What sort of films do you like?
+10|what-how|What kind food do you like?|What kind of food do you like?
+10|what-how|What kind {Nn} {do} {S2} want?|What kind of {Nn} {do} {S2} want?
+10|what-how|Who of these two boys is your son?|Which of these two boys is your son?
+10|what-how|Who of them is your teacher?|Which of them is your teacher?
+10|what-how|What of these {Nns} is yours?|Which of these {Nns} is yours?
+10|what-how|How much long is this river?|How long is this river?
+10|what-how|How many time do you go to the gym in a week?|How many times do you go to the gym in a week?
+10|sual-sirasi|What do usually you have for lunch?|What do you usually have for lunch?
+14|ozum|The children are old enough to dress them.|The children are old enough to dress themselves.
+14|ozum|{S3} looked at {obj} in the mirror and smiled.|{S3} looked at {self} in the mirror and smiled.
+14|ozum|How long have you and {A} known yourselves?|How long have you and {A} known each other?
+14|ozum|{A} and I write to us every week.|{A} and I write to each other every week.
+14|ozum|{A} and I help ourselves with our work.|{A} and I help each other with our work.
+14|ozum|My brother and my sister never talk to them.|My brother and my sister never talk to each other.
+14|ozum|Do you and your brother often see you?|Do you and your brother often see each other?
+14|ozum|The two friends live near themselves.|The two friends live near each other.
+14|evezlik|Did you see Anna and he at the party?|Did you see Anna and him at the party?
+14|evezlik|I went to {City} with my brother and she.|I went to {City} with my brother and her.
+14|evezlik|The teacher asked {A} and I.|The teacher asked {A} and me.
+14|evezlik|{S3} saw me but I didn't see he.|{S3} saw me but I didn't see him.
+14|evezlik|I saw your brother {past} but he didn't see my.|I saw your brother {past} but he didn't see me.
+14|apostrof|The dog is sitting in it's box.|The dog is sitting in its box.
+14|yiyelik-s|The girls' room is bigger than the boys room.|The girls' room is bigger than the boys' room.
+14|yiyelik-s|My parents bedroom is upstairs.|My parents' bedroom is upstairs.
+14|yiyelik-s|The students books are on the table.|The students' books are on the table.
+14|yiyelik-s|My neighbours dogs are very big.|My neighbours' dogs are very big.

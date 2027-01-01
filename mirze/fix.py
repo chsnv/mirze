@@ -524,6 +524,8 @@ def rule(words, i, label):
         return "passiv"
     if kind == "FORM" and x == "en" and set(left[-2:]) & {*BE, "being", "been", "isn't", "aren't", "wasn't", "weren't"} and not set(left) & {"have", "has"} - ({"have", "has"} if "been" in left else set()):
         return "passiv"
+    if x in BE and w in ("have", "has", "had") and nxt in ("cold", "hot", "hungry", "thirsty", "right", "wrong", "afraid", "sleepy", "late", "ready"):
+        return "be-hungry"
     if x in BE and w in ("have", "has", "had") and ("years" in low or "year" in low) and "old" in low:
         return "yas"
     if x in ("er", "est"):
@@ -630,7 +632,7 @@ def other_words(low, i, w):
     told = {"said", "told", "asked"} & set(low[:i])
     return {"had": "basqasinin-sozu" if told else "have-sey", "having": "have-sey", "if": "dolayi-sual", "each other": "ozum", "whose": "whose", "there": "there-it", "after": "onsoz-lazim",
             "and": "baglayici", "or": "baglayici", "but": "baglayici", "because": "baglayici", "so": "baglayici", "the": "artikl-lazim", "a": "a-an" if w == "an" else "artikl-lazim", "an": "a-an" if w == "a" else "artikl-lazim",
-            "across": "yer-sozleri", "over": "yer-sozleri", "round": "yer-sozleri", "past": "yer-sozleri", "into": "yer-sozleri", "back": "down-away", "already": "still-yet", "all": "every-all", "be": "passiv",
+            "across": "yer-sozleri", "between": "yer-sozleri", "over": "yer-sozleri", "round": "yer-sozleri", "past": "yer-sozleri", "into": "yer-sozleri", "back": "down-away", "already": "still-yet", "all": "every-all", "be": "passiv",
             "doing": "do-sey", "done": "do-sey"}
 
 
