@@ -39,7 +39,7 @@ FREE = {"every": ["every day", "every week", "every Sunday"], "past": ["yesterda
         "Ntr": ["train", "bus", "plane", "boat"], "Shw": ["film", "match", "concert", "lesson"],
         "City": ["Baku", "Ganja", "Georgia", "Turkey"], "Kino": ["cinema", "theatre", "doctor", "airport"], "Unc": ["money", "furniture", "information", "water"],
         "Nn": ["car", "bag", "book", "phone", "house", "bike", "coat", "room", "computer", "garden", "lamp"], "Nns": ["books", "shoes", "chairs", "pens", "cups", "pictures", "tables", "bags"], "Aj": ["tall", "old", "young", "strong", "fast", "rich", "clever"], "Lg": ["expensive", "beautiful", "interesting", "comfortable", "popular"],
-        "Col": ["red", "new", "small", "beautiful"], "Sd": ["sad", "happy", "angry"], "Ck": ["shoes", "gloves", "boots", "glasses", "trousers", "socks"], "Lt": ["the light", "the TV", "the radio", "the computer"], "Ld": ["bought", "found", "sold"],
+        "Col": ["red", "black", "white", "blue", "new", "small", "beautiful"], "Sd": ["sad", "happy", "angry"], "Ck": ["shoes", "gloves", "boots", "glasses", "trousers", "socks"], "Lt": ["the light", "the TV", "the radio", "the computer"], "Ld": ["bought", "found", "sold"],
         "years": ["five years", "ten years", "a long time"], "year": ["2010", "2015", "Monday"], "food": ["coffee", "fish", "apples", "cheese", "tea", "football"], "A": ["my uncle", "Leyla", "the students", "the neighbours", "his mother", "our teacher"]}
 
 

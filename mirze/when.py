@@ -35,7 +35,7 @@ def time_of(text):
 
 def doubtful(words, labels):
     """(be, not or None, verb) where be stands with a verb that has no -ing, and the model is not content."""
-    from .grammar import subject  # that file needs this one
+    from .grammar import COLOUR, subject  # that file needs this one
     low, known = [w.lower() for w in words], forms()
     for i, w in enumerate(low):
         be = w.removesuffix("n't")
@@ -52,7 +52,7 @@ def doubtful(words, labels):
             continue
         v = low[j]
         base = v if v in known["verbs"] else known["base"].get(v)
-        if v in NOT_VERBS or base in (None, "be", "have", "do") or v not in (base, known["verbs"].get(base, [""])[0]):
+        if v in NOT_VERBS or v in COLOUR or base in (None, "be", "have", "do") or v not in (base, known["verbs"].get(base, [""])[0]):
             continue
         if v == known["verbs"].get(base, ["", "", ""])[2] and base not in ("come", "become", "run"):
             continue  # "the books are read every day" is right

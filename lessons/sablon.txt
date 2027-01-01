@@ -1324,3 +1324,18 @@
 18|kime|Lend your {Nn} me, please.|Lend me your {Nn}, please.
 18|kime|Give your {Nn} me, please.|Give me your {Nn}, please.
 18|kime|{S} gave the {Nn} me.|{S} gave me the {Nn}.;{S} gave the {Nn} to me.
+17|sifet-feel|{S} {am} interesting in {Gm}.|{S} {am} interested in {Gm}.
+17|sifet-feel|{S} {am} interesting in music.|{S} {am} interested in music.
+17|sifet-feel|{S} {am} very interesting in history.|{S} {am} very interested in history.
+17|sifet-feel|{S} {am} not interesting in {Gm}.|{S} {am} not interested in {Gm}.
+17|sifet-feel|{am} {S} interesting in {Gm}?|{am} {S} interested in {Gm}?
+17|sifet-feel|{S} {was} very exciting about the {Shw}.|{S} {was} very excited about the {Shw}.
+17|sifet-feel|{S} {am} boring, there is nothing to do.|{S} {am} bored, there is nothing to do.
+17|sifet-feel|The {Shw} was very bored.|The {Shw} was very boring.
+17|sifet-feel|The {Shw} was very interested.|The {Shw} was very interesting.
+17|sifet-feel|{S} {was} surprising to see {A}.|{S} {was} surprised to see {A}.
+1|be-uygunluq|The dog are {Col}.|The dog is {Col}.
+1|be-uygunluq|The cat are {Col}.|The cat is {Col}.
+1|be-uygunluq|My {Nn} are {Col}.|My {Nn} is {Col}.
+1|be-uygunluq|The {Nns} is {Col}.|The {Nns} are {Col}.
+1|be-uygunluq|{my} {Nns} is {Col}.|{my} {Nns} are {Col}.

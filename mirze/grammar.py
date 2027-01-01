@@ -23,7 +23,7 @@ NOW_BE = {"am", "is", "are"}
 SEEN = set("listen boil ring bark knock paint repair iron prepare fix burn shine sleep rain snow cook eat watch read write cry wait wash run come sing dance laugh shout smile talk clean bake drink swim".split())
 KNOWING = set("remember belong contain recognize recognise mean know understand want need believe own prefer love hate like".split())  # "I'm loving it" is said, so not all of them
 ADJ = set("""tired scared excited pleased surprised married hungry thirsty happy sad ready busy ill sick angry late afraid sure cold hot old young tall short
-rich poor alone alive dead famous nervous bored hungry worried interested sleepy healthy strong lazy polite right wrong correct""".split())
+rich poor alone alive dead famous nervous bored hungry worried interested sleepy healthy strong lazy polite right wrong correct black white brown grey blue yellow green""".split())
 USUAL = ACTION | KNOWING | set("like love cost fit grow sound taste smell seem hurt matter happen depend own hope miss care last end need spend pass".split())
 WEATHER = set("""cold hot warm late early dark sunny windy cloudy rainy foggy raining snowing important easy difficult hard possible
 impossible necessary interesting dangerous expensive cheap nice good bad very too not a an my""".split())
@@ -529,6 +529,9 @@ WOULD = {"would", "wouldn't", "could", "couldn't", "might"}
 NO = {"not", "no", "never", "nobody", "nothing", "none", "nowhere", "cannot", "neither"}
 
 
+COLOUR = {"black", "white", "red", "blue", "green", "yellow", "brown", "grey", "gray", "pink", "orange", "purple"}
+
+
 def leave_it(words, i, x):
     """True where the model is known to touch what is right."""
     low = [y.lower() for y in words]
@@ -581,6 +584,8 @@ def leave_it(words, i, x):
         return True  # he has lived abroad, but he came back last year
     if x == "FORM:ing" and i and low[i - 1] in ("-", "–", "!") and is_base(low[i]) and nxt in ("in", "on", "here", "back", "with", "to", "and"):
         return True  # the café is open - come in!
+    if x[:4] == "FORM" and low[i] in COLOUR and i and low[i - 1] in NOW_BE | {"was", "were", "not", "very", "isn't", "aren't"}:
+        return True  # the dog is black
     if x == "FORM:ing" and low[i] in ADJ | {"dirty", "open", "empty", "clean", "clear", "quiet", "narrow", "warm", "cool", "dry"} and i and low[i - 1] in NOW_BE | {"was", "were", "very"}:
         return True  # the information is not correct
     if x == "FORM:ed" and is_base(low[i]) and not (low[i] == "use" and nxt == "to") and not about_past(low, i) and not ("if" in low and WOULD & set(low)) and not {"said", "told", "asked", "thought", "knew"} & set(low[:i]):

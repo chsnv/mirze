@@ -113,6 +113,8 @@ def form(word, kind):
         return w[:-2] if w.endswith("'s") else singular(w)  # the roof's of the house
     if kind == "ly":
         return w[:-1] + "ily" if w.endswith("y") else w + "ly"
+    if w in ("boring", "bored") and kind in ("ed", "en", "ing"):  # in the table "bore" is only the past of "bear"
+        return "boring" if kind == "ing" else "bored"
     if w in HELPING_BASE:
         b = HELPING_BASE[w]
         return b if kind == "base" else HELPING[b][["s", "ed", "en", "ing"].index(kind)]
