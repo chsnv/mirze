@@ -46,6 +46,14 @@ jobs:
             echo "title=$(jq -r '.[0].displayTitle' runs.json | tr -cd '0-9 ')" >> "$GITHUB_OUTPUT"
           elif [ "$end" != cancelled ] && [ "$attempt" -lt 3 ]; then
             gh run rerun "$id" --failed
+          elif [ "$end" = cancelled ]; then
+            # Out of time, and not stopped by hand: a job worked for more than 48 minutes and was cancelled. Once more from the same model, with the limits of today.
+            late=$(gh run view "$id" --json jobs -q '[.jobs[] | select(.conclusion == "cancelled" and .name == "data") | ((.completedAt | fromdate) - (.startedAt | fromdate)) | select(. > 2880)] | length')
+            from=$(jq -r '.[0].displayTitle' runs.json | grep -oE '[0-9]{9,}' | head -1 || true)
+            before=$(jq "[.[] | select(.databaseId > $FIRST and .conclusion == \"cancelled\")] | length" runs.json)
+            if [ "$late" -gt 0 ] && [ -n "$from" ] && [ "$before" -lt 3 ]; then
+              gh workflow run train-parallel.yml --ref main -f start="$from" -f minutes=50 -f count=400000 -f lr=0.00018
+            fi
           fi
   next:
     needs: due
