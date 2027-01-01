@@ -12,8 +12,8 @@ def told_that(s, r):  # she told that she was ill; he told he was busy
 
 
 def said_me(s, r):  # he said me that; he said Tom that
-    for i in places(s, r, lambda i: s[i].low in ("told", "tell") and i + 1 < len(s) and (s[i + 1].low in OBJECT or s[i + 1].tag == "NNP")):
-        return change(s, i, "said" if s[i].low == "told" else "say", f"REPL:{s[i].low}")
+    for i in places(s, r, lambda i: s[i].low in ("told", "tell", "tells") and i + 1 < len(s) and (s[i + 1].low in OBJECT or s[i + 1].tag == "NNP")):
+        return change(s, i, {"told": "said", "tell": "say", "tells": "says"}[s[i].low], f"REPL:{s[i].low}")
 
 
 def told_to_me(s, r):  # he told to me that; she asked to me

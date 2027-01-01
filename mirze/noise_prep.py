@@ -28,6 +28,11 @@ def of_time(s, r):  # at Monday, in the weekend, on April, in 8 o'clock, at the 
         return change(s, i, other(i), f"REPL:{s[i].low}")
 
 
+def through_it(s, r):  # we walked between the forest
+    for i in places(s, r, lambda i: i and s[i].low == "through" and s[i + 1].tag in ("DT", "PRP$")):
+        return change(s, i, "between", "REPL:through")
+
+
 def of_place(s, r):  # in the bus stop, at Baku, on the kitchen, in home
     def noun(i):
         n = s[i + 1:i + 4]
@@ -100,6 +105,6 @@ def home_to(s, r):  # listen me; look this; thank you your help
         return remove(s, i, f"INS:{s[i].low}")
 
 
-MORE = re.compile(r"\b(until|till|during|while|next to|in front of|under|behind|opposite|between|above|by (bus|car|train|plane|bike|taxi|phone)|with (a|my|his|her|the) (knife|pen|key|spoon)|at (the )?(weekend|night|home|work|school|station|airport|bus stop|door|party|end|moment)|(on|in) (\w+day|the \w+)|at \d+)\b|\b(afraid|good|bad|interested|married|different|full|tired|sorry|proud|famous|angry|look\w*|depends?|thank|listen|wait|laugh\w*|arrive[ds]?) (you )?(of|at|in|to|from|with|about|for|on)\b|\b(before|after) \w+ing\b", re.I)
+MORE = re.compile(r"\b(until|through the|till|during|while|next to|in front of|under|behind|opposite|between|above|by (bus|car|train|plane|bike|taxi|phone)|with (a|my|his|her|the) (knife|pen|key|spoon)|at (the )?(weekend|night|home|work|school|station|airport|bus stop|door|party|end|moment)|(on|in) (\w+day|the \w+)|at \d+)\b|\b(afraid|good|bad|interested|married|different|full|tired|sorry|proud|famous|angry|look\w*|depends?|thank|listen|wait|laugh\w*|arrive[ds]?) (you )?(of|at|in|to|from|with|about|for|on)\b|\b(before|after) \w+ing\b", re.I)
 WANTED = re.compile(r"\b(until|during|while|next to|in front of|behind|opposite|between|under the|by (bus|train|plane|bike|taxi)|with (a|my|his|her|the) (knife|pen|key|spoon)|at (the )?(weekend|night|station|airport|bus stop|party|moment)|on \w+day|in (january|march|april|june|july|august|september|october|november|december))\b|\b(afraid of|good at|bad at|interested in|married to|different from|full of|tired of|sorry (about|for)|proud of|famous for|looked at|look at|depends on|arrived (in|at))\b|\b(before|after) \w+ing\b", re.I)
-MISTAKES = {of_time: 14, of_place: 9, go_in: 9, until_by: 18, during_while: 20, before_go: 16, next_bank: 22, with_bus: 20, afraid_from: 16, home_to: 9}
+MISTAKES = {of_time: 14, through_it: 12, of_place: 9, go_in: 9, until_by: 18, during_while: 20, before_go: 16, next_bank: 22, with_bus: 20, afraid_from: 16, home_to: 9}

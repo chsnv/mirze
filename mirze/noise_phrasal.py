@@ -63,6 +63,14 @@ def wake_on(s, r):  # wake on, stand on
         return change(s, i, r.choice(["on", "in", "off"]), "REPL:up")
 
 
+def down_away(s, r):  # my car broke up, they ran out from the dog, sit on
+    for i in places(s, r, lambda i: i and s[i].tag == "RP" and (s[i].low, s[i - 1].lemma) in {("down", "break"), ("down", "sit"), ("down", "slow"), ("down", "fall"), ("down", "lie"), ("away", "run"), ("away", "throw"), ("away", "go"), ("out", "look"), ("out", "find"), ("out", "run")}):
+        w = s[i].low
+        if r.random() < .3 and w != "out" and s[i - 1].lemma in ("fall", "throw", "sit", "slow"):
+            return remove(s, i, f"INS:{w}")
+        return change(s, i, r.choice(["up", "on", "off"]) if w == "down" else r.choice(["out", "off"]) if w == "away" else "on", f"REPL:{w}")
+
+
 MORE = re.compile(r"\b(turn|turned|put|take|took|switch|try|pick|fill|look|give|gave|throw|threw|bring|wake|call|wash|get|got|grew|stand|stood|fell|return\w*|enter\w*) (it|them|him|her|me|us|the \w+|your \w+|my \w+|his \w+)? ?(on|off|up|out|away|back|down|in|for|after)\b|\breturn(ed|s)?\b|\benter(ed)?\b|\bhurry up\b", re.I)
 WANTED = re.compile(r"\b(turn|turned|switch) (on|off|it|the)\b|\b(put|take|took|try|wake|pick|throw|threw|bring|give|call|write|fill) (it|them|him|her|me|us) (on|off|up|out|away|back|down|in)\b|\b(take|took) off\b|\bget off\b|\bgot off\b|\bgrew up\b|\bget up\b|\bhurry up\b|\breturned\b|\blook(ing)? after\b", re.I)
-MISTAKES = {turn_on_it: 25, open_light: 60, put_off: 60, get_early: 12, return_back: 16, get_down: 50, wake_on: 10}
+MISTAKES = {turn_on_it: 25, open_light: 60, put_off: 60, get_early: 12, return_back: 16, get_down: 50, wake_on: 10, down_away: 25}

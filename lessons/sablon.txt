@@ -387,3 +387,7 @@
 6|gelecek-will|{Need} I {Help}.|{Need} I will {Help}.
 6|gelecek-will|{S} will is {Sd} {soon}.|{S} will be {Sd} {soon}.
 6|indiki-davam|What {do} {S} do {soon}?|What {am} {S} doing {soon}?
+21|down-away|Please sit on.|Please sit down.
+21|down-away|My car broke up {past}.|My car broke down {past}.
+21|down-away|{S} ran out from the dog.|{S} ran away from the dog.
+20|onsoz|{S} walked between the forest {past}.|{S} walked through the forest {past}.

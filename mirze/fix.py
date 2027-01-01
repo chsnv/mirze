@@ -389,6 +389,10 @@ def wave6(low, i, kind, x):
             return "take-off"
         if x == "up":
             return "get-up"
+        if x in ("down", "away", "out"):
+            return "down-away"
+        if x in ("through",):
+            return "onsoz"
         if x in ("would", "wouldn't", "were", "had") and "if" in low:
             return "sert-if"
         if x in ("that", "who", "which") and w in ("what", "who", "which"):
