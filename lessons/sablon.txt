@@ -4743,3 +4743,235 @@
 11|basqasinin-sozu|My friend said she have never been to {City}.|My friend said she had never been to {City}.
 11|basqasinin-sozu|{S3} said that {p} doesn't can drive.|{S3} said that {p} couldn't drive.
 11|basqasinin-sozu|{S3} said that {p} can't drive, so I drove.|{S3} said that {p} couldn't drive, so I drove.
+12|ing-forma|{S3} likes swimming and to play tennis.|{S3} likes swimming and playing tennis.
+12|ing-forma|{S} {like} cooking but not to wash the dishes.|{S} {like} cooking but not washing the dishes.
+12|ing-forma|My friends enjoy dancing and to sing.|My friends enjoy dancing and singing.
+12|ing-forma|We love walking in the park and to take photos.|We love walking in the park and taking photos.
+12|ing-forma|I remember to see this film when I was a child.|I remember seeing this film when I was a child.
+12|ing-forma|Do you remember to meet {him} at the party last year?|Do you remember meeting {him} at the party last year?
+12|ing-forma|I remember to play here when I was ten.|I remember playing here when I was ten.
+12|ing-forma|They stopped to speak because the lesson started.|They stopped speaking because the lesson started.
+12|ing-forma|We stopped to play because it was dark.|We stopped playing because it was dark.
+12|ing-forma|Everybody stopped to laugh when the teacher came in.|Everybody stopped laughing when the teacher came in.
+12|ing-forma|{S} stopped to work there because the money was bad.|{S} stopped working there because the money was bad.
+12|ing-forma|The boy denied to break the window.|The boy denied breaking the window.
+12|ing-forma|{S3} denied to eat my sandwich.|{S3} denied eating my sandwich.
+12|ing-forma|{S3} denied to tell her about the party.|{S3} denied telling her about the party.
+12|ing-forma|There is no point to wait for the bus.|There is no point in waiting for the bus.
+12|ing-forma|There is no point to call him now.|There is no point in calling him now.
+12|ing-forma|There's no point to buy a new {Nn}.|There's no point in buying a new {Nn}.
+12|ing-forma|I regret to buy this {Nn} last year.|I regret buying this {Nn} last year.
+12|ing-forma|{S3} regrets to leave school when {p} {was} sixteen.|{S3} regrets leaving school when {p} {was} sixteen.
+12|ing-forma|We regret to sell our old house last summer.|We regret selling our old house last summer.
+12|modaldan-sonra|You had better to go home now.|You had better go home now.
+12|modaldan-sonra|We had better to take a taxi.|We had better take a taxi.
+12|modaldan-sonra|You had better to put on a coat, it's cold.|You had better put on a coat, it's cold.
+12|modaldan-sonra|{S} had better to ask the teacher.|{S} had better ask the teacher.
+12|modaldan-sonra|You'd better to see a doctor.|You'd better see a doctor.
+7|modaldan-sonra|You needn't to wash the plates.|You needn't wash the plates.
+7|modaldan-sonra|You needn't to come early tomorrow.|You needn't come early tomorrow.
+7|modaldan-sonra|We needn't to hurry, we have time.|We needn't hurry, we have time.
+7|modaldan-sonra|{S3} needn't to pay for the ticket.|{S3} needn't pay for the ticket.
+7|modaldan-sonra|{S3} may doesn't like the present.|{S3} may not like the present.
+7|modaldan-sonra|{S3} might doesn't come tonight.|{S3} might not come tonight.
+7|modaldan-sonra|They may don't know our new address.|They may not know our new address.
+7|modaldan-sonra|It may doesn't rain today.|It may not rain today.
+7|modaldan-sonra|We might don't have enough time.|We might not have enough time.
+7|modaldan-sonra|My sister can be able to drive.|My sister can drive.
+7|modaldan-sonra|Can you be able to help me tomorrow?|Can you help me tomorrow?;Will you be able to help me tomorrow?
+7|modaldan-sonra|{S} can be able to play the guitar.|{S} can play the guitar.
+7|modaldan-sonra|{S3} is able to can cook for ten people.|{S3} is able to cook for ten people.;{S3} can cook for ten people.
+7|modaldan-sonra|We are able to can see the sea from here.|We are able to see the sea from here.;We can see the sea from here.
+7|modaldan-sonra|{S3} {was} able to can swim when {p} {was} five.|{S3} {was} able to swim when {p} {was} five.
+7|modaldan-sonra|It mustn't be easy to work at night.|It can't be easy to work at night.
+7|modaldan-sonra|It mustn't be easy to live without a car.|It can't be easy to live without a car.
+7|modaldan-sonra|That mustn't be true!|That can't be true!
+8|there-it|There used to have a school in this street.|There used to be a school in this street.
+8|there-it|There used to have many trees here.|There used to be many trees here.
+8|there-it|There used to have a small shop near my house.|There used to be a small shop near my house.
+8|there-it|There used to has a market in this town.|There used to be a market in this town.
+9|sual-sonlugu|I'm right, amn't I?|I'm right, aren't I?
+9|sual-sonlugu|I'm too early, amn't I?|I'm too early, aren't I?
+9|sual-sonlugu|I am your friend, am not I?|I am your friend, aren't I?
+9|sual-sonlugu|I'm next, am not I?|I'm next, aren't I?
+9|sual-sonlugu|Nigar hardly ever calls us, doesn't she?|Nigar hardly ever calls us, does she?
+9|sual-sonlugu|She never eats meat, doesn't she?|She never eats meat, does she?
+9|sual-sonlugu|He rarely drinks coffee, doesn't he?|He rarely drinks coffee, does he?
+9|sual-sonlugu|They hardly ever go out, don't they?|They hardly ever go out, do they?
+9|sual-sonlugu|I am not wrong, am not I?|I am not wrong, am I?
+9|sual-sonlugu|I'm not too loud, am I not?|I'm not too loud, am I?
+9|sual-sonlugu|I am not the first, am I not?|I am not the first, am I?
+9|sual-sonlugu|Let's have lunch, will we?|Let's have lunch, shall we?
+9|sual-sonlugu|Let's take a taxi, will we?|Let's take a taxi, shall we?
+9|sual-sonlugu|Let's start the lesson, do we?|Let's start the lesson, shall we?
+9|sual-sonlugu|Let's watch a film tonight, don't we?|Let's watch a film tonight, shall we?
+9|sual-sonlugu|Let's not wait for them, will we?|Let's not wait for them, shall we?
+9|sual-sonlugu|Is your brother a doctor, isn't he?|Your brother is a doctor, isn't he?
+9|sual-sonlugu|Are they from {City}, aren't they?|They are from {City}, aren't they?
+9|sual-sonlugu|Is this your {Nn}, isn't it?|This is your {Nn}, isn't it?
+9|sual-sonlugu|Is the film good, isn't it?|The film is good, isn't it?
+11|basqasinin-sozu|{S3} told me {p} will help me the next day.|{S3} told me {p} would help me the next day.
+11|basqasinin-sozu|{S3} told us that {p} will be late.|{S3} told us that {p} would be late.
+11|basqasinin-sozu|My brother told me that he will pay the following week.|My brother told me that he would pay the following week.
+11|basqasinin-sozu|The doctor said that she will see me the following Monday.|The doctor said that she would see me the following Monday.
+11|basqasinin-sozu|{S3} said that {p} has been ill the previous week.|{S3} said that {p} had been ill the previous week.
+11|basqasinin-sozu|They said that they have been in {City} the previous summer.|They said that they had been in {City} the previous summer.
+11|basqasinin-sozu|He told me that she is working there the previous year.|He told me that she was working there the previous year.
+11|basqasinin-sozu|{S3} asked me where I have bought my {Nn}.|{S3} asked me where I had bought my {Nn}.
+11|basqasinin-sozu|The teacher asked us why we have been late.|The teacher asked us why we had been late.
+11|basqasinin-sozu|My mother asked me what I have eaten.|My mother asked me what I had eaten.
+11|basqasinin-sozu|I didn't know that the shop has already closed.|I didn't know that the shop had already closed.
+11|basqasinin-sozu|We didn't know that {S2} {have} already gone home.|We didn't know that {S2} had already gone home.
+11|basqasinin-sozu|He didn't know that we have sold the car.|He didn't know that we had sold the car.
+11|not-to|The doctor told me that not to smoke.|The doctor told me not to smoke.
+11|not-to|{S3} told us that not to wait.|{S3} told us not to wait.
+11|not-to|I told him that not to open the door.|I told him not to open the door.
+11|not-to|The teacher told us that don't talk.|The teacher told us not to talk.
+11|not-to|My father told me that don't drive fast.|My father told me not to drive fast.
+11|not-to|{S3} told me that don't touch the {Nn}.|{S3} told me not to touch the {Nn}.
+3|perfect-forma|By the time we got there, the train already left.|By the time we got there, the train had already left.
+3|perfect-forma|By the time {S} came home, the children already ate dinner.|By the time {S} came home, the children had already eaten dinner.
+3|perfect-forma|By the time I called, {S3} already went out.|By the time I called, {S3} had already gone out.
+3|perfect-forma|When we got to the cinema, the film has already started.|When we got to the cinema, the film had already started.
+3|perfect-forma|When {S} arrived, the lesson has begun.|When {S} arrived, the lesson had begun.
+3|perfect-forma|When I got to the station, the bus has left.|When I got to the station, the bus had left.
+15|artiq-artikl|I have a cat. Cat is black.|I have a cat. The cat is black.
+15|artikl-lazim|She bought a bag. Bag was cheap.|She bought a bag. The bag was cheap.
+15|artikl-lazim|The sun goes down in a west.|The sun goes down in the west.
+15|artikl-lazim|They live in a north of the country.|They live in the north of the country.
+15|artikl-lazim|{City} is in a south.|{City} is in the south.
+15|artikl-lazim|The wind is coming from an east.|The wind is coming from the east.
+15|artikl-lazim|Look at a moon, it's very big tonight!|Look at the moon, it's very big tonight!
+15|artikl-lazim|We could see a moon and the stars.|We could see the moon and the stars.
+15|artikl-lazim|A sun is very hot today.|The sun is very hot today.
+15|a-an|{S3} {am} the teacher in a small school.|{S3} {am} a teacher in a small school.
+15|a-an|My aunt is the nurse in a big hospital.|My aunt is a nurse in a big hospital.
+15|a-an|My father is the driver. He drives a bus.|My father is a driver. He drives a bus.
+15|artikl-lazim|The poor is not always unhappy.|The poor are not always unhappy.
+15|be-uygunluq|The young is always in a hurry.|The young are always in a hurry.
+15|be-uygunluq|The old is sometimes lonely.|The old are sometimes lonely.
+15|be-uygunluq|The rich has many problems too.|The rich have many problems too.
+16|every-all|Every of my {Nns} is old.|Every one of my {Nns} is old.;Each of my {Nns} is old.
+16|every-all|Every of the students has a book.|Every one of the students has a book.;Each of the students has a book.
+16|every-all|Every of us wants to win.|Every one of us wants to win.;Each of us wants to win.
+16|every-all|{S3} knows every of the children.|{S3} knows every one of the children.;{S3} knows each of the children.
+16|cem|One of the best bike in the shop is very cheap.|One of the best bikes in the shop is very cheap.
+16|cem|One of the most important day is today.|One of the most important days is today.
+16|cem|This is one of the most beautiful city in the world.|This is one of the most beautiful cities in the world.
+16|cem|{City} is one of the oldest city in the world.|{City} is one of the oldest cities in the world.
+16|cem|She is one of the best student in our class.|She is one of the best students in our class.
+16|cem|One of the biggest problem is money.|One of the biggest problems is money.
+16|be-uygunluq|A number of people is waiting outside.|A number of people are waiting outside.
+16|be-uygunluq|A number of shops is closed today.|A number of shops are closed today.
+16|be-uygunluq|A number of {Nns} was on the table.|A number of {Nns} were on the table.
+16|this-these|These kind of {Nns} are very expensive.|These kinds of {Nns} are very expensive.;This kind of {Nns} is very expensive.
+16|this-these|I don't like these kind of films.|I don't like these kinds of films.;I don't like this kind of films.
+16|this-these|Those kind of games are boring.|Those kinds of games are boring.
+16|many-much|There are less cars in the street today.|There are fewer cars in the street today.
+16|many-much|{S3} {have} less {Nns} than me.|{S3} {have} fewer {Nns} than me.
+16|many-much|We have less lessons this week.|We have fewer lessons this week.
+16|many-much|Less people live in the village now.|Fewer people live in the village now.
+16|many-much|I make less mistakes than before.|I make fewer mistakes than before.
+16|many-much|There is fewer milk in this cup.|There is less milk in this cup.
+16|many-much|{S} {have} fewer time than {p} had last year.|{S} {have} less time than {p} had last year.
+16|many-much|We need fewer sugar in the cake.|We need less sugar in the cake.
+16|many-much|I spend fewer money than my brother.|I spend less money than my brother.
+16|iki-inkar|{S3} rarely doesn't {V} {O}.|{S3} rarely {Vs} {O}.
+16|iki-inkar|We rarely don't go to the cinema.|We rarely go to the cinema.
+16|iki-inkar|My father hardly ever doesn't watch TV.|My father hardly ever watches TV.
+16|iki-inkar|{S3} hardly ever says nothing.|{S3} hardly ever says anything.
+16|iki-inkar|We hardly ever go nowhere on Sundays.|We hardly ever go anywhere on Sundays.
+16|iki-inkar|I hardly ever see nobody in this street.|I hardly ever see anybody in this street.
+16|iki-inkar|They hardly ever buy nothing here.|They hardly ever buy anything here.
+16|baglayici|{S3} {have} neither a {Nn} or a bike.|{S3} {have} neither a {Nn} nor a bike.
+16|baglayici|I speak neither French or Russian.|I speak neither French nor Russian.
+16|baglayici|Neither my mother or my father can swim.|Neither my mother nor my father can swim.
+16|baglayici|We had neither food or water.|We had neither food nor water.
+17|than|She is the oldest of the two sisters.|She is the older of the two sisters.
+17|than|This is the cheapest of the two {Nns}.|This is the cheaper of the two {Nns}.
+17|than|Murad is the tallest of the two boys.|Murad is the taller of the two boys.
+17|enough-too|{S3} {am} too tired that {p} can't walk.|{S3} {am} so tired that {p} can't walk.
+17|enough-too|The box is too heavy that I can't carry it.|The box is so heavy that I can't carry it.
+17|enough-too|It was too cold that we stayed at home.|It was so cold that we stayed at home.
+17|enough-too|The {Nn} is too expensive that nobody buys it.|The {Nn} is so expensive that nobody buys it.
+17|enough-too|It is so nice day.|It is such a nice day.
+17|enough-too|{S3} {am} so good friend.|{S3} {am} such a good friend.
+17|enough-too|This is so old {Nn}.|This is such an old {Nn}.
+17|enough-too|It was so long film that I fell asleep.|It was such a long film that I fell asleep.
+17|enough-too|They have so big garden.|They have such a big garden.
+17|enough-too|He told us so funny story.|He told us such a funny story.
+17|enough-too|It was a so good party!|It was such a good party!
+12|to-feli|I prefer coffee than tea.|I prefer coffee to tea.
+12|to-feli|{S3} prefers fish than meat.|{S3} prefers fish to meat.
+12|to-feli|We prefer swimming than running.|We prefer swimming to running.
+12|to-feli|My children prefer playing than studying.|My children prefer playing to studying.
+12|to-feli|Do you prefer books than films?|Do you prefer books to films?
+19|sert-zaman|Unless you don't study, you won't pass the exam.|Unless you study, you won't pass the exam.
+19|sert-zaman|Unless it doesn't rain, we will stay in the garden.|Unless it rains, we will stay in the garden.
+19|sert-zaman|We will be late unless we don't take a taxi.|We will be late unless we take a taxi.
+19|sert-zaman|Unless {S3} doesn't call, I will go alone.|Unless {S3} calls, I will go alone.
+19|sert-if|I wish I would be taller.|I wish I were taller.;I wish I was taller.
+19|sert-if|I wish I would have a bigger house.|I wish I had a bigger house.
+19|sert-if|I wish I would know {my} new address.|I wish I knew {my} new address.
+19|sert-if|{S3} wishes {p} would have more money.|{S3} wishes {p} had more money.
+19|sert-if|We wish we would have a garden.|We wish we had a garden.
+19|sert-if|If you had called me, I would come yesterday.|If you had called me, I would have come yesterday.
+19|sert-if|If it had rained, we would stay at home last Sunday.|If it had rained, we would have stayed at home last Sunday.
+19|sert-if|If I had known, I would help you yesterday.|If I had known, I would have helped you yesterday.
+19|baglayici|The reason why because {S} left is not clear.|The reason why {S} left is not clear.
+19|baglayici|Tell me the reason why because you are angry.|Tell me the reason why you are angry.
+19|baglayici|The reason because I called you is important.|The reason I called you is important.;The reason why I called you is important.
+19|baglayici|The reason because we are late is the traffic.|The reason we are late is the traffic.;The reason why we are late is the traffic.
+19|relativ-artiq|This is the town where {S} {was} born in.|This is the town where {S} {was} born.
+19|relativ-artiq|This is the office where I work in.|This is the office where I work.
+19|relativ-artiq|That is the school where my sister studies at.|That is the school where my sister studies.
+18|kime|It seems me that you are right.|It seems to me that you are right.
+18|kime|It seems me that {S3} {am} ill.|It seems to me that {S3} {am} ill.
+18|kime|It seemed me that the shop was closed.|It seemed to me that the shop was closed.
+1|hal-felleri|I am thinking that she is right.|I think that she is right.
+1|hal-felleri|I am thinking that this {Nn} is too expensive.|I think that this {Nn} is too expensive.
+1|hal-felleri|{S3} {am} thinking that we are wrong.|{S3} thinks that we are wrong.
+20|onsoz|{S3} {am} good in maths.|{S3} {am} good at maths.
+20|onsoz|{S} {am} better in maths than me.|{S} {am} better at maths than me.
+20|onsoz|My brother is better in tennis than me.|My brother is better at tennis than me.
+20|onsoz|Who is better in cooking, you or your sister?|Who is better at cooking, you or your sister?
+20|onsoz|I take care about my grandmother.|I take care of my grandmother.
+20|onsoz|{S3} takes care about the garden.|{S3} takes care of the garden.
+20|onsoz|Who takes care about your dog when you are away?|Who takes care of your dog when you are away?
+20|onsoz|Please take care about yourself.|Please take care of yourself.
+13|make-do|{S3} got two mistakes in the letter.|{S3} made two mistakes in the letter.
+13|make-do|I always get a mistake in this word.|I always make a mistake in this word.
+21|take-off|We got off from the taxi near the station.|We got out of the taxi near the station.
+21|take-off|{S3} got off from the car and ran home.|{S3} got out of the car and ran home.
+21|take-off|They got off from the bus near the park.|They got off the bus near the park.
+21|take-off|{S} got off from the train in {City}.|{S} got off the train in {City}.
+21|take-off|{S3} got on {my} coat and went out.|{S3} put on {my} coat and went out.
+21|take-off|I got on my {Ck} and left.|I put on my {Ck} and left.
+21|take-off|{S3} gets on {my} jacket when it is cold.|{S3} puts on {my} jacket when it is cold.
+21|take-off|{S3} gets up and wears {my} {Ck} on.|{S3} gets up and puts {my} {Ck} on.
+21|take-off|Wear your coat on, it is cold.|Put your coat on, it is cold.
+21|turn-on|Can you turn off the TV down?|Can you turn the TV down?;Can you turn down the TV?
+21|turn-on|Please turn off the radio down, I am reading.|Please turn the radio down, I am reading.;Please turn down the radio, I am reading.
+21|turn-on|{S3} turned up the light off and went to bed.|{S3} turned the light off and went to bed.
+21|turn-on|{S3} turned up the TV off.|{S3} turned the TV off.
+21|turn-it-on|{S3} turned the TV on it.|{S3} turned the TV on.
+21|turn-it-on|{S3} turned the light off it.|{S3} turned the light off.
+21|turn-it-on|I turned the computer on it.|I turned the computer on.
+21|turn-it-on|Please turn the radio down it.|Please turn the radio down.
+21|turn-it-on|Turn the music up it, please.|Turn the music up, please.
+21|turn-it-on|{S3} took {my} {Ck} off them.|{S3} took {my} {Ck} off.
+21|turn-it-on|I picked my friend up her at the station.|I picked my friend up at the station.
+21|turn-it-on|{S3} picked my son up him after school.|{S3} picked my son up after school.
+21|onsoz-lazim|{S} {am} looking {my} {Nn} for.|{S} {am} looking for {my} {Nn}.
+21|onsoz-lazim|{S3} {was} looking the {Nns} for.|{S3} {was} looking for the {Nns}.
+21|onsoz-lazim|I must look my brother after today.|I must look after my brother today.
+21|onsoz-lazim|We have to look our grandmother after.|We have to look after our grandmother.
+21|onsoz-lazim|{S3} {am} looking for the baby after.|{S3} {am} looking after the baby.
+21|onsoz-lazim|We are looking for the dog after this week.|We are looking after the dog this week.
+21|down-away|Fill in the form out, please.|Fill in the form, please.;Fill the form out, please.
+21|down-away|You must fill in this paper out.|You must fill in this paper.;You must fill this paper out.
+21|down-away|I can't find out my {Nn}.|I can't find my {Nn}.
+21|down-away|{S3} can't find out {my} {Ck}.|{S3} can't find {my} {Ck}.
+21|down-away|Did you find out your keys?|Did you find your keys?
+21|down-away|We ran out of the milk and the bread.|We ran out of milk and bread.
+21|turn-it-on|Take off it, please.|Take it off, please.

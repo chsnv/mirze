@@ -202,6 +202,8 @@ def fix(words, labels):
             i += 1
         elif kind != "SWAP":
             plain = form(w, "base") if x in ("will", "would") and kind == "INS" and w.lower() in forms()["base"] else w  # he comes → he will come
+            if kind == "INS" and x in ("a", "an", "the") and i and words[i - 1] in (".", "?", "!") and small([w]):
+                plain = w.lower()  # I have a dog. Dog is small → The dog
             new = {"DEL": "", "INS": f"{x} {plain}", "REPL": x, "FORM": form(w, x) if kind == "FORM" else "", "TO": "to " + form(w, "base") if kind == "TO" else ""}[kind]
             if kind == "REPL" and x in PREPS and i + 1 < len(words) and words[i + 1].lower() == x and labels[i + 1] == "KEEP":
                 new = ""  # went to for a swim → went for a swim, not "for for"
@@ -494,8 +496,35 @@ def inside(low, i):
     return low[i] in ("do", "does", "did") and low[i - 1] in ASKING or low[i] == "that" and low[i + 1:i + 2] and low[i + 1] in QUESTION
 
 
+def by_sentence(low, i, label):
+    """Where another word of the sentence, and not the changed one, tells the rule; else None."""
+    left, w, no = low[:i], low[i], ("don't", "doesn't", "didn't")
+    if label == "REPL:so" and w == "too" and "that" in low[i:]:
+        return "enough-too"
+    if label == "DEL" and w in no and {"rarely", "never"} & set(left[-2:]) or label == "DEL" and w in no and left[-2:] == ["hardly", "ever"]:
+        return "iki-inkar"
+    if label == "DEL" and w in no and "unless" in left:
+        return "sert-zaman"
+    if {"wish", "wishes"} & set(left) and (w == "would" and label == "DEL" or left[-1] == "would" and label in ("REPL:had", "REPL:were", "FORM:ed")):
+        return "sert-if"
+    if label == "INS:have" and left[-1:] in (["would"], ["wouldn't"]) and "if" in low:
+        return "sert-if"
+    if label == "REPL:not" and w in no and left[-1:] in (["may"], ["might"]):
+        return "modaldan-sonra"
+    if label == "DEL" and w == "that" and low[i + 1:i + 3] == ["not", "to"] or label in ("REPL:not", "REPL:to") and low[max(0, i - 1):i + 1] == ["that", "don't"] or label == "REPL:not" and w == "that" and low[i + 1:i + 2] == ["don't"]:
+        return "not-to"
+    if label == "REPL:had" and w in ("has", "have") and ({"when", "time"} & set(left) or {"know", "knew"} & set(left)):
+        return "kecmis-zaman"
+    if label == "INS:had" and {"when", "time"} & set(left):
+        return "kecmis-zaman"
+    if "," in left and low[-1:] == ["?"] and low[-4:-3] != [","] and i >= len(low) - 4 and label in ("REPL:aren't", "DEL") and "i" in low[i:] and {"am", "not", "amn't"} & {w}:
+        return "sual-sonlugu"
+
+
 def rule(words, i, label):
     """Which rule of rules/az.yaml explains this correction."""
+    if why := by_sentence([w.lower() for w in words], i, label):
+        return why
     kind, _, x = label.partition(":")
     low = [w.lower() for w in words]
     w = low[i]
@@ -633,7 +662,7 @@ def other_words(low, i, w):
     return {"had": "basqasinin-sozu" if told else "have-sey", "having": "have-sey", "if": "dolayi-sual", "each other": "ozum", "whose": "whose", "there": "there-it", "after": "onsoz-lazim",
             "and": "baglayici", "or": "baglayici", "but": "baglayici", "because": "baglayici", "so": "baglayici", "the": "artikl-lazim", "a": "a-an" if w == "an" else "artikl-lazim", "an": "a-an" if w == "a" else "artikl-lazim",
             "across": "yer-sozleri", "between": "yer-sozleri", "over": "yer-sozleri", "round": "yer-sozleri", "past": "yer-sozleri", "into": "yer-sozleri", "back": "down-away", "already": "still-yet", "all": "every-all", "be": "passiv",
-            "doing": "do-sey", "done": "do-sey"}
+            "doing": "do-sey", "done": "do-sey", "such": "such-a", "nor": "neither-nor", "fewer": "many-much", "less": "many-much", "shall": "sual-sonlugu", "puts": "take-off"}
 
 
 def show(words):

@@ -244,6 +244,8 @@ def is_noun(b, j, many):
     if many and j and b[j - 1].lower() in ("that", "this", "a", "an", "every", "each", "another"):
         return False  # a shop that sells books
     low = [x.lower() for x in b[max(0, j - 2):j]]
+    if many and "one of the " in " ".join(b[:j]).lower() and low and (low[-1][-3:] == "est" or low[0] == "most"):
+        return True  # one of the best students, one of the most important days
     return bool(low) and (low[-1] in DET or low[-1] in LIKE_OLD and low[0] not in ("am", "is", "are", "was", "were"))
 
 
@@ -426,8 +428,8 @@ def longer(row, r):
     return w[:-1] + more + w[-1:], x[:-1] + ["KEEP"] * len(more) + x[-1:]
 
 
-# The further a module is from 89 of 90, the more lessons it gets (measured on fresh sentences with the 13th model)
-WEIGHT = {**dict.fromkeys((14, 20, 21), 1.7), **dict.fromkeys((9, 18), 2.1), **dict.fromkeys((1, 2, 3, 6, 8, 19, 22), 1.25), 4: 2.2, 13: 2.6, 15: 1.8, 10: 1.9, 11: 1.7, 12: 1.2, 16: 1.5, 17: 1.5}
+# The further a module is from 89 of 90, the more lessons it gets (measured on fresh sentences with the model of ders-17)
+WEIGHT = {**dict.fromkeys((4, 10, 11, 18, 21), 2.1), **dict.fromkeys((9, 14, 15, 17, 20), 1.9), **dict.fromkeys((2, 3, 6, 12, 13, 16), 1.7), **dict.fromkeys((1, 5, 8, 19, 22), 1.5)}
 
 
 def single(r, count):

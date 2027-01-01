@@ -375,4 +375,10 @@ def three_months(w, low, q):  # the baby has three months; we went in the house 
 
 LIKE_WARM = set("warm cold hot dark long short big small old fat thin late loud hungry busy easy cheap fast slow tall strong weak light wet dry cool".split())
 
-WAVE1 = [slips, past_slips, done_slips, fourth, fifth, at_one, turned, another, childrens, enjoyed, whose_it_is, tells_us_always, good_travel, three_months]
+def in_laws(w, low, q):  # two sister-in-laws → two sisters-in-law
+    for i in range(len(low) - 4):
+        if low[i] in ("sister", "brother", "mother", "father", "son", "daughter") and low[i + 1:i + 5] == ["-", "in", "-", "laws"]:
+            return i, i + 5, [w[i] + "s", "-", "in", "-", "law"], "cem"
+
+
+WAVE1 = [slips, past_slips, done_slips, fourth, fifth, at_one, turned, another, childrens, enjoyed, whose_it_is, tells_us_always, good_travel, three_months, in_laws]

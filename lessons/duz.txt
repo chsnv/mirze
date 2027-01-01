@@ -112,3 +112,54 @@
 19|The people I work with are very friendly.
 19|I called {him} and we talked for an hour.
 1|{S3} often works at home.
+12|Remember to lock the door when you go out.
+12|I must remember to buy milk today.
+12|We stopped to buy some bread on the way home.
+12|{S3} stopped to talk to a neighbour.
+12|{S3} decided to sell the {Nn}.
+17|{S3} {am} too tired to cook.
+17|The film was so good that we watched it twice.
+17|{S3} {am} so nice!
+17|This is the oldest of the three {Nns}.
+17|He is stronger than his brother.
+16|We have less time than you.
+16|There are fewer people here today.
+16|Do you want tea or coffee?
+16|I don't have a {Nn} or a bike.
+16|The number of students is small.
+16|Each of the children has a present.
+16|This kind of music is very good.
+9|Will we be late?
+9|We will go home early, won't we?
+9|Let's go to the park, shall we?
+9|I'm late, aren't I?
+9|They never play {Gm}, do they?
+11|{S3} told me that {p} {was} not well.
+11|{S3} says that {p} will come {soon}.
+11|{S3} told me that {p} would come later.
+3|The train has already left.
+3|The children already know this song.
+3|When I got home, the children were sleeping.
+7|You may not smoke here.
+7|You mustn't touch the {Nn}.
+7|I will be able to come {soon}.
+8|There used to be a cinema here.
+8|We used to have a dog.
+21|{S3} got on the bus near the school.
+21|We got off the bus at the station.
+21|I am looking for the baby's hat.
+21|{S3} turned the light off and went out.
+21|I found out that {S2} {was} ill.
+21|Please turn it down a little.
+19|I wish I had a dog.
+19|If I had a car, I would drive to work.
+19|The reason is very simple.
+19|This is the house where I live.
+18|{S3} seems tired.
+1|I am thinking about my holiday.
+1|What are you thinking about?
+15|The teacher in our class is very kind.
+15|I like cats. Dogs are noisy.
+15|A cold wind was blowing from the sea.
+20|We talked about {him} yesterday.
+20|{S3} lives in {City} and {am} very happy there.

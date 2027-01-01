@@ -49,7 +49,8 @@ LABELS = (["KEEP", "DEL", "SWAP"] + [f"FORM:{f}" for f in FORMS]
              "INS:them", "INS:ones", "INS:he", "INS:she", "INS:they", "INS:you", "INS:we", "INS:that", "REPL:and", "REPL:have had", "REPL:has had",
              "INS:still", "REPL:get", "REPL:gets", "REPL:getting", "REPL:got",
              "REPL:each other", "INS:off", "INS:take", "INS:made", "INS:had",
-             "REPL:across", "REPL:back", "INS:back", "INS:over", "REPL:round", "REPL:past", "REPL:into", "REPL:ask", "REPL:asked", "REPL:put", "REPL:throw", "REPL:between"])
+             "REPL:across", "REPL:back", "INS:back", "INS:over", "REPL:round", "REPL:past", "REPL:into", "REPL:ask", "REPL:asked", "REPL:put", "REPL:throw", "REPL:between",
+             "REPL:such", "REPL:nor", "REPL:fewer", "REPL:less", "REPL:shall", "REPL:puts"])
 
 UNCOUNTABLE = set("""advice information water milk music homework money furniture luggage baggage bread
 rice sugar salt coffee tea news traffic weather work knowledge research equipment progress help
@@ -93,6 +94,7 @@ def as_typed(text: str, new: str) -> str:
     """Hyphens and quotation marks of the new sentence as they were in the text: "well - known" → "well-known"."""
     for a, b in re.findall(r"(\w+)-(?=(\w+))", text):
         new = new.replace(f"{a} - {b}", f"{a}-{b}")
+    new = re.sub(r"(\w+) ?- ?in ?- ?(laws?)\b", r"\1-in-\2", new)
     if text[:1].isupper():  # every sentence begins with a capital letter, and so do the days
         new = re.sub(r"([.?!] )([a-z])", lambda m: m[1] + m[2].upper() if not re.search(r"\b\w\. $", new[:m.end(1)]) else m[0], new)
     new = re.sub(r"\b(" + "|".join(DAYS) + r")(s?)\b", lambda m: m[1].capitalize() + m[2], new)

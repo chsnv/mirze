@@ -15,6 +15,7 @@ Yeni mövzu yoxdur: birinci kitabın 115 mövzusunun hamısı 0.8-də öyrədilm
 | 12-ci | 835 |
 | 13-cü (birləşmiş) | 838 |
 | 14-cü (`ders-16`) | 849, indiki qaydalarla 850 |
+| 15-ci (`ders-17`) | 854 |
 
 | Modul (45 səhv cümlədən düz) | 0.8 | İndi | Fərq |
 |---|---|---|---|
@@ -50,10 +51,12 @@ Yeni mövzu yoxdur: birinci kitabın 115 mövzusunun hamısı 0.8-də öyrədilm
 
 Əlavə olunanlar:
 
-- Dərs qəlibləri 980-dən 4 723-ə çatdı. Onlardan təxminən 1 360-ı hələ heç bir bitmiş modeldə yoxdur, xeyri də ölçülməyib.
+- Dərs qəlibləri 980-dən 4 955-ə çatdı. Son 723-ü hələ heç bir bitmiş modeldə yoxdur, xeyri də ölçülməyib.
 - Dərslər indi uzun, gündəlik cümlələrdir. Mirzə qısa cümlədə bildiyi qaydanı uzun cümlədə tez-tez itirirdi.
-- `lessons/duz.txt`: 113 düzgün cümlə qəlibi. Mirzə düz cümləyə toxunmamağı öyrənir ("The new shop opened last week"). Hələ öyrədilməyib.
+- `lessons/duz.txt`: 164 düzgün cümlə qəlibi. Mirzə düz cümləyə toxunmamağı öyrənir ("The new shop opened last week"). Hələ öyrədilməyib.
 - Yeni düzəlişlər: "She tells us always stories" → "She always tells us stories", "its going to" → "it's going to", "have a good travel" → "have a good trip", "he felt off his bike" → "he fell off his bike", "The baby has three months" → "The baby is three months old", "he said me goodbye" → "he said goodbye to me".
+- Yeni mövzular üçün dərslər: "fewer / less", "neither ... nor", "such a nice day", "prefer tea to coffee", "I wish I had", "Let's go, shall we?", "turn the music down". Hələ öyrədilməyib.
+- "I have a dog. Dog is small" → "The dog is small" (əvvəl "The Dog" yazırdı), "two sister-in-laws" → "two sisters-in-law".
 - "I work in a bank. Do you?" kimi sual artıq səhv sayılmır.
 - Boş cümlə veriləndə proqram çökmür.
 - Bəzi düzəlişlərə yanlış qayda izahı çıxırdı (put, say/tell, söz sırası), düzəldildi. Yeni izahlar hələ qaralamadır.

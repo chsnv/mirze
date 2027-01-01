@@ -140,3 +140,5 @@ turn-on: { ad: "turn on, turn off", qayda: "İşığı, televizoru açmaq turn o
 take-off: { ad: "put on, take off, get off", qayda: "Paltarı geyinmək put on, soyunmaq take off, avtobusdan düşmək get off deyilir.", misal: "Take off your shoes." }
 get-up: { ad: "get up, wake up", qayda: "get up, grow up, stand up, give up fellərində up lazımdır.", misal: "I get up at seven." }
 down-away: { ad: "sit down, run away, look out", qayda: "Bu fellərdə kiçik söz mənanı dəyişir, ona görə fel ilə birlikdə yadda saxlanır.", misal: "Sit down. My car broke down. He ran away." }
+such-a: { ad: "such a nice day", qayda: "Sifətdən sonra isim gəlirsə, so yox, such a / an deyilir. Yanında isim yoxdursa, so işlənir.", misal: "It is such a nice day. The day is so nice." }
+neither-nor: { ad: "neither ... nor", qayda: "\"Nə ..., nə də ...\" mənasında neither ilə nor işlənir, or yox.", misal: "I have neither a pen nor a pencil." }
