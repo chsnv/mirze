@@ -109,6 +109,8 @@ def form(word, kind):
     if kind == "pos":
         if w.endswith("s") and w[:-1] in ("children", "men", "women", "people"):
             return word[:-1] + "'s"  # my childrens school
+        if w in ("sisters", "brothers", "fathers", "mothers", "husbands", "wifes", "teachers", "sons", "daughters", "uncles", "aunts", "boss"):
+            return word + "'s" if w == "boss" else word[:-1] + "'s"  # my sisters husband: one sister, the sign is missing
         many = word.lower().endswith("s") and singular(word).lower() != word.lower() and not word[:1].isupper() and not w.endswith(("us", "ss"))
         return word + ("'" if many else "'s")  # my parents' car
     if kind == "pl":

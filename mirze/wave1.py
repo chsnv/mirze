@@ -277,4 +277,14 @@ def another(w, low, q):  # an another cup, can I have other cup?
             return i, i + 1, ["another"], "some-any"
 
 
-WAVE1 = [slips, past_slips, done_slips, fourth, fifth, at_one, turned, another]
+def childrens(w, low, q):  # my childrens school, two childrens; me and my brother live here
+    for i, x in enumerate(low):
+        if x == "childrens":
+            nxt = low[i + 1] if i + 1 < len(low) else ""
+            thing = nxt in ONE_THING | {"name", "names", "teacher", "toys", "clothes", "books", "shoes", "games", "mother", "father"} or nxt.endswith("s") and nxt not in ("is", "was", "has", "does", "always", "sometimes") and i and low[i - 1] not in ("two", "three", "four", "five", "many")
+            return i, i + 1, ["children's" if thing else "children"], "yiyelik-s" if thing else "cem"
+    if low[:2] == ["me", "and"] and not q and (s := subject(w, low, 2)) and 2 + s[0] < len(low) - 1 and low[2 + s[0]] not in {"and", ","}:
+        return 0, 2 + s[0], [*w[2:2 + s[0]], "and", "I"], "evezlik"
+
+
+WAVE1 = [slips, past_slips, done_slips, fourth, fifth, at_one, turned, another, childrens]

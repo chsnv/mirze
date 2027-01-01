@@ -83,6 +83,7 @@ def split(text: str) -> list[str]:
 def join(words: list[str]) -> str:
     s = " ".join(words)
     s = re.sub(r"\s+([.,!?;:%)\]])", r"\1", s)
+    s = re.sub(r"(\d) (st|nd|rd|th)\b", r"\1\2", s)  # the 15th century
     return re.sub(r"([(\[$£€])\s+", r"\1", s)
 
 

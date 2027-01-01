@@ -413,12 +413,17 @@ def longer(row, r):
     return w[:-1] + more + w[-1:], x[:-1] + ["KEEP"] * len(more) + x[-1:]
 
 
+# The further a module is from 89 of 90, the more lessons it gets (measured on fresh sentences with the 11th model)
+WEIGHT = {**dict.fromkeys((9, 14, 18, 20, 21), 1.7), 4: 2.6, 13: 2.6, 15: 2.2, 10: 1.6, 11: 1.6, 12: 1.2, 5: .8, 7: .8, 19: .8}
+
+
 def single(r, count):
+    total = sum(WEIGHT.get(p[0], 1) for p in patterns())
     for p in patterns():
         rows = [(w, x) for w in fillings(p) for x in [make(p, w)] if x]
         rows = [(w, x) for w, x in rows if len(rows) < 12 or not kept_back(x[2])]  # of a handful none can be spared
         r.shuffle(rows)
-        each = count // len(patterns())
+        each = round(count * WEIGHT.get(p[0], 1) / total)
         rows = rows[:each] * max(1, min(each, 60) // max(1, len(rows)))  # a pattern with few words in it would be lost among millions
         for words, (_, _, wrong, right) in rows:
             if r.random() < .7:

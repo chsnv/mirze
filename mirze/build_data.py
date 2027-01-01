@@ -39,7 +39,7 @@ FEW = {"2:", "4:", "6:", "t:", "9:", "10:", "11:", "13:", "14:", "15:", "19:", "
 
 def held_out():
     """The sentences of the exams: never taught."""
-    return {normal(x) for f_ in ("sentences", "levels", "seviyye", "tricky", "tricky2", "names", "a1", "a1b", "a1c", "m2", "m3", "m2b", "m3b", "a1d", "a1e", "m2c", "m3c", "a1f", "m2d", "m3d", "yeddi", "m3e", "m3f", "m4a", "m5a", "m6a", "m3g", "m4b", "m5b", "m6b", "m7a", "m8a", "m9a", "m10a", "m11a", "m12a", "m13a", "m14a", "m15a", "m16a", "m17a", "m18a", "m19a", "m20a", "m21a", "w1", "w2", "w3", "w4", "w5", "w6", *[f"s{n:02}" for n in range(1, 22)]) for l in open(f"tests/{f_}.tsv") if l.strip() and l[0] != "#"
+    return {normal(x) for f_ in ("sentences", "levels", "seviyye", "tricky", "tricky2", "names", "a1", "a1b", "a1c", "m2", "m3", "m2b", "m3b", "a1d", "a1e", "m2c", "m3c", "a1f", "m2d", "m3d", "yeddi", "m3e", "m3f", "m4a", "m5a", "m6a", "m3g", "m4b", "m5b", "m6b", "m7a", "m8a", "m9a", "m10a", "m11a", "m12a", "m13a", "m14a", "m15a", "m16a", "m17a", "m18a", "m19a", "m20a", "m21a", "w1", "w2", "w3", "w4", "w5", "w6", "w7", *[f"s{n:02}" for n in range(1, 22)]) for l in open(f"tests/{f_}.tsv") if l.strip() and l[0] != "#"
             for k in (-2, -1) for x in l.split("\t")[k].split(";")}
 
 
