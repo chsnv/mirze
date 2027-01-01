@@ -193,6 +193,8 @@ def fix(words, labels):
         elif kind != "SWAP":
             plain = form(w, "base") if x in ("will", "would") and kind == "INS" and w.lower() in forms()["base"] else w  # he comes → he will come
             new = {"DEL": "", "INS": f"{x} {plain}", "REPL": x, "FORM": form(w, x) if kind == "FORM" else "", "TO": "to " + form(w, "base") if kind == "TO" else ""}[kind]
+            if kind == "REPL" and x in PREPS and i + 1 < len(words) and words[i + 1].lower() == x and labels[i + 1] == "KEEP":
+                new = ""  # went to for a swim → went for a swim, not "for for"
             if new.lower() != w.lower():
                 out += new.split()
                 why = rule(words, i, l)
