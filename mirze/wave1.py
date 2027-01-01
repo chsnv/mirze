@@ -348,11 +348,31 @@ def good_travel(w, low, q):  # have a good travel; he felt off his bike; they ar
     for i in range(1, n - 1):
         if low[i] == "travel" and low[i - 1] in ("good", "nice", "great", "safe", "long", "short", "bad") and low[i + 1] in (".", "!", "?", "to", "from", "and", ",", "last", "yesterday", "by"):
             return i, i + 1, ["trip"], "have-sey"
-        if low[i] == "felt" and (low[i + 1] == "off" or low[i + 1] == "down" and ({"the", "stairs", "hurt", "broke", "cut"} & set(low[i + 2:i + 4])) or low[i + 1:i + 3] == ["out", "of"]):
+        if low[i] == "felt" and (low[i + 1] in ("off", "asleep") or low[i + 1] == "down" and ({"the", "stairs", "hurt", "broke", "cut"} & set(low[i + 2:i + 4])) or low[i + 1:i + 3] == ["out", "of"]):
             return i, i + 1, ["fell"], "kecmis-zaman"
         if not q and i < n - 3 and low[i] in NOW_BE | {"was", "were"} and low[i + 1:i + 4] in (["at", "home", "always"], ["at", "home", "often"], ["at", "work", "always"], ["at", "home", "never"]) and (s := subject(w, low, 0)) and s[0] == i:
             return i + 1, i + 4, [w[i + 3], w[i + 1], w[i + 2]], "zerf-yeri"
 
+NUMBER = set("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety".split())
+MOVED = {"went", "go", "goes", "came", "come", "comes", "ran", "walked"}
+DONE_TO = {"closed", "opened", "read", "shut", "locked", "ate", "drank", "cleaned", "washed"}
+
+
+def three_months(w, low, q):  # the baby has three months; we went in the house back; he said me goodbye; she closed quietly the door
+    n = len(low)
+    for i in range(1, n - 2):
+        end = low[i + 3] if i + 3 < n else "."
+        if low[i] in ("has", "have") and not q and (low[i + 1] in NUMBER or low[i + 1].isdigit()) and low[i + 2] in ("years", "months") and end in (".", "!", ",", "and"):
+            s = subject(w, low, 0) or (i, None) if low[0] in ("the", "my", "his", "her", "our", "their", "your") and i == 2 else subject(w, low, 0)
+            if s and s[0] == i:
+                return i, i + 3, [{"i": "am"}.get(low[0], "is" if low[i] == "has" else "are"), w[i + 1], w[i + 2], "old"], "be-hungry"
+        if low[i] in MOVED and low[i + 1] in ("in", "into", "to") and low[i + 2] in ("the", "my", "his", "her", "our", "their") and i + 4 < n and low[i + 3].isalpha() and low[i + 4] == "back" and (i + 5 == n or low[i + 5] in (".", "!", "?", ",", "and")):
+            return i + 1, i + 5, ["back", "into" if low[i + 1] == "in" else w[i + 1], w[i + 2], w[i + 3]], "down-away"
+        if low[i] in ("said", "say", "says") and low[i + 1] in ("me", "him", "her", "us", "them") and low[i + 2] in ("goodbye", "hello", "hi", "sorry"):
+            return i + 1, i + 3, [w[i + 2], "to", w[i + 1]], "say-tell"
+        if low[i] in DONE_TO and low[i + 1] in ("quietly", "slowly", "quickly", "carefully") and low[i + 2] in ("the", "my", "his", "her", "our", "their") and i + 4 < n and low[i + 3].isalpha() and low[i + 4] in (".", "!", "and", ","):
+            return i + 1, i + 4, [w[i + 2], w[i + 3], w[i + 1]], "sona"
+
 LIKE_WARM = set("warm cold hot dark long short big small old fat thin late loud hungry busy easy cheap fast slow tall strong weak light wet dry cool".split())
 
-WAVE1 = [slips, past_slips, done_slips, fourth, fifth, at_one, turned, another, childrens, enjoyed, whose_it_is, tells_us_always, good_travel]
+WAVE1 = [slips, past_slips, done_slips, fourth, fifth, at_one, turned, another, childrens, enjoyed, whose_it_is, tells_us_always, good_travel, three_months]

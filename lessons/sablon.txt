@@ -4667,3 +4667,79 @@
 1|be-uygunluq|I isn't hungry, I had a big lunch.|I am not hungry, I had a big lunch.
 1|be-uygunluq|I isn't ready, please wait.|I am not ready, please wait.
 1|be-uygunluq|I isn't working today, I am at home.|I am not working today, I am at home.
+21|turn-on|Can you turn on the radio down? It is too loud.|Can you turn the radio down? It is too loud.
+21|turn-on|Turn on the TV up, I can't hear it.|Turn the TV up, I can't hear it.
+21|down-away|{S} forgot {my} {Nn}, so {p} went home back.|{S} forgot {my} {Nn}, so {p} went back home.
+21|down-away|The teacher gave the {Nns} back us.|The teacher gave the {Nns} back to us.
+21|down-away|Give the {Nns} back {him}, please.|Give the {Nns} back to {him}, please.
+21|down-away|The lift was broken, so we walked down up the stairs.|The lift was broken, so we walked up the stairs.
+21|down-away|The shop has closed up, there was no work.|The shop has closed down, there was no work.
+21|down-away|We are going out tomorrow for a week, we will be back on Sunday.|We are going away tomorrow for a week, we will be back on Sunday.
+21|down-away|I cut up myself with a knife.|I cut myself with a knife.
+21|down-away|Look at this word in a dictionary if you don't know it.|Look up this word in a dictionary if you don't know it.
+21|down-away|{S3} sat up on a chair and waited.|{S3} sat down on a chair and waited.
+21|down-away|Please stand on when the teacher comes in.|Please stand up when the teacher comes in.
+21|down-away|Everybody stood on and clapped.|Everybody stood up and clapped.
+21|down-away|{S3} picked the phone and called {him}.|{S3} picked up the phone and called {him}.
+21|down-away|The child fell and I picked up him.|The child fell and I picked him up.
+21|down-away|My son grew on in a small village.|My son grew up in a small village.
+21|down-away|{S3} {was} grown up in {City}.|{S3} grew up in {City}.
+21|turn-it-on|My {Ck} are wet, I must take off them.|My {Ck} are wet, I must take them off.
+21|turn-it-on|These {Nns} are old. Don't throw away them, I need them.|These {Nns} are old. Don't throw them away, I need them.
+21|turn-it-on|I don't know this word. I must look up it.|I don't know this word. I must look it up.
+21|turn-it-on|The {Shw} starts soon. Turn on it!|The {Shw} starts soon. Turn it on!
+21|turn-it-on|Wash the plates and put away them.|Wash the plates and put them away.
+21|turn-it-on|I have your {Nns}. I will bring back them {soon}.|I have your {Nns}. I will bring them back {soon}.
+21|take-off|Have you put your {Ck}? It is very cold.|Have you put on your {Ck}? It is very cold.;Have you put your {Ck} on? It is very cold.
+21|take-off|Put your shoes off before you come in.|Take your shoes off before you come in.
+18|sona|{S3} read slowly the letter.|{S3} read the letter slowly.;{S3} slowly read the letter.
+18|sona|{S3} learns English at school well.|{S3} learns English well at school.
+18|sona|I saw on Monday your sister at the bank.|I saw your sister at the bank on Monday.
+18|sona|We met last week {A} in {City}.|We met {A} in {City} last week.
+18|sona|{S3} left at the station {my} bag.|{S3} left {my} bag at the station.
+18|sona|I have in my bag three {Nns}.|I have three {Nns} in my bag.
+18|sona|They built near the river a new school.|They built a new school near the river.
+18|sona|Yesterday went we to the beach.|Yesterday we went to the beach.
+18|sona|Every morning drinks {S3} a cup of tea.|Every morning {S3} drinks a cup of tea.
+18|kime|I sent my grandmother to a postcard.|I sent my grandmother a postcard.
+18|kime|{S3} gave {A} to a {Nn}.|{S3} gave {A} a {Nn}.
+18|kime|{S3} showed me to {my} new {Nn}.|{S3} showed me {my} new {Nn}.
+18|kime|{S3} made for us a cup of tea.|{S3} made us a cup of tea.;{S3} made a cup of tea for us.
+18|kime|{S3} bought for me a new {Nn}.|{S3} bought me a new {Nn}.;{S3} bought a new {Nn} for me.
+18|zerf-yeri|{S3} {am} usually at home not on Sundays.|{S3} {am} not usually at home on Sundays.;{S3} {am} usually not at home on Sundays.
+18|zerf-yeri|My parents both are doctors.|My parents are both doctors.
+18|zerf-yeri|Do you drink always tea without sugar?|Do you always drink tea without sugar?
+18|still-yet|We haven't still found a flat.|We still haven't found a flat.;We haven't found a flat yet.
+18|still-yet|The {Ntr} has yet arrived, hurry up!|The {Ntr} has already arrived, hurry up!
+13|be-hungry|How old do you have?|How old are you?
+13|be-hungry|How old does {S3} have?|How old is {S3}?
+13|have-sey|My son is having a cold, so he isn't at school.|My son has a cold, so he isn't at school.
+13|have-sey|Are you having a brother or a sister?|Do you have a brother or a sister?
+13|have-sey|{S3} {am} having two {Nns} and a {Nn}.|{S3} {have} two {Nns} and a {Nn}.
+13|have-sey|We are having a big house near the sea.|We have a big house near the sea.
+13|get-sey|It got dark and it did cold.|It got dark and it got cold.
+13|get-sey|{S3} got up, had a shower and did dressed.|{S3} got up, had a shower and got dressed.
+13|get-sey|They got marry in June.|They got married in June.
+13|get-sey|We got lose in the old town.|We got lost in the old town.
+13|get-sey|It is making dark, let's go home.|It is getting dark, let's go home.
+13|make-do|What are you making this evening? Nothing special.|What are you doing this evening? Nothing special.
+13|make-do|{S3} made {my} best but {p} didn't win.|{S3} did {my} best but {p} didn't win.
+13|make-do|We did friends with our new neighbours.|We made friends with our new neighbours.
+4|passiv|The new road will open next month by the mayor.|The new road will be opened next month by the mayor.
+4|passiv|The {Nns} will send to {City} {soon}.|The {Nns} will be sent to {City} {soon}.
+4|passiv|Football plays all over the world.|Football is played all over the world.
+4|passiv|This word doesn't use very often.|This word isn't used very often.
+4|passiv|{S} {was} gave a {Nn} for {my} birthday.|{S} {was} given a {Nn} for {my} birthday.
+9|qisa-cavab|My father was born in {City} but my mother didn't.|My father was born in {City} but my mother wasn't.
+9|qisa-cavab|{S3} {was} at the {Shw} but I didn't.|{S3} {was} at the {Shw} but I wasn't.
+9|so-neither|I went to bed late. I also.|I went to bed late. Me too.;I went to bed late. So did I.
+9|so-neither|I like {food}. Also I.|I like {food}. Me too.
+9|do-uygunluq|Aren't they live in the same street as you?|Don't they live in the same street as you?
+10|do-uygunluq|Isn't {S3} know your address?|Doesn't {S3} know your address?
+10|what-how|Which colour of do you like best?|Which colour do you like best?
+10|what-how|What is the weather like tomorrow be?|What will the weather be like tomorrow?
+10|sual-sirasi|What happens to you yesterday?|What happened to you yesterday?
+10|sual-sirasi|Who these {Nns} belong to?|Who do these {Nns} belong to?
+11|basqasinin-sozu|My friend said she have never been to {City}.|My friend said she had never been to {City}.
+11|basqasinin-sozu|{S3} said that {p} doesn't can drive.|{S3} said that {p} couldn't drive.
+11|basqasinin-sozu|{S3} said that {p} can't drive, so I drove.|{S3} said that {p} couldn't drive, so I drove.
