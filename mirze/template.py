@@ -415,8 +415,8 @@ def longer(row, r):
     return w[:-1] + more + w[-1:], x[:-1] + ["KEEP"] * len(more) + x[-1:]
 
 
-# The further a module is from 89 of 90, the more lessons it gets (measured on fresh sentences with the 11th model)
-WEIGHT = {**dict.fromkeys((9, 14, 18, 20, 21), 1.7), **dict.fromkeys((1, 2, 3, 6, 8, 17, 22), 1.25), 4: 2.6, 13: 2.6, 15: 2.2, 10: 1.6, 11: 1.6, 12: 1.2}
+# The further a module is from 89 of 90, the more lessons it gets (measured on fresh sentences with the 13th model)
+WEIGHT = {**dict.fromkeys((14, 20, 21), 1.7), **dict.fromkeys((9, 18), 2.1), **dict.fromkeys((1, 2, 3, 6, 8, 19, 22), 1.25), 4: 2.2, 13: 2.6, 15: 1.8, 10: 1.9, 11: 1.7, 12: 1.2, 16: 1.5, 17: 1.5}
 
 
 def single(r, count):
