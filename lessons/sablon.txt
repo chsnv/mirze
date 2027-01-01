@@ -4161,3 +4161,95 @@
 19|baglayici|The cinema was closed because we went home.|The cinema was closed so we went home.
 19|who-which|I know a man who have ten cats.|I know a man who has ten cats.
 1|hal-felleri|I am not remembering your name.|I don't remember your name.
+5|be-do|{S3} is do {my} homework now.|{S3} is doing {my} homework now.
+5|be-do|Do you seen my {Nn}?|Have you seen my {Nn}?
+5|be-do|Did you ever been to {City}?|Have you ever been to {City}?
+5|be-do|Are you ever been to {City}?|Have you ever been to {City}?
+5|be-do|What does {S3} doing?|What is {S3} doing?
+5|be-do|What are you want to eat?|What do you want to eat?
+5|be-do|Was you working when I called?|Were you working when I called?
+5|be-do|{S3} doesn't at home now.|{S3} isn't at home now.
+5|be-do|{S3} isn't know the answer.|{S3} doesn't know the answer.
+5|be-do|{S3} wasn't came {past}.|{S3} didn't come {past}.
+5|be-do|We didn't invited to the party.|We weren't invited to the party.
+5|be-do|{S} {am} never seen the sea.|{S} {have} never seen the sea.
+5|be-do|{S} {am} lost {my} {Nn}.|{S} {have} lost {my} {Nn}.
+5|be-do|{S} {have} waiting for the {Ntr}.|{S} {am} waiting for the {Ntr}.
+5|be-do|The {Nn} did broken {past}.|The {Nn} was broken {past}.
+5|perfect-forma|{S} {have} build a new house.|{S} {have} built a new house.
+5|perfect-forma|{S} {have} fell off the chair.|{S} {have} fallen off the chair.
+5|perfect-forma|{S} {have} spoke to {him} twice.|{S} {have} spoken to {him} twice.
+5|perfect-forma|{S} {have} choose a red {Nn}.|{S} {have} chosen a red {Nn}.
+5|perfect-forma|We have sang this song many times.|We have sung this song many times.
+5|perfect-forma|My father has grew tomatoes for years.|My father has grown tomatoes for years.
+5|perfect-forma|{S} {have} wear these {Ck} twice.|{S} {have} worn these {Ck} twice.
+5|perfect-forma|The dog has bit my friend.|The dog has bitten my friend.
+5|perfect-forma|Somebody has hid my {Ck}.|Somebody has hidden my {Ck}.
+5|perfect-forma|{S} {have} shook the bottle.|{S} {have} shaken the bottle.
+5|perfect-forma|{S} {have} became very famous.|{S} {have} become very famous.
+5|perfect-forma|{S} {have} swam in this river many times.|{S} {have} swum in this river many times.
+5|perfect-forma|{S} {have} knew {A} for {years}.|{S} {have} known {A} for {years}.
+5|perfect-forma|My shoes are wore out.|My shoes are worn out.
+5|passiv|The thief was catched by the police.|The thief was caught by the police.
+5|passiv|This book was wrote in 1950.|This book was written in 1950.
+5|passiv|The lights are turn off at ten.|The lights are turned off at ten.
+5|passiv|Is this house build of wood?|Is this house built of wood?
+5|passiv|The letter was throw away.|The letter was thrown away.
+5|passiv|The money was hide under the bed.|The money was hidden under the bed.
+5|kecmis-zaman|{S3} throwed the ball to me.|{S3} threw the ball to me.
+5|kecmis-zaman|{S3} shaked my hand and smiled.|{S3} shook my hand and smiled.
+5|kecmis-zaman|{S} selled {my} {Nn} {past}.|{S} sold {my} {Nn} {past}.
+5|kecmis-zaman|My phone ringed at midnight.|My phone rang at midnight.
+5|kecmis-zaman|{S} payed for the tickets.|{S} paid for the tickets.
+5|kecmis-zaman|{S} hided the money under the bed.|{S} hid the money under the bed.
+5|kecmis-zaman|{S} builded this house last year.|{S} built this house last year.
+5|kecmis-zaman|{S3} sended me a message {past}.|{S3} sent me a message {past}.
+5|kecmis-zaman|{S} spended all {my} money {past}.|{S} spent all {my} money {past}.
+5|kecmis-zaman|{S} forgetted {my} {Ck} at home.|{S} forgot {my} {Ck} at home.
+5|kecmis-zaman|We sitted in the garden and drinked tea.|We sat in the garden and drank tea.
+5|do-dan-sonra|{S} didn't knew {my} name.|{S} didn't know {my} name.
+5|do-dan-sonra|Did you brought your {Nn}?|Did you bring your {Nn}?
+5|do-dan-sonra|Did {S2} found {my} {Nn}?|Did {S2} find {my} {Nn}?
+7|modaldan-sonra|{S3} cans {V} {O}.|{S3} can {V} {O}.
+7|modaldan-sonra|{S3} mights be late.|{S3} might be late.
+7|modaldan-sonra|{S3} musts {V} {O}.|{S3} must {V} {O}.
+7|modaldan-sonra|{S3} shoulds {V} {O}.|{S3} should {V} {O}.
+7|modaldan-sonra|It might to rain {soon}.|It might rain {soon}.
+7|modaldan-sonra|It might rains {soon}.|It might rain {soon}.
+7|modaldan-sonra|{S} might not to come {soon}.|{S} might not come {soon}.
+7|modaldan-sonra|{S3} should saw a doctor.|{S3} should see a doctor.
+7|modaldan-sonra|You should wearing a coat, it is cold.|You should wear a coat, it is cold.
+7|modaldan-sonra|I would rather to stay at home.|I would rather stay at home.
+7|modaldan-sonra|May I to ask you something?|May I ask you something?
+7|modaldan-sonra|Do you think I should to {V} {O}?|Do you think I should {V} {O}?
+7|modal-do|{S} {do}n't can {V} {O}.|{S} can't {V} {O}.
+7|modal-do|{S} {do}n't should eat so much.|{S} shouldn't eat so much.
+7|modal-do|You don't must touch this {Nn}.|You mustn't touch this {Nn}.
+7|modal-do|Does {S3} can {V} {O}?|Can {S3} {V} {O}?
+7|could|When I was young, I can run very fast.|When I was young, I could run very fast.
+7|could|{S} {was} tired but {p} can't sleep last night.|{S} {was} tired but {p} couldn't sleep last night.
+7|could|{S} can't find {my} {Nn} {past}.|{S} couldn't find {my} {Nn} {past}.
+7|have-to|We must leave early {past}.|We had to leave early {past}.
+7|have-to|{S} must walk home last night, there was no bus.|{S} had to walk home last night, there was no bus.
+7|have-to|{S3} have to work on Saturday.|{S3} has to work on Saturday.
+7|have-to|{S3} doesn't has to come.|{S3} doesn't have to come.
+7|have-to|I had go to the dentist {past}.|I had to go to the dentist {past}.
+7|have-to|Did you had to wait long?|Did you have to wait long?
+7|have-to|Why has {S3} to go now?|Why does {S3} have to go now?
+7|have-to|What time have you to get up {soon}?|What time do you have to get up {soon}?
+7|have-to|{S3} haven't to work {soon}.|{S3} doesn't have to work {soon}.
+7|have-to|{S3} don't have to work {soon}.|{S3} doesn't have to work {soon}.
+7|would-like|I like to have some water, please.|I would like to have some water, please.;I'd like to have some water, please.
+7|would-like|Do you like some tea? I have just made it.|Would you like some tea? I have just made it.
+7|would-like|I like a cup of coffee, please.|I would like a cup of coffee, please.;I'd like a cup of coffee, please.
+7|would-like|What do you like to drink now, tea or coffee?|What would you like to drink now, tea or coffee?
+7|would-like|I like to buy this {Nn}, please.|I would like to buy this {Nn}, please.;I'd like to buy this {Nn}, please.
+7|emr|Not touch that {Nn}!|Don't touch that {Nn}!
+7|emr|No open the window, it is cold.|Don't open the window, it is cold.
+7|emr|Don't to be late!|Don't be late!
+7|emr|Don't forgot your bag!|Don't forget your bag!
+7|emr|Doesn't worry about {him}.|Don't worry about {him}.
+7|let-make|Let's to go to the {Kino}.|Let's go to the {Kino}.
+7|let-make|Let's going home, I am tired.|Let's go home, I am tired.
+7|let-make|Let's don't wait for {him}.|Let's not wait for {him}.
+7|let-make|Let's not to go out {soon}.|Let's not go out {soon}.
