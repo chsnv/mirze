@@ -20,7 +20,9 @@ WHO = [w.replace("\0", " ") for w in WHO]
 MANY = {"i", "you", "we", "they", "my parents", "the children", "my friends"}
 DO = """play football, play chess, read a book, cook dinner, clean the kitchen, wash the car, write a letter, drink tea, eat an apple, watch TV,
 go to the park, visit the museum, buy bread, make a cake, do the housework, speak to the doctor, draw a picture, drive to work, sing a song,
-swim in the sea, take the bus, help the neighbours, study English, open the window, call a friend, sell fruit, teach music, wear a blue coat"""
+swim in the sea, take the bus, help the neighbours, study English, open the window, call a friend, sell fruit, teach music, wear a blue coat,
+learn new words, listen to music, paint the door, pay the bill, carry the box, catch the train, find a job, give a present, grow vegetables, meet a friend, ride a bike, run fast,
+see the doctor, sleep well, spend money, tell a story, travel by train, wait for the bus, walk to school, work at home, break a glass, bring a cake, choose a present, feed the cat, fly to Turkey, sit here, win the match, build a house"""
 DO = [tuple(x.strip().split(" ", 1)) for x in DO.replace("\n", " ").split(",")]
 # thing, verb; "-": would also be right with "from" or without "be" (stolen from my uncle, the window has broken)
 MADE = [("the house", "build", ""), ("the kitchen", "clean", ""), ("the letter", "write", ""), ("the cake", "make", ""), ("the bridge", "repair", ""), ("the door", "paint", ""),
@@ -28,17 +30,17 @@ MADE = [("the house", "build", ""), ("the kitchen", "clean", ""), ("the letter",
         ("the window", "break", "-"), ("the bike", "steal", "-"), ("the tickets", "sell", "-"), ("the glasses", "break", "-"), ("the letters", "send", "-"), ("the photos", "take", "-")]
 FREE = {"every": ["every day", "every week", "every Sunday"], "past": ["yesterday", "last week", "two days ago"], "soon": ["tomorrow", "next week", "next Monday"],
         "M": ["can", "should", "must"], "G": ["a bank", "a park", "a school", "an old cinema"], "Gs": ["two banks", "many shops", "some trees"], "W": ["near my house", "in this street", "in our town"],
-        "Ev": ["a party", "a concert", "a meeting", "a football match"], "J": ["cold", "hot", "windy", "sunny", "dark"], "E": ["easy", "hard", "good", "nice"], "far": ["the station", "the airport", "the school"],
+        "Ev": ["a party", "a concert", "a meeting", "a football match"], "J": ["cold", "hot", "windy", "sunny", "dark"], "E": ["easy", "hard", "good", "nice"], "far": ["the station", "the airport", "the school", "the hospital", "the bank"],
         "Dw": ["the shopping", "the housework", "the cooking", "the ironing"], "Mk": ["a mistake", "a cake", "a phone call", "a decision", "a noise"], "Hv": ["a party", "a rest", "a good time", "dinner"],
-        "Act": ["shopping", "swimming", "fishing", "dancing"], "Gm": ["football", "tennis", "chess"], "By": ["bus", "train", "car", "taxi"], "Job": ["a doctor", "a teacher", "a nurse", "an engineer", "an artist"],
+        "Act": ["shopping", "swimming", "fishing", "dancing", "skiing", "running"], "Gm": ["football", "tennis", "chess", "basketball", "volleyball"], "By": ["bus", "train", "car", "taxi"], "Job": ["a doctor", "a teacher", "a nurse", "an engineer", "an artist"],
         "Kn": ["know", "remember", "believe", "understand"], "An": ["Cows", "Bees", "Cats", "Birds"], "Jc": ["taxi driver", "bus driver", "shop assistant", "football player", "music teacher", "police officer"],
         "Made": ["These cars", "Shoes", "Many things", "Phones"], "Fg": ["be late", "forget", "tell anybody", "lose it"], "Mk1": ["make", "sell", "produce", "repair"],
         "Need": ["The bag is heavy.", "It is cold here.", "Somebody is at the door.", "You look tired."], "Help": ["help you", "do it", "do something", "do it for you"],
         "Ntr": ["train", "bus", "plane", "boat"], "Shw": ["film", "match", "concert", "lesson"],
         "City": ["Baku", "Ganja", "Georgia", "Turkey"], "Kino": ["cinema", "theatre", "doctor", "airport"], "Unc": ["money", "furniture", "information", "water"],
-        "Nn": ["car", "bag", "book", "phone", "house"], "Nns": ["books", "shoes", "chairs", "pens"], "Aj": ["tall", "old", "young", "strong"], "Lg": ["expensive", "beautiful", "interesting"],
-        "Col": ["red", "new", "small", "beautiful"], "Sd": ["sad", "happy", "angry"], "Ck": ["shoes", "gloves", "boots", "glasses"], "Lt": ["the light", "the TV", "the radio", "the computer"], "Ld": ["bought", "found", "sold"],
-        "years": ["five years", "ten years", "a long time"], "year": ["2010", "2015", "Monday"], "food": ["coffee", "fish", "apples"], "A": ["my uncle", "Leyla", "the students"]}
+        "Nn": ["car", "bag", "book", "phone", "house", "bike", "coat", "room", "computer", "garden", "lamp"], "Nns": ["books", "shoes", "chairs", "pens", "cups", "pictures", "tables", "bags"], "Aj": ["tall", "old", "young", "strong", "fast", "rich", "clever"], "Lg": ["expensive", "beautiful", "interesting", "comfortable", "popular"],
+        "Col": ["red", "new", "small", "beautiful"], "Sd": ["sad", "happy", "angry"], "Ck": ["shoes", "gloves", "boots", "glasses", "trousers", "socks"], "Lt": ["the light", "the TV", "the radio", "the computer"], "Ld": ["bought", "found", "sold"],
+        "years": ["five years", "ten years", "a long time"], "year": ["2010", "2015", "Monday"], "food": ["coffee", "fish", "apples", "cheese", "tea", "football"], "A": ["my uncle", "Leyla", "the students", "the neighbours", "his mother", "our teacher"]}
 
 
 MADE_OF = {"Aj": ("Ajr", "Ajt"), "Lg": ("Lgx",), "Sd": ("Sdl",), "Lt": ("lt",), "An": ("Eat", "Ving", "Fo"), "Mk1": ("Mk3",)}  # gaps that are made of another one
