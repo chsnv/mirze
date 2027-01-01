@@ -1002,3 +1002,211 @@
 9|sual-sonlugu|{S2} {was} at home {past}, isn't?|{S2} {was} at home {past}, {was}n't {p}?
 16|one-ones|These {Ck} are too small. Have you got bigger?|These {Ck} are too small. Have you got bigger ones?
 4|passiv|{Gm} played all over the world.|{Gm} is played all over the world.
+1|indiki-sade|{S3} isn't drinking {food}, {p} doesn't like it.|{S3} doesn't drink {food}, {p} doesn't like it.
+1|indiki-sade|{S3} isn't eating meat, {p} never eats it.|{S3} doesn't eat meat, {p} never eats it.
+1|zaman-indi|Why {do} {S} run? There is a lot of time.|Why {am} {S} running? There is a lot of time.
+1|zaman-indi|Can you come back later? {S} {have} dinner.|Can you come back later? {S} {am} having dinner.
+1|zaman-indi|Can you call later? {S} {Vx} {O}.|Can you call later? {S} {am} {Vg} {O}.
+1|zaman-indi|{S2} {am} not at home, {p} {Vx} {O} now.|{S2} {am} not at home, {p} {am} {Vg} {O} now.
+1|zaman-indi|Where {am} {S2}? {p} {Vx} {O} at the moment.|Where {am} {S2}? {p} {am} {Vg} {O} at the moment.
+1|zaman-indi|{S} {Vx} {O} at the moment.|{S} {am} {Vg} {O} at the moment.
+1|indiki-sade|{S} {am} always {Vg} {O} after dinner.|{S} always {Vx} {O} after dinner.
+2|indiki-davam|What did {S2} do when I called? {p} {was} {Vg} {O}.|What {was} {S2} doing when I called? {p} {was} {Vg} {O}.
+2|indiki-davam|What did {S2} do at nine o'clock last night? {p} {was} {Vg} {O}.|What {was} {S2} doing at nine o'clock last night? {p} {was} {Vg} {O}.
+2|indiki-davam|{S} {was}n't {V} {O} when I came in.|{S} {was}n't {Vg} {O} when I came in.
+2|indiki-davam|{S} {was}n't {V} {O} at that time.|{S} {was}n't {Vg} {O} at that time.
+2|indiki-davam|{S} {was}n't {V} when the phone rang.|{S} {was}n't {Vg} when the phone rang.
+2|kecmis-zaman|The {Ntr} leaves an hour ago.|The {Ntr} left an hour ago.
+2|kecmis-zaman|The {Ntr} arrives ten minutes ago.|The {Ntr} arrived ten minutes ago.
+2|kecmis-zaman|The {Ntr} was leaving at five yesterday.|The {Ntr} left at five yesterday.
+2|kecmis-zaman|{S} {was} buying a {Nn} {past}.|{S} bought a {Nn} {past}.
+2|kecmis-zaman|{S} {was} seeing a good film {past}.|{S} saw a good film {past}.
+2|be-lazim|At six o'clock yesterday evening {S} still {Vg} {O}.|At six o'clock yesterday evening {S} {was} still {Vg} {O}.
+2|be-lazim|At midnight {S} still {Vg} {O}.|At midnight {S} {was} still {Vg} {O}.
+2|sual-do|{S} no {Vd} {O} {past}.|{S} didn't {V} {O} {past}.
+2|sual-do|{S} no found {A}.|{S} didn't find {A}.
+3|perfect-forma|{S} {have}n't do {my} homework yet.|{S} {have}n't done {my} homework yet.
+3|perfect-forma|{S} {am} never been in hospital.|{S} {have} never been in hospital.
+3|perfect-forma|{S} {am} never been late for work.|{S} {have} never been late for work.
+3|perfect-forma|{S} never been late for work.|{S} {have} never been late for work.
+3|perfect-forma|{S} never been to {City}.|{S} {have} never been to {City}.
+3|perfect-forma|{S} {was} ill since {year}.|{S} {have} been ill since {year}.
+3|perfect-forma|{S} {was} friends with {A} since {year}.|{S} {have} been friends with {A} since {year}.
+3|perfect-forma|{S} {was} in {City} since {year}.|{S} {have} been in {City} since {year}.
+3|perfect-forma|{S} can't find it since {year}.|{S} {have}n't found it since {year}.
+3|perfect-forma|What {have} {S} cooks?|What {have} {S} cooked?
+3|perfect-forma|What {have} {S} did to the {Nn}?|What {have} {S} done to the {Nn}?
+3|perfect-forma|What {have} {S} does with the {Nn}?|What {have} {S} done with the {Nn}?
+3|perfect-ve-vaxt|The {Shw} has started at six yesterday.|The {Shw} started at six yesterday.
+3|perfect-ve-vaxt|The {Shw} has finished an hour ago.|The {Shw} finished an hour ago.
+3|perfect-ve-vaxt|The {Ntr} opened ago two weeks.|The {Ntr} opened two weeks ago.
+3|perfect-forma|How long time {S2} {am} married?|How long {have} {S2} been married?
+3|perfect-forma|How long {S2} {am} here?|How long {have} {S2} been here?
+3|perfect-forma|{S} {am} knowing {A} since {year}.|{S} {have} known {A} since {year}.
+3|perfect-forma|{S} {am} knowing {A} for {years}.|{S} {have} known {A} for {years}.
+3|since-for|{S} {am} knowing {A} since {years}.|{S} {have} known {A} for {years}.
+3|perfect-forma|{S} know {A} for {years}.|{S} {have} known {A} for {years}.
+4|passiv|{Gm} plays in many countries.|{Gm} is played in many countries.
+4|passiv|{food} sold in this shop every day.|{food} is sold in this shop every day.;{food} are sold in this shop every day.
+4|passiv|Where {was} {S2} borned?|Where {was} {S2} born?
+4|passiv|Where {was!} {S2} borned?|Where {was} {S2} born?
+4|kecmis-zaman|{T-} {Tam} {Pn} in 2010.|{T-} {Twas} {Pn} in 2010.
+4|kecmis-zaman|{T-} {Tam} {Pn} a hundred years ago.|{T-} {Twas} {Pn} a hundred years ago.
+4|passiv|{T-} {Twas} {P} by {A} {past}.|{T-} {Twas} {Pn} by {A} {past}.
+5|be-do|{am} {S2} work in {G}?|{do} {S2} work in {G}?
+5|be-do|{am} {S2} play the piano?|{do} {S2} play the piano?
+5|be-do|{am} {S2} play {Gm}?|{do} {S2} play {Gm}?
+5|be-do|{am} {S2} see my new {Nn}?|{do} {S2} see my new {Nn}?
+5|be-do|{am} {S2} live near {far}?|{do} {S2} live near {far}?
+5|be-do|What {am} {S2} do for a living?|What {do} {S2} do for a living?
+5|be-do|What {am} {S2} do at weekends?|What {do} {S2} do at weekends?
+5|do-dan-sonra|When did the {Shw} finished?|When did the {Shw} finish?
+5|do-dan-sonra|When did the {Shw} started?|When did the {Shw} start?
+5|do-dan-sonra|What time did the {Ntr} left?|What time did the {Ntr} leave?
+5|perfect-forma|{S} {am} gone just.|{S} {have} just gone.
+5|perfect-forma|{S} {am} arrived just.|{S} {have} just arrived.
+5|be-do|{do} {S} be ready?|{am} {S} ready?
+5|be-do|{do} {S} be {Sd} today?|{am} {S} {Sd} today?
+5|sual-do|Why {am} {S} not told me about it?|Why didn't {S} tell me about it?
+6|indiki-davam|{S} {have} {Ev} {soon}.|{S} {am} having {Ev} {soon}.
+6|indiki-davam|{S} {have} {Ev} in {soon}.|{S} {am} having {Ev} {soon}.
+6|indiki-davam|What {do} {S} do on Saturday evening? Let's go out.|What {am} {S} doing on Saturday evening? Let's go out.
+6|indiki-davam|{S2} {Vx} {O} {soon}, so {p} can't come.|{S2} {am} {Vg} {O} {soon}, so {p} can't come.
+6|indiki-davam|{S2} {do}n't come {soon}, {p} {am} ill.|{S2} {am}n't coming {soon}, {p} {am} ill.
+6|indiki-davam|Where {S} going {soon}?|Where {am} {S} going {soon}?
+6|gelecek-will|The phone is ringing. I answer it.|The phone is ringing. I will answer it.
+6|gelecek-will|I promise I don't {Fg}.|I promise I won't {Fg}.
+6|gelecek-will|I promise I am not {Fg}.|I promise I won't {Fg}.
+9|be-do|{S2} {do}n't be at work today.|{S2} {am}n't at work today.
+9|be-do|{S2} {do}n't be at home now.|{S2} {am}n't at home now.
+9|sual-sonlugu|{S2} {am} tired, isn't?|{S2} {am} tired, {am}n't {p}?
+9|sual-sonlugu|{S2} {am} late, no?|{S2} {am} late, {am}n't {p}?
+9|sual-sonlugu|{S2} {am} {Sd}, isn't?|{S2} {am} {Sd}, {am}n't {p}?
+9|sual-sonlugu|{S2} {was} late {past}, isn't?|{S2} {was} late {past}, {was}n't {p}?
+9|sual-sonlugu|{S2} {do}n't drink {food}, isn't?|{S2} {do}n't drink {food}, {do} {p}?
+9|sual-sonlugu|{S2} {do}n't drink {food}, isn't it?|{S2} {do}n't drink {food}, {do} {p}?
+9|sual-sonlugu|{S2} {livex} in {City}, isn't?|{S2} {livex} in {City}, {do}n't {p}?
+9|sual-sonlugu|{S2} can swim, isn't?|{S2} can swim, can't {p}?
+9|so-neither|I am {Sd} and {S3} am {Sd} either.|I am {Sd} and {S3} is {Sd} too.
+9|so-neither|{S3} is {Sd} and {A} is {Sd} either.|{S3} is {Sd} and {A} is {Sd} too.
+10|sual-do|Who is live in this house?|Who lives in this house?
+10|sual-do|Who are live in the flat next to you?|Who lives in the flat next to you?
+10|sual-do|Who is work in {far}?|Who works in {far}?
+10|sual-sirasi|{am} {S2} always {am} so {Sd}?|{am} {S2} always so {Sd}?
+10|dolayi-sual|Can you tell me where is {far} and how far it is it?|Can you tell me where {far} is and how far it is?
+10|dolayi-sual|Can you tell me how old {am} {p}?|Can you tell me how old {p} {am}?
+10|dolayi-sual|Do you know where {am} {p}?|Do you know where {p} {am}?
+10|dolayi-sual|Do you know why {am} {S2} so {Sd} today?|Do you know why {S2} {am} so {Sd} today?
+11|basqasinin-sozu|{S2} said {past} that {p} will phone me.|{S2} said {past} that {p} would phone me.
+11|basqasinin-sozu|{S2} said {past} that {p} will come, but {p} didn't.|{S2} said {past} that {p} would come, but {p} didn't.
+11|basqasinin-sozu|{S2} said {p} been to {City} twice.|{S2} said {p} had been to {City} twice.
+11|basqasinin-sozu|{S3} asked {A} how old were they.|{S3} asked {A} how old they were.
+11|basqasinin-sozu|{S2} said that {p} {have}n't any money.|{S2} said that {p} didn't have any money.
+11|say-tell|{S2} didn't say me anything about it.|{S2} didn't tell me anything about it.
+11|say-tell|{S2} didn't say anything me.|{S2} didn't tell me anything.
+12|to-feli|{S} {am} waiting for see {A}.|{S} {am} waiting to see {A}.
+12|to-feli|{S} {was} waiting for see {A}.|{S} {was} waiting to see {A}.
+12|to-feli|Let's stop working and to {V} {O}.|Let's stop working and {V} {O}.
+12|to-feli|Let's stop work and have lunch.|Let's stop working and have lunch.
+12|to-feli|I hope that {S2} to come.|I hope that {S2} will come.
+13|do-sey|{S} {am} do dinner.|{S} {am} making dinner.
+13|do-sey|{S} {am} doing a tea for {A}.|{S} {am} making tea for {A}.
+13|do-sey|{S3} do a shower every morning.|{S3} has a shower every morning.
+13|do-sey|{S3} do a shower and then {p} go to work.|{S3} has a shower and then {p} goes to work.
+13|be-lazim|{S} getting tired.|{S} {am} getting tired.
+14|yiyelik-s|My brother's is name Ali.|My brother's name is Ali.
+14|yiyelik-s|My sister's is name Aysel.|My sister's name is Aysel.
+14|yiyelik-s|My friend's is job very hard.|My friend's job is very hard.
+14|sual-sirasi|Our are {Nns} very {Lg}.|Our {Nns} are very {Lg}.
+14|sual-sirasi|Their are {Nns} very {Lg}.|Their {Nns} are very {Lg}.
+14|evezlik|I bought this {Nn} yesterday. Do you like?|I bought this {Nn} yesterday. Do you like it?
+14|evezlik|This is my new {Nn}. Do you like?|This is my new {Nn}. Do you like it?
+14|evezlik|These are my new {Nns}. Do you like?|These are my new {Nns}. Do you like them?
+14|evezlik|These are my new {Nns}. Do you like it?|These are my new {Nns}. Do you like them?
+14|this-these|Whose {Nn} is these?|Whose {Nn} is this?
+14|this-these|Whose {Nns} is this?|Whose {Nns} are these?
+14|evezlik|These aren't my {Ck}, its are {mine}.|These aren't my {Ck}, they are {mine}.
+14|evezlik|These isn't my {Ck}, it are {mine}.|These aren't my {Ck}, they are {mine}.
+14|evezlik|Do you know she? Her is my sister.|Do you know her? She is my sister.
+14|evezlik|Do you know he? Him is my brother.|Do you know him? He is my brother.
+14|evezlik|Do you know they? Them are my friends.|Do you know them? They are my friends.
+14|evezlik|Us {Nn} is small but their is very big.|Our {Nn} is small but theirs is very big.
+14|evezlik|Me {Nn} is old but her is new.|My {Nn} is old but hers is new.
+14|evezlik|{S3} sold us {Nn} to they.|{S3} sold our {Nn} to them.
+15|artiq-artikl|It is a hard work.|It is hard work.
+15|artiq-artikl|It was a nice weather {past}.|It was nice weather {past}.
+15|artiq-artikl|That is a good news.|That is good news.
+15|artiq-artikl|{S} gave me a good advice.|{S} gave me good advice.
+15|artikl-lazim|Nile is the longest river in Africa.|The Nile is the longest river in Africa.
+15|artikl-lazim|Thames is a river in London.|The Thames is a river in London.
+15|artikl-lazim|Kur is a long river.|The Kur is a long river.
+15|artikl-lazim|Caspian Sea is very big.|The Caspian Sea is very big.
+15|artikl-lazim|{S} {have} a cat and a dog. A cat is {Col}.|{S} {have} a cat and a dog. The cat is {Col}.
+15|artikl-lazim|{S} bought a {Nn} and a pen. A {Nn} was cheap.|{S} bought a {Nn} and a pen. The {Nn} was cheap.
+15|artikl-lazim|{S} {have} a son and a daughter. A son is five.|{S} {have} a son and a daughter. The son is five.
+15|artikl-lazim|{S} went to sea {past}.|{S} went to the sea {past}.
+15|artikl-lazim|{S} went to sea last summer and weather was good.|{S} went to the sea last summer and the weather was good.
+15|artikl-lazim|Weather was very {J} {past}.|The weather was very {J} {past}.
+15|artikl-lazim|{S3} plays piano and the tennis.|{S3} plays the piano and tennis.
+15|artikl-lazim|{S3} is not best in the class.|{S3} is not the best in the class.
+15|artikl-lazim|{S3} is the {Ajt} in a class.|{S3} is the {Ajt} in the class.
+15|artikl-lazim|{S3} is a {Ajt} in our class.|{S3} is the {Ajt} in our class.
+15|artiq-artikl|{S} {have} eggs for the breakfast.|{S} {have} eggs for breakfast.
+15|cem|We need bread and egg for breakfast.|We need bread and eggs for breakfast.
+16|a-lot-of|{S3} drinks a lots of tea.|{S3} drinks a lot of tea.
+16|a-lot-of|{S} {have} lot of {Nns}.|{S} {have} a lot of {Nns}.
+16|one-ones|This {Nn} is expensive, {S} {wantx} a cheap.|This {Nn} is expensive, {S} {wantx} a cheap one.
+16|one-ones|These {Nns} are old, {S} {wantx} new.|These {Nns} are old, {S} {wantx} new ones.
+17|than|The {Shw} was {Lgx} than I think.|The {Shw} was more {Lg} than I thought.
+17|than|The {Shw} was more {Lg} than I think.|The {Shw} was more {Lg} than I thought.
+18|soz-sirasi|{S} on Sunday visited {A}.|{S} visited {A} on Sunday.
+18|soz-sirasi|{S} on Monday met {A}.|{S} met {A} on Monday.
+18|soz-sirasi|{S} at seven {Vx} {O}.|{S} {Vx} {O} at seven.
+18|soz-sirasi|{S} last year {was} in {City}.|{S} {was} in {City} last year.
+18|soz-sirasi|{S} yesterday {Vd} {O}.|{S} {Vd} {O} yesterday.
+18|soz-sirasi|{S} explained me the {Nn}.|{S} explained the {Nn} to me.
+18|soz-sirasi|{S} described me {A}.|{S} described {A} to me.
+18|soz-sirasi|{S} explained to me it.|{S} explained it to me.
+18|zerf-yeri|{S} didn't still {V} {O}.|{S} still didn't {V} {O}.;{S} still {have}n't {Vn} {O}.
+18|zerf-yeri|{S} {have}n't still {Vn} {O}.|{S} still {have}n't {Vn} {O}.
+18|zerf-yeri|Always {p} {Vx} {O}.|{p} always {Vx} {O}.
+18|zerf-yeri|Often {p} {Vx} {O}.|{p} often {Vx} {O}.
+19|sert-zaman|When {S} will be older, {p} will understand.|When {S} {am} older, {p} will understand.
+19|sert-zaman|When {S} will be at home, {p} will call you.|When {S} {am} at home, {p} will call you.
+19|sert-zaman|If {S} {getx} up late, {p} miss the {Ntr}.|If {S} {getx} up late, {p} will miss the {Ntr}.
+19|sert-zaman|I wait until {S2} will come.|I will wait until {S2} come.;I will wait until {S2} comes.
+19|sert-zaman|We will wait until the {Ntr} will come.|We will wait until the {Ntr} comes.
+19|because-so|{S3} is rich so {p} isn't happy.|{S3} is rich but {p} isn't happy.
+19|because-so|It was {J} so {S} didn't wear a coat.|It was {J} but {S} didn't wear a coat.
+19|because-so|Do you want tea and coffee? One of them.|Do you want tea or coffee? One of them.
+19|because-so|Which do you want, the {Col} {Nn} and the old one?|Which do you want, the {Col} {Nn} or the old one?
+19|because-so|Because of it is raining, {S} {am} at home.|Because it is raining, {S} {am} at home.
+19|because-so|{S} {was} late because of the {Ntr} didn't come.|{S} {was} late because the {Ntr} didn't come.
+19|who-which|The {Shw} what {S} saw {past} was good.|The {Shw} that {S} saw {past} was good.
+19|who-which|The {Shw} that {S} saw it {past} was good.|The {Shw} that {S} saw {past} was good.
+19|who-which|The {Shw} what {S} saw it {past} was good.|The {Shw} that {S} saw {past} was good.
+19|who-which|It is a shop who sells {Nns}.|It is a shop that sells {Nns}.
+19|who-which|It is a shop who sell {Nns}.|It is a shop that sells {Nns}.
+19|who-which|The hotel where {S} stayed at was clean.|The hotel where {S} stayed was clean.
+20|yer-sozleri|{S} {am} in the bus stop.|{S} {am} at the bus stop.
+20|yer-sozleri|In the moment {S} {am} in {far}.|At the moment {S} {am} at {far}.;At the moment {S} {am} in {far}.
+20|yer-sozleri|{S} {am} in the bus stop front of the bank.|{S} {am} at the bus stop in front of the bank.
+20|yer-sozleri|The car is front of the house.|The car is in front of the house.
+20|yer-sozleri|{S} {was} waiting front of {far}.|{S} {was} waiting in front of {far}.
+21|turn-on|Be careful! The {Nn} is falling of.|Be careful! The {Nn} is falling off.
+21|turn-on|{S} {am} put on {my} {Ck}.|{S} {am} putting on {my} {Ck}.
+21|turn-on|{S} {am} take off {my} {Ck}.|{S} {am} taking off {my} {Ck}.
+21|turn-on|{S} {am} look for {my} {Nn}.|{S} {am} looking for {my} {Nn}.
+21|turn-on|{S} {am} look {my} {Nn}.|{S} {am} looking for {my} {Nn}.
+21|turn-on|{S} {have} been looking it for two hours.|{S} {have} been looking for it for two hours.
+21|turn-on|{S} {am} looking for it from two hours.|{S} {have} been looking for it for two hours.
+21|turn-on|{S} {getx} down the {Ntr} and {Vx} {O}.|{S} {getx} off the {Ntr} and {Vx} {O}.
+21|turn-on|{S} got down the {Ntr} near {far}.|{S} got off the {Ntr} near {far}.
+21|turn-on|{S3} opened {Lt} and went out.|{S3} turned on {Lt} and went out.
+21|turn-on|{S3} open {Lt} and sat down.|{S3} turned on {Lt} and sat down.
+21|turn-on|Can you to turn on {Lt}?|Can you turn on {Lt}?
+21|turn-on|{S3} closed {Lt} and went to bed.|{S3} turned off {Lt} and went to bed.
+21|turn-on|{S3} wakes up always {A} at seven.|{S3} always wakes {A} up at seven.;{S3} always wakes up {A} at seven.
+21|turn-on|{S3} looked to me and went out.|{S3} looked at me and went out.
+3|perfect-forma|{S} known {A} for {years}.|{S} {have} known {A} for {years}.
+3|perfect-forma|{S} known {A} since {year}.|{S} {have} known {A} since {year}.

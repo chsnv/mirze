@@ -57,6 +57,12 @@ def third_form(words, labels):
     return ["FORM:en" if x == "FORM:ed" and any(low[k] in HAVE and labels[k] == "KEEP" for k in range(max(0, i - 4), i)) else x for i, x in enumerate(labels)]
 
 
+def once(words, new):
+    """Two changes at the same place can write a word twice: "when she is is older"."""
+    pairs = {(a.lower(), b.lower()) for a, b in zip(words, words[1:])} | {("had", "had"), ("that", "that"), ("very", "very")}
+    return [w for i, w in enumerate(new) if not i or not w.isalpha() or w.lower() != new[i - 1].lower() or (w.lower(),) * 2 in pairs]
+
+
 class Teacher:
     def __init__(self, folder="out", keep=0., threads=1):
         o = ort.SessionOptions()
@@ -141,6 +147,7 @@ class Teacher:
                 if x == "FORM:base" and words[i].lower().endswith("ing") and words[i - 1].lower() in ("am", "is", "are") and labels[i - 1] == "KEEP":
                     labels[i - 1] = "DEL"
             new, more = fix(words, labels)
+            new = once(words, new)
             if says_no(words) and not says_no(new):  # the "not" got lost: the sentence would say the opposite
                 break
             more = [(i, a, b, RULE[when] if i in places else r) for i, a, b, r in more]

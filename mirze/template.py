@@ -98,7 +98,7 @@ def put(pattern, words):
 def fillings(pattern):
     """Every way to fill the gaps of one pattern."""
     gaps = set(re.findall(r"\{([^}]+)\}", " ".join([pattern[2], *pattern[3]])))
-    who = [w for w in WHO if "S3" not in gaps or w not in MANY] if gaps & {"S", "S3"} else WHO[1:] if "S2" in gaps else WHO if gaps & {"my", "mine", "him", "self"} else [w for w in WHO if w in MANY] if "Sp" in gaps else [None]
+    who = [w for w in WHO if "S3" not in gaps or w not in MANY] if gaps & {"S", "S3"} else WHO[1:] if "S2" in gaps else WHO if gaps & {"my", "mine", "him", "self"} else [w for w in WHO if w in MANY] if "Sp" in gaps else ["i", "you", "we", "they", "he", "she"] if "p" in gaps else [None]
     known = forms()["verbs"].keys() | {"do"}  # a small trial table lacks some
     do = [d for d in DO if d[0] in known] if any(g[0] in "VO" for g in gaps) else [None]
     made = [m for m in MADE if m[1] in known and ("T-" not in gaps or not m[2])] if any(g[0] in "TP" for g in gaps) else [None]
@@ -227,12 +227,73 @@ def labels(wrong, right):
                         return way
     if out and [w.lower() for w in fix(a, list(out))[0]] == [w.lower() for w in b]:
         return list(out)
-    be = re.sub(r"\b(am|is|are|was|were|being|been) (?=\w+(?:ing|ed)\b|sold\b|spoken\b)", "", right, count=1)  # two things on one word: the ending first
+    be = re.sub(r"\b(am|is|are|was|were|being|been) (?=\w+(?:ing|ed)\b|sold\b|spoken\b)|\b(have|has) (?=known\b)", "", right, count=1)  # two things on one word: the ending first
     return labels(wrong, be) if be != right else None
 
 
+ONE = {"he", "she", "leyla", "murad", "nigar", "emin", "brother", "sister", "uncle", "father", "mother"}
+TURNED = {"is": "are", "are": "is", "was": "were", "were": "was", "has": "have", "doesn't": "don't", "hasn't": "haven't", "my": "me", "our": "us", "their": "they", "his": "he"}
+ON, AT = {"sunday", "monday", "saturday", "friday", "wednesday"}, {"five", "six", "seven", "eight", "nine", "ten"}
+
+
+def worse(words, names, r):
+    """One more mistake in a place that the first one left alone; learners seldom make only one."""
+    low, ways = [w.lower() for w in words], []
+    for i, (w, x) in enumerate(zip(low, names)):
+        before, after = low[i - 1] if i else "", low[i + 1] if i + 1 < len(low) else ""
+        if x != "KEEP" or i + 1 == len(low) or not i and w not in TURNED:
+            continue
+        if w in ("a", "an") and names[i + 1] == "KEEP" and after not in ("lot", "few", "little", "long"):
+            ways.append((i, None, f"INS:{w}"))
+        elif w in TURNED and f"REPL:{w}" in LABELS and not (w in ("is", "are", "was", "were") and "you" in (before, after)):
+            ways.append((i, TURNED[w], f"REPL:{w}"))
+        elif w in ("on", "at") and after in (ON if w == "on" else AT):
+            ways.append((i, r.choice(["in", "at"] if w == "on" else ["in", "on"]), f"REPL:{w}"))
+        elif before in ONE and (base := forms()["base"].get(w)) and base != w and form(base, "s") == w and w not in ("is", "has", "does"):
+            ways.append((i, base, "FORM:s"))
+        elif before in ("didn't", "doesn't", "don't") and w in forms()["verbs"]:
+            ways.append((i, form(w, "ed" if before == "didn't" else "s"), "FORM:base"))
+    if not ways:
+        return None
+    i, new, x = r.choice(ways)
+    if new is None:
+        return words[:i] + words[i + 1:], names[:i] + [x] + names[i + 2:]
+    return None if new == low[i] else (words[:i] + [new] + words[i + 1:], names[:i] + [x] + names[i + 1:])
+
+
+def joined(a, b, r):
+    """Two sentences in one, each with its own mistake."""
+    (w, x), (v, y) = a, b
+    if w[-1] != "." or x[-1] != "KEEP" or len(w) + len(v) > 24:
+        return None
+    link = ["."] if v[-1] == "?" else r.choice([["."], ["and"], [",", "and"], [",", "but"], [","]])
+    return w[:-1] + link + v, x[:-1] + ["KEEP"] * len(link) + y
+
+
 def lessons(r, count):
-    """→ (words, labels) for the training, as many from each pattern: the wrong sentence and now and then the right one."""
+    """→ (words, labels) for the training, as many from each pattern: the wrong sentence and now and then the right one,
+    and for every third one the same with one more mistake, or together with another sentence."""
+    seen = []
+    for row in single(r, count):
+        yield row
+        if any(x != "KEEP" for x in row[1]) and r.random() < .35:
+            more = worse(*row, r)
+            if more and r.random() < .3:
+                more = worse(*more, r) or more
+            if more:
+                yield more
+                row = more
+        if seen and r.random() < .3:
+            both = joined(row, r.choice(seen), r) if r.random() < .5 else joined(r.choice(seen), row, r)
+            if both:
+                yield both
+        if len(seen) < 3000:
+            seen.append(row)
+        else:
+            seen[r.randrange(3000)] = row
+
+
+def single(r, count):
     for p in patterns():
         rows = [x for x in (make(p, w) for w in fillings(p)) if x]
         rows = [x for x in rows if len(rows) < 12 or not kept_back(x[2])]  # of a handful none can be spared

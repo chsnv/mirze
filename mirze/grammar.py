@@ -541,8 +541,8 @@ def leave_it(words, i, x):
         return True  # what is Murad cooking?
     if x in ("INS:is", "INS:are") and low[i] in ("open", "close") and nxt == "at":
         return True  # the banks open at nine
-    if x == "REPL:there" and low[i] == "it" and not {"in", "on", "at", "near", "here", "there", "under", "behind", "between", "next", "opposite"} & set(low[i + 1:]):
-        return True  # it is a big park
+    if x == "REPL:there" and low[i] == "it" and not {"in", "on", "at", "near", "here", "there", "under", "behind", "between", "next", "opposite"} & set(low[i + 1:]) and low[i + 1:i + 4] != ["a", "lot", "of"]:
+        return True  # it is a big park; but "was it a lot of snow" → there
     if low[i].endswith("n't") and x[:5] == "REPL:" and not x.endswith("n't") and x not in ("REPL:not", "REPL:not to") and not any(y.endswith("n't") or y in NO for k, y in enumerate(low) if k != i):
         return True  # never take away the only "not": it turns the meaning round
     if x == "FORM:ing" and i and low[i - 1] in OWNER | {"a", "an", "the"} and is_base(low[i]):
