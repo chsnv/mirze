@@ -607,7 +607,7 @@
 14|evezlik|I saw they in {City} {past}.|I saw them in {City} {past}.
 14|evezlik|Do you know she? She is {Job}.|Do you know her? She is {Job}.
 14|evezlik|Do you know he? He is {Job}.|Do you know him? He is {Job}.
-14|evezlik|Who is {S3}? Do you know {p}?|Who is {S3}? Do you know {him}?
+14|evezlik|Who is Leyla? Do you know she?|Who is Leyla? Do you know her?
 14|evezlik|He {Nn} is new.|His {Nn} is new.
 14|evezlik|She {Nn} is very old.|Her {Nn} is very old.
 14|evezlik|They {Nn} is big.|Their {Nn} is big.
