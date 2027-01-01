@@ -3543,3 +3543,134 @@
 18|sifet-yeri|It is a house very {Lg}.|It is a very {Lg} house.
 18|sifet-yeri|{S} {have} a {Nn} very {Lg}.|{S} {have} a very {Lg} {Nn}.
 13|have-sey|What time did you drink lunch?|What time did you have lunch?
+10|what-how|What does your new teacher like? She is very kind.|What is your new teacher like? She is very kind.
+10|what-how|What does {City} like? It is a beautiful city.|What is {City} like? It is a beautiful city.
+10|what-how|What did the {Shw} like? It was very good.|What was the {Shw} like? It was very good.
+10|what-how|What did the weather like {past}?|What was the weather like {past}?
+10|what-how|How does your {Nn} look like?|What does your {Nn} look like?
+10|what-how|How did {S3} look like?|What did {S3} look like?
+10|what-how|How often times do you go to the {Kino}?|How often do you go to the {Kino}?
+10|what-how|How often times {do} {S2} {V} {O}?|How often {do} {S2} {V} {O}?
+10|what-how|How often time {do} {S2} {V} {O}?|How often {do} {S2} {V} {O}?
+10|what-how|How long time did {S2} stay in {City}?|How long did {S2} stay in {City}?
+10|what-how|How long time {have} {S2} lived here?|How long {have} {S2} lived here?
+10|what-how|There are two {Nns} here. What one is yours?|There are two {Nns} here. Which one is yours?
+10|what-how|How size is your {Nn}?|What size is your {Nn}?
+10|what-how|How colour is your {Nn}?|What colour is your {Nn}?
+10|what-how|How kind of music do you like?|What kind of music do you like?
+10|what-how|What often do you {V} {O}?|How often do you {V} {O}?
+10|what-how|What far is it to {far}?|How far is it to {far}?
+10|what-how|What old is your {Nn}?|How old is your {Nn}?
+10|sual-onsoz|What city is {S3}?|What city is {S3} from?
+10|sual-onsoz|Who did {S2} go on holiday?|Who did {S2} go on holiday with?
+10|sual-onsoz|Who did {S2} go to the {Kino}?|Who did {S2} go to the {Kino} with?
+10|sual-onsoz|What is {S3} interested?|What is {S3} interested in?
+10|sual-onsoz|What {was} {S2} afraid?|What {was} {S2} afraid of?
+10|sual-onsoz|What is {S3} good?|What is {S3} good at?
+10|sual-onsoz|Who did {S2} buy this {Nn}? For {A}.|Who did {S2} buy this {Nn} for? For {A}.
+10|sual-onsoz|What {do} {S2} need this {Nn}?|What {do} {S2} need this {Nn} for?
+10|sual-onsoz|Which {Ntr} are you waiting?|Which {Ntr} are you waiting for?
+10|dolayi-sual|Do you know that {S3} is at home or not?|Do you know if {S3} is at home or not?;Do you know whether {S3} is at home or not?
+10|dolayi-sual|I don't know that {S3} has a {Nn} or not.|I don't know if {S3} has a {Nn} or not.;I don't know whether {S3} has a {Nn} or not.
+10|dolayi-sual|Can you tell me that the {Ntr} has left or not?|Can you tell me if the {Ntr} has left or not?
+10|dolayi-sual|Ask {him} that the shop is open.|Ask {him} if the shop is open.
+10|sual-do|How many people did come to the {Shw}?|How many people came to the {Shw}?
+10|who-sual|Which {Ntr} does go to {City}?|Which {Ntr} goes to {City}?
+10|who-sual|What does make you {Sd}?|What makes you {Sd}?
+10|who-sual|Who does teach you English?|Who teaches you English?
+14|ozum|Did you hurt you?|Did you hurt yourself?
+14|ozum|{S} hurt {him} when {p} fell.|{S} hurt {self} when {p} fell.
+14|ozum|I cut me with a knife.|I cut myself with a knife.
+14|ozum|I burned me when I was cooking.|I burned myself when I was cooking.
+14|ozum|We enjoyed us at the {Shw}.|We enjoyed ourselves at the {Shw}.
+14|ozum|Help you to some coffee.|Help yourself to some coffee.
+14|ozum|Please help you to some {Nns}.|Please help yourself to some {Nns}.
+14|ozum|Look after you!|Look after yourself!
+14|ozum|Take care of you!|Take care of yourself!
+14|ozum|You must not blame you.|You must not blame yourself.
+14|ozum|I often talk to me when I am alone.|I often talk to myself when I am alone.
+14|ozum|{S} went to {City} by {my} own.|{S} went to {City} on {my} own.
+14|ozum|{S} {livex} by {my} own.|{S} {livex} on {my} own.
+14|ozum|Did you do this by your own?|Did you do this on your own?
+14|ozum|{S} {livex} on {self}.|{S} {livex} by {self}.
+14|ozum|{S} did the work for {my} own.|{S} did the work on {my} own.
+14|my-mine|My sister has his own room.|My sister has her own room.
+14|my-mine|My brother has her own room.|My brother has his own room.
+14|my-mine|Leyla has his own {Nn}.|Leyla has her own {Nn}.
+14|my-mine|Kamran has her own {Nn}.|Kamran has his own {Nn}.
+14|my-mine|My mother works in his own shop.|My mother works in her own shop.
+14|my-mine|Every country has his own flag.|Every country has its own flag.
+14|my-mine|Every city has his own history.|Every city has its own history.
+14|my-mine|The hotel has his own garden.|The hotel has its own garden.
+14|my-mine|My parents have got his own {Nn}.|My parents have got their own {Nn}.
+14|my-mine|My friends have got they own {Nn}.|My friends have got their own {Nn}.
+14|my-mine|We have got us own {Nn}.|We have got our own {Nn}.
+14|my-mine|{S2} {have} got {my} own {Nn}, and I have got my.|{S2} {have} got {my} own {Nn}, and I have got mine.
+14|my-mine|The tree lost his leaves.|The tree lost its leaves.
+14|my-mine|The company has her own offices.|The company has its own offices.
+14|evezlik|Him and I are friends.|He and I are friends.
+14|evezlik|Him and I work in the same office.|He and I work in the same office.
+14|evezlik|Her and I went to the {Shw}.|She and I went to the {Shw}.
+14|evezlik|Her and Leyla live in {City}.|She and Leyla live in {City}.
+14|evezlik|Him and Emin play {Gm} {every}.|He and Emin play {Gm} {every}.
+14|evezlik|They invited {A} and I to the party.|They invited {A} and me to the party.
+14|evezlik|Come with {A} and I.|Come with {A} and me.
+14|evezlik|This is a secret between you and I.|This is a secret between you and me.
+14|yiyelik-s|Have you read yesterday newspaper?|Have you read yesterday's newspaper?
+14|yiyelik-s|{S} didn't see yesterday match.|{S} didn't see yesterday's match.
+14|yiyelik-s|Where is today newspaper?|Where is today's newspaper?
+14|yiyelik-s|I am looking forward to next week party.|I am looking forward to next week's party.
+14|yiyelik-s|Did you see last night film?|Did you see last night's film?
+14|yiyelik-s|{S} went to the doctor office {past}.|{S} went to the doctor's office {past}.
+14|yiyelik-s|The teacher desk is near the window.|The teacher's desk is near the window.
+20|onsoz|{S} thanked {A} about the present.|{S} thanked {A} for the present.
+20|onsoz|{S} thanked me about my help.|{S} thanked me for my help.
+20|onsoz|Thank you about the {Nns}.|Thank you for the {Nns}.
+20|onsoz|{S} {am} fed up from this weather.|{S} {am} fed up with this weather.
+20|onsoz|I am fed up of my job.|I am fed up with my job.
+20|onsoz|{S} shouted on the children.|{S} shouted at the children.
+20|onsoz|Don't shout on me!|Don't shout at me!
+20|onsoz|{S} {am} always shouting on {A}.|{S} {am} always shouting at {A}.
+20|onsoz|Why are you looking on me?|Why are you looking at me?
+20|onsoz|Why are you laughing on me?|Why are you laughing at me?
+20|onsoz|{S} spoke at the teacher {past}.|{S} spoke to the teacher {past}.
+20|onsoz|I spoke at {A} on the phone.|I spoke to {A} on the phone.
+20|onsoz|{S} talked at {A} about the problem.|{S} talked to {A} about the problem.
+20|onsoz|It is a book of cooking.|It is a book about cooking.
+20|onsoz|I am reading a book for animals, with pictures of birds and cats.|I am reading a book about animals, with pictures of birds and cats.
+20|onsoz|It is a film on two brothers.|It is a film about two brothers.
+20|onsoz|This is a song from a famous singer.|This is a song by a famous singer.
+20|onsoz|This picture was painted from my sister.|This picture was painted by my sister.
+20|onsoz|Who is that woman in short hair?|Who is that woman with short hair?
+20|onsoz|Do you know that man in a beard?|Do you know that man with a beard?
+20|onsoz|We live in a house on a big garden.|We live in a house with a big garden.
+20|onsoz|{S} went to {City} in car.|{S} went to {City} by car.
+20|onsoz|{S} came in bus.|{S} came by bus.
+20|onsoz|They went to {City} in {By}.|They went to {City} by {By}.
+20|onsoz|We went to {City} by my car.|We went to {City} in my car.
+20|onsoz|{S} came by {my} car.|{S} came in {my} car.
+20|onsoz|My sister got married with a doctor.|My sister got married to a doctor.
+20|onsoz|{S} {am} nice with everybody.|{S} {am} nice to everybody.
+20|vaxt-onsozu|My grandfather died two years before.|My grandfather died two years ago.
+20|vaxt-onsozu|{S} came here ten minutes before.|{S} came here ten minutes ago.
+20|until-during|{S} worked there from 2010 until to 2015.|{S} worked there from 2010 to 2015.;{S} worked there from 2010 until 2015.
+20|until-during|We work from nine until to five.|We work from nine to five.;We work from nine until five.
+20|until-during|{S} lived in {City} during {years}.|{S} lived in {City} for {years}.
+20|until-during|{S} waited during two hours.|{S} waited for two hours.
+20|yer-sozleri|{S} studied law in university.|{S} studied law at university.
+20|yer-sozleri|My sister is studying in university.|My sister is studying at university.
+20|yer-sozleri|I have to be in the airport at five.|I have to be at the airport at five.
+20|yer-sozleri|I will meet you in the station.|I will meet you at the station.
+20|yer-sozleri|There were a lot of people in the bus stop.|There were a lot of people at the bus stop.
+20|yer-sozleri|Turn left in the traffic lights.|Turn left at the traffic lights.
+20|yer-sozleri|The {Nn} is in the end of the street.|The {Nn} is at the end of the street.
+20|yer-sozleri|The plane flew on the sea.|The plane flew over the sea.
+20|yer-sozleri|We flew on the mountains.|We flew over the mountains.
+20|yer-sozleri|{S} walked through the street to the shop on the other side.|{S} walked across the street to the shop on the other side.
+20|yer-sozleri|{S} swam over the river.|{S} swam across the river.
+20|yer-sozleri|{S} ran through the road without looking.|{S} ran across the road without looking.
+20|yer-sozleri|{S} walked on the bridge to the other side.|{S} walked across the bridge to the other side.
+20|yer-sozleri|{S} got out the car.|{S} got out of the car.
+20|yer-sozleri|{S} took {my} {Nn} out the bag.|{S} took {my} {Nn} out of the bag.
+20|yer-sozleri|{S} came out the house.|{S} came out of the house.
+20|yer-sozleri|{S} {livex} opposite of the school.|{S} {livex} opposite the school.

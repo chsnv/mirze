@@ -85,6 +85,7 @@ def join(words: list[str]) -> str:
     s = " ".join(words)
     s = re.sub(r"\s+([.,!?;:%)\]])", r"\1", s)
     s = re.sub(r"(\d) (st|nd|rd|th)\b", r"\1\2", s)  # the 15th century
+    s = re.sub(r"\b(\d{3}0) s\b", r"\1s", s)  # the 1990s
     return re.sub(r"([(\[$£€])\s+", r"\1", s)
 
 
