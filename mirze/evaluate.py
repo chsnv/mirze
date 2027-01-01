@@ -13,7 +13,11 @@ from .when import TOPICS
 
 
 def same(s):
-    return re.sub(r"[^\w' ]|_", "", s.lower()).split()
+    """The words alone; "I'm" and "I am", "won't" and "will not" are the same answer."""
+    s = s.lower().replace("’", "'").replace("won't", "will not").replace("can't", "can not").replace("cannot", "can not").replace("n't", " not")
+    for short, full in (("'m", " am"), ("'re", " are"), ("'ve", " have"), ("'ll", " will")):
+        s = re.sub(short + r"\b", full, s)
+    return re.sub(r"[^\w' ]|_", "", s).split()
 
 
 def exam():

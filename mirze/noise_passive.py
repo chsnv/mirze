@@ -123,5 +123,5 @@ def order_passive(s, r):  # when this bridge was built?
 
 MORE = re.compile(r"\b(is|are|was|were|be|been|being|isn't|aren't|wasn't|weren't) (\w+ )?(\w+ed|built|made|written|stolen|found|broken|taken|given|sold|sent|told|done|cut|caught|kept|held|spoken|seen|shown|known|grown|eaten|hidden|chosen|driven|bitten|thrown|worn|torn|born|bought|brought|taught|left|lost|paid|put|hit|hurt)\b|\b(is|are|was|were|been|being) (\w+ )?\w+(ed|en|t|de|ne|ld) by\b|\b(is|are|was|were) being\b|\b(has|have) been \w+ed\b", re.I)
 WANTED = re.compile(r"\b(is|are|was|were) being \w+(ed|en|t|de|ne|ld)\b|\b(was|were) (built|made|written|stolen|found|broken|painted|invented|taken|given|cleaned|invited|sold|sent)\b", re.I)
-MISTAKES = {no_be_passive: 10, base_passive: 4, past_passive: 12, ing_passive: 8, did_passive: 25, has_passive: 10, is_for_was_passive: 10,
-            from_by: 18, no_by: 6, no_being: 40, no_been_passive: 25, order_passive: 25}
+MISTAKES = {no_be_passive: 10, base_passive: 25, past_passive: 12, ing_passive: 8, did_passive: 25, has_passive: 10, is_for_was_passive: 10,
+            from_by: 28, no_by: 6, no_being: 40, no_been_passive: 25, order_passive: 25}

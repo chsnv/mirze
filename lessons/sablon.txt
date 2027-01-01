@@ -355,3 +355,35 @@
 21|onsoz-lazim|{S} {am} looking a new {Nn}.|{S} {am} looking for a new {Nn}.
 21|artiq-onsoz|{S} returned back home late {past}.|{S} returned home late {past}.
 21|artiq-onsoz|{S} entered to the room {past}.|{S} entered the room {past}.
+# 1-6, zəif yerlər
+1|be-do|{am} {S} {Kn} the rule?|{do} {S} {Kn} the rule?
+1|be-do|{S} {am} not {Kn} the answer.|{S} {do} not {Kn} the answer.
+1|zaman-adet|Cows are eating grass.|Cows eat grass.
+1|zaman-adet|{An} are {Ving} {Fo}.|{An} {Eat} {Fo}.
+1|zaman-indi|Where is {S3}? {he} {Vs} {O} at the moment.|Where is {S3}? {he} is {Vg} {O} at the moment.
+1|zaman-indi|Be quiet! {S} {Vx} {O} now.|Be quiet! {S} {am} {Vg} {O} now.
+1|artikl-lazim|{S3} is {Jc}.|{S3} is a {Jc}.
+1|artiq-artikl|{S} {have} a long hair.|{S} {have} long hair.
+1|artiq-artikl|{S} {have} a white hairs.|{S} {have} white hair.
+3|perfect-forma|How long {do} {S} live in {City}?|How long {have} {S} lived in {City}?
+3|perfect-forma|{S} {have} this {Nn} for {years}.|{S} {have} had this {Nn} for {years}.
+3|still-yet|{S} {have}n't already {Vn} {O}.|{S} {have}n't {Vn} {O} yet.
+3|perfect-forma|{am} {S} {Vn} {O} yet?|{have} {S} {Vn} {O} yet?
+4|passiv|{Made} are {Mk1} in {City}.|{Made} are {Mk3} in {City}.
+4|passiv|{T-} {Tam} {P} by {A} {every}.|{T-} {Tam} {Pn} by {A} {every}.
+4|passiv|{Tam} {T} {P} {every}?|{Tam} {T} {Pn} {every}?
+4|passiv|{Twas} {T} {P} {past}?|{Twas} {T} {Pn} {past}?
+4|passiv|{T} {Tam} {P} {every}.|{T} {Tam} {Pn} {every}.
+4|passiv|{T} {Thave} {Pn} already.|{T} {Thave} been {Pn} already.;{T} {Thave} already been {Pn}.
+4|passiv-by|Who {Twas} {T} {Pn} from?|Who {Twas} {T} {Pn} by?
+5|be-do|{do} {S} at home now?|{am} {S} at home now?
+5|be-do|{S} {was} not {V} {O} {past}.|{S} did not {V} {O} {past}.;{S} {was} not {Vg} {O} {past}.
+6|gelecek-will|I think {S} {Vx} {O} {soon}.|I think {S} will {V} {O} {soon}.
+6|gelecek-will|I am sure {S} {Vx} {O} {soon}.|I am sure {S} will {V} {O} {soon}.
+6|gelecek-will|Maybe {S} {V} {O} {soon}.|Maybe {S} will {V} {O} {soon}.
+6|gelecek-will|I promise I don't {V} {O} {soon}.|I promise I won't {V} {O} {soon}.
+6|gelecek-will|I promise I {V} {O} {soon}.|I promise I will {V} {O} {soon}.
+6|gelecek-will|Don't worry, I don't {Fg}.|Don't worry, I won't {Fg}.
+6|gelecek-will|{Need} I {Help}.|{Need} I will {Help}.
+6|gelecek-will|{S} will is {Sd} {soon}.|{S} will be {Sd} {soon}.
+6|indiki-davam|What {do} {S} do {soon}?|What {am} {S} doing {soon}?

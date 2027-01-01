@@ -31,6 +31,9 @@ FREE = {"every": ["every day", "every week", "every Sunday"], "past": ["yesterda
         "Ev": ["a party", "a concert", "a meeting", "a football match"], "J": ["cold", "hot", "windy", "sunny", "dark"], "E": ["easy", "hard", "good", "nice"], "far": ["the station", "the airport", "the school"],
         "Dw": ["the shopping", "the housework", "the cooking", "the ironing"], "Mk": ["a mistake", "a cake", "a phone call", "a decision", "a noise"], "Hv": ["a party", "a rest", "a good time", "dinner"],
         "Act": ["shopping", "swimming", "fishing", "dancing"], "Gm": ["football", "tennis", "chess"], "By": ["bus", "train", "car", "taxi"], "Job": ["a doctor", "a teacher", "a nurse", "an engineer", "an artist"],
+        "Kn": ["know", "remember", "believe", "understand"], "An": ["Cows", "Bees", "Cats", "Birds"], "Jc": ["taxi driver", "bus driver", "shop assistant", "football player", "music teacher", "police officer"],
+        "Made": ["These cars", "Shoes", "Many things", "Phones"], "Fg": ["be late", "forget", "tell anybody", "lose it"], "Mk1": ["make", "sell", "produce", "repair"],
+        "Need": ["The bag is heavy.", "It is cold here.", "Somebody is at the door.", "You look tired."], "Help": ["help you", "do it", "do something", "do it for you"],
         "Ntr": ["train", "bus", "plane", "boat"], "Shw": ["film", "match", "concert", "lesson"],
         "City": ["Baku", "Ganja", "Georgia", "Turkey"], "Kino": ["cinema", "theatre", "doctor", "airport"], "Unc": ["money", "furniture", "information", "water"],
         "Nn": ["car", "bag", "book", "phone", "house"], "Nns": ["books", "shoes", "chairs", "pens"], "Aj": ["tall", "old", "young", "strong"], "Lg": ["expensive", "beautiful", "interesting"],
@@ -38,7 +41,7 @@ FREE = {"every": ["every day", "every week", "every Sunday"], "past": ["yesterda
         "years": ["five years", "ten years", "a long time"], "year": ["2010", "2015", "Monday"], "food": ["coffee", "fish", "apples"], "A": ["my uncle", "Leyla", "the students"]}
 
 
-MADE_OF = {"Aj": ("Ajr", "Ajt"), "Lg": ("Lgx",), "Sd": ("Sdl",), "Lt": ("lt",)}  # gaps that are made of another one
+MADE_OF = {"Aj": ("Ajr", "Ajt"), "Lg": ("Lgx",), "Sd": ("Sdl",), "Lt": ("lt",), "An": ("Eat", "Ving", "Fo"), "Mk1": ("Mk3",)}  # gaps that are made of another one
 
 
 @functools.cache
@@ -108,6 +111,11 @@ def fillings(pattern):
             words["Lgx"] = words["Lg"] + ("er" if words["Lg"][-1] != "e" else "r")
         if "Sd" in words:
             words["Sdl"] = form(words["Sd"], "ly")
+        if "An" in words:
+            eat = {"Cows": ("eat", "grass"), "Bees": ("make", "honey"), "Cats": ("drink", "milk"), "Birds": ("eat", "insects")}[words["An"]]
+            words |= {"Eat": eat[0], "Ving": form(eat[0], "ing"), "Fo": eat[1]}
+        if "Mk1" in words:
+            words["Mk3"] = form(words["Mk1"], "en")
         if "Lt" in words:
             words["lt"] = words["Lt"]
         if "M" in words:

@@ -84,6 +84,18 @@ def will_be_go(s, r):  # I will be go; I am will go; he is will go
         return add(s, i, "am" if who == "i" else "are" if who in ("we", "you", "they") or s[i - 1].tag == "NNS" else "is")
 
 
+def will_is(s, r):  # your sister will is angry
+    for i, v in wills(s, r, lambda i, v: s[v].low == "be" and v <= i + 2 and i and s[-1].w != "?"):
+        return change(s, v, r.choice(["is", "is", "was", "been"]) if s[i - 1].tag != "NNS" else "are", "REPL:be")
+
+
+def dont_late(s, r):  # don't worry, I don't be late; I promise I don't tell anybody
+    sure = re.search(r"\b(promise|worry|sure|think)\b", text(s), re.I) or SOON.search(text(s))
+    for i, v in wills(s, r, lambda i, v: s[i].low == "won't" and i and v == i + 1 and (sure or s[v].low == "be")):
+        third = s[i - 1].low in ("he", "she", "it") or s[i - 1].tag in ("NN", "NNP")
+        return change(s, i, r.choice(["doesn't", "isn't"]) if third else "don't", "REPL:won't")
+
+
 def do_will(s, r):  # do you will come? I don't will come
     for i, v in wills(s, r):
         if s[i].low == "will" and i + 2 <= v and s[-1].w == "?" and s[i + 1].low in SUBJECT:
@@ -119,11 +131,14 @@ def order_will(s, r):  # what you will do? when your brother will come?
 
 def no_will(s, r):  # I think it be cold tomorrow; perhaps he come later
     unsure = re.search(r"\b(think|sure|hope|maybe|perhaps|probably|promise|know)\b", text(s), re.I)
-    for i, v in wills(s, r, lambda i, v: s[i].low == "will" and v == i + 1 and i and s[-1].w != "?" and (s[v].low == "be" or unsure and s[i - 1].low in ("he", "she", "it"))):
+    for i, v in wills(s, r, lambda i, v: s[i].low == "will" and v == i + 1 and i and s[-1].w != "?" and (s[v].low == "be" or unsure)):
         if s[v].low == "be" and v + 1 < len(s) and s[v + 1].tag == "JJ" and r.random() < .5:  # tomorrow it is cold
             who = s[i - 1].low
             del s[i]
             return change(s, i, "am" if who == "i" else "are" if who in ("we", "you", "they") or s[i - 1].tag == "NNS" else "is", "REPL:will be") if SOON.search(text(s)) else False
+        if s[i - 1].low in ("he", "she", "it") and verb(s[v]) and SOON.search(text(s)) and r.random() < .6:  # I'm sure she likes it tomorrow
+            del s[i]
+            return change(s, i, inflect(s[i].lemma, "VBZ"), "INS:will")
         return remove(s, i, "INS:will")
 
 
@@ -187,4 +202,4 @@ def on_tomorrow(s, r):  # on tomorrow, in next week
 MORE = re.compile(r"\bgoing to \w+|\b(will|shall|won't) \w+|\w+ing .*\b(tomorrow|tonight|next \w+|on \w+day)\b|\b(will|won't) be able to\b|^will \w+( \w+)? be\b|\bgoing to \w+.*\?|\b(isn't|aren't) going to\b|\bwill \w+( \w+)? \w+.*\?|\bwill be\b.*\b(tomorrow|tonight|soon|next)\b|\bing\b.*\b(tomorrow|tonight)\b", re.I)
 WANTED = re.compile(r"\b(am|is|are|'m|'s|'re) \w+ing .*\b(tomorrow|tonight|next (week|month|year|\w+day)|on \w+day)\b|^(shall|will) \w+|^\w+ (will|shall) (you|he|she|it|we|they|i)\b|\bshall we\b", re.I)
 MISTAKES = {no_be_going: 10, go_to_do: 12, going_do: 14, going_to_doing: 10, do_going: 25, order_going: 25, will_goes: 8, will_be_go: 5,
-            do_will: 14, order_will: 18, no_will: 16, go_tomorrow: 40, on_tomorrow: 12, do_tomorrow: 40, will_be_order: 40, will_can: 60}
+            do_will: 14, order_will: 18, no_will: 30, will_is: 20, dont_late: 14, go_tomorrow: 40, on_tomorrow: 12, do_tomorrow: 40, will_be_order: 40, will_can: 60}

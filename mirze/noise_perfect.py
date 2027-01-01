@@ -65,6 +65,15 @@ def yet_already(s, r):  # she hasn't called already
         return change(s, i, r.choice(["already", "already", "still"]), "REPL:yet")
 
 
+def already_before(s, r):  # she hasn't already bought the bread
+    for i in places(s, r, lambda i: s[i].low == "yet" and i == len(s) - 2):
+        k = next((k for k in range(i) if s[k].low in ("haven't", "hasn't")), -1)
+        if k >= 0 and s[k + 1].tag == "VBN" and free(s, k + 1, i + 1):
+            del s[i]
+            s[i].label = "INS:yet"
+            return add(s, k + 1, "already")
+
+
 def yet_for_already(s, r):  # she has yet gone
     for i in places(s, r, lambda i: s[i].low == "already" and i and s[i - 1].low in ("have", "has")):
         return change(s, i, "yet", "REPL:already")
@@ -208,7 +217,7 @@ def first_time(s, r):  # this is the first time I drive a lorry
 
 # Sentences that few have: each is used several times
 MORE = re.compile(r"\b(have|has)\b.*\b(since|for (a long|ages|\w+ (years|months|weeks|days|hours|minutes)))\b|\bhow long (have|has)\b|\bago\b|\bever\b|\byet\b|\bthe (first|second|third|only|last) time\b.*\b(have|has)\b", re.I)
-MISTAKES = {am_finished: 8, did_have_done: 8, just_later: 14, just_before: 10, ever_you: 40, yet_already: 40, yet_for_already: 25, long_time: 60, havent_never: 14, be_for_been: 6, been_in_to: 60,
+MISTAKES = {am_finished: 8, did_have_done: 8, just_later: 14, just_before: 10, ever_you: 40, yet_already: 40, already_before: 30, yet_for_already: 25, long_time: 60, havent_never: 14, be_for_been: 6, been_in_to: 60,
             present_since: 50, no_have: 5, since_long: 20, before_ago: 40, have_seen_yesterday: 20,
             be_little: 24, did_since: 40, since_have: 40, for_clause: 20, first_time: 50}
 WANTED = re.compile(r"\b(have|has|haven't|hasn't)\b.*\b(just|already|yet|ever|never|since|for|been)\b|\btime \w+ (have|has)\b|\bago\b|\w've (just|already|never|been)\b|^(when|what time) did\b", re.I)

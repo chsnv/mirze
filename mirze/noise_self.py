@@ -43,6 +43,11 @@ def he_name(s, r):  # he name is Tom; he's car is red
         return change(s, i, r.choice(["he", "he's", "him"]), "REPL:his")
 
 
+def there_their(s, r):  # they lost there keys
+    for i in places(s, r, lambda i: s[i].low == "their"):
+        return change(s, i, "there", "REPL:their")
+
+
 MORE = re.compile(r"\bI \w+ myself\b|\b(yourselves|ourselves|itself|themselves)\b|\bof (mine|yours|his|hers|ours|theirs)\b|\b(feel|feels|felt|feeling) (good|bad|well|better|tired|sick|ill|happy|sad|lonely|great)\b|\b(hers|ours|theirs|yours)\b", re.I)
 WANTED = re.compile(r"\b(yourselves|ourselves|itself|themselves)\b|\bof (mine|yours|his|hers|ours|theirs)\b|\b(feel|feels|felt|feeling) (good|bad|well|better|tired|sick|ill|happy|sad|lonely|great)\b|\b(hers|ours|theirs)\b", re.I)
-MISTAKES = {self_form: 20, feel_myself: 25, friend_of: 25, own_s: 12, he_name: 6}
+MISTAKES = {self_form: 20, feel_myself: 25, friend_of: 25, own_s: 12, he_name: 6, there_their: 14}
