@@ -1458,7 +1458,7 @@
 9|so-neither|{S3} is hungry. So I do.|{S3} is hungry. So am I.
 9|so-neither|{S3} doesn't smoke. Neither I do.|{S3} doesn't smoke. Neither do I.
 9|so-neither|{S3} doesn't like {food}. Neither I do.|{S3} doesn't like {food}. Neither do I.
-9|so-neither|I don't eat {food}. Neither {p} do.|I don't eat {food}. Neither do {p}.
+9|so-neither|I don't eat {food}. Neither {p} {do}.|I don't eat {food}. Neither {do} {p}.
 9|so-neither|{S3} can't drive. Neither I can.|{S3} can't drive. Neither can I.
 9|so-neither|{S3} isn't tired. Neither I am.|{S3} isn't tired. Neither am I.
 9|so-neither|I have never been to {City}. Me too.|I have never been to {City}. Me neither.
@@ -1470,7 +1470,7 @@
 10|sual-sirasi|When was built this house?|When was this house built?
 10|be-do|Isn't {S3} like {food}?|Doesn't {S3} like {food}?
 10|be-do|Aren't you like {food}?|Don't you like {food}?
-10|be-do|Aren't {S2} live in {City}?|Don't {S2} live in {City}?;Doesn't {S2} live in {City}?
+10|be-do|{am}n't {S2} live in {City}?|{do}n't {S2} live in {City}?
 10|dolayi-sual|{S3} asked me was I {Sd}.|{S3} asked me if I was {Sd}.
 10|dolayi-sual|{S3} asked me am I married.|{S3} asked me if I was married.
 10|dolayi-sual|{S3} asked {A} do {p} like {food}.|{S3} asked {A} if {p} liked {food}.
