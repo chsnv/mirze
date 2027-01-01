@@ -134,6 +134,8 @@ class Teacher:
         """→ (right sentence, notes). topic: NOW or ALWAYS, what the lesson is about, for sentences without a time word.
         self.other: a second right answer when nothing tells the tense, else None."""
         self.other = None
+        if not text.strip():
+            return text, []
         m = re.match(r"i (isn't|aren't|is|are) (?:not )?([a-z]+)", text.lower())
         if m and .75 <= said_of_it(m[2]) < .985:  # "I isn't hot": it isn't hot, or I am not hot
             answers = [self._check(text, None), self._check(re.sub(m[1], "am not" if "n't" in m[1] else "am", text, count=1), None)]
