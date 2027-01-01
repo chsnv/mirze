@@ -2,7 +2,7 @@
 import re
 
 from .fix import compare, forms
-from .grammar import I_BE, NOW_BE, OWNER, base_of, is_base, subject
+from .grammar import I_BE, NOW_BE, OWNER, base_of, is_base, is_name, subject
 from .past import SINCE, COUNT, GOES_ON, HAVE, UNIT, WAS, about_past, is_past, simple, third
 from .tricky import END
 from .words import ACTION, OFTEN
@@ -310,6 +310,25 @@ def enjoyed(w, low, q):  # we enjoyed at the party; it's getting cold more and m
             return i - 1, i + 3, [x, "and", x], "feel"
 
 
+KIN = {"husband", "wife", "brother", "sister", "mother", "father", "son", "daughter", "parents", "friend", "friends", "children"}
+
+
+def whose_it_is(w, low, q):  # the house of Murad is big, the husband of my sister is a nurse; my parent's car; why my brother wasn't at the party?
+    n = len(low)
+    if low[0] == "the" and low[2] == "of" and n > 6 and low[1] in (ONE_THING | KIN) - {"city", "country", "garden", "school", "office", "station", "town", "village", "hospital", "university"} and not q:
+        is_ = NOW_BE | {"was", "were", "has", "lives", "works"}
+        if is_name(w[3]) and low[3] not in ("god", "english") and low[4] in is_ and w[3][-3:] not in ("lon", "dia", "ria", "jan", "key", "don"):
+            return 0, 4, [w[3] + "'s", low[1]], "yiyelik-s"
+        if low[3] in ("my", "your", "his", "her", "our", "their") and low[4] in KIN - {"parents", "friends", "children"} and low[5] in is_:
+            return 0, 5, [w[3], w[4] + "'s", low[1]], "yiyelik-s"
+    for i in range(n - 2):
+        if low[i] in ("my", "your", "his", "her", "our", "their") and low[i + 1] == "parent's" and low[i + 2].isalpha():
+            return i + 1, i + 2, ["parents'"], "yiyelik-s"
+    if q and low[0] == "why" and (s := subject(w, low, 1)) and 1 + s[0] < n - 1 and low[1 + s[0]] in ("wasn't", "weren't", "didn't", "don't", "doesn't", "can't", "hasn't", "haven't"):
+        j = 1 + s[0]
+        return 1, j + 1, [low[j], *w[1:j]], "sual-sirasi"
+
+
 LIKE_WARM = set("warm cold hot dark long short big small old fat thin late loud hungry busy easy cheap fast slow tall strong weak light wet dry cool".split())
 
-WAVE1 = [slips, past_slips, done_slips, fourth, fifth, at_one, turned, another, childrens, enjoyed]
+WAVE1 = [slips, past_slips, done_slips, fourth, fifth, at_one, turned, another, childrens, enjoyed, whose_it_is]
