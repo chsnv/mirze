@@ -191,7 +191,7 @@ def main():
     pathlib.Path("out").mkdir(exist_ok=True)
     json.dump(forms(verbs, nouns), open("out/forms.json", "w"), ensure_ascii=False, separators=(",", ":"))
     with open(DATA / "train.jsonl", "a") as tr:  # the sentences that Mirzə makes itself; they need the table of forms
-        for words, names in template.lessons(rnd, a.count // 5):
+        for words, names in template.lessons(rnd, a.count // 2):
             if normal(" ".join(words)) not in held:
                 made["şablon"] += 1
                 tr.write(json.dumps({"w": words, "l": [ID[x] for x in names]}) + "\n")

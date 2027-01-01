@@ -92,7 +92,7 @@ def adjective(w):
             return x[:-1] + "y"
         if end == "ly":
             return x + "le" if re.search(r"[^aeiou]b$", w[:-2]) or re.search(r"(ab|ib|mp|nt)$", x) and x + "le" in ("terrible", "horrible", "comfortable", "simple", "gentle", "possible", "probable") else x
-        if x + "e" in ON_E or x[-1] in "vcu":
+        if x + "e" in ON_E or x[-1] in "vcu" or x[-3:] in ("abl", "ibl"):
             return x + "e"
         return x[:-1] if re.search(r"([bdgmnpt])\1$", x) else x
     return w
@@ -191,7 +191,8 @@ def fix(words, labels):
             notes.append((i, f"{w} {words[i + 1]}", f"{words[i + 1]} {w}", "not-yeri" if w.lower() in ("not", "no") else "zerf-yeri" if words[i + 1].lower() in OFTEN | LITTLE or w.lower() in LITTLE else "sual-sirasi"))
             i += 1
         elif kind != "SWAP":
-            new = {"DEL": "", "INS": f"{x} {w}", "REPL": x, "FORM": form(w, x) if kind == "FORM" else "", "TO": "to " + form(w, "base") if kind == "TO" else ""}[kind]
+            plain = form(w, "base") if x in ("will", "would") and kind == "INS" and w.lower() in forms()["base"] else w  # he comes → he will come
+            new = {"DEL": "", "INS": f"{x} {plain}", "REPL": x, "FORM": form(w, x) if kind == "FORM" else "", "TO": "to " + form(w, "base") if kind == "TO" else ""}[kind]
             if new.lower() != w.lower():
                 out += new.split()
                 why = rule(words, i, l)
@@ -515,7 +516,7 @@ def rule(words, i, label):
         return "going-to"
     if x == "a lot of":
         return "a-lot-of"
-    if x == "been" or x in ("has", "have") and kind == "INS" and (w == "been" or "since" in low or w in LITTLE):
+    if x in ("has had", "have had") or x == "been" or x in ("has", "have") and kind == "INS" and (w == "been" or "since" in low or w in LITTLE):
         return "perfect-forma"
     if x == "ago":
         return "since-for"

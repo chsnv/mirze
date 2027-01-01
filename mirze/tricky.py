@@ -67,7 +67,7 @@ def look_alike(w, low, q):
         if x in ("there", "they're") and nxt in MINE | PERSON | {"house", "parents", "friends", "children", "room", "names", "name", "flat", "shoes", "clothes", "teacher", "school"} \
                 and (start and low[i + 2] in NOW_BE | {"was", "were", "has", "have"} or low[i - 1] in ("with", "in", "of", "like", "love", "to", "at", "from", "for")):
             return i, i + 1, ["their"], "oxsar-soz"
-        if x == "whose" and not i and (nxt in ("this", "that") and low[2] not in NOW_BE or nxt in TIGHT | {"he", "she", "it"} or base_of(nxt, 3) in ACTION and low[2] in TIGHT | {"in", "at", "on", "with", "there", "here", "next", "now", "to", "?"}):
+        if x == "whose" and not i and (nxt in ("this", "that") and not NOW_BE & set(low[2:5]) or nxt in TIGHT | {"he", "she", "it"} or base_of(nxt, 3) in ACTION and low[2] in TIGHT | {"in", "at", "on", "with", "there", "here", "next", "now", "to", "?"}):
             return 0, 1, ["who's"], "oxsar-soz"
         if x == "who's" and not i and nxt in MINE | {"shoes", "keys", "books", "pen"} | {"bag", "book", "coat", "hat"} and low[2] in NOW_BE | {"this", "that", "these", "those"}:
             return 0, 1, ["whose"], "oxsar-soz"

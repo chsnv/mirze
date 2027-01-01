@@ -526,6 +526,9 @@ SWITCH = set("light lights lamp tv television radio computer music it them oven 
 WOULD = {"would", "wouldn't", "could", "couldn't", "might"}
 
 
+NO = {"not", "no", "never", "nobody", "nothing", "none", "nowhere", "cannot", "neither"}
+
+
 def leave_it(words, i, x):
     """True where the model is known to touch what is right."""
     low = [y.lower() for y in words]
@@ -540,8 +543,8 @@ def leave_it(words, i, x):
         return True  # the banks open at nine
     if x == "REPL:there" and low[i] == "it" and not {"in", "on", "at", "near", "here", "there", "under", "behind", "between", "next", "opposite"} & set(low[i + 1:]):
         return True  # it is a big park
-    if low[i].endswith("n't") and x[:5] == "REPL:" and not x.endswith("n't"):
-        return True  # never take away the "not": it turns the meaning round
+    if low[i].endswith("n't") and x[:5] == "REPL:" and not x.endswith("n't") and x not in ("REPL:not", "REPL:not to") and not any(y.endswith("n't") or y in NO for k, y in enumerate(low) if k != i):
+        return True  # never take away the only "not": it turns the meaning round
     if x == "FORM:ing" and i and low[i - 1] in OWNER | {"a", "an", "the"} and is_base(low[i]):
         return True  # your bag is no verb
     if x == "REPL:there" and low[i] == "it" and low[i + 2:i + 3] in (["a"], ["an"]) and low[i + 3] in GOOD:
@@ -580,12 +583,14 @@ def leave_it(words, i, x):
         return True  # the café is open - come in!
     if x == "FORM:ing" and low[i] in ADJ | {"dirty", "open", "empty", "clean", "clear", "quiet", "narrow", "warm", "cool", "dry"} and i and low[i - 1] in NOW_BE | {"was", "were", "very"}:
         return True  # the information is not correct
-    if x == "FORM:ed" and is_base(low[i]) and not about_past(low, i) and not ("if" in low and WOULD & set(low)) and not {"said", "told", "asked", "thought", "knew"} & set(low[:i]):
+    if x == "FORM:ed" and is_base(low[i]) and not (low[i] == "use" and nxt == "to") and not about_past(low, i) and not ("if" in low and WOULD & set(low)) and not {"said", "told", "asked", "thought", "knew"} & set(low[:i]):
         return True  # when you come home, call me
     if x in ("REPL:has", "REPL:have") and low[:2] == ["how", "long"] and i == 2 and (not {"in", "at", "here", "there", "married", "ill"} & set(low[3:]) and not any(base_of(y, 3) or base_of(y, 2) for y in low[3:]) or {"staying", "going", "planning"} & set(low)):
         return True  # how long is the film? how long are you staying?
     if x in ("REPL:isn't", "REPL:aren't") and low[i] in ("don't", "doesn't") and nxt in ("open", "close") and nxt != low[-1]:
         return True  # the shops don't open on Sunday
+    if x == "SWAP" and i and low[i - 1] in ("so", "neither", "nor"):
+        return False  # so do I
     if x == "SWAP" and low[i] in I_BE and next((y for y in low[i:] if y in {".", "?", "!"}), ".") != "?":
         return True  # I can't find my keys. Is there a key on the table?
     if x == "SWAP" and low[i] in I_BE and words[-1] != "?" and nxt.removesuffix("n't") in NOW_BE | {"was", "were"}:
@@ -791,7 +796,7 @@ def agree(w, low, q):  # he go, I gets, they is, my parents lives, Leyla have
         return n, n + 1, ["has" if be == "is" else "have"], "have-has"
     if v in OFTEN and n + 2 < len(low):
         n, v, nxt = n + 1, nxt, low[n + 2]
-    if be == "is" and is_base(v) and v not in _past_too(v) and (plain or who in ("nobody", "everything", "nothing") or v in USUAL
+    if be == "is" and is_base(v) and v not in _past_too(v) and v not in ("father", "mother") and not (v == "use" and nxt == "to") and (plain or who in ("nobody", "everything", "nothing") or v in USUAL
                                                                and (noun in PERSON or is_name(w[0])) and nxt not in HELPERS):
         return n, n + 1, [forms()["verbs"][v][0]], "he-she-it-s"
     b = base_of(v, 0)
@@ -939,12 +944,12 @@ def crying(words):
     return k, j + 1, [be, *words[k + 1:j], forms()["verbs"][low[j]][3]], "zaman-indi"
 
 
-def grammar(words):
-    """The same for a text of several sentences. "Look!" stays with what comes after it."""
+def grammar(words, early=False):
+    """The same for a text of several sentences. "Look!" stays with what comes after it. early: before the model has looked, so without the rules of LATE."""
     first = crying(words) or context(words)
     if first:
         a, b, new, rule = first
-        rest, notes = grammar(words[:a] + new + words[b:])
+        rest, notes = grammar(words[:a] + new + words[b:], early)
         return rest, [(a, " ".join(words[a:b]), " ".join(new), rule)] + notes
     parts, a = [], 0
     for i, x in enumerate(words[:-1]):
@@ -954,17 +959,17 @@ def grammar(words):
     parts.append(words[a:])
     out, notes = [], []
     for p in parts:
-        new, more = _grammar(p)
+        new, more = _grammar(p, early)
         notes += [(i + len(out), x, y, r) for i, x, y, r in more]
         out += new
     return out, notes
 
 
-def _grammar(words):
+def _grammar(words, early=False):
     """→ (words, notes) with the unchanging rules put right."""
     notes = []
     for _ in range(6):
-        found = one(words)
+        found = one(words, EARLY if early else None)
         if not found:
             break
         a, b, new, rule = found[1]
@@ -989,3 +994,5 @@ from .past import PAST, about_past  # noqa: E402
 from .wave1 import WAVE1  # noqa: E402
 
 RULES[:0] = FIRST + WAVE1 + A1 + PAST
+LATE = {after_do, i_or_it, question_with_be}  # "did you tired" has two ways out, and the model knows better which one is meant
+EARLY = [f for f in RULES if f not in LATE]

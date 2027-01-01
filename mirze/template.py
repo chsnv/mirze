@@ -179,9 +179,11 @@ def labels(wrong, right):
         ways = []
         if j < len(b) and low == b[j].lower():
             ways.append(("KEEP", 1, 1))
+            if low in ("have", "has") and j + 1 < len(b) and b[j + 1].lower() == "had":  # I have this car for two years → have had
+                ways.append((f"REPL:{low} had", 1, 2))
         if i + 1 < len(a) and j + 1 < len(b) and low == b[j + 1].lower() and a[i + 1].lower() == b[j].lower():
             ways.append(("SWAP", 2, 2))
-        if j + 1 < len(b) and low == b[j + 1].lower() and f"INS:{b[j].lower()}" in LABELS:
+        if j + 1 < len(b) and (low == b[j + 1].lower() or b[j].lower() in ("will", "would") and form_is(a[i], "base", b[j + 1]) and low in forms()["base"]) and f"INS:{b[j].lower()}" in LABELS:
             ways.append((f"INS:{b[j].lower()}", 1, 2))
         if j + 1 < len(b) and b[j].lower() == "to" and low != b[j + 1].lower() and form_is(a[i], "base", b[j + 1]):
             ways.append(("TO:base", 1, 2))
@@ -225,16 +227,19 @@ def labels(wrong, right):
                         return way
     if out and [w.lower() for w in fix(a, list(out))[0]] == [w.lower() for w in b]:
         return list(out)
-    be = re.sub(r"\b(am|is|are|was|were|being|been) (?=\w+ing\b)", "", right, count=1)  # two things on one word: the ending first
+    be = re.sub(r"\b(am|is|are|was|were|being|been) (?=\w+(?:ing|ed)\b|sold\b|spoken\b)", "", right, count=1)  # two things on one word: the ending first
     return labels(wrong, be) if be != right else None
 
 
 def lessons(r, count):
     """→ (words, labels) for the training, as many from each pattern: the wrong sentence and now and then the right one."""
     for p in patterns():
-        rows = [x for x in (make(p, w) for w in fillings(p)) if x and not kept_back(x[2])]
+        rows = [x for x in (make(p, w) for w in fillings(p)) if x]
+        rows = [x for x in rows if len(rows) < 12 or not kept_back(x[2])]  # of a handful none can be spared
         r.shuffle(rows)
-        for _, _, wrong, right in rows[:count // len(patterns())]:
+        each = count // len(patterns())
+        rows = rows[:each] * max(1, min(each, 60) // max(1, len(rows)))  # a pattern with few words in it would be lost among millions
+        for _, _, wrong, right in rows:
             found = labels(wrong, right[0])
             if found:
                 yield split(wrong), found
@@ -253,7 +258,8 @@ def test(folder="out", count=2400, seed=1, part=0, parts=1, teacher=None):
     t, r = teacher or Teacher(folder, keep=2.), random.Random(seed)
     table, wrong = {}, []
     for p in patterns():
-        rows = [x for x in (make(p, w) for w in fillings(p)) if x and kept_back(x[2])]
+        rows = [x for x in (make(p, w) for w in fillings(p)) if x]
+        rows = [x for x in rows if len(rows) >= 12 and kept_back(x[2])]
         r.shuffle(rows)
         for module, rule, a, b in rows[:max(1, count // len(patterns()))][part::parts]:
             n = table.setdefault(module, [0, 0, 0, 0])

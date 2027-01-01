@@ -41,7 +41,7 @@ def long_form(words):
 
 
 def says_no(words):
-    return any(x.lower().endswith("n't") or x.lower() in ("not", "no", "never", "nobody", "nothing", "none", "nowhere", "cannot", "without") for x in words)
+    return any(x.lower().endswith("n't") or x.lower() in ("not", "no", "never", "nobody", "nothing", "none", "nowhere", "cannot", "without", "neither") for x in words)
 
 
 # Labels that only change who the verb belongs to
@@ -119,10 +119,10 @@ class Teacher:
 
     def _check(self, text, when):
         words, notes = spell(split(text))
-        words, more = grammar(long_form(words))
+        words, more = grammar(long_form(words), early=True)
         notes += more
         seen = [words]
-        for _ in range(2):  # one word can need two things: "it rains now" → raining → is raining
+        for _ in range(3):  # one word can need two things, and one mistake can hide another: "it rains now" → raining → is raining
             labels, places = third_form(words, self.labels(words)), set()
             if not SAYS_PAST.search(text) and not about_past([x.lower() for x in words]):  # "they waiting": without a past time it is "are", not "were"
                 labels = [{"INS:was": "INS:is", "INS:were": "INS:are"}.get(x, x) for x in labels]
@@ -135,6 +135,7 @@ class Teacher:
             labels = ["KEEP" if x == "FORM:ing" and words[i].lower().endswith("ing") and (words[i].lower() in ("having", "doing", "being") or forms()["base"].get(words[i].lower()) or words[i].lower() not in forms()["verbs"]) else x for i, x in enumerate(labels)]  # havinging
             no = [w.lower().endswith("n't") for w in words]  # "didn't at home" → was + not: both or neither
             labels = ["KEEP" if x != "KEEP" and leave_it(words, i, x) and not (no[i] and x[:5] == "REPL:" and labels[i + 1:i + 2] == ["INS:not"]) else x for i, x in enumerate(labels)]
+            labels = ["KEEP" if x == "FORM:er" and i and words[i - 1].lower() in ("more", "much") and words[i].lower().endswith("s") else x for i, x in enumerate(labels)]  # more more expensives
             labels = ["KEEP" if x == "INS:not" and i and no[i - 1] and labels[i - 1] == "KEEP" else x for i, x in enumerate(labels)]
             for i, x in enumerate(labels[1:], 1):  # cows are eating → cows eat: not "are eat"
                 if x == "FORM:base" and words[i].lower().endswith("ing") and words[i - 1].lower() in ("am", "is", "are") and labels[i - 1] == "KEEP":

@@ -143,7 +143,7 @@ def have_yesterday(w, low, q):
         if s and j < len(low) and low[k + 1] != "i" and not any(is_past(x) or x == "happened" for x in low[j + 1:]) and low[j] != "been" and simple(low[j]) and simple(low[j]) != "have":
             return k, j + 1, ["did", *w[k + 1:j], simple(low[j])], "perfect-ve-vaxt"
         return None
-    if not SAID.search(t) or {"since", "and", "but", ",", "that", "which", "who", "what", "compared", "before", "about"} & set(low):
+    if not SAID.search(t) or "for last" in t or {"since", "and", "but", ",", "that", "which", "who", "what", "compared", "before", "about"} & set(low):
         return None
     s = clause(w, low, 0)
     if not s or s[0] + 1 >= len(low) or low[s[0]] not in ("have", "has"):
