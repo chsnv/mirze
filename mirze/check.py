@@ -48,6 +48,15 @@ def says_no(words):
 NUMBER = {"FORM:s", "FORM:base", *(f"REPL:{x}" for x in ("am", "is", "are", "isn't", "aren't", "do", "does", "don't", "doesn't", "has", "have", "hasn't", "haven't"))}
 
 
+HAVE = {"have", "has", "had", "haven't", "hasn't", "hadn't", "having"}
+
+
+def third_form(words, labels):
+    """After have it is always the third form: for call → called the model may say "second form", the same word."""
+    low = [w.lower() for w in words]
+    return ["FORM:en" if x == "FORM:ed" and any(low[k] in HAVE and labels[k] == "KEEP" for k in range(max(0, i - 4), i)) else x for i, x in enumerate(labels)]
+
+
 class Teacher:
     def __init__(self, folder="out", keep=0., threads=1):
         o = ort.SessionOptions()
@@ -113,7 +122,7 @@ class Teacher:
         notes += more
         seen = [words]
         for _ in range(2):  # one word can need two things: "it rains now" → raining → is raining
-            labels, places = self.labels(words), set()
+            labels, places = third_form(words, self.labels(words)), set()
             if not SAYS_PAST.search(text) and not about_past([x.lower() for x in words]):  # "they waiting": without a past time it is "are", not "were"
                 labels = [{"INS:was": "INS:is", "INS:were": "INS:are"}.get(x, x) for x in labels]
                 labels = ["INS:am" if x in ("INS:is", "INS:are") and i and words[i - 1].lower() == "i" else x for i, x in enumerate(labels)]
@@ -123,7 +132,9 @@ class Teacher:
                 labels = chosen
             labels = ["KEEP" if x in NUMBER and agrees(words, i, x[5:] if x[:5] == "REPL:" else None) else x for i, x in enumerate(labels)]
             labels = ["KEEP" if x == "FORM:ing" and words[i].lower().endswith("ing") and (words[i].lower() in ("having", "doing", "being") or forms()["base"].get(words[i].lower()) or words[i].lower() not in forms()["verbs"]) else x for i, x in enumerate(labels)]  # havinging
-            labels = ["KEEP" if x != "KEEP" and leave_it(words, i, x) else x for i, x in enumerate(labels)]
+            no = [w.lower().endswith("n't") for w in words]  # "didn't at home" → was + not: both or neither
+            labels = ["KEEP" if x != "KEEP" and leave_it(words, i, x) and not (no[i] and x[:5] == "REPL:" and labels[i + 1:i + 2] == ["INS:not"]) else x for i, x in enumerate(labels)]
+            labels = ["KEEP" if x == "INS:not" and i and no[i - 1] and labels[i - 1] == "KEEP" else x for i, x in enumerate(labels)]
             new, more = fix(words, labels)
             if says_no(words) and not says_no(new):  # the "not" got lost: the sentence would say the opposite
                 break
