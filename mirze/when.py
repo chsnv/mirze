@@ -24,6 +24,10 @@ PEOPLE = set("sister brother father mother friend friends son daughter uncle aun
 RULE = {NOW: "zaman-indi", ALWAYS: "zaman-adet"}
 
 
+# What the model says when it is about now or always
+TENSE = {"FORM:ing", "FORM:s", "FORM:base", "DEL", "TO:base", "SWAP", *(f"REPL:{x}" for x in ("do", "does", "don't", "doesn't", "am", "is", "are", "isn't", "aren't")), *(f"INS:{x}" for x in ("am", "is", "are", "not", "do", "does"))}
+
+
 def time_of(text):
     """What the sentence itself says. A routine word is the stronger one: "he always works now"."""
     return ALWAYS if SAYS_ALWAYS.search(text) else NOW if SAYS_NOW.search(text) else None
@@ -55,7 +59,10 @@ def doubtful(words, labels):
         before = low[i - 1] if i else ""
         named = i and any((s := subject(words, low, k)) and k + s[0] == i for k in range(i))
         sure = be == "is" and named and v != base and base in ACTION or base in ACTION and (question or before in SUBJECT - {"it"} or before in PEOPLE)  # they are eat, she is not drink
-        if sure or any(labels[k] != "KEEP" for k in range(i, j + 1)):
+        said = {labels[k] for k in range(i, j + 1)} - {"KEEP"}
+        if not said <= TENSE:
+            continue  # the model sees something else there: is that Kamran's bike? trains are faster
+        if sure or said:
             yield i, no, j, base, question
 
 

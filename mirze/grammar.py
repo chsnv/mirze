@@ -517,6 +517,9 @@ LASTING = {"work", "live", "study", "teach", "know", "have", "own", "play", "spe
 SAYS_PAST_NEAR = re.compile(r"\b(yesterday|ago|last \w+|in \d{4}|when)\b")
 
 
+WOULD = {"would", "wouldn't", "could", "couldn't", "might"}
+
+
 def leave_it(words, i, x):
     """True where the model is known to touch what is right."""
     low = [y.lower() for y in words]
@@ -561,7 +564,7 @@ def leave_it(words, i, x):
         return True  # the café is open - come in!
     if x == "FORM:ing" and low[i] in ADJ | {"dirty", "open", "empty", "clean", "clear", "quiet", "narrow", "warm", "cool", "dry"} and i and low[i - 1] in NOW_BE | {"was", "were", "very"}:
         return True  # the information is not correct
-    if x == "FORM:ed" and is_base(low[i]) and not about_past(low, i):
+    if x == "FORM:ed" and is_base(low[i]) and not about_past(low, i) and not ("if" in low and WOULD & set(low)) and not {"said", "told", "asked", "thought", "knew"} & set(low[:i]):
         return True  # when you come home, call me
     if x in ("REPL:has", "REPL:have") and low[:2] == ["how", "long"] and i == 2 and (not {"in", "at", "here", "there", "married", "ill"} & set(low[3:]) and not any(base_of(y, 3) or base_of(y, 2) for y in low[3:]) or {"staying", "going", "planning"} & set(low)):
         return True  # how long is the film? how long are you staying?
@@ -741,6 +744,7 @@ def often_place(w, low, q):  # I go always to bed late
 
 # --- who does it
 
+DAYS_LOW = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 GROUP = {"family", "team", "police", "staff", "class", "government", "rest", "majority", "number", "couple", "pair", "lot", "rich", "poor"}
 
 
@@ -757,6 +761,8 @@ def agree(w, low, q):  # he go, I gets, they is, my parents lives, Leyla have
     v, nxt, plain = low[n], low[n + 1], n == 1 and who in I_BE
     if low[0] == "the" and (noun in GROUP or noun in ("dead", "best", "old", "young", "sick") or n == 2 and w[1][:1].isupper()) or noun in GROUP | {"fish", "sheep", "data", "series", "media"}:
         return None
+    if v in ("last", "long") and nxt in ("night", "week", "month", "year", "summer", "winter", "spring", "autumn", "time", *DAYS_LOW):
+        return None  # he last night watched a film: that is about the order
     if v in NOW_BE and v != be and (plain or be == "are" or who in OWNER or is_name(w[0])):
         return n, n + 1, [be], "be-uygunluq"
     if v in ("isn't", "aren't") and be != "am" and v != be + "n't":

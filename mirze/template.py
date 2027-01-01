@@ -190,6 +190,8 @@ def labels(wrong, right):
             for x in ("base", "s", "ing", "pos", *(("en", "ed") if helped else ("ed", "en"))):
                 if f"FORM:{x}" in LABELS and form_is(a[i], x, b[j]):
                     ways.append((f"FORM:{x}", 1, 1))
+            if low.endswith("'s") and form_is(a[i], "sg", b[j]):
+                ways.append(("FORM:sg", 1, 1))
             for x in ("adj", "ly", "er", "est"):
                 if form_is(a[i], x, b[j]):
                     ways.append((f"FORM:{x}", 1, 1))

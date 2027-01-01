@@ -420,7 +420,6 @@
 11|say-tell|{S3} said me to {V} {O}.|{S3} told me to {V} {O}.
 11|say-tell|{S3} told me don't {V} {O}.|{S3} told me not to {V} {O}.
 14|yiyelik-s|My sister {Nn} is new.|My sister's {Nn} is new.
-14|yiyelik-s|The {Nn} of my brother is new.|My brother's {Nn} is new.
 14|evezlik|This {Nn} is {my}.|This {Nn} is {mine}.
 21|turn-it-on|This is an old {Nn}. Throw away it.|This is an old {Nn}. Throw it away.
 21|turn-it-on|I like this coat. Can I try on it?|I like this coat. Can I try it on?
@@ -431,3 +430,167 @@
 21|artiq-onsoz|{S} left from the house early {past}.|{S} left the house early {past}.
 21|artiq-onsoz|{S3} phoned to me {past}.|{S3} phoned me {past}.
 21|artiq-onsoz|Please don't answer to the phone.|Please don't answer the phone.
+# 7-ci modelin bilmədikləri
+19|sert-if|If {S} would {V} {O}, I would be happy.|If {S} {Vd} {O}, I would be happy.
+19|sert-if|I would be happy if {S} would {V} {O}.|I would be happy if {S} {Vd} {O}.
+19|sert-if|I would be happy if {S3} {Vs} {O}.|I would be happy if {S3} {Vd} {O}.
+19|sert-if|If {S3} {Vs} {O}, I would help.|If {S3} {Vd} {O}, I would help.
+19|sert-if|If {S} {do}n't {V} {O}, I would be sad.|If {S} didn't {V} {O}, I would be sad.
+19|sert-if|I would help you if I don't have to {V} {O}.|I would help you if I didn't have to {V} {O}.
+19|sert-if|What would you do if {S3} {Vs} {O}?|What would you do if {S3} {Vd} {O}?
+19|sert-if|I would buy it if it isn't so {Lg}.|I would buy it if it wasn't so {Lg}.;I would buy it if it weren't so {Lg}.
+19|sert-zaman|If it rains tomorrow, {S} {V} {O}.|If it rains tomorrow, {S} will {V} {O}.
+19|sert-zaman|Wash your hands before you will {V} {O}.|Wash your hands before you {V} {O}.
+19|sert-zaman|I will wait until {S} will {V} {O}.|I will wait until {S} {Vx} {O}.
+19|sert-zaman|We will go out after {S} will {V} {O}.|We will go out after {S} {Vx} {O}.
+19|kecmis-zaman|When I was young, I live in {City}.|When I was young, I lived in {City}.
+19|kecmis-zaman|When {S} {was} ten, {p} {wantx} to be {Job}.|When {S} {was} ten, {p} wanted to be {Job}.
+19|kecmis-zaman|When {S} came home, I {V} {O}.|When {S} came home, I was {Vg} {O}.
+19|kecmis-zaman|When {S} called, I am {Vg} {O}.|When {S} called, I was {Vg} {O}.
+19|who-which|The {Jc} is standing there is my friend.|The {Jc} who is standing there is my friend.;The {Jc} standing there is my friend.
+19|who-which|The girl is talking to {A} is {Job}.|The girl who is talking to {A} is {Job}.;The girl talking to {A} is {Job}.
+19|who-which|I have a friend which can {V} {O}.|I have a friend who can {V} {O}.
+19|who-which|I have a friend can {V} {O}.|I have a friend who can {V} {O}.
+19|who-which|It is a shop who sells {Ck}.|It is a shop that sells {Ck}.;It is a shop which sells {Ck}.
+19|relativ-artiq|The man {S} met him {past} is {Job}.|The man {S} met {past} is {Job}.
+19|relativ-artiq|The {Nns} that {S} bought them are old.|The {Nns} that {S} bought are old.
+19|relativ-artiq|The film that {S} saw it {past} was good.|The film that {S} saw {past} was good.
+19|relativ-artiq|This is the school where {S} studied in it.|This is the school where {S} studied.
+19|sual-onsoz|The man {S} {was} talking is {Job}.|The man {S} {was} talking to is {Job}.
+19|sual-onsoz|The house {S} {livex} is old.|The house {S} {livex} in is old.
+19|because-so|{S} {was} tired, because {p} went to bed early.|{S} {was} tired, so {p} went to bed early.
+19|because-so|It was {J}, but we stayed at home all day.|It was {J}, so we stayed at home all day.
+19|because-so|{S} {was} very tired so {p} didn't go to bed.|{S} {was} very tired but {p} didn't go to bed.
+19|because-so|Because of {S} {was} ill, {p} stayed at home.|Because {S} {was} ill, {p} stayed at home.
+9|qisa-cavab|{was} {S} at home {past}? No, {he} didn't.|{was} {S} at home {past}? No, {he} {hwas}n't.
+9|qisa-cavab|{was} {S} tired {past}? Yes, {he} did.|{was} {S} tired {past}? Yes, {he} {hwas}.
+9|qisa-cavab|Did {S} {V} {O}? Yes, {he} {Vd}.|Did {S} {V} {O}? Yes, {he} did.
+9|qisa-cavab|Should {S} {V} {O}? Yes, {he} {hdo}.|Should {S} {V} {O}? Yes, {he} should.
+9|qisa-cavab|Will {S} {V} {O}? Yes, {he} {hdo}.|Will {S} {V} {O}? Yes, {he} will.
+9|sual-sonlugu|{S2} {am}n't from {City}, {am}n't {p}?|{S2} {am}n't from {City}, {am} {p}?
+9|sual-sonlugu|{S2} {do}n't have any {Unc}, {do}n't {p}?|{S2} {do}n't have any {Unc}, {do} {p}?
+9|sual-sonlugu|{S2} {was}n't at home, {was}n't {p}?|{S2} {was}n't at home, {was} {p}?
+9|sual-sonlugu|{S2} {have}n't got a {Nn}, {am}n't {p}?|{S2} {have}n't got a {Nn}, {have} {p}?
+9|sual-sonlugu|{S2} can't {V} {O}, can't {p}?|{S2} can't {V} {O}, can {p}?
+9|so-neither|I can't {V} {O}. Neither {S2} can.|I can't {V} {O}. Neither can {S2}.
+9|so-neither|I {V} {O} {every}. So {am} {S2}.|I {V} {O} {every}. So {do} {S2}.
+9|so-neither|I didn't {V} {O}. So did {S2}.|I didn't {V} {O}. Neither did {S2}.
+9|so-neither|I have never {Vn} {O}. So {have} {S2}.|I have never {Vn} {O}. Neither {have} {S2}.
+9|so-neither|{S3} can't {V} {O} and so can I.|{S3} can't {V} {O} and neither can I.
+9|too-either|I am tired and {S2} {am} tired either.|I am tired and {S2} {am} tired too.
+9|be-do|{S3} doesn't be at home {every}.|{S3} isn't at home {every}.
+10|who-sual|How many people did {V} {O}?|How many people {Vd} {O}?
+10|who-sual|Which of them did {V} {O} {past}?|Which of them {Vd} {O} {past}?
+10|sual-do|What said {S2}?|What did {S2} say?
+10|sual-do|Where went {S2} {past}?|Where did {S2} go {past}?
+10|sual-onsoz|What subject {am} {S2} good?|What subject {am} {S2} good at?
+10|sual-onsoz|What {am} {S2} afraid?|What {am} {S2} afraid of?
+10|sual-onsoz|Who {was} {S2} talking {past}?|Who {was} {S2} talking to {past}?
+10|sual-onsoz|What {am} {S2} looking in the {Nn}?|What {am} {S2} looking for in the {Nn}?
+10|what-how|What like is the {Shw}?|What is the {Shw} like?
+10|what-how|What like {am} {S2}?|What {am} {S2} like?
+10|it-takes|It took {him} two hours {Vg} {O}.|It took {him} two hours to {V} {O}.
+10|it-takes|It takes {him} ten minutes {V} {O}.|It takes {him} ten minutes to {V} {O}.
+10|dolayi-sual|Do you know how long does it take to {V} {O}?|Do you know how long it takes to {V} {O}?
+10|dolayi-sual|Do you know why {am} {S2} so {Sd}?|Do you know why {S2} {am} so {Sd}?
+11|basqasinin-sozu|Two years ago {S3} told me that {p} {wantx} to move.|Two years ago {S3} told me that {p} wanted to move.
+11|basqasinin-sozu|Last week {S} told us that {p} {have} a new {Nn}.|Last week {S} told us that {p} had a new {Nn}.
+11|basqasinin-sozu|Last month {S} said that {p} {do}n't like {food}.|Last month {S} said that {p} didn't like {food}.
+11|basqasinin-sozu|We stayed at home because {S3} said it is {J}.|We stayed at home because {S3} said it was {J}.
+11|basqasinin-sozu|Yesterday {S3} said that {p} will call me, but {p} didn't.|Yesterday {S3} said that {p} would call me, but {p} didn't.
+11|dolayi-sual|{S3} asked me do I like {food}.|{S3} asked me if I liked {food}.
+11|dolayi-sual|{S3} asked me why didn't I {V} {O}.|{S3} asked me why I didn't {V} {O}.
+11|dolayi-sual|{S3} asked me how old am I.|{S3} asked me how old I was.
+11|say-tell|{S} told hello and went out.|{S} said hello and went out.
+11|say-tell|{S3} didn't say me anything.|{S3} didn't tell me anything.
+12|not-to|I told {A} don't {V} {O}.|I told {A} not to {V} {O}.
+12|not-to|The doctor told {him} don't to {V} {O}.|The doctor told {him} not to {V} {O}.
+12|not-to|I asked {A} don't {V} {O}.|I asked {A} not to {V} {O}.
+12|ing-forma|{S} didn't stop to talk all day.|{S} didn't stop talking all day.
+12|isteyirem-ki|Who told {S} {Vg} {O}?|Who told {him} to {V} {O}?
+12|isteyirem-ki|Do you want me {Vg} {O}?|Do you want me to {V} {O}?
+12|to-feli|{S} {have} no time for {V} {O}.|{S} {have} no time to {V} {O}.
+13|go-for|{S} {have} gone for a holiday.|{S} {have} gone on holiday.
+13|make-do|They do {Ck} in this factory.|They make {Ck} in this factory.
+13|make-do|What {do} {S3} make? {p} is {Job}.|What {do} {S3} do? {p} is {Job}.
+13|have-sey|{S} {am} having two brothers.|{S} {have} two brothers.
+13|have-sey|{S} {am} doing a shower now.|{S} {am} having a shower now.
+13|have-sey|{S} {was} making a party {past}.|{S} {was} having a party {past}.
+14|evezlik|These {Nns} are old, I don't want it.|These {Nns} are old, I don't want them.
+14|evezlik|Where are my {Ck}? I can't find it.|Where are my {Ck}? I can't find them.
+14|evezlik|I like this {Nn}. Do you like?|I like this {Nn}. Do you like it?
+14|evezlik|The teacher sat between {S3} and I.|The teacher sat between {S3} and me.
+14|evezlik|{S3} told I about the {Nn}.|{S3} told me about the {Nn}.
+14|evezlik|They gave the {Nn} to {S}.|They gave the {Nn} to {him}.
+14|ozum|{S} {livex} by {him}.|{S} {livex} by {self}.
+14|ozum|{S} enjoyed {selfx} {past}.|{S} enjoyed {self} {past}.
+14|yiyelik-s|Is that {S3} {Nn}?|Is that {my} {Nn}?
+14|yiyelik-s|Where is the teacher {Nn}?|Where is the teacher's {Nn}?
+14|yiyelik-s|What is your friend name?|What is your friend's name?
+14|yiyelik-s|The door's of the {Nn} is {Col}.|The door of the {Nn} is {Col}.
+14|yiyelik-s|We stayed at my grandmother {past}.|We stayed at my grandmother's {past}.
+14|kim-ne|Who {Nn} is this?|Whose {Nn} is this?
+14|kim-ne|Whose this {Nn} is?|Whose is this {Nn}?
+14|my-mine|Is this {Nn} your or {my}?|Is this {Nn} yours or {mine}?
+14|my-mine|My {Nn} is small but {my} is big.|My {Nn} is small but {mine} is big.
+8|it-lazim|There is time to {V} {O}.|It is time to {V} {O}.
+8|there-it|Was it a lot of people at the {Shw}?|Were there a lot of people at the {Shw}?
+8|there-it|It was {G} here many years ago.|There was {G} here many years ago.
+8|there-it|It will be {Ev} {soon}.|There will be {Ev} {soon}.
+8|there-it|There didn't any {Nns} in the room.|There weren't any {Nns} in the room.
+8|there-it|In {City} is there {G}.|In {City} there is {G}.
+8|be-lazim|It will {J} tomorrow.|It will be {J} tomorrow.
+8|it-lazim|Is there {J} in {City}?|Is it {J} in {City}?
+8|there-it|There is been {Ev}.|There has been {Ev}.
+16|one-ones|My {Nn} is old. I need a new.|My {Nn} is old. I need a new one.
+16|one-ones|These {Ck} are old. I need new one.|These {Ck} are old. I need new ones.
+16|one-ones|I like the {Col} {Ck}, but not the black one.|I like the {Col} {Ck}, but not the black ones.
+16|one-ones|This {Nn} is too small. I want a bigger.|This {Nn} is too small. I want a bigger one.
+16|be-uygunluq|How much is these {Nns}?|How much are these {Nns}?
+16|iki-inkar|None of them don't {V} {O}.|None of them {V} {O}.
+16|iki-inkar|Nobody doesn't {V} {O} here.|Nobody {Vs} {O} here.
+17|zerf|{S} played very bad {past}.|{S} played very badly {past}.
+17|zerf|It rained heavy {past}.|It rained heavily {past}.
+17|as-as|It isn't so {J} like yesterday.|It isn't so {J} as yesterday.
+17|best-in|Who is the better {Jc} in this town?|Who is the best {Jc} in this town?
+17|best-in|It was the worse {Shw} of the year.|It was the worst {Shw} of the year.
+17|best-in|This is the more {Lg} {Nn} in the shop.|This is the most {Lg} {Nn} in the shop.
+17|enough-too|{S} {do}n't have enough of {Unc}.|{S} {do}n't have enough {Unc}.
+17|enough-too|{S} {am} not enough {Aj} to {V} {O}.|{S} {am} not {Aj} enough to {V} {O}.
+18|still-yet|{S} {livex} still in {City}.|{S} still {livex} in {City}.
+18|still-yet|{have} {S} still {Vn} {O}?|{have} {S} {Vn} {O} yet?
+18|still-yet|{S} {have} yet {Vn} {O}.|{S} {have} already {Vn} {O}.
+18|still-yet|{S} {am} yet tired.|{S} {am} still tired.
+18|kime|{S} gave the {Nn} for {A}.|{S} gave the {Nn} to {A}.
+18|kime|{S} showed {A} it.|{S} showed it to {A}.
+18|kime|Please give me it.|Please give it to me.;Please give it me.
+18|soz-sirasi|{S} {past} {Vd} {O}.|{S} {Vd} {O} {past}.
+18|soz-sirasi|{S} {every} {Vx} {O}.|{S} {Vx} {O} {every}.
+20|vaxt-onsozu|I will be back after ten minutes.|I will be back in ten minutes.
+20|until-during|The shop is open from nine until to six.|The shop is open from nine until six.
+20|onsoz|{S} opened the door by a key.|{S} opened the door with a key.
+20|onsoz|It is a book for two friends.|It is a book about two friends.
+20|onsoz|{S3} always asks me for my job.|{S3} always asks me about my job.
+20|onsoz|The girl by the {Col} dress is {Job}.|The girl in the {Col} dress is {Job}.
+20|onsoz|{S} {livex} by {my} parents.|{S} {livex} with {my} parents.
+20|onsoz|The dog jumped on the wall and ran away.|The dog jumped over the wall and ran away.
+21|onsoz-lazim|{S3} looked my children when I was at work.|{S3} looked after my children when I was at work.
+21|get-up|Can you pick me from {far}?|Can you pick me up from {far}?
+21|take-off|The plane takes up at nine.|The plane takes off at nine.
+21|get-up|Please go to, {S2} {am} listening.|Please go on, {S2} {am} listening.
+21|get-up|{S} {getx} well on with {A}.|{S} {getx} on well with {A}.
+21|take-off|Take out your coat, it is hot here.|Take off your coat, it is hot here.
+21|artiq-onsoz|The cat climbed up to the tree {past}.|The cat climbed up the tree {past}.
+21|down-away|{S} fell of the bike {past}.|{S} fell off the bike {past}.
+21|turn-on|Turn of {lt}, please.|Turn off {lt}, please.
+7|sual-sirasi|Where {S2} can {V} {O}?|Where can {S2} {V} {O}?
+7|sual-sirasi|Why {S2} must {V} {O}?|Why must {S2} {V} {O}?
+7|sual-sirasi|How many cakes {S2} can make?|How many cakes can {S2} make?
+7|would-like|I would like {Vg} {O}, please.|I would like to {V} {O}, please.
+7|would-like|Would you like {Vg} {O}?|Would you like to {V} {O}?
+7|let-make|Let's don't {V} {O}.|Let's not {V} {O}.
+7|emr|Don't {Vg} {O}!|Don't {V} {O}!
+7|emr|To {V} {O}, please.|{V} {O}, please.
+7|used-to|Did {S} used to {V} {O}?|Did {S} use to {V} {O}?
+7|used-to|{S} use to {V} {O} when {p} {was} young.|{S} used to {V} {O} when {p} {was} young.
+7|have-to|What time {have} {S2} to {V} {O}?|What time {do} {S2} have to {V} {O}?

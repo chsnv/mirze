@@ -103,13 +103,13 @@ def form(word, kind):
     if kind == "adj":
         return adjective(w)
     if kind in ("er", "est"):
-        return compare(adjective(w) if w.endswith(("er", "est")) else w, kind == "est")
+        return compare(adjective(w) if w.endswith(("er", "est")) or w in ("worse", "worst") else w, kind == "est")
     if kind == "pos":
         return word + "'s"
     if kind == "pl":
         return "people" if w == "peoples" else plural(singular(w))
     if kind == "sg":
-        return singular(w)
+        return w[:-2] if w.endswith("'s") else singular(w)  # the roof's of the house
     if kind == "ly":
         return w[:-1] + "ily" if w.endswith("y") else w + "ly"
     if w in HELPING_BASE:
@@ -166,6 +166,8 @@ def fix(words, labels):
             j = i
             while j + 1 < len(words) and labels[j + 1] == l:
                 j += 1
+            if words[j].lower() in ("every", "last", "next", "this") and j + 1 < len(words) and words[j + 1].isalpha():
+                j += 1  # "every weekend" goes as a whole
             k = next((k for k in range(j + 1, len(words)) if words[k] in STOPS), len(words))
             if k > j + 1:
                 new = labels[:i] + ["KEEP"] * (j + 1 - i) + labels[j + 1:]
