@@ -121,7 +121,8 @@ def much_homework(s, r):  # we have much homework
 
 
 MORE = re.compile(r"^let's\b|\bborn\b|\bon (the|my|your|his|her|our|their|this|that) (table|desk|floor|wall|sofa|shelf|chair|bench|plate|roof|carpet)\b|^it('s| is|'ll| will) (going to )?(rain|snow)|\ba lot of (" + "|".join(sorted(UNCOUNTABLE)) + r")\b|^(we|they) (are|were) \w+s\b|\b(am|is|are|was) \w+ years old\b|\b\w+(er|est) (than|in)\b|\b(like|love|enjoy)s? .* very much\b", re.I)
-WANTED = MORE
+# also right sentences that look like the mistakes above
+WANTED = re.compile(MORE.pattern + r"|\b(is|are) born\b|\b(sit|sits|sat|sitting) in (the|a|my|his|her) (chair|armchair|sofa)\b|\b(was|were) (opening|buying|selling|closing|leaving|paying) ", re.I)
 
 
 def times(t):
