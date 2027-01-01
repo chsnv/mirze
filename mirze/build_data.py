@@ -161,6 +161,10 @@ def main():
                     noise_past.with_past(s, rnd)
                 good = row(s, rnd)
                 name = spoil_module(m, s, rnd, name)
+                while name and rnd.random() < .33:  # learners seldom make only one mistake
+                    other = rnd.choice(MODULES)
+                    more = spoil_a1(s, rnd) if rnd.random() < .3 else spoil(s, rnd, 1) if rnd.random() < .5 else spoil_module(other[0], s, rnd, other[1])
+                    made["two or more"] += bool(more)
                 bad = row(s, rnd) if name else None
                 if name and normal(" ".join(bad["w"])) not in held and normal(" ".join(good["w"])) not in held:
                     made[name] += 1
