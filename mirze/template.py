@@ -11,7 +11,7 @@ import sys
 import zlib
 
 from .check import long_form
-from .fix import fix, forms, regular
+from .fix import compare, fix, form, forms, regular
 from .words import LABELS, OWN, split
 
 FILE = pathlib.Path("lessons/sablon.txt")
@@ -31,9 +31,14 @@ FREE = {"every": ["every day", "every week", "every Sunday"], "past": ["yesterda
         "Ev": ["a party", "a concert", "a meeting", "a football match"], "J": ["cold", "hot", "windy", "sunny", "dark"], "E": ["easy", "hard", "good", "nice"], "far": ["the station", "the airport", "the school"],
         "Dw": ["the shopping", "the housework", "the cooking", "the ironing"], "Mk": ["a mistake", "a cake", "a phone call", "a decision", "a noise"], "Hv": ["a party", "a rest", "a good time", "dinner"],
         "Act": ["shopping", "swimming", "fishing", "dancing"], "Gm": ["football", "tennis", "chess"], "By": ["bus", "train", "car", "taxi"], "Job": ["a doctor", "a teacher", "a nurse", "an engineer", "an artist"],
-        "Tr": ["train", "bus", "plane", "boat"], "Shw": ["film", "match", "concert", "lesson"],
+        "Ntr": ["train", "bus", "plane", "boat"], "Shw": ["film", "match", "concert", "lesson"],
         "City": ["Baku", "Ganja", "Georgia", "Turkey"], "Kino": ["cinema", "theatre", "doctor", "airport"], "Unc": ["money", "furniture", "information", "water"],
+        "Nn": ["car", "bag", "book", "phone", "house"], "Nns": ["books", "shoes", "chairs", "pens"], "Aj": ["tall", "old", "young", "strong"], "Lg": ["expensive", "beautiful", "interesting"],
+        "Col": ["red", "new", "small", "beautiful"], "Sd": ["sad", "happy", "angry"], "Ck": ["shoes", "gloves", "boots", "glasses"], "Lt": ["the light", "the TV", "the radio", "the computer"], "Ld": ["bought", "found", "sold"],
         "years": ["five years", "ten years", "a long time"], "year": ["2010", "2015", "Monday"], "food": ["coffee", "fish", "apples"], "A": ["my uncle", "Leyla", "the students"]}
+
+
+MADE_OF = {"Aj": ("Ajr", "Ajt"), "Lg": ("Lgx",), "Sd": ("Sdl",), "Lt": ("lt",)}  # gaps that are made of another one
 
 
 @functools.cache
@@ -48,6 +53,7 @@ def agree(who, many):
     i = who == "i"
     right = {"am": "am" if i else "are" if many else "is", "was": "were" if many and not i else "was", "do": "do" if many else "does", "have": "have" if many else "has"}
     wrong = {"am!": "is" if many else "are", "was!": "was" if right["was"] == "were" else "were", "have!": "has" if many else "have"}
+    right |= {"like": "like" if many else "likes", "getx": "get" if many else "gets"}
     return right | wrong
 
 
@@ -91,11 +97,19 @@ def fillings(pattern):
     known = forms()["verbs"].keys() | {"do"}  # a small trial table lacks some
     do = [d for d in DO if d[0] in known] if any(g[0] in "VO" for g in gaps) else [None]
     made = [m for m in MADE if m[1] in known and ("T-" not in gaps or not m[2])] if any(g[0] in "TP" for g in gaps) else [None]
-    names = [g for g in FREE if g in gaps or g == "M" and "Mn" in gaps or g == "Job" and "Jb" in gaps]
+    names = [g for g in FREE if g in gaps or gaps & set(MADE_OF.get(g, ())) or g == "M" and "Mn" in gaps or g == "Job" and "Jb" in gaps]
     for w, d, m, free in itertools.product(who, do, made, itertools.product(*(FREE[n] for n in names))):
         words = dict(zip(names, free))
         if "Job" in words:
             words["Jb"] = words["Job"].split(" ", 1)[1]
+        if "Aj" in words:
+            words |= {"Ajr": compare(words["Aj"], False), "Ajt": compare(words["Aj"], True)}
+        if "Lg" in words:
+            words["Lgx"] = words["Lg"] + ("er" if words["Lg"][-1] != "e" else "r")
+        if "Sd" in words:
+            words["Sdl"] = form(words["Sd"], "ly")
+        if "Lt" in words:
+            words["lt"] = words["Lt"]
         if "M" in words:
             words["Mn"] = {"can": "can't", "must": "mustn't", "should": "shouldn't"}[words["M"]]
         if w:
@@ -168,6 +182,11 @@ def labels(wrong, right):
             for x in ("base", "s", "ing", "pos", *(("en", "ed") if helped else ("ed", "en"))):
                 if f"FORM:{x}" in LABELS and form_is(a[i], x, b[j]):
                     ways.append((f"FORM:{x}", 1, 1))
+            for x in ("adj", "ly", "er", "est"):
+                if form_is(a[i], x, b[j]):
+                    ways.append((f"FORM:{x}", 1, 1))
+                elif x in ("er", "est") and j + 1 < len(b) and form_is(a[i], x, " ".join(b[j:j + 2])):  # expensiver → more expensive
+                    ways.append((f"FORM:{x}", 1, 2))
             next_word = i + 1 < len(a) and low in ("to", "do", "does", "did") and any(form_is(a[i + 1], x, b[j]) for x in ("ing", "ed", "s"))  # "to take" → "taking": "to" goes, "take" changes
             if f"REPL:{b[j].lower()}" in LABELS and not next_word:
                 ways.append((f"REPL:{b[j].lower()}", 1, 1))
@@ -185,6 +204,13 @@ def labels(wrong, right):
         return best and best[1]
 
     out = go(0, 0)
+    if (out is None or sum(x != "KEEP" for x in out) > 1) and "very much" not in wrong:  # or words that go to the end?
+        for name in ("END", "END:to"):
+            for i in range(len(a) - 2):
+                for n in (1, 2, 3):
+                    way = ["KEEP"] * i + [name] * n + ["KEEP"] * (len(a) - i - n)
+                    if len(way) == len(a) and [w.lower() for w in fix(a, way)[0]] == [w.lower() for w in b]:
+                        return way
     if out and [w.lower() for w in fix(a, list(out))[0]] == [w.lower() for w in b]:
         return list(out)
     be = re.sub(r"\b(am|is|are|was|were|being|been) (?=\w+ing\b)", "", right, count=1)  # two things on one word: the ending first

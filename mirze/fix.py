@@ -6,6 +6,7 @@ from .words import BE, DAYS, DO, MONTHS, OFTEN, OWN, PREPS, STATIVE, SUBJECT, VE
 
 _forms = None
 _small = None
+STOPS = {".", ",", "!", "?", ";", ":"}
 LITTLE = {"just", "already", "never", "ever"}
 MOVES = {*BE, "do", "does", "did", "have", "has", "will", "can", "could", "must", "should", "would"}
 MODAL = {"can", "could", "must", "should", "might", "would"}
@@ -53,10 +54,20 @@ HELPING = {"do": ("does", "did", "done", "doing"), "have": ("has", "had", "had",
 HELPING_BASE = {x: b for b, f in HELPING.items() for x in (b, *f)}
 
 
+def is_long(w):
+    """expensive, beautiful, tired: more expensive, not "expensiver"."""
+    if w in ("polite", "stupid", "quiet", "simple", "clever", "narrow", "little", "gentle", "able"):
+        return w in ("stupid",)
+    return bool(re.search(r"(ful|ous|ive|ing|less|ent|ant|ble|al|ic|ern|ed|ish|ate|ious)$", w) and len(w) > 5) or w in ("modern", "boring", "useful", "famous", "careful", "tired", "bored", "friendly", "difficult", "popular", "correct", "afraid", "alone", "perfect") \
+        or len(re.findall(r"[aeiouy]+", w.removesuffix("e"))) > 2
+
+
 def compare(w, best):
     """tall → taller, the tallest"""
     if w in ("good", "bad", "far"):
         return {"good": ("better", "best"), "bad": ("worse", "worst"), "far": ("further", "furthest")}[w][best]
+    if is_long(w):
+        return ("most " if best else "more ") + w
     if re.search(r"[^aeiou]y$", w):
         w = w[:-1] + "i"
     elif re.search(r"[^aeiou][aeiou][^aeiouwxy]$", w) and len(w) < 5:
@@ -64,10 +75,35 @@ def compare(w, best):
     return w + ("est" if best else "er")[w.endswith("e"):]
 
 
+# Adjectives on -e, as far as they are compared with -er: nicer is not "nic"
+ON_E = set("nice large late safe strange wise cute close wide fine white blue brave rude simple pale rare gentle little able strange polite huge true sure free whole".split())
+
+
+def adjective(w):
+    """The plain adjective: sadly → sad, hardly → hard, taller → tall, gooder → good."""
+    known = {"better": "good", "best": "good", "well": "good", "goodly": "good", "worse": "bad", "worst": "bad", "badder": "bad", "further": "far", "farther": "far", "lately": "late", "truly": "true", "fully": "full", "only": "only", "early": "early"}
+    if w in known:
+        return known[w]
+    for end in ("est", "er", "ly"):
+        x = w.removesuffix(end)
+        if x == w or len(x) < 3 or w in ("clever", "other", "proper", "friendly", "lovely", "lonely", "ugly", "silly"):
+            continue
+        if x.endswith("i"):
+            return x[:-1] + "y"
+        if end == "ly":
+            return x + "le" if re.search(r"[^aeiou]b$", w[:-2]) or re.search(r"(ab|ib|mp|nt)$", x) and x + "le" in ("terrible", "horrible", "comfortable", "simple", "gentle", "possible", "probable") else x
+        if x + "e" in ON_E or x[-1] in "vcu":
+            return x + "e"
+        return x[:-1] if re.search(r"([bdgmnpt])\1$", x) else x
+    return w
+
+
 def form(word, kind):
     w = word.lower()
+    if kind == "adj":
+        return adjective(w)
     if kind in ("er", "est"):
-        return compare(w, kind == "est")
+        return compare(adjective(w) if w.endswith(("er", "est")) else w, kind == "est")
     if kind == "pos":
         return word + "'s"
     if kind == "pl":
@@ -126,6 +162,24 @@ def fix(words, labels):
     while i < len(words):
         w, l = words[i], labels[i]
         kind, _, x = l.partition(":")
+        if kind == "END":  # "I yesterday saw him": the words go to the end of their part of the sentence
+            j = i
+            while j + 1 < len(words) and labels[j + 1] == l:
+                j += 1
+            k = next((k for k in range(j + 1, len(words)) if words[k] in STOPS), len(words))
+            if k > j + 1:
+                new = labels[:i] + ["KEEP"] * (j + 1 - i) + labels[j + 1:]
+                moved = ([x] if x else []) + [y.lower() if n == 0 and i == 0 and small(words) else y for n, y in enumerate(words[i:j + 1])]
+                part, more = fix(words[j + 1:k], new[j + 1:k]) if k > j + 1 else ([], [])
+                part = [y.lower() if n == 0 and y != "I" and words[j + 1 + n][:1].islower() else y for n, y in enumerate(part)]
+                out += part + moved
+                notes.append((i, " ".join(words[i:k]), " ".join(part + moved), rule(words, i, l)))
+                notes += [(j + 1 + n, a, b, r) for n, a, b, r in more]
+                i = k
+                continue
+            out += words[i:j + 1]
+            i = j + 1
+            continue
         if kind == "KEEP":
             out.append(w)
         elif kind == "SWAP" and i + 1 < len(words):
@@ -291,6 +345,118 @@ def wave5(low, i, kind, x):
     return None
 
 
+BODY = {"somebody", "something", "somewhere", "anybody", "anything", "anywhere"}
+NO_ONE = {"nobody", "nothing", "none", "neither"}
+CLAUSE = {"when", "if", "before", "after", "until", "unless"}
+
+
+def wave6(low, i, kind, x):
+    """Modules 16-21: the rule, or None."""
+    w, prev, nxt = low[i], low[i - 1] if i else "", low[i + 1] if i + 1 < len(low) else ""
+    before = low[max(0, i - 4):i]
+    if kind == "END":
+        return "kime" if x == "to" else "sona"
+    if x == "adj":
+        if w.endswith("er") or "as" in (prev, nxt):
+            return "as-as"
+        return "sifet-feel" if {"look", "looks", "looked", "feel", "feels", "felt", "sound", "sounds", "smell", "smells", "taste", "tastes", "seem", "seems", "is", "are", "was", "were"} & set(before) else "zerf-duz"
+    if NO_ONE & set(before[-3:]) and (kind == "DEL" and w in ("didn't", "doesn't", "don't") or kind == "REPL" and w.endswith("n't") or kind == "FORM" and prev in ("didn't", "doesn't", "don't")):
+        return "iki-inkar"
+    if kind == "REPL":
+        if x == "every":
+            return "every-all"
+        if x in BODY | NO_ONE | {"everybody", "everything"}:
+            return "kim-ne"
+        if x in ("one", "ones"):
+            return "one-ones"
+        if x == "no":
+            return "have-no"
+        if x == "as":
+            return "as-as" if "same" not in before else "the-same-as"
+        if x == "much" and nxt.endswith("er") or x == "much" and nxt in ("better", "worse", "more"):
+            return "much-better"
+        if x == "than":
+            return "than"
+        if x in ("still", "yet"):
+            return "still-yet"
+        if x == "by" and nxt in ("bus", "car", "train", "plane", "taxi", "bike", "boat"):
+            return "onsoz"
+        if x in ("until", "during", "while") or x == "for" and w == "during":
+            return "until-during"
+        if x.startswith("turn"):
+            return "turn-on"
+        if x in ("take", "took") and "off" in low[i:i + 5] or x == "off":
+            return "take-off"
+        if x == "up":
+            return "get-up"
+        if x in ("would", "wouldn't", "were", "had") and "if" in low:
+            return "sert-if"
+        if x in ("that", "who", "which") and w in ("what", "who", "which"):
+            return "who-which"
+        if x == "to" and w == "for" and ({"too", "enough"} & set(before)):
+            return "enough-too"
+        if x == "in" and w == "of" and any(y.endswith("est") or y in ("most", "best", "worst") for y in before):
+            return "best-in"
+    if kind == "INS":
+        if x == "one":
+            return "one-ones"
+        if x == "as":
+            return "as-as"
+        if x == "who":
+            return "who-which"
+        if x == "up":
+            return "get-up"
+        if x == "of" and prev in ("both", "all", "some", "most", "none", "neither", "either", "many", "one"):
+            return "most-of"
+        if x == "of" and prev == "lot" or x == "a" and w == "lot":
+            return "a-lot-of"
+        if x == "of" and prev == "front" or x == "to" and prev == "next":
+            return "yer-sozleri"
+        if x == "to" and prev in ("it", "them") and w in OBJECT:
+            return "kime"
+    if kind == "DEL":
+        if w == "people" and prev == "every":
+            return "every-all"
+        if w == "the" and nxt in ("most", "both") or w == "of" and prev in ("most", "some", "many"):
+            return "most-of"
+        if w in ("much", "many") and prev in ("too", "very"):
+            return "enough-too"
+        if w == "for" and nxt == "to":
+            return "meqsed"
+        if w == "will" and CLAUSE & set(before) or w == "be" and prev == "will" and CLAUSE & set(before):
+            return "sert-zaman"
+        if w == "would" and "if" in before:
+            return "sert-if"
+        if w in ("so", "but", "and") and prev == "," and low[0] in ("because", "although", "though", "if", "as"):
+            return "because-so"
+        if w == "of" and prev == "because":
+            return "because-so"
+        if w in ("he", "she", "it", "they") and prev in ("who", "that", "which") or w in ("it", "them") and ({"who", "that", "which", "the"} & set(low[:i])) and nxt in (*BE, "was", "were", "has") :
+            return "relativ-artiq"
+        if w in ("of", "from") and prev in ("under", "behind", "opposite", "between", "above", "inside", "below"):
+            return "yer-sozleri"
+        if w in ("to", "for") and prev in ("give", "gave", "show", "showed", "send", "sent", "tell", "told", "bring", "brought", "buy", "bought", "lend", "lent", "gives", "shows", "offer", "offered", "teach", "make", "made") and nxt:
+            return "kime"
+        if w in ("back", "from", "in") and prev in ("return", "returned", "returns", "leave", "left", "leaves", "enter", "entered", "enters"):
+            return "artiq-onsoz"
+    if kind == "FORM" and x == "ed" and "if" in low[max(0, i - 4):i] or kind == "FORM" and x == "ed" and prev == "would" and "if" in low:
+        return "sert-if"
+    if kind == "FORM" and x == "base" and "will" in before and CLAUSE & set(before):
+        return "sert-zaman"
+    if kind == "FORM" and x == "s" and prev == "will":
+        return "sert-zaman"
+    if kind == "SWAP":
+        if w in ("on", "off", "up", "out", "away", "down", "in") and nxt in ("it", "them", "me", "him", "her", "us"):
+            return "turn-it-on"
+        if w == "enough":
+            return "enough-too"
+        if w in ("still", "already") or nxt in ("still",):
+            return "still-yet"
+        if low[-1:] != ["?"] and i and prev in ("a", "an", "the", "my", "your", "his", "her", "our", "their", "have", "has", "had") and nxt not in (*OFTEN, *LITTLE, *BE) and w not in (*BE, "not", "very", "most"):
+            return "sifet-yeri"
+    return None
+
+
 def inside(low, i):
     """Is word i in a question that stands inside another sentence: I don't know where ...?"""
     for k in range(i, 0, -1):
@@ -307,7 +473,7 @@ def rule(words, i, label):
     left = low[max(0, i - 3):i]
     prev = low[i - 1] if i else ""
     nxt = low[i + 1] if i + 1 < len(low) else ""
-    new = wave5(low, i, kind, x) or wave4(low, i, kind, x) or wave3(low, i, kind, x)
+    new = wave6(low, i, kind, x) or wave5(low, i, kind, x) or wave4(low, i, kind, x) or wave3(low, i, kind, x)
     if new:
         return new
     be = set(BE) | {"isn't", "aren't", "wasn't", "weren't"}
@@ -360,6 +526,8 @@ def rule(words, i, label):
             if set(left) & set("can could will would should must may might can't couldn't won't wouldn't shouldn't".split()):
                 return "modaldan-sonra"
             return "s-artiq" if w.endswith("s") else "indiki-sade"
+        if x == "adj":
+            return "zerf-duz"
         return {"s": "he-she-it-s", "ed": "kecmis-zaman", "en": "perfect-forma", "pl": "cem", "sg": "tek", "ly": "zerf", "pos": "yiyelik-s",
                 "ing": "indiki-davam" if set(left) & set(BE) or "now" in low else "ing-forma"}[x]
     if kind == "DEL":

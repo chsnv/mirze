@@ -241,7 +241,117 @@
 3|perfect-forma|{have} {S} {V} {O} yet?|{have} {S} {Vn} {O} yet?
 3|perfect-forma|{have} {S} {V} {O}?|{have} {S} {Vn} {O}?;Did {S} {V} {O}?
 3|perfect-forma|{S} {have} {V} {O} again.|{S} {have} {Vn} {O} again.
-6|he-she-it-s|The {Tr} leave at ten tomorrow.|The {Tr} leaves at ten tomorrow.
-6|sual-do|What time the {Tr} leaves tomorrow?|What time does the {Tr} leave tomorrow?
+6|he-she-it-s|The {Ntr} leave at ten tomorrow.|The {Ntr} leaves at ten tomorrow.
+6|sual-do|What time the {Ntr} leaves tomorrow?|What time does the {Ntr} leave tomorrow?
 6|sual-do|What time the {Shw} starts on Friday?|What time does the {Shw} start on Friday?
 6|he-she-it-s|The {Shw} begin at eight tonight.|The {Shw} begins at eight tonight.
+# 16
+16|this-these|These {Nn} is new.|This {Nn} is new.
+16|this-these|This {Nns} are new.|These {Nns} are new.
+16|one-ones|I don't want the red {Nn}, I want the blue.|I don't want the red {Nn}, I want the blue one.
+16|one-ones|These {Nns} are old. I want new one.|These {Nns} are old. I want new ones.
+16|some-any|{S} {do}n't have some {Nns}.|{S} {do}n't have any {Nns}.
+16|have-no|{S} {have} not {Unc}.|{S} {have} no {Unc}.
+16|kim-ne|{S} didn't see nobody {past}.|{S} didn't see anybody {past}.
+16|kim-ne|{S} saw anybody in the garden {past}.|{S} saw somebody in the garden {past}.
+16|iki-inkar|Nobody didn't {V} {O} {past}.|Nobody {Vd} {O} {past}.
+16|iki-inkar|Nobody doesn't {V} {O}.|Nobody {Vs} {O}.
+16|every-all|{S} {Vx} {O} all days.|{S} {Vx} {O} every day.
+16|every-all|Every people {Vs} {O}.|Everybody {Vs} {O}.
+16|most-of|Most of people like {Gm}.|Most people like {Gm}.
+16|most-of|The most people like {Gm}.|Most people like {Gm}.
+16|most-of|Both them {V} {O} {every}.|Both of them {V} {O} {every}.
+16|a-lot-of|{S} {have} a lot {Nns}.|{S} {have} a lot of {Nns}.
+16|a-lot-of|{S} {have} lot of {Unc}.|{S} {have} a lot of {Unc}.
+16|many-much|{S} {have} a little {Nns}.|{S} {have} a few {Nns}.
+16|many-much|How much {Nns} {do} {S} have?|How many {Nns} {do} {S} have?
+# 17
+17|sifet-yeri|{S} bought a {Nn} {Col} {past}.|{S} bought a {Col} {Nn} {past}.
+17|sifet-feel|{S} looked {Sdl} {past}.|{S} looked {Sd} {past}.
+17|sifet-feel|This soup smells nicely.|This soup smells nice.
+17|zerf-duz|{S} worked very hardly {past}.|{S} worked very hard {past}.
+17|zerf-duz|{S} can run very fastly.|{S} can run very fast.
+17|zerf|{S} drove very careful {past}.|{S} drove very carefully {past}.
+17|zerf|{S} can speak English very good.|{S} can speak English very well.
+17|artiq-more|{S} {am} {Aj} than my friend.|{S} {am} {Ajr} than my friend.
+17|artiq-more|{S} {am} more {Aj} than my friend.|{S} {am} {Ajr} than my friend.
+17|artiq-more|{S} {am} more {Ajr} than my friend.|{S} {am} {Ajr} than my friend.
+17|artiq-more|This {Nn} is {Lgx} than that one.|This {Nn} is more {Lg} than that one.
+17|artiq-more|This {Nn} is {Lg} than that one.|This {Nn} is more {Lg} than that one.
+17|artiq-more|This {Nn} is gooder than that one.|This {Nn} is better than that one.
+17|than|{S} {am} {Ajr} that my friend.|{S} {am} {Ajr} than my friend.
+17|than|{S} {am} {Ajr} from my friend.|{S} {am} {Ajr} than my friend.
+17|as-as|{S} {am} as {Aj} than my friend.|{S} {am} as {Aj} as my friend.
+17|as-as|{S} {am} as {Ajr} as my friend.|{S} {am} as {Aj} as my friend.
+17|the-same-as|My {Nn} is the same like your {Nn}.|My {Nn} is the same as your {Nn}.
+17|artiq-more|{S3} is the most {Aj} in the class.|{S3} is the {Ajt} in the class.
+17|best-in|This is the most {Lg} {Nn} of the world.|This is the most {Lg} {Nn} in the world.
+17|enough-too|{S} {am} not enough {Aj}.|{S} {am} not {Aj} enough.
+17|enough-too|It is too much {J} today.|It is too {J} today.
+17|enough-too|The tea is too hot for drink.|The tea is too hot to drink.
+17|much-better|This {Nn} is very better than that one.|This {Nn} is much better than that one.
+# 18
+18|sona|{S} {past} {Vd} {O}.|{S} {Vd} {O} {past}.
+18|sona|{S} {every} {Vx} {O}.|{S} {Vx} {O} {every}.
+18|sona|{S} {Ld} {past} a {Nn}.|{S} {Ld} a {Nn} {past}.
+18|soz-sirasi|{S} {like} very much {Gm}.|{S} {like} {Gm} very much.
+18|zerf-yeri|{S} always {am} tired.|{S} {am} always tired.
+18|zerf-yeri|{S} {Vx} always {O}.|{S} always {Vx} {O}.
+18|still-yet|{S} still {am} at work.|{S} {am} still at work.
+18|still-yet|{S} {am} yet at work.|{S} {am} still at work.
+18|still-yet|{S} {have}n't {Vn} {O} still.|{S} {have}n't {Vn} {O} yet.
+18|kime|{S} gave to me a {Nn} {past}.|{S} gave me a {Nn} {past}.
+18|kime|{S} bought for me a {Nn} {past}.|{S} bought me a {Nn} {past}.
+18|kime|This is my {Nn}. Give it me, please.|This is my {Nn}. Give it to me, please.
+18|kime|{S} explained me the rule.|{S} explained the rule to me.
+18|kime|{S3} said me hello.|{S3} said hello to me.
+# 19
+19|sert-zaman|I will call you when {S} will {V} {O}.|I will call you when {S} {Vx} {O}.
+19|sert-zaman|If it will be {J}, we will stay at home.|If it is {J}, we will stay at home.
+19|sert-zaman|If it will rain {soon}, we will stay at home.|If it rains {soon}, we will stay at home.
+19|sert-if|If {S} would have {Unc}, I would be happy.|If {S} had {Unc}, I would be happy.
+19|sert-if|If {S} {have} a {Nn}, {p} would be happy.|If {S} had a {Nn}, {p} would be happy.
+19|sert-if|If I am you, I would buy this {Nn}.|If I were you, I would buy this {Nn}.
+19|sert-if|If {S} had a {Nn}, {p} will be happy.|If {S} had a {Nn}, {p} would be happy.
+19|because-so|Because it was {J}, so {S} stayed at home.|Because it was {J}, {S} stayed at home.
+19|because-so|Although it was {J}, but {S} went out.|Although it was {J}, {S} went out.
+19|because-so|{S} stayed at home because of it was {J}.|{S} stayed at home because it was {J}.
+19|relativ-artiq|The {Nn} {S} bought it is very nice.|The {Nn} {S} bought is very nice.
+19|who-which|The {Nn} what {S} bought is very nice.|The {Nn} that {S} bought is very nice.
+19|who-which|The man which lives here is {Job}.|The man who lives here is {Job}.
+19|who-which|The man lives next door is {Job}.|The man who lives next door is {Job}.
+19|relativ-artiq|I know a man who he is {Job}.|I know a man who is {Job}.
+# 20
+20|vaxt-onsozu|{S} {Vd} {O} in Monday.|{S} {Vd} {O} on Monday.
+20|vaxt-onsozu|{S} {Vd} {O} at the morning.|{S} {Vd} {O} in the morning.
+20|vaxt-onsozu|The {Shw} starts in eight o'clock.|The {Shw} starts at eight o'clock.
+20|vaxt-onsozu|{S} {Vx} {O} in the weekend.|{S} {Vx} {O} at the weekend.;{S} {Vx} {O} on the weekend.
+20|until-during|{S} waited by six o'clock {past}.|{S} waited until six o'clock {past}.
+20|until-during|{S} fell asleep while the {Shw}.|{S} fell asleep during the {Shw}.
+20|until-during|{S} lived here during {years}.|{S} lived here for {years}.
+20|onsoz|{S} waited for me in the bus stop.|{S} waited for me at the bus stop.
+20|onsoz|{S} arrived to the station late {past}.|{S} arrived at the station late {past}.
+20|onsoz|{S} {have} never been in {City}.|{S} {have} never been to {City}.
+20|onsoz|{S} went to work with {By} {past}.|{S} went to work by {By} {past}.
+20|yer-sozleri|The {Nn} is next the door.|The {Nn} is next to the door.
+20|yer-sozleri|{S} {am} in front the school.|{S} {am} in front of the school.
+20|yer-sozleri|The {Nn} is under of the table.|The {Nn} is under the table.
+20|onsoz|{S} {am} afraid from dogs.|{S} {am} afraid of dogs.
+20|onsoz|{S} {am} good in {Gm}.|{S} {am} good at {Gm}.
+20|onsoz|{S} looked to the {Nn}.|{S} looked at the {Nn}.
+20|onsoz-lazim|{S} listened the music {past}.|{S} listened to the music {past}.
+# 21
+21|turn-it-on|{Lt} is off. Turn on it, please.|{Lt} is off. Turn it on, please.
+21|turn-it-on|Here are your {Ck}. Put on them.|Here are your {Ck}. Put them on.
+21|turn-it-on|{S} woke up me early {past}.|{S} woke me up early {past}.
+21|turn-on|{S} opened {lt} {past}.|{S} turned on {lt} {past}.
+21|turn-on|{S} closed {lt} {past}.|{S} turned off {lt} {past}.
+21|turn-on|Please open {lt}.|Please turn on {lt}.
+21|turn-on|Please close {lt}.|Please turn off {lt}.
+21|take-off|Please put off your {Ck}.|Please take off your {Ck}.
+21|take-off|{S} got down the bus.|{S} got off the bus.
+21|get-up|{S} {getx} at seven {every}.|{S} {getx} up at seven {every}.
+21|get-up|{S} grew in {City}.|{S} grew up in {City}.
+21|onsoz-lazim|{S} {am} looking a new {Nn}.|{S} {am} looking for a new {Nn}.
+21|artiq-onsoz|{S} returned back home late {past}.|{S} returned home late {past}.
+21|artiq-onsoz|{S} entered to the room {past}.|{S} entered the room {past}.

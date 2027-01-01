@@ -105,3 +105,31 @@ go-for: { ad: "go for a walk, go on holiday", qayda: "Gəzinti, üzmək, qaçı�
 ozum: { ad: "myself, himself ...", qayda: "Özüm, özün, özü: myself, yourself, himself, herself, itself. Cəmdə: ourselves, yourselves, themselves.", misal: "He did it himself." }
 feel: { ad: "feel + sifət", qayda: "\"Özümü yaxşı hiss edirəm\" deyəndə myself işlənmir: feel-dən sonra birbaşa sifət gəlir.", misal: "I feel good." }
 a-per: { ad: "Həftədə iki dəfə", qayda: "\"Həftədə, gündə, ildə\" mənasında in yox, a işlənir.", misal: "twice a week, 50 km an hour" }
+# --- 16-21-ci modullar
+every-all: { ad: "every + tək", qayda: "every-dən sonra isim təkdə gəlir: every day. \"Hamı\" everybody deyilir, every people yox.", misal: "He works every day. Everybody knows him." }
+kim-ne: { ad: "somebody, anybody, nobody", qayda: "Təsdiqdə somebody / something, inkar və sualda anybody / anything işlənir.", misal: "Somebody is here. I didn't see anybody." }
+iki-inkar: { ad: "Nobody ilə ikinci inkar olmaz", qayda: "nobody, nothing, none artıq inkardır, ona görə fel təsdiqdə qalır.", misal: "Nobody came. Nothing is wrong." }
+one-ones: { ad: "one, ones", qayda: "İsmi təkrar etməmək üçün tək əşyaya one, çoxluğa ones deyilir.", misal: "I want the blue one. These ones are new." }
+have-no: { ad: "no + isim", qayda: "İsimdən əvvəl not yox, no işlənir.", misal: "I have no money." }
+most-of: { ad: "most, most of the", qayda: "Ümumi danışanda most people deyilir, of və the olmadan. them, us sözlərindən əvvəl of lazımdır.", misal: "Most people like music. Both of them are here." }
+sifet-yeri: { ad: "Sifət isimdən əvvəl", qayda: "Sifət həmişə isimdən əvvəl gəlir: a beautiful girl.", misal: "He bought a red car." }
+sifet-feel: { ad: "look, feel + sifət", qayda: "be, look, feel, sound, smell, taste fellərindən sonra sifət gəlir, -ly yox.", misal: "She looks sad. It smells nice." }
+zerf-duz: { ad: "good, hard, fast", qayda: "İsimdən əvvəl well yox, good deyilir. hard, fast, late zərf olanda da -ly almır.", misal: "a good book, He works hard." }
+as-as: { ad: "as ... as", qayda: "Bərabərlik as + sifət + as ilə deyilir, sifət dəyişmir.", misal: "She is as tall as me." }
+the-same-as: { ad: "the same as", qayda: "the same sözündən sonra as gəlir.", misal: "Your bag is the same as mine." }
+much-better: { ad: "much better", qayda: "\"Çox daha yaxşı\" deyəndə very yox, much işlənir.", misal: "This is much better." }
+best-in: { ad: "the best in the class", qayda: "\"Ən ...\" deyəndə yerdən əvvəl in gəlir: in the world, in the class.", misal: "She is the best student in the class." }
+enough-too: { ad: "enough, too", qayda: "enough sifətdən sonra, isimdən əvvəl gəlir. too birbaşa sifətdən əvvəl gəlir, sonra to + fel.", misal: "He is old enough to drive. It is too hot to drink." }
+sona: { ad: "Nə vaxt, harada, necə - sonda", qayda: "İngiliscə sıra belədir: kim + fel + nə + harada, nə vaxt. yesterday, every day, very well cümlənin sonuna gəlir.", misal: "I read a book yesterday." }
+still-yet: { ad: "still, yet", qayda: "still \"hələ də\" deməkdir və feldən əvvəl, be-dən sonra gəlir. yet inkar və sualın sonunda gəlir.", misal: "She is still here. He hasn't come yet." }
+kime: { ad: "Give me the book. Give it to me.", qayda: "Kimə + nəyi: to işlənmir. Nəyi + kimə: to lazımdır. explain və say ilə həmişə to lazımdır.", misal: "Give me the book. Explain it to me." }
+sert-zaman: { ad: "when, if + indiki zaman", qayda: "when, if, before, after, until-dan sonra gələcək haqqında da will işlənmir.", misal: "I'll call you when I get home." }
+sert-if: { ad: "if I had ..., I would ...", qayda: "Xəyali şərtdə if-dən sonra keçmiş zaman, o biri hissədə would gəlir.", misal: "If I had a car, I would drive to work." }
+because-so: { ad: "because, although", qayda: "because ilə so, although ilə but bir cümlədə birlikdə işlənmir.", misal: "Because it was late, we went home." }
+relativ-artiq: { ad: "a man who lives ...", qayda: "who, that, which artıq o şəxsi və ya əşyanı bildirir, yanına he, it, them yazılmır.", misal: "the man who lives here, the film we saw" }
+until-during: { ad: "until, during, while", qayda: "until \"-ə qədər\", during + isim, while + cümlə. Müddət üçün for işlənir.", misal: "Wait until six. during the film, while I was there" }
+yer-sozleri: { ad: "next to, in front of, under", qayda: "next to və in front of bütöv deyilir. under, behind, opposite sözlərindən sonra of gəlmir.", misal: "The bank is next to the school." }
+turn-it-on: { ad: "turn it on", qayda: "it, them, me kimi sözlər felin və kiçik sözün arasına girir.", misal: "Turn it on. Put them on." }
+turn-on: { ad: "turn on, turn off", qayda: "İşığı, televizoru açmaq turn on, söndürmək turn off deyilir, open və close yox.", misal: "Turn off the light." }
+take-off: { ad: "take off, get off", qayda: "Paltarı soyunmaq take off, avtobusdan düşmək get off deyilir.", misal: "Take off your shoes." }
+get-up: { ad: "get up, wake up", qayda: "get up, grow up, stand up, give up fellərində up lazımdır.", misal: "I get up at seven." }
