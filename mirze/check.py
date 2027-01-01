@@ -63,6 +63,9 @@ def once(words, new):
     return [w for i, w in enumerate(new) if not i or not w.isalpha() or w.lower() != new[i - 1].lower() or (w.lower(),) * 2 in pairs]
 
 
+LOW = 2.  # how much more likely a change must be than "leave it alone"
+
+
 class Teacher:
     def __init__(self, folder="out", keep=0., threads=1):
         o = ort.SessionOptions()
@@ -74,21 +77,30 @@ class Teacher:
         names = json.load(open(f"{folder}/model/config.json"))["id2label"]  # the labels that this very model was taught
         self.names = [names[str(i)] for i in range(len(names))]
         self.keep = keep  # higher: speaks up only when it is more sure
+        sure = pathlib.Path(folder, "sure.json")
+        self.sure = json.loads(sure.read_text()) if sure.exists() else {}  # made with this model by mirze/sure.py
         self.rules = yaml.safe_load(open("rules/az.yaml"))
         self.sense = None  # read when it is first asked to think
 
-    def labels(self, words):
+    def said(self, words):
+        """→ for each word (the label, how much more likely it is than "leave it alone")."""
         e = self.tok.encode([w.lower().translate(LATIN) for w in words], is_pretokenized=True)
         z = self.net.run(None, {"input_ids": np.array([e.ids], np.int64), "attention_mask": np.array([e.attention_mask], np.int64)})[0][0]
-        z[:, 0] += self.keep
-        out, last = ["KEEP"] * len(words), None  # a word that the model cannot read stays as it is
+        out, last = [("KEEP", 0.)] * len(words), None  # a word that the model cannot read stays as it is
         for t, w in enumerate(e.word_ids):
             if w is not None and w != last:
-                out[w] = self.names[int(z[t].argmax())]
-                if not words[w].isascii() and (out[w][:4] in ("FORM", "REPL", "DEL", "SWAP") or out[w] in ("INS:a", "INS:an", "INS:the")):
-                    out[w] = "KEEP"  # Şəki: no English word
+                k = int(z[t].argmax())
+                out[w] = (self.names[k], float(z[t][k] - z[t][0]))
             last = w
         return out
+
+    def labels(self, words, certain=False):
+        """certain: a mistake has been found already, so that the others need not be so clear."""
+        said = [("KEEP", 0.) if m <= self.keep or not w.isascii() and (x[:4] in ("FORM", "REPL", "DEL", "SWAP") or x in ("INS:a", "INS:an", "INS:the")) else (x, m)  # Şəki: no English word
+                for w, (x, m) in zip(words, self.said(words))]
+        if not certain and self.sure and not any(x != "KEEP" and m > self.sure.get(x, 0) and not leave_it(words, i, x) for i, (x, m) in enumerate(said)):
+            return ["KEEP"] * len(words)
+        return [x for x, _ in said]
 
     def think(self, text, level="sure"):
         """For a sentence in which check finds nothing (more): a mistake that nobody taught → (perhaps right sentence, change) or None.
@@ -129,7 +141,7 @@ class Teacher:
         notes += more
         seen = [words]
         for _ in range(3):  # one word can need two things, and one mistake can hide another: "it rains now" → raining → is raining
-            labels, places = third_form(words, self.labels(words)), set()
+            labels, places = third_form(words, self.labels(words, seen[1:] != [])), set()
             if not SAYS_PAST.search(text) and not about_past([x.lower() for x in words]):  # "they waiting": without a past time it is "are", not "were"
                 labels = [{"INS:was": "INS:is", "INS:were": "INS:are"}.get(x, x) for x in labels]
                 labels = ["INS:am" if x in ("INS:is", "INS:are") and i and words[i - 1].lower() == "i" else x for i, x in enumerate(labels)]

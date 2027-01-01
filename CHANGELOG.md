@@ -2,6 +2,59 @@
 
 Hər versiya 90 səhv cümlə ilə yoxlanır. "İlk cavab" o deməkdir ki, cümlələr qaydalar dondurulandan sonra verilib, Mirzə onları əvvəl görməyib. Turdan sonra tapılan səhvlər düzəldilir, ona görə köhnə turların indiki nəticəsi daha yüksəkdir və sübut sayılmır.
 
+## 0.8 (2027-01-01): birinci kitabın bütün mövzuları, 21 modul
+
+**Yekun imtahan, ilk cavab: 945 səhv cümlədən 805 (90-dan 77), 315 düzgün cümlədən 314-ü olduğu kimi qaldı.** İmtahan (`tests/s01.tsv` – `s21.tsv`) öyrətmədən əvvəl yazılıb, model onu görməyib, səhvlərinə də baxılmayıb: yalnız ballar hesablanıb.
+
+**Hədəf hər modulda 90-dan 89 idi. Ona yalnız 7-ci modul çatıb.** Ən zəif modullar: 9, 14, 10 və 13.
+
+| Modul | Təzə sual: 45 səhvdən düz | | 15 düz cümlədən toxunulmayan | Köhnə suallar: 90-dan orta |
+|---|---|---|---|---|
+| 1. İndiki zaman | 41 | 91 % | 15 | 88 |
+| 2. Keçmiş zaman | 41 | 91 % | 15 | 87 |
+| 3. Present perfect | 41 | 91 % | 15 | 87 |
+| 4. Passiv | 37 | 82 % | 15 | 84 |
+| 5. Fel formaları: am, do, have | 39 | 87 % | 15 | 84 |
+| 6. Gələcək zaman | 42 | 93 % | 15 | 85 |
+| 7. can, must, should | 45 | 100 % | 15 | 88 |
+| 8. there və it | 40 | 89 % | 15 | 87 |
+| 9. Köməkçi fellər, isn't it? | 32 | 71 % | 14 | 86 |
+| 10. Suallar | 35 | 78 % | 15 | 88 |
+| 11. Başqasının sözü | 36 | 80 % | 15 | 83 |
+| 12. -ing və to | 36 | 80 % | 15 | 87 |
+| 13. go, get, do, make, have | 35 | 78 % | 15 | 85 |
+| 14. Əvəzliklər, yiyəlik | 34 | 76 % | 15 | 80 |
+| 15. a və the | 37 | 82 % | 15 | 82 |
+| 16. some, any, one, every | 39 | 87 % | 15 | 86 |
+| 17. Sifət və zərf | 40 | 89 % | 15 | 87 |
+| 18. Söz sırası | 36 | 80 % | 15 | 80 |
+| 19. if, who, because | 42 | 93 % | 15 | 82 |
+| 20. Ön sözlər | 38 | 84 % | 15 | 89 |
+| 21. turn on, get up kimi fellər | 39 | 87 % | 15 | 82 |
+
+"Köhnə suallar" o imtahanlardır ki, onların səhvlərinə baxılıb və oxşarları öyrədilib. Ona görə həmin sütun yüksəkdir və sübut sayılmır.
+
+| Başqa testlər | Nəticə |
+|---|---|
+| Köhnə modul imtahanlarının cəmi | 3420-dən 3261 |
+| Onların düzgün cümlələri | 1140-dan 1133 |
+| Ümumi imtahan (`tests/sentences.tsv`) | 90-dan 85, 60 düzgün cümlənin heç birinə toxunmadı |
+| Çaşdırıcı testlər (`tricky`, `tricky2`) | 90-dan 89 və 82 |
+| Adlar və hərflər | 18-dən 16, 14-dən 14 |
+| Tatoeba-dan 10 000 düzgün cümlə | 95-nə toxunur (bir hissəsi doğrudan səhvdir) |
+| Ölçü | model 14 MB, dil duyumu ilə 38 MB |
+| Sürət, yaddaş | bir cümlə təxminən 5,5 ms, təxminən 115 MB (i5-12450H, bir nüvə) |
+
+Modelin gücü necə artıb (eyni 3420 köhnə sual): 7-ci öyrətmə 3084, 8-ci 3175, 9-cu 3261.
+
+- 2–21-ci modullar öyrədildi: keçmiş zamandan phrasal verb-lərə qədər. Hər mövzu üçün ayrıca səhv düzəldən fayl (`mirze/noise_*.py`) və 980-dən çox cümlə şablonu (`lessons/sablon.txt`) var.
+- Öyrətmə 16 maşında yan-yana gedir (`.github/workflows/train-parallel.yml`): iki saatdan az.
+- Model düz tapdığını köhnə qoruyucu qaydalar bəzən silirdi ("Let's don't", "So I do"). Qaydalar yumşaldıldı.
+- Hər düzəliş növünün öz əminlik həddi var (`mirze/sure.py`). Düzgün cümlələrə boş yerə toxunma 10 000-dən 168-dən 95-ə endi. Əvəzində yekun imtahanda 945-dən 818 əvəzinə 805 düzəlir. 0.5-dən sonrakı modellər bu baxımdan pisləşmişdi: köhnə model eyni cümlələrdə 88-nə toxunur.
+- "She is is older" kimi təkrar söz yazmır.
+- Ölçü dəyişib: qısa və uzun forma eyni cavab sayılır ("isn't" = "is not", "I'm" = "I am").
+- Qaydaların azərbaycanca izahları hələ qaralamadır.
+
 ## 0.7 (2026-12-31): adlar və hərflər
 
 **Ad və hərf testi (`tests/names.tsv`): 18 səhv cümlədən 17, 14 düzgün cümlədən 13.** 0.6 bu testdə 0 və 0 edir, çünki test məhz bu səhvləri yoxlamaq üçün yazılıb. Çaşdırıcı testlər və köhnə turlar dəyişmədi.
