@@ -141,7 +141,7 @@ def was_doing_for_did(s, r):  # I was losing my keys yesterday, he was wanting a
         l = s[i].lemma
         if l == "have":
             return i + 2 < len(s) and s[i + 1].tag in ("DT", "CD", "JJ") and not {"lunch", "dinner", "breakfast", "party", "fun", "time", "shower", "bath"} & {x.low for x in s[i:i + 5]}
-        return l in STATIVE or l in MOMENT and (PAST_TIME.search(t) or re.search(r"\bwhile\b|\bsuddenly\b", t, re.I)) or EVERY.search(t)
+        return l in STATIVE or l in MOMENT - {"buy", "sell", "leave", "give", "pay", "meet", "come", "get", "see", "cut"} and (PAST_TIME.search(t) or re.search(r"\bwhile\b|\bsuddenly\b", t, re.I)) or EVERY.search(t)
     for i in places(s, r, test):
         be = "was" if s[i - 1].low in ("i", "he", "she", "it") or s[i - 1].tag in ("NN", "NNP") else "were"
         return change(s, i, inflect(s[i].lemma, "VBG"), "FORM:ed") and add(s, i, be)

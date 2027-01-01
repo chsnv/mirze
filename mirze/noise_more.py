@@ -78,7 +78,7 @@ def lets_to(s, r):  # let's to go home
 
 
 def am_born(s, r):  # I am born in May
-    for i in places(s, r, lambda i: s[i].low in ("was", "were") and i and i + 1 < len(s) and "born" in (s[i + 1].low, *(x.low for x in s[i + 2:i + 4]))):
+    for i in places(s, r, lambda i: s[i].low in ("was", "were") and i and i + 1 < len(s) and "born" in (s[i + 1].low, *(x.low for x in s[i + 2:i + 4])) and not {"babies", "children", "people", "animals", "kittens", "puppies"} & {x.low for x in s}):
         near = [x.low for x in s[max(0, i - 1):i + 2]]
         return change(s, i, "are" if s[i].low == "were" else "am" if "i" in near else "is", f"REPL:{s[i].low}")
 
