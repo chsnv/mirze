@@ -2421,9 +2421,7 @@
 18|zerf-yeri|{S} can always not {V} {O}.|{S} can't always {V} {O}.
 18|zerf-yeri|{S} just {have} {Vn} {O}.|{S} {have} just {Vn} {O}.
 18|zerf-yeri|{S} already {have} {Vn} {O}.|{S} {have} already {Vn} {O}.
-18|zerf-yeri|They all have finished.|They have all finished.
 18|zerf-yeri|{S3} also is from {City}.|{S3} is also from {City}.
-18|zerf-yeri|{S3} also can {V} {O}.|{S3} can also {V} {O}.
 18|still-yet|{S3} hasn't finished still {my} work.|{S3} still hasn't finished {my} work.;{S3} hasn't finished {my} work yet.
 18|still-yet|{S3} has still not a {Nn}.|{S3} still has no {Nn}.;{S3} still doesn't have a {Nn}.;{S3} still hasn't got a {Nn}.
 18|still-yet|{S} {do}n't know yet the answer.|{S} {do}n't know the answer yet.
@@ -3383,3 +3381,165 @@
 21|go-home|{S} borrowed my {Nn} and gave it {past}.|{S} borrowed my {Nn} and gave it back {past}.
 21|go-home|The {Nn} is broken. Take it to the shop again.|The {Nn} is broken. Take it back to the shop.
 21|down-away|{A} showed us in the town.|{A} showed us round the town.
+9|qisa-cavab|I have got a new {Nn}. Do you?|I have got a new {Nn}. Have you?
+9|qisa-cavab|I've got a {Nn}. Did you?|I've got a {Nn}. Have you?
+9|qisa-cavab|{S3} has got a {Nn}. Does {p}?|{S3} has got a {Nn}. Has {p}?
+9|qisa-cavab|My friends are on holiday. Do they?|My friends are on holiday. Are they?
+9|qisa-cavab|{S3} is {Sd} today. Does {p}?|{S3} is {Sd} today. Is {p}?
+9|qisa-cavab|I am {Sd}. Do you?|I am {Sd}. Are you?
+9|qisa-cavab|{S3} isn't at home. Doesn't {p}?|{S3} isn't at home. Isn't {p}?
+9|qisa-cavab|I'm not {Sd}. Don't you?|I'm not {Sd}. Aren't you?
+9|qisa-cavab|It was {J} {past}. Did it?|It was {J} {past}. Was it?
+9|qisa-cavab|It rained all day. Was it?|It rained all day. Did it?
+9|qisa-cavab|{S3} {Vd} {O} {past}. Was {p}?|{S3} {Vd} {O} {past}. Did {p}?
+9|qisa-cavab|{S3} {Vd} {O} {past}. Does {p}?|{S3} {Vd} {O} {past}. Did {p}?
+9|qisa-cavab|I didn't sleep well. Weren't you?|I didn't sleep well. Didn't you?
+9|qisa-cavab|I can't {V} {O}. Don't you?|I can't {V} {O}. Can't you?
+9|qisa-cavab|I can {V} {O}. Do you?|I can {V} {O}. Can you?
+9|qisa-cavab|{S3} {livex} in {City}. Is {p}?|{S3} {livex} in {City}. Does {p}?
+9|qisa-cavab|I don't like {food}. Aren't you?|I don't like {food}. Don't you?
+9|qisa-cavab|{S3} doesn't eat {food}. Isn't {p}?|{S3} doesn't eat {food}. Doesn't {p}?
+9|qisa-cavab|I have never been to {City}. Didn't you?|I have never been to {City}. Haven't you?
+9|qisa-cavab|{S3} has {Vn} {O}. Did {p}?|{S3} has {Vn} {O}. Has {p}?
+9|qisa-cavab|I will {V} {O} {soon}. Do you?|I will {V} {O} {soon}. Will you?
+9|qisa-cavab|I won't be at home {soon}. Don't you?|I won't be at home {soon}. Won't you?
+9|qisa-cavab|My sister can {V} {O} but I don't.|My sister can {V} {O} but I can't.
+9|qisa-cavab|I didn't {V} {O} but {S3} does.|I didn't {V} {O} but {S3} did.
+9|qisa-cavab|{S3} will be there but {my} friends don't.|{S3} will be there but {my} friends won't.
+9|qisa-cavab|My brother didn't come but my sister does.|My brother didn't come but my sister did.
+9|qisa-cavab|Is there {G} near here? Yes, it is.|Is there {G} near here? Yes, there is.
+9|qisa-cavab|Were there many people there? Yes, they were.|Were there many people there? Yes, there were.
+9|qisa-cavab|Were you {Sd}? Yes, I am.|Were you {Sd}? Yes, I was.
+9|qisa-cavab|Was {S3} at home? No, {p} isn't.|Was {S3} at home? No, {p} wasn't.
+9|so-neither|I'd like {food}. So do I.|I'd like {food}. So would I.
+9|so-neither|I would like to go to {City}. So do I.|I would like to go to {City}. So would I.
+9|so-neither|My {Nn} is {Col}. So does mine.|My {Nn} is {Col}. So is mine.
+9|so-neither|My {Nn} isn't {Col}. Neither does mine.|My {Nn} isn't {Col}. Neither is mine.
+9|so-neither|I won't be at home {soon}. Neither do I.|I won't be at home {soon}. Neither will I.
+9|so-neither|I will {V} {O} {soon}. So do I.|I will {V} {O} {soon}. So will I.
+9|so-neither|I was at home {past}. So did my brother.|I was at home {past}. So was my brother.
+9|so-neither|I didn't {V} {O}. Neither do I.|I didn't {V} {O}. Neither did I.
+9|so-neither|I wasn't {Sd}. Neither did I.|I wasn't {Sd}. Neither was I.
+9|so-neither|{S3} can't {V} {O} and neither do {my} friends.|{S3} can't {V} {O} and neither can {my} friends.
+9|sual-sonlugu|Nobody called, didn't they?|Nobody called, did they?
+9|sual-sonlugu|{S2} never {Vd} {O}, didn't {p}?|{S2} never {Vd} {O}, did {p}?
+9|sual-sonlugu|You have got a {Nn}, don't you?|You have got a {Nn}, haven't you?
+9|sual-sonlugu|{S3} has got a {Nn}, doesn't {p}?|{S3} has got a {Nn}, hasn't {p}?
+9|sual-sonlugu|That is your {Nn}, doesn't it?|That is your {Nn}, isn't it?
+9|sual-sonlugu|Those are your {Nns}, isn't it?|Those are your {Nns}, aren't they?
+9|sual-sonlugu|There is {G} near here, isn't it?|There is {G} near here, isn't there?
+9|sual-sonlugu|There are a lot of people here, aren't they?|There are a lot of people here, aren't there?
+9|sual-sonlugu|{S2} should {V} {O}, don't {p}?|{S2} should {V} {O}, shouldn't {p}?
+9|sual-sonlugu|{S2} {was} late, didn't {p}?|{S2} {was} late, {was}n't {p}?
+9|sual-sonlugu|{S3} {have} {Vn} {O}, didn't {p}?|{S3} {have} {Vn} {O}, {have}n't {p}?
+9|sual-sonlugu|{S3} {have}n't {Vn} {O}, did {p}?|{S3} {have}n't {Vn} {O}, {have} {p}?
+13|take|We made a taxi to {far}.|We took a taxi to {far}.;We got a taxi to {far}.
+13|take|{S} made the {Ntr} to {City}.|{S} took the {Ntr} to {City}.;{S} got the {Ntr} to {City}.
+13|take|It makes an hour to get to {City}.|It takes an hour to get to {City}.
+13|take|It made two hours to {V} {O}.|It took two hours to {V} {O}.
+13|take|How long does it make to get to {far}?|How long does it take to get to {far}?
+13|take|The {Ntr} makes ten minutes.|The {Ntr} takes ten minutes.
+13|take|Please do a seat.|Please take a seat.
+13|take|Come in and make a seat.|Come in and take a seat.
+13|take|You must make this medicine {every}.|You must take this medicine {every}.
+13|take|{S} drank a pill and went to bed.|{S} took a pill and went to bed.
+13|take|{S} {have} to drink {my} medicine.|{S} {have} to take {my} medicine.
+13|take|Make your {Nn} with you.|Take your {Nn} with you.
+13|take|Don't forget to make your {Nn} with you.|Don't forget to take your {Nn} with you.
+13|take|{S3} made the dog for a walk.|{S3} took the dog for a walk.
+13|take|{S3} makes {my} children to school {every}.|{S3} takes {my} children to school {every}.
+13|take|Could you do a photo of {him}?|Could you take a photo of {him}?
+13|get-sey|{S} made a letter from {A} {past}.|{S} got a letter from {A} {past}.;{S} had a letter from {A} {past}.
+13|get-sey|{S} made married {past}.|{S} got married {past}.
+13|get-sey|When did {S2} make married?|When did {S2} get married?
+13|get-sey|{S} became a present from {A}.|{S} got a present from {A}.
+13|get-sey|{S} became an email {past}.|{S} got an email {past}.
+13|get-sey|{S3} was ill but {p} made better.|{S3} was ill but {p} got better.
+13|get-sey|It makes dark early in winter.|It gets dark early in winter.
+13|get-sey|It is making {J}.|It is getting {J}.
+13|get-sey|{S} made lost in the old town.|{S} got lost in the old town.
+13|get-sey|Where did {S2} became this {Nn}?|Where did {S2} get this {Nn}?
+13|get-sey|Can you make me a glass of water? I am thirsty.|Can you get me a glass of water? I am thirsty.
+13|get-sey|{S} {have} made a new job.|{S} {have} got a new job.
+13|have-sey|{S} drank lunch with {A}.|{S} had lunch with {A}.
+13|have-sey|What time do you make dinner? We eat at seven.|What time do you have dinner? We eat at seven.
+13|have-sey|{S} {was} drinking breakfast when I called.|{S} {was} having breakfast when I called.
+13|have-sey|{S3} {have} made an accident.|{S3} {have} had an accident.
+13|have-sey|{S} did an accident with {my} car {past}.|{S} had an accident with {my} car {past}.
+13|have-sey|{S} made a cold last week.|{S} had a cold last week.
+13|have-sey|{S} {am} doing a shower.|{S} {am} having a shower.;{S} {am} taking a shower.
+13|have-sey|{S} {am} making a holiday in {City}.|{S} {am} having a holiday in {City}.
+13|have-sey|We did dinner in a restaurant {past}.|We had dinner in a restaurant {past}.
+13|have-sey|Do a nice day!|Have a nice day!
+13|have-sey|Did you make a good holiday?|Did you have a good holiday?
+13|have-sey|We are making a meeting {soon}.|We are having a meeting {soon}.
+13|have-sey|{S} made an argument with {A}.|{S} had an argument with {A}.
+13|make-do|Don't make that!|Don't do that!
+13|make-do|What are you making {soon}? I am going to the cinema.|What are you doing {soon}? I am going to the cinema.
+13|make-do|What does your father make? He is {Job}.|What does your father do? He is {Job}.
+13|make-do|{S} {have} made all {my} work.|{S} {have} done all {my} work.
+13|make-do|{S} made {my} best but it was too difficult.|{S} did {my} best but it was too difficult.
+13|make-do|{S} did a decision very quickly.|{S} made a decision very quickly.
+13|make-do|{S3} did a lot of money last year.|{S3} made a lot of money last year.
+13|make-do|Who did this soup? It is very good.|Who made this soup? It is very good.
+13|make-do|I did a cake for {A}.|I made a cake for {A}.
+13|make-do|{S3} {am} doing coffee in the kitchen.|{S3} {am} making coffee in the kitchen.
+13|make-do|This fish does me ill.|This fish makes me ill.
+13|make-do|The news did {him} happy.|The news made {him} happy.
+13|make-do|The noise does me {Sd}.|The noise makes me {Sd}.
+13|ask|I want to make a question.|I want to ask a question.
+13|ask|Can I make you a question?|Can I ask you a question?
+13|ask|The teacher made {him} a question.|The teacher asked {him} a question.
+13|ask|The teacher made us some questions.|The teacher asked us some questions.
+13|ask|Can I do a question, please?|Can I ask a question, please?
+13|go-for|{S} went to walk with {my} dog.|{S} went for a walk with {my} dog.
+13|go-for|Let's go to a coffee.|Let's go for a coffee.
+13|go-for|{S} went to a run before breakfast.|{S} went for a run before breakfast.
+13|go-home|{S} {have} gone to out.|{S} {have} gone out.
+13|go-home|Are you going to there {soon}?|Are you going there {soon}?
+13|go-home|When did {S2} get to home?|When did {S2} get home?
+13|go-home|{S} got to home very late.|{S} got home very late.
+13|go-home|Can you come to here, please?|Can you come here, please?
+13|go-home|{S} went for shopping with {A}.|{S} went shopping with {A}.
+18|zerf-yeri|{S} often {have} gone there.|{S} {have} often gone there.
+18|zerf-yeri|{S} always {have} {Vn} {O}.|{S} {have} always {Vn} {O}.
+18|zerf-yeri|My sisters live both in {City}.|My sisters both live in {City}.
+18|zerf-yeri|My friends live all in {City}.|My friends all live in {City}.
+18|zerf-yeri|My parents like both {food}.|My parents both like {food}.
+18|zerf-yeri|We went all to the {Shw}.|We all went to the {Shw}.
+18|zerf-yeri|{S3} {livex} also in {City}.|{S3} also {livex} in {City}.
+18|zerf-yeri|{S} {Vd} also {O}.|{S} also {Vd} {O}.
+18|zerf-yeri|You should lock always the door.|You should always lock the door.
+18|zerf-yeri|I will remember always this day.|I will always remember this day.
+18|zerf-yeri|{S} {have} been always {Sd}.|{S} {have} always been {Sd}.
+18|zerf-yeri|Do you go usually to work by car?|Do you usually go to work by car?
+18|zerf-yeri|Do you drink usually coffee in the morning?|Do you usually drink coffee in the morning?
+18|zerf-yeri|Never I {V} {O}.|I never {V} {O}.
+18|still-yet|{S} still {am} waiting.|{S} {am} still waiting.
+18|still-yet|{S} still {am} in bed.|{S} {am} still in bed.
+18|still-yet|{S} can't still find {my} {Nn}.|{S} still can't find {my} {Nn}.
+18|still-yet|Has yet the {Ntr} arrived?|Has the {Ntr} arrived yet?
+18|sona|{S3} speaks English too very well.|{S3} speaks English very well too.
+18|sona|{S} {Vd} too {O}.|{S} {Vd} {O} too.
+18|sona|I want to learn very well English.|I want to learn English very well.
+18|soz-sirasi|{S} opened slowly the door.|{S} opened the door slowly.;{S} slowly opened the door.
+18|soz-sirasi|{S} read quickly the letter.|{S} read the letter quickly.;{S} quickly read the letter.
+18|soz-sirasi|{S} did carefully {my} homework.|{S} did {my} homework carefully.;{S} carefully did {my} homework.
+18|soz-sirasi|{S} saw in the park a dog.|{S} saw a dog in the park.
+18|soz-sirasi|{S} found under the bed {my} {Nn}.|{S} found {my} {Nn} under the bed.
+18|soz-sirasi|{S} {am} going {soon} to the {Kino}.|{S} {am} going to the {Kino} {soon}.
+18|soz-sirasi|{S} went {past} to the {Kino}.|{S} went to the {Kino} {past}.
+18|soz-sirasi|{S} drank in the morning tea.|{S} drank tea in the morning.
+18|soz-sirasi|I eat {every} {food}.|I eat {food} {every}.
+18|soz-sirasi|{S} invited to the party {A}.|{S} invited {A} to the party.
+18|soz-sirasi|{S} {have} known for {years} {A}.|{S} {have} known {A} for {years}.
+18|kime|I told to {A} a story.|I told {A} a story.
+18|kime|{S} lent to {A} {my} {Nn}.|{S} lent {A} {my} {Nn}.
+18|kime|I will send to you an email.|I will send you an email.
+18|kime|{S} made for {A} a cake.|{S} made {A} a cake.;{S} made a cake for {A}.
+18|kime|{S} bought for {A} a {Nn}.|{S} bought {A} a {Nn}.;{S} bought a {Nn} for {A}.
+18|kime|Show the {Nns} me, please.|Show me the {Nns}, please.
+18|kime|My father taught to me English.|My father taught me English.
+18|sifet-yeri|It is a house very {Lg}.|It is a very {Lg} house.
+18|sifet-yeri|{S} {have} a {Nn} very {Lg}.|{S} {have} a very {Lg} {Nn}.
+13|have-sey|What time did you drink lunch?|What time did you have lunch?

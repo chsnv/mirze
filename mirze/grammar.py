@@ -544,6 +544,8 @@ def leave_it(words, i, x):
         return True  # what is Murad cooking?
     if x in ("INS:is", "INS:are") and low[i] in ("open", "close") and nxt == "at":
         return True  # the banks open at nine
+    if x[:5] == "REPL:" and i and low[i - 1] in (".", "!") and low[i + 2:i + 3] == ["?"] and low[i + 1] in I_BE and x[5:].endswith("n't") != low[i].endswith("n't"):
+        return True  # I work in a bank. Do you? That is interest, not a question tag
     if x == "REPL:there" and low[i] == "it" and not {"there", "yesterday", "tomorrow", "tonight", "last", "next", "ago", "much", "many", "lot", "some", "any", "two", "three"} & set(low) and not {"in", "on", "at", "near", "here", "there", "under", "behind", "between", "next", "opposite"} & set(low[i + 1:]) and low[i + 1:i + 4] != ["a", "lot", "of"]:
         return True  # it is a big park; but "was it a lot of snow" → there
     if low[i].endswith("n't") and x[:5] == "REPL:" and not x.endswith("n't") and x not in ("REPL:not", "REPL:not to") and not any(y.endswith("n't") or y in NO and not (k and k < i and low[k - 1].endswith("ing")) for k, y in enumerate(low) if k != i):

@@ -100,6 +100,9 @@ meqsed: { ad: "Nə üçün? to ...", qayda: "Məqsəd to + adi fel ilə deyilir,
 do-sey: { ad: "do ilə deyilənlər", qayda: "homework, shopping, housework, cooking, exercise sözləri do ilə işlənir, make ilə yox.", misal: "I did my homework." }
 have-sey: { ad: "have ilə deyilənlər", qayda: "breakfast, a shower, a party, a rest, a good time, a dream sözləri have ilə işlənir.", misal: "We had a party. I had a bad dream." }
 take-photo: { ad: "take a photo", qayda: "Şəkil çəkmək take a photo, imtahan vermək take an exam deyilir.", misal: "She took a photo." }
+take: { ad: "take ilə deyilənlər", qayda: "Avtobusa, taksiyə minmək, dərman içmək, nəyisə özü ilə götürmək take ilə deyilir. Vaxt aparanda: it takes.", misal: "I took the bus. It takes ten minutes." }
+get-sey: { ad: "get ilə deyilənlər", qayda: "get \"almaq, çatmaq, olmaq\" deməkdir: get a letter, get to work, get married, get better. become \"almaq\" demək deyil.", misal: "I got a letter. She got married." }
+ask: { ad: "ask a question", qayda: "Sual vermək ask a question deyilir, make və do ilə yox.", misal: "Can I ask a question?" }
 go-home: { ad: "go home, go shopping", qayda: "go-dan sonra home, here, there və -ing formalı sözlər to olmadan gəlir.", misal: "I went home. We went shopping." }
 go-for: { ad: "go for a walk, go on holiday", qayda: "Gəzinti, üzmək, qaçış: go for a walk. Tətil, səfər: go on holiday, go on a trip.", misal: "Let's go for a walk." }
 ozum: { ad: "myself, himself ...", qayda: "Özüm, özün, özü: myself, yourself, himself, herself, itself. Cəmdə: ourselves, yourselves, themselves.", misal: "He did it himself." }

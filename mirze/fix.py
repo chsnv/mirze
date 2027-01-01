@@ -345,7 +345,13 @@ def wave5(low, i, kind, x):
         if x in ("have", "has", "had", "having") and (w in ("do", "does", "did", "doing", "done", "see", "sees", "saw") or w[:2] in ("ma", "ta", "to")) and HAVING & set(low[i + 1:i + 5]):
             return "have-sey"
         if x in ("take", "takes", "took", "taking", "taken"):
-            return "take-photo"
+            if {"photo", "photos", "picture", "pictures", "exam", "exams", "test"} & set(low[i + 1:i + 5]):
+                return "take-photo"
+            return "it-takes" if prev == "it" or "long" in low[:i] else "take"
+        if x in ("ask", "asks", "asked", "asking"):
+            return "ask"
+        if x in ("get", "gets", "got", "getting"):
+            return "get-sey"
         if x in ("make", "makes", "made", "making") and w in ("do", "does", "did", "doing", "done"):
             return "make-do"
         if x.endswith(("self", "selves")):
