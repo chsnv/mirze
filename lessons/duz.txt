@@ -64,3 +64,30 @@
 12|Have you got change for a ticket?
 16|Learn these words.
 16|Read this text.
+20|{S3} looked at the photos and smiled.
+20|{S} looked for {my} {Ck} but didn't find them.
+20|We walked through the park to the station.
+20|I am sorry for the noise.
+20|The children sat at the back and talked.
+20|{S3} worked until six and then went home.
+12|{S3} stopped to buy some bread.
+12|I remember closing the door.
+12|{S3} likes to read in bed.
+12|{S3} saw {A} in the street.
+14|I talked to {him} {past}.
+14|{S3} talked to {A} and then called {obj} again.
+14|I like her {Nn}.
+15|I like the coffee in this shop.
+15|The dogs in our street are very noisy.
+15|The life of a farmer is hard.
+15|{S3} told us a long story.
+15|The weather was beautiful {past}.
+15|{S3} bought an old {Nn} and a new one.
+16|Anybody can learn to swim.
+16|You can call me any time.
+16|Some people don't like {Act}.
+16|Both of my brothers live in {City}.
+17|This is a more interesting {Shw}.
+17|{S3} worked hard all day.
+17|The soup tastes good.
+17|{S3} looks tired today.

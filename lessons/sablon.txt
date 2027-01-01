@@ -4507,3 +4507,105 @@
 10|dolayi-sual|Can you tell me how much is this {Nn}?|Can you tell me how much this {Nn} is?
 10|dolayi-sual|I don't know where are my {Ck}.|I don't know where my {Ck} are.
 10|dolayi-sual|I wonder when will {S3} come back.|I wonder when {S3} will come back.
+20|yer-sozleri|I met my wife in a wedding.|I met my wife at a wedding.
+20|yer-sozleri|{S} met {A} in a party {past}.|{S} met {A} at a party {past}.
+20|yer-sozleri|There were many people in the bus stop.|There were many people at the bus stop.
+20|yer-sozleri|{S} {was} waiting for me on the bus stop.|{S} {was} waiting for me at the bus stop.
+20|yer-sozleri|{S3} put the letter to {my} pocket.|{S3} put the letter in {my} pocket.;{S3} put the letter into {my} pocket.
+20|yer-sozleri|{S3} put the {Nns} to the box and closed it.|{S3} put the {Nns} in the box and closed it.;{S3} put the {Nns} into the box and closed it.
+20|yer-sozleri|Put your coat to the chair and sit down.|Put your coat on the chair and sit down.
+20|yer-sozleri|We hung the picture in the wall above the sofa.|We hung the picture on the wall above the sofa.
+20|yer-sozleri|{S3} {livex} in the third floor of an old building.|{S3} {livex} on the third floor of an old building.
+20|yer-sozleri|Write your name on the top of the page, please.|Write your name at the top of the page, please.
+20|onsoz-lazim|{S3} {am} always asking money.|{S3} {am} always asking for money.
+20|onsoz-lazim|The boy asked a glass of water.|The boy asked for a glass of water.
+20|onsoz-lazim|If you need help, ask it.|If you need help, ask for it.
+20|onsoz-lazim|{S3} asked me my phone number and called me later.|{S3} asked me for my phone number and called me later.
+20|onsoz|My son is looking at his shoes, he can't find them.|My son is looking for his shoes, he can't find them.
+20|onsoz|I am looking at my {Ck}. Have you seen them?|I am looking for my {Ck}. Have you seen them?
+20|onsoz|{S3} lost {my} job and {am} looking at a new one.|{S3} lost {my} job and {am} looking for a new one.
+20|vaxt-onsozu|My birthday is on September.|My birthday is in September.
+20|vaxt-onsozu|The weather is very hot here on July and August.|The weather is very hot here in July and August.
+20|vaxt-onsozu|We always have a big dinner in Friday evening.|We always have a big dinner on Friday evening.
+20|vaxt-onsozu|{S} {was} at home in Sunday morning.|{S} {was} at home on Sunday morning.
+20|vaxt-onsozu|The {Shw} starts in half past seven.|The {Shw} starts at half past seven.
+20|until-during|I can wait for you by six o'clock, then I must go.|I can wait for you until six o'clock, then I must go.
+20|until-during|You must bring the {Nns} back until Friday.|You must bring the {Nns} back by Friday.
+20|until-during|{S} {was} very nervous during {p} {was} waiting.|{S} {was} very nervous while {p} {was} waiting.
+12|to-feli|Don't forget taking your {Nn}.|Don't forget to take your {Nn}.
+12|to-feli|Don't forget calling your mother {soon}.|Don't forget to call your mother {soon}.
+12|to-feli|Remember closing the windows before you go out.|Remember to close the windows before you go out.
+12|let-make|I saw {him} to cross the street.|I saw {him} cross the street.;I saw {him} crossing the street.
+12|let-make|I heard {A} to sing in the next room.|I heard {A} singing in the next room.;I heard {A} sing in the next room.
+12|let-make|The teacher made us to write the exercise again.|The teacher made us write the exercise again.
+12|let-make|Can you help me to carrying this box?|Can you help me to carry this box?;Can you help me carry this box?
+12|ing-forma|{S3} finished to {V} and went to bed.|{S3} finished {Vg} and went to bed.
+12|ing-forma|They suggested to go by {By}.|They suggested going by {By}.
+12|ing-forma|I am tired of to wait for {him}.|I am tired of waiting for {him}.
+12|isteyirem-ki|I want that you help me with this {Nn}.|I want you to help me with this {Nn}.
+12|isteyirem-ki|My parents want that I study in {City}.|My parents want me to study in {City}.
+12|isteyirem-ki|Do you want that I open the window?|Do you want me to open the window?
+12|meqsed|{S3} went to the shop for buy some milk.|{S3} went to the shop to buy some milk.
+12|meqsed|I called my friend for to say thank you.|I called my friend to say thank you.
+12|meqsed|We need some chairs for sit on.|We need some chairs to sit on.
+14|ozum|{S3} made the table {obj}. It looks great.|{S3} made the table {self}. It looks great.
+14|ozum|{S3} painted the room {obj}, nobody helped.|{S3} painted the room {self}, nobody helped.
+14|ozum|The old man was talking to him when nobody was there.|The old man was talking to himself when nobody was there.
+14|ozum|Help you to some cake!|Help yourself to some cake!
+14|ozum|Children, help yourself to some cake!|Children, help yourselves to some cake!
+14|ozum|Enjoy you at the party, children!|Enjoy yourselves at the party, children!
+14|ozum|Did {S3} enjoy {obj} at the party?|Did {S3} enjoy {self} at the party?
+14|ozum|The cat is washing it in the sun.|The cat is washing itself in the sun.
+14|ozum|Be careful, the plate is hot! Don't burn you!|Be careful, the plate is hot! Don't burn yourself!
+14|ozum|I don't need help, I can do it me.|I don't need help, I can do it myself.
+14|my-mine|{S3} is a friend of me from school.|{S3} is a friend of mine from school.
+14|my-mine|I live with two friends of my.|I live with two friends of mine.
+14|my-mine|Is this your {Nn}? No, mine {Nn} is black.|Is this your {Nn}? No, my {Nn} is black.
+14|my-mine|Our {Nn} is old but their is new.|Our {Nn} is old but theirs is new.
+14|my-mine|Your {Nn} is nice but I like her more, it is bigger.|Your {Nn} is nice but I like hers more, it is bigger.
+14|yiyelik-s|What is the name of this street's?|What is the name of this street?
+14|yiyelik-s|I can't remember the name of the film's.|I can't remember the name of the film.
+14|yiyelik-s|I need the today's newspaper.|I need today's newspaper.
+14|evezlik|Him is my best friend from school.|He is my best friend from school.
+14|evezlik|I know these girls but I don't know they parents.|I know these girls but I don't know their parents.
+15|artikl-lazim|My room is on the first floor and my sister's on second.|My room is on the first floor and my sister's on the second.
+15|artikl-lazim|We have a same {Nn} as our neighbours.|We have the same {Nn} as our neighbours.
+15|artikl-lazim|{S3} and I work in a same office.|{S3} and I work in the same office.
+15|artikl-lazim|My father listens to radio in the car.|My father listens to the radio in the car.
+15|artikl-lazim|I heard it on radio this morning.|I heard it on the radio this morning.
+15|artikl-lazim|My mother is in the kitchen and my father is in garden.|My mother is in the kitchen and my father is in the garden.
+15|artikl-lazim|I bought a {Nn} and a lamp. Lamp was cheap.|I bought a {Nn} and a lamp. The lamp was cheap.
+15|artikl-lazim|Moon is very bright tonight.|The moon is very bright tonight.
+15|artikl-lazim|My aunt lives in United States.|My aunt lives in the United States.
+15|artikl-lazim|We always go to same restaurant on Fridays.|We always go to the same restaurant on Fridays.
+15|artiq-artikl|I like the coffee more than tea.|I like coffee more than tea.
+15|artiq-artikl|I prefer the tea to coffee in the morning.|I prefer tea to coffee in the morning.
+15|artiq-artikl|My daughter is afraid of the dogs and cats.|My daughter is afraid of dogs and cats.
+15|artiq-artikl|It was a beautiful weather last weekend.|It was beautiful weather last weekend.
+15|artiq-artikl|We travelled by the {By} from {City} to the sea.|We travelled by {By} from {City} to the sea.
+15|artiq-artikl|{S3} {have} a long hair and blue eyes.|{S3} {have} long hair and blue eyes.
+15|a-an|{S3} waited for a hour and went home.|{S3} waited for an hour and went home.
+15|a-an|{S3} wants to study at an university in {City}.|{S3} wants to study at a university in {City}.
+16|most-of|Both of restaurants are very good.|Both restaurants are very good.;Both of the restaurants are very good.
+16|every-all|Each of children has a small garden.|Each of the children has a small garden.
+16|every-all|Each of rooms has a big window.|Each of the rooms has a big window.
+16|every-all|Every students in the class passed the exam.|Every student in the class passed the exam.
+16|every-all|Everybody in my family like {food}.|Everybody in my family likes {food}.
+16|iki-inkar|Anybody knows the answer, it is a secret.|Nobody knows the answer, it is a secret.
+16|iki-inkar|Anybody was at home, so I went away.|Nobody was at home, so I went away.
+16|some-any|Who did you see there? Anybody.|Who did you see there? Nobody.
+16|some-any|What did you buy? Anything.|What did you buy? Nothing.
+16|some-any|What did {S3} say? Anything.|What did {S3} say? Nothing.
+16|this-these|I don't like these {Nn}, have you got another one?|I don't like this {Nn}, have you got another one?
+16|this-these|Those {Nn} over there is very old.|That {Nn} over there is very old.
+16|many-much|There are too much people in this room.|There are too many people in this room.
+17|enough-too|I haven't got money enough for a taxi.|I haven't got enough money for a taxi.
+17|enough-too|We don't have time enough to eat before the {Shw}.|We don't have enough time to eat before the {Shw}.
+17|enough-too|There aren't chairs enough for all the people.|There aren't enough chairs for all the people.
+17|than|This hotel is most expensive than that one.|This hotel is more expensive than that one.
+17|than|My new job is most interesting than my old one.|My new job is more interesting than my old one.
+17|best-in|It is the more beautiful beach in the country.|It is the most beautiful beach in the country.
+17|sifet-feel|The news was very surprised.|The news was very surprising.
+17|sifet-feel|{S} {was} boring at the lesson {past}.|{S} {was} bored at the lesson {past}.
+17|zerf|{S3} can't read as good as me.|{S3} can't read as well as me.
+17|zerf|{S3} speaks English very good.|{S3} speaks English very well.
