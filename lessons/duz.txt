@@ -91,3 +91,24 @@
 17|{S3} worked hard all day.
 17|The soup tastes good.
 17|{S3} looks tired today.
+6|{S3} {am} going to the {Shw} {soon}.
+6|I am meeting {A} {soon}.
+6|The {Ntr} leaves at six tomorrow morning.
+6|{S3} will be at home {soon}.
+6|I hope you will like it.
+8|It was a beautiful day.
+8|It was my first day at school.
+8|It is a small town near the sea.
+8|It wasn't easy, but we did it.
+8|There was a lot to do.
+2|{S3} gets up early and goes to work.
+2|We had dinner and then watched a film.
+2|The film was very long but we liked it.
+2|I was reading when you called.
+3|{S3} {have} gone to {City} and will come back {soon}.
+3|{S3} {have} been to {City} twice.
+3|I have known {A} for {years}.
+19|The {Nn} I bought {past} is very good.
+19|The people I work with are very friendly.
+19|I called {him} and we talked for an hour.
+1|{S3} often works at home.

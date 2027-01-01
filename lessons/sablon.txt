@@ -4609,3 +4609,61 @@
 17|sifet-feel|{S} {was} boring at the lesson {past}.|{S} {was} bored at the lesson {past}.
 17|zerf|{S3} can't read as good as me.|{S3} can't read as well as me.
 17|zerf|{S3} speaks English very good.|{S3} speaks English very well.
+6|going-to|My brother will going to buy a car.|My brother is going to buy a car.
+6|going-to|{S3} will going to {V} {O} {soon}.|{S3} {am} going to {V} {O} {soon}.
+6|going-to|Look at the sky! It will going to rain.|Look at the sky! It is going to rain.
+6|going-to|Are they go to sell their {Nn}?|Are they going to sell their {Nn}?
+6|going-to|{S3} {am} going to buying a new {Nn}.|{S3} {am} going to buy a new {Nn}.
+6|going-to|What {S2} {am} going to do after school?|What {am} {S2} going to do after school?
+6|gelecek-will|{S3} wills be happy to see you.|{S3} will be happy to see you.
+6|gelecek-will|{S3} wills help you if you ask nicely.|{S3} will help you if you ask nicely.
+6|gelecek-will|{S3} will helps you with your bags.|{S3} will help you with your bags.
+6|gelecek-will|{S} will be not late, don't worry.|{S} will not be late, don't worry.;{S} won't be late, don't worry.
+6|gelecek-will|{S} will be not at home {soon}.|{S} will not be at home {soon}.;{S} won't be at home {soon}.
+6|gelecek-will|It will be not easy, but we must try.|It will not be easy, but we must try.;It won't be easy, but we must try.
+6|gelecek-will|{S} {am} going to the dentist {soon}, so {p} {do}n't be at work.|{S} {am} going to the dentist {soon}, so {p} won't be at work.
+6|gelecek-will|{S} {do}n't be at home {soon}.|{S} won't be at home {soon}.
+6|gelecek-will|I think it rains tomorrow, take an umbrella.|I think it will rain tomorrow, take an umbrella.
+6|gelecek-will|I think {S3} {Vs} {O} {soon}.|I think {S3} will {V} {O} {soon}.
+6|gelecek-will|I am sure you pass the exam next week.|I am sure you will pass the exam next week.
+6|gelecek-will|Don't worry, {S3} {am} call you later.|Don't worry, {S3} will call you later.
+6|gelecek-will|The bag looks heavy. I help you with it.|The bag looks heavy. I will help you with it.
+6|gelecek-will|It is cold in here. I close the window.|It is cold in here. I will close the window.
+6|gelecek-will|In ten years people will living on the moon.|In ten years people will live on the moon.
+6|gelecek-will|{S3} will can {V} {O} {soon}.|{S3} will be able to {V} {O} {soon}.
+6|gelecek-will|Do you think will {S3} come?|Do you think {S3} will come?
+8|there-it|It wasn't any milk, so I drank tea.|There wasn't any milk, so I drank tea.
+8|there-it|It wasn't any {Unc} in the house.|There wasn't any {Unc} in the house.
+8|there-it|It was nobody at home, so I went away.|There was nobody at home, so I went away.
+8|there-it|Will be a lot of traffic in the morning.|There will be a lot of traffic in the morning.
+8|there-it|Will be a lot of people at the {Shw} {soon}.|There will be a lot of people at the {Shw} {soon}.
+8|there-it|I think it will be a lot of snow this winter.|I think there will be a lot of snow this winter.
+8|there-it|Will it be a party {soon}?|Will there be a party {soon}?
+8|there-it|It has been an accident near the bridge.|There has been an accident near the bridge.
+8|there-it|There is dark here, turn on the light.|It is dark here, turn on the light.
+8|there-it|There was very late, so we went home.|It was very late, so we went home.
+8|there-it|Was very cold last night, so we stayed at home.|It was very cold last night, so we stayed at home.
+2|kecmis-zaman|{S3} opened the window and look out.|{S3} opened the window and looked out.
+2|kecmis-zaman|{S3} sat down and open {my} book.|{S3} sat down and opened {my} book.
+2|kecmis-zaman|{S3} took {my} {Nn} and leave the house.|{S3} took {my} {Nn} and left the house.
+2|kecmis-zaman|We ate dinner and then watch a film.|We ate dinner and then watched a film.
+2|kecmis-zaman|The boy fell down and start to cry.|The boy fell down and started to cry.
+2|kecmis-zaman|The film is very long, so we left before the end.|The film was very long, so we left before the end.
+2|kecmis-zaman|It is very cold {past}, so we stayed at home.|It was very cold {past}, so we stayed at home.
+2|kecmis-zaman|{S} {am} very tired {past}, so {p} went to bed early.|{S} {was} very tired {past}, so {p} went to bed early.
+2|sual-sirasi|How much did cost your new {Nn}?|How much did your new {Nn} cost?
+2|sual-sirasi|What time did start the {Shw}?|What time did the {Shw} start?
+2|sual-sirasi|Where did go your friends after the {Shw}?|Where did your friends go after the {Shw}?
+2|sual-sirasi|When did leave the {Ntr}?|When did the {Ntr} leave?
+3|perfect-forma|{S3} {have} gone to {City} three times.|{S3} {have} been to {City} three times.
+3|perfect-forma|We have gone to this restaurant many times.|We have been to this restaurant many times.
+19|who-which|Did you see the film was on TV last night?|Did you see the film that was on TV last night?
+19|who-which|I have a friend speaks five languages.|I have a friend who speaks five languages.
+19|who-which|The {Nns} are on the table are mine.|The {Nns} that are on the table are mine.
+19|who-which|We know a man works at the airport.|We know a man who works at the airport.
+19|who-which|Is this the bus goes to the centre?|Is this the bus that goes to the centre?
+19|who-which|Where is the milk was in the fridge?|Where is the milk that was in the fridge?
+19|baglayici|I don't drink coffee or I don't drink tea.|I don't drink coffee and I don't drink tea.
+1|be-uygunluq|I isn't hungry, I had a big lunch.|I am not hungry, I had a big lunch.
+1|be-uygunluq|I isn't ready, please wait.|I am not ready, please wait.
+1|be-uygunluq|I isn't working today, I am at home.|I am not working today, I am at home.
