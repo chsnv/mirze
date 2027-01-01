@@ -2,6 +2,65 @@
 
 Hər versiya 90 səhv cümlə ilə yoxlanır. "İlk cavab" o deməkdir ki, cümlələr qaydalar dondurulandan sonra verilib, Mirzə onları əvvəl görməyib. Turdan sonra tapılan səhvlər düzəldilir, ona görə köhnə turların indiki nəticəsi daha yüksəkdir və sübut sayılmır.
 
+## Hazırlanır (hələ buraxılmayıb): zəif modulların möhkəmləndirilməsi
+
+Yeni mövzu yoxdur: birinci kitabın 115 mövzusunun hamısı 0.8-də öyrədilmişdi. Bu işdə Mirzənin səhv etdiyi yerlər təkrar öyrədilir.
+
+**Yekun imtahan (eyni 945 səhv cümlə, səhvlərinə baxılmayıb): 805 → 850. 315 düzgün cümlədən 314-ü olduğu kimi qalır.** Hədəf 935-dir (hər modulda 90-dan 89). Ona hələ yalnız 7-ci modul çatıb.
+
+| Model | 945-dən düz |
+|---|---|
+| 0.8 | 805 |
+| 11-ci | 833 |
+| 12-ci | 835 |
+| 13-cü (birləşmiş) | 838 |
+| 14-cü (`ders-16`) | 849, indiki qaydalarla 850 |
+
+| Modul (45 səhv cümlədən düz) | 0.8 | İndi | Fərq |
+|---|---|---|---|
+| 1. İndiki zaman | 41 | 43 | +2 |
+| 2. Keçmiş zaman | 41 | 41 | 0 |
+| 3. Present perfect | 41 | 41 | 0 |
+| 4. Passiv | 37 | 39 | +2 |
+| 5. Fel formaları: am, do, have | 39 | 44 | +5 |
+| 6. Gələcək zaman | 42 | 41 | −1 |
+| 7. can, must, should | 45 | 45 | 0 |
+| 8. there və it | 40 | 41 | +1 |
+| 9. Köməkçi fellər, isn't it? | 32 | 37 | +5 |
+| 10. Suallar | 35 | 38 | +3 |
+| 11. Başqasının sözü | 36 | 38 | +2 |
+| 12. -ing və to | 36 | 41 | +5 |
+| 13. go, get, do, make, have | 35 | 40 | +5 |
+| 14. Əvəzliklər, yiyəlik | 34 | 41 | +7 |
+| 15. a və the | 37 | 40 | +3 |
+| 16. some, any, one, every | 39 | 40 | +1 |
+| 17. Sifət və zərf | 40 | 40 | 0 |
+| 18. Söz sırası | 36 | 39 | +3 |
+| 19. if, who, because | 42 | 42 | 0 |
+| 20. Ön sözlər | 38 | 40 | +2 |
+| 21. turn on, get up kimi fellər | 39 | 39 | 0 |
+
+| Başqa testlər | 0.8 | İndi |
+|---|---|---|
+| Köhnə modul imtahanları (3420) | 3261 | 3334 |
+| Onların düzgün cümlələri (1140) | 1133 | 1136 |
+| Çaşdırıcı testlər (hərəsi 90) | 89 və 82 | 88 və 85 |
+| Adlar və hərflər (18) | 16 | 17 |
+| Tatoeba-dan 10 000 düzgün cümlədən toxunduğu | 95 | 93 |
+
+Əlavə olunanlar:
+
+- Dərs qəlibləri 980-dən 4 723-ə çatdı. Onlardan təxminən 1 360-ı hələ heç bir bitmiş modeldə yoxdur, xeyri də ölçülməyib.
+- Dərslər indi uzun, gündəlik cümlələrdir. Mirzə qısa cümlədə bildiyi qaydanı uzun cümlədə tez-tez itirirdi.
+- `lessons/duz.txt`: 113 düzgün cümlə qəlibi. Mirzə düz cümləyə toxunmamağı öyrənir ("The new shop opened last week"). Hələ öyrədilməyib.
+- Yeni düzəlişlər: "She tells us always stories" → "She always tells us stories", "its going to" → "it's going to", "have a good travel" → "have a good trip", "he felt off his bike" → "he fell off his bike", "The baby has three months" → "The baby is three months old", "he said me goodbye" → "he said goodbye to me".
+- "I work in a bank. Do you?" kimi sual artıq səhv sayılmır.
+- Boş cümlə veriləndə proqram çökmür.
+- Bəzi düzəlişlərə yanlış qayda izahı çıxırdı (put, say/tell, söz sırası), düzəldildi. Yeni izahlar hələ qaralamadır.
+- Öyrətmə növbəsi özü işləyir (`.github/workflows/next.yml`): dərs bitəndə yeni model əvvəlki ilə eyni imtahanı verir, sonra növbəti dərs başlayır. Model geri qalsa, növbəti dərs əvvəlki modeldən davam edir.
+
+Hələ zəif olan: uzun cümlələr, phrasal verb-lər, söz sırası, "so do I". "You mustn't" → "You don't have to" düzəlişini model hələ edə bilmir.
+
 ## 0.8 (2027-01-01): birinci kitabın bütün mövzuları, 21 modul
 
 **Yekun imtahan, ilk cavab: 945 səhv cümlədən 805 (90-dan 77), 315 düzgün cümlədən 314-ü olduğu kimi qaldı.** İmtahan (`tests/s01.tsv` – `s21.tsv`) öyrətmədən əvvəl yazılıb, model onu görməyib, səhvlərinə də baxılmayıb: yalnız ballar hesablanıb.
