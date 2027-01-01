@@ -58,7 +58,7 @@ def past_slips(w, low, q):
         k = s[0]
         if low[k] in STATE and about_past(low) and low[k + 1] not in ("to", "them", "him", "her", "me", "us", "at", "against") and not low[k + 1].endswith(("self", "selves")):
             return k, k, [WAS[s[1]]], "be-lazim"  # the bus late this morning, so I missed it
-        if low[k] in NOW_BE | {"was", "were"} and (low[k + 1] in ("went", "came", "arrived", "slept") or low[k + 1] == "walked" and low[k + 2:k + 3] in (["home"], ["to"])) and low[k + 2] != "in":
+        if low[k] in NOW_BE | {"was", "were"} and (low[k + 1] in ("went", "came", "arrived", "slept") or low[k + 1] == "walked" and low[k + 2:k + 3] in (["home"], ["to"])) and low[k + 2] != "in" and not {"just", "already", "yet"} & set(low):
             return k, k + 1, [], "artiq-be"  # we are walked home
         if low[k] in ("have", "has") and low[k + 1] == "been" and low[k + 2] not in ("to", "there", "in", "at") and not base_of(low[k + 2], 3) and "when" in low[k:]:
             j = low.index("when", k)

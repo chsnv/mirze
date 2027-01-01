@@ -63,6 +63,22 @@ def once(words, new):
     return [w for i, w in enumerate(new) if not i or not w.isalpha() or w.lower() != new[i - 1].lower() or (w.lower(),) * 2 in pairs]
 
 
+SHE = {"she", "sister", "mother", "mum", "mom", "wife", "daughter", "aunt", "grandmother", "grandma", "girl", "woman", "niece", "girlfriend", "queen", "leyla", "nigar", "aysel", "aygun", "aylin", "samira", "aydan", "mary", "anna"}
+
+
+def her(words, labels):
+    """The model finds the place of "isn't he?" and "by himself"; whether it is a he or a she, the first words of the sentence say."""
+    low = [w.lower() for w in words]
+    if low[0] in ("you", "we", "they") and "," in low and low[-1:] == ["?"] and not {"think", "know", "say", "and"} & set(low[:3]):  # we are late, aren't we
+        return [x[:x.index(":") + 1] + low[0] if x in ("INS:he", "INS:she", "INS:they", "INS:we", "INS:you", "REPL:he", "REPL:she", "REPL:they", "REPL:we", "REPL:you") and i >= len(low) - 2 else x for i, x in enumerate(labels)]
+    start = low[:next((i for i, w in enumerate(low) if w in BE_DO), 3)][:3]
+    if not SHE & set(start) or {"and", "he"} & set(low[:4]):
+        return labels
+    tag = len(low) - 1 - (low[-1:] == ["?"])  # …, isn't he
+    return [x.replace(":himself", ":herself") if x == "REPL:himself" else x[:-2] + "she" if x in ("INS:he", "REPL:he") and low[-1:] == ["?"] and "," in low[max(0, i - 2):i] and i >= tag else x for i, x in enumerate(labels)]
+
+
+BE_DO = {"is", "was", "isn't", "wasn't", "has", "hasn't", "does", "doesn't", "did", "didn't", "can", "can't", "will", "won't", "and", "but", ","}
 LOW = 2.  # how much more likely a change must be than "leave it alone"
 
 
@@ -128,7 +144,7 @@ class Teacher:
             words, _ = grammar(long_form(spell(split(text))[0]))
             labels = self.labels(words)
             if any(True for _ in doubtful(words, labels)):
-                do = any(x in ("REPL:do", "REPL:does", "REPL:don't", "REPL:doesn't") for x in labels)  # the model's own choice comes first
+                do = any(x in ("REPL:do", "REPL:does", "REPL:don't", "REPL:doesn't") for x in labels) or any(a == "DEL" and b in ("FORM:s", "FORM:base") and w.lower() in ("is", "are", "am") for a, b, w in zip(labels, labels[1:], words))  # the model's own choice comes first
                 answers = [self._check(text, w) for w in ((ALWAYS, NOW) if do else (NOW, ALWAYS))]
                 if answers[0][0] != answers[1][0]:
                     self.other = answers[1]
@@ -158,6 +174,7 @@ class Teacher:
             for i, x in enumerate(labels[1:], 1):  # cows are eating → cows eat: not "are eat"
                 if x == "FORM:base" and words[i].lower().endswith("ing") and words[i - 1].lower() in ("am", "is", "are") and labels[i - 1] == "KEEP":
                     labels[i - 1] = "DEL"
+            labels = her(words, labels)
             new, more = fix(words, labels)
             new = once(words, new)
             if says_no(words) and not says_no(new):  # the "not" got lost: the sentence would say the opposite

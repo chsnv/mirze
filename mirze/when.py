@@ -57,6 +57,8 @@ def doubtful(words, labels):
         if v == known["verbs"].get(base, ["", "", ""])[2] and base not in ("come", "become", "run"):
             continue  # "the books are read every day" is right
         before = low[i - 1] if i else ""
+        if labels[i] == "SWAP" and (before.endswith(("'s", "s'")) or before in ("my", "your", "his", "her", "our", "their", "ours", "yours", "theirs", "hers")):
+            continue  # my father's is name Emin, our are chairs popular: a thing, not a verb
         named = i and any((s := subject(words, low, k)) and k + s[0] == i for k in range(i))
         sure = be == "is" and named and v != base and base in ACTION or base in ACTION and (question or before in SUBJECT - {"it"} or before in PEOPLE)  # they are eat, she is not drink
         said = {labels[k] for k in range(i, j + 1)} - {"KEEP"}
