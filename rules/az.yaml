@@ -74,3 +74,14 @@ passiv-by: { ad: "Kim tərəfindən? by", qayda: "Passivdə işi görən by ilə
 going-to: { ad: "be going to", qayda: "Qabaqcadan qurulmuş planı deyəndə am / is / are + going to + adi fel işlənir.", misal: "I am going to buy a car." }
 gelecek-will: { ad: "will", qayda: "Gələcək haqqında fikir, vəd və indi verilən qərar will + adi fel ilə deyilir. İnkarı won't olur.", misal: "I think it will be cold tomorrow." }
 yas: { ad: "Yaş", qayda: "Yaş have ilə yox, am / is / are ilə deyilir.", misal: "I am 15 years old." }
+# --- 7, 8, 9-cu modullar
+modal-do: { ad: "can, must, should ilə do işlənmir", qayda: "can, must, should sualda özü əvvələ keçir, inkarda özü n't alır. do, does əlavə olunmur.", misal: "Can you swim? I can't drive." }
+have-to: { ad: "have to", qayda: "Məcburiyyət have to / has to + adi fel ilə deyilir. Keçmişdə had to, inkarda don't have to olur.", misal: "I had to work yesterday. You don't have to come." }
+could: { ad: "can-in keçmişi: could", qayda: "Keçmişdə bacarmaq could, bacarmamaq couldn't ilə deyilir.", misal: "I couldn't sleep last night." }
+would-like: { ad: "would like to", qayda: "would like-dan sonra fel to ilə gəlir, isim isə birbaşa.", misal: "I would like to go. I would like some tea." }
+used-to: { ad: "used to", qayda: "Əvvəllər olub, indi olmayan iş used to + adi fel ilə deyilir. did varsa, use to olur.", misal: "I used to live in Ganja." }
+emr: { ad: "Do! Don't! Let's!", qayda: "Əmr və təklifdə adi fel işlənir: inkarda don't, təklifdə let's, təklifin inkarında let's not.", misal: "Don't open the door! Let's go. Let's not wait." }
+it-to: { ad: "It is easy to ...", qayda: "It is + sifətdən sonra fel to ilə gəlir.", misal: "It is easy to learn English." }
+sual-sonlugu: { ad: "Sual sonluğu: isn't it?", qayda: "Sonluqda cümlənin öz köməkçi sözü təkrar olunur. Cümlə təsdiqdirsə sonluq inkar, inkardırsa təsdiq olur.", misal: "You like tea, don't you? He isn't here, is he?" }
+too-either: { ad: "too, yoxsa either", qayda: "\"Da, də\" mənasında təsdiq cümləsinin sonunda too, inkar cümləsinin sonunda either deyilir.", misal: "I like it too. I don't like it either." }
+so-neither: { ad: "So do I, neither do I", qayda: "\"Mən də\" təsdiqdə so, inkarda neither ilə deyilir. Sonra həmin cümlənin köməkçi sözü, axırda şəxs gəlir.", misal: "I'm tired. – So am I. I don't smoke. – Neither do I." }

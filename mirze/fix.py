@@ -6,6 +6,8 @@ from .words import BE, DAYS, DO, MONTHS, OFTEN, OWN, PREPS, STATIVE, SUBJECT, VE
 
 _forms = None
 LITTLE = {"just", "already", "never", "ever"}
+MOVES = {*BE, "do", "does", "did", "have", "has", "will", "can", "could", "must", "should", "would"}
+MODAL = {"can", "could", "must", "should", "might", "would"}
 
 
 def forms():
@@ -142,15 +144,67 @@ def fix(words, labels):
 
 def one_move(words, notes):
     """"Where your brother is?": the same word put in and taken out is one mistake, of order."""
-    if words[-1:] != ["?"]:
+    low = [w.lower() for w in words]
+    so = bool({"so", "neither", "nor"} & set(low))
+    if words[-1:] != ["?"] and not so:
         return notes
     for a in notes:
         for b in notes:
             be = b[1].lower()
-            if be in BE and not b[2] and a[2].lower() == f"{be} {a[1]}".lower():
-                moved = (a[0], " ".join(words[a[0]:b[0] + 1]), " ".join([be] + words[a[0]:b[0]]), "sual-sirasi")
+            if be in MOVES and not b[2] and a[2].lower() == f"{be} {a[1]}".lower():
+                moved = (a[0], " ".join(words[a[0]:b[0] + 1]), " ".join([be] + words[a[0]:b[0]]), "sual-sirasi" if words[-1] == "?" else "so-neither")
                 return [moved if n is a else n for n in notes if n is not b]
     return notes
+
+
+def wave3(low, i, kind, x):
+    """Modules 7, 8, 9: the rule, or None."""
+    w, prev, nxt = low[i], low[i - 1] if i else "", low[i + 1] if i + 1 < len(low) else ""
+    bare = {"can't": "can"}.get(x, x.removesuffix("n't"))
+    helpers = set(BE) | {"do", "does", "did", "have", "has", "can", "will"}
+    if kind == "REPL":
+        if low[-1:] == ["?"] and len(low) > 5 and low[-4] == "," and i == len(low) - 3:
+            return "sual-sonlugu"
+        if x in ("too", "either"):
+            return "too-either"
+        if x in ("so", "neither") or prev in ("so", "neither", "nor") and x in helpers:
+            return "so-neither"
+        if i > 2 and low[i - 2] == "," and low[i - 3] in ("yes", "no") and low[i + 1:i + 2] in ([], ["."], ["!"], ["not"]):
+            return "qisa-cavab"
+        if x == "had to" or x in ("don't", "doesn't", "didn't") and w in ("haven't", "hasn't", "hadn't") and nxt == "to":
+            return "have-to"
+        if x in ("could", "couldn't") and w in ("can", "can't"):
+            return "could"
+        if bare in MODAL:
+            return "modal-do" if w.removesuffix("n't") in ("do", "does", "did") else "modaldan-sonra"
+        if x == "let's" or x == "don't" and i == 0 and low[-1:] != ["?"] or x == "not" and prev == "let's":
+            return "emr"
+        if x == "be" and "there" in low[:i]:
+            return "there-it"
+    if kind == "INS":
+        if x == "have" and w == "to" or x == "to" and prev in ("have", "has", "had"):
+            return "have-to"
+        if x in MODAL:
+            return "sual-sirasi"
+        if x == "to" and prev == "like" and any(y == "would" or y.endswith("'d") for y in low[:i]):
+            return "would-like"
+        if x == "to" and prev == "used":
+            return "used-to"
+        if x == "to" and i > 1 and (low[0] == "it's" or low[:1] == ["it"] and low[1] in ("is", "was", "will")) and i < 6:
+            return "it-to"
+        if x == "there" or x == "be" and "there" in low[:i]:
+            return "there-it"
+    if kind == "DEL" and w in MODAL and ({"do", "does", "don't", "doesn't", "didn't"} & set(low[max(0, i - 3):i])):
+        return "modal-do"
+    if kind == "DEL" and w == "be" and {"will", "won't"} & set(low[max(0, i - 3):i]):
+        return "gelecek-will"
+    if kind == "SWAP" and prev in ("so", "neither", "nor"):
+        return "so-neither"
+    if kind == "FORM" and (w == "use" and x == "ed" and nxt == "to" or low[max(0, i - 2):i] == ["used", "to"]) or kind == "DEL" and w in BE and nxt == "used":
+        return "used-to"
+    if prev == "let's" and (kind == "FORM" or kind == "DEL" and w == "to") or kind == "DEL" and w == "to" and low[:i] == ["don't"]:
+        return "emr"
+    return None
 
 
 def rule(words, i, label):
@@ -161,6 +215,9 @@ def rule(words, i, label):
     left = low[max(0, i - 3):i]
     prev = low[i - 1] if i else ""
     nxt = low[i + 1] if i + 1 < len(low) else ""
+    new = wave3(low, i, kind, x)
+    if new:
+        return new
     be = set(BE) | {"isn't", "aren't", "wasn't", "weren't"}
     if x in DO and w in be or x in be and w in DO or kind == "DEL" and w == "not" or x == "not" and kind == "INS":
         return "be-do"

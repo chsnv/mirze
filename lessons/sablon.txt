@@ -4,6 +4,8 @@
 #   {am} {was} {do} {have}  o kəsə uyğun forma   {am!} {was!} {have!}  uyğun olmayan forma
 #   {V} go  {Vs} goes  {Vx} go / goes (kəsə uyğun)  {Vd} went  {Vn} gone  {Vg} going  {Vbad} goed  {O} to the park
 #   {T} the house, the letters...  {T-} yalnız "from", "already" ilə çaşdırmayanlar   {P} {Pd} {Pn}  onun feli   {Tam} {Twas} {Thave}
+#   {S2} "I"-dən başqa hamı   {p} sonluqda təkrar: isn't {p}?   {he} {ham} {hdo} {hhave} {hwas}  cavabdakı kəs: Yes, {he} {ham}
+#   {M} can, should, must   {Mn} can't...   {G} a bank   {Gs} two banks   {W} near my house   {Ev} a party   {J} cold   {E} easy   {far} the station
 #   {every} {past} {soon} {years} {year} {food} {A}
 1|he-she-it-s|{S3} {V} {O} {every}.|{S3} {Vs} {O} {every}.
 1|s-artiq|{Sp} {Vs} {O} {every}.|{Sp} {V} {O} {every}.
@@ -80,3 +82,61 @@
 6|gelecek-will|{S} {do}n't will {V} {O} {soon}.|{S} won't {V} {O} {soon}.
 6|indiki-davam|{S} {am} {V} {O} {soon}.|{S} {am} {Vg} {O} {soon}.;{S} {am} going to {V} {O} {soon}.
 6|be-lazim|{S} {Vg} {O} {soon}.|{S} {am} {Vg} {O} {soon}.
+7|modaldan-sonra|{S} {M} to {V} {O}.|{S} {M} {V} {O}.
+7|modaldan-sonra|{S3} {M} {Vs} {O}.|{S3} {M} {V} {O}.
+7|modal-do|{S} {do}n't {M} {V} {O}.|{S} {Mn} {V} {O}.
+7|modal-do|{do} {S} {M} {V} {O}?|{M} {S} {V} {O}?
+7|sual-sirasi|When {S} {M} {V} {O}?|When {M} {S} {V} {O}?
+7|have-to|{S} {have} {V} {O} tomorrow.|{S} {have} to {V} {O} tomorrow.
+7|have-to|{S3} have to {V} {O} {every}.|{S3} has to {V} {O} {every}.
+7|have-to|{S} {have}n't to {V} {O} today.|{S} {do}n't have to {V} {O} today.
+7|have-to|{S} must {V} {O} {past}.|{S} had to {V} {O} {past}.
+7|could|{S} can't {V} {O} {past}.|{S} couldn't {V} {O} {past}.
+7|would-like|{S} would like {V} {O}.|{S} would like to {V} {O}.
+7|would-like|Would {S} like {V} {O}?|Would {S} like to {V} {O}?
+7|used-to|{S} use to {V} {O}.|{S} used to {V} {O}.
+7|used-to|{S} used to {Vd} {O}.|{S} used to {V} {O}.
+7|used-to|{S} {was} used to {V} {O}.|{S} used to {V} {O}.;{S} {was} used to {Vg} {O}.
+7|emr|No {V} {O}!|Don't {V} {O}!
+7|emr|Not {V} {O}!|Don't {V} {O}!
+7|emr|Don't to {V} {O}!|Don't {V} {O}!
+7|emr|Let's to {V} {O}.|Let's {V} {O}.
+7|emr|Let's {Vg} {O}.|Let's {V} {O}.
+7|emr|Let's don't {V} {O}.|Let's not {V} {O}.
+8|there-it|It is {G} {W}.|There is {G} {W}.
+8|there-it|There are {G} {W}.|There is {G} {W}.
+8|there-it|There is {Gs} {W}.|There are {Gs} {W}.
+8|there-it|There has {G} {W}.|There is {G} {W}.
+8|there-it|There have {Gs} {W}.|There are {Gs} {W}.
+8|there-it|Is {G} {W}?|Is there {G} {W}?
+8|there-it|There {G} {W}.|There is {G} {W}.
+8|kecmis-zaman|There is {Ev} {past}.|There was {Ev} {past}.
+8|there-it|There will {Ev} {soon}.|There will be {Ev} {soon}.
+8|there-it|There will is {Ev} {soon}.|There will be {Ev} {soon}.
+8|have-has|There have been {Ev} this week.|There has been {Ev} this week.
+8|it-lazim|Is {J} today.|It is {J} today.
+8|it-lazim|There is {J} today.|It is {J} today.
+8|it-lazim|It has {J} today.|It is {J} today.
+8|kecmis-zaman|It is {J} {past}.|It was {J} {past}.
+8|it-to|It is {E} {V} {O}.|It is {E} to {V} {O}.
+8|sual-sirasi|How far it is to {far}?|How far is it to {far}?
+9|qisa-cavab|{am} {S} tired? Yes, {he} {hdo}.|{am} {S} tired? Yes, {he} {ham}.
+9|qisa-cavab|{do} {S} like {food}? Yes, {he} {ham}.|{do} {S} like {food}? Yes, {he} {hdo}.
+9|qisa-cavab|{do} {S} like {food}? Yes, {he} {hlike}.|{do} {S} like {food}? Yes, {he} {hdo}.
+9|qisa-cavab|{do} {S} like {food}? No, {he} {ham} not.|{do} {S} like {food}? No, {he} {hdo}n't.
+9|qisa-cavab|Did {S} {V} {O} {past}? Yes, {he} {hwas}.|Did {S} {V} {O} {past}? Yes, {he} did.
+9|qisa-cavab|{have} {S} {Vn} {O}? Yes, {he} {hdo}.|{have} {S} {Vn} {O}? Yes, {he} {hhave}.
+9|qisa-cavab|Can {S} {V} {O}? Yes, {he} {hdo}.|Can {S} {V} {O}? Yes, {he} can.
+9|sual-sonlugu|{S2} {Vx} {O} {every}, {am}n't {p}?|{S2} {Vx} {O} {every}, {do}n't {p}?
+9|sual-sonlugu|{S2} {am} at home, {do}n't {p}?|{S2} {am} at home, {am}n't {p}?
+9|sual-sonlugu|{S2} can {V} {O}, {do}n't {p}?|{S2} can {V} {O}, can't {p}?
+9|sual-sonlugu|{S2} {Vd} {O} {past}, {was}n't {p}?|{S2} {Vd} {O} {past}, didn't {p}?
+9|sual-sonlugu|{S2} {have} {Vn} {O}, {do}n't {p}?|{S2} {have} {Vn} {O}, {have}n't {p}?
+9|too-either|{S} {do}n't like {food} too.|{S} {do}n't like {food} either.
+9|too-either|{S} can't {V} {O} too.|{S} can't {V} {O} either.
+9|so-neither|I like {food}. So {S2} {do}.|I like {food}. So {do} {S2}.
+9|so-neither|I like {food}. So {am} {S2}.|I like {food}. So {do} {S2}.
+9|so-neither|I don't like {food}. So {do} {S2}.|I don't like {food}. Neither {do} {S2}.
+9|so-neither|I don't like {food}. Neither {do}n't {S2}.|I don't like {food}. Neither {do} {S2}.
+9|so-neither|I am tired. So {do} {S2}.|I am tired. So {am} {S2}.
+9|do-uygunluq|{S} not {Vx} {O} {every}.|{S} {do}n't {V} {O} {every}.

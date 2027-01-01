@@ -30,7 +30,11 @@ LABELS = (["KEEP", "DEL", "SWAP"] + [f"FORM:{f}" for f in FORMS]
           + [f"INS:{w}" for w in INSERT] + [f"REPL:{w}" for w in dict.fromkeys(REPLACE)]
           # new ones go to the end: a model that knows the others goes on from there
           + ["INS:has", "INS:been", "INS:ago", "REPL:been", "REPL:yet", "REPL:a lot of",
-             "INS:by", "INS:being", "REPL:being", "INS:will", "REPL:will", "REPL:won't", "REPL:will be", "REPL:be able to", "INS:be", "REPL:already", "INS:very much", "FORM:er", "FORM:est"])
+             "INS:by", "INS:being", "REPL:being", "INS:will", "REPL:will", "REPL:won't", "REPL:will be", "REPL:be able to", "INS:be", "REPL:already", "INS:very much", "FORM:er", "FORM:est",
+             # modules 7, 8, 9
+             "INS:there", "INS:can", "INS:could", "INS:must", "INS:should", "INS:would",
+             "REPL:can", "REPL:can't", "REPL:could", "REPL:couldn't", "REPL:must", "REPL:mustn't", "REPL:should", "REPL:shouldn't", "REPL:would", "REPL:wouldn't",
+             "REPL:might", "REPL:had to", "REPL:be", "REPL:let's", "REPL:too", "REPL:either", "REPL:so", "REPL:neither"])
 
 UNCOUNTABLE = set("""advice information water milk music homework money furniture luggage baggage bread
 rice sugar salt coffee tea news traffic weather work knowledge research equipment progress help
