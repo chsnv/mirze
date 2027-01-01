@@ -522,7 +522,7 @@
 14|evezlik|The teacher sat between {S3} and I.|The teacher sat between {S3} and me.
 14|evezlik|{S3} told I about the {Nn}.|{S3} told me about the {Nn}.
 14|evezlik|They gave the {Nn} to {S}.|They gave the {Nn} to {him}.
-14|ozum|{S} {livex} by {him}.|{S} {livex} by {self}.
+14|ozum|{S} {livex} by {obj}.|{S} {livex} by {self}.
 14|ozum|{S} enjoyed {selfx} {past}.|{S} enjoyed {self} {past}.
 14|yiyelik-s|Is that {S3} {Nn}?|Is that {my} {Nn}?
 14|yiyelik-s|Where is the teacher {Nn}?|Where is the teacher's {Nn}?
@@ -3132,8 +3132,7 @@
 14|yiyelik-s|The {Nn} of Murad is {Col}.|Murad's {Nn} is {Col}.
 14|yiyelik-s|The {Nn} of Leyla is new.|Leyla's {Nn} is new.
 14|yiyelik-s|My parent's {Nn} is {Col}.|My parents' {Nn} is {Col}.
-14|ozum|{S3} did it {him}.|{S3} did it {self}.
-14|ozum|{S} {have} cut {him}.|{S} {have} cut {self}.
+14|ozum|{S3} did it {obj}.|{S3} did it {self}.
 14|ozum|{S3} {livex} by {mine}.|{S3} {livex} by {self}.
 14|ozum|I went on holiday by me.|I went on holiday by myself.
 14|ozum|Look at you in the mirror!|Look at yourself in the mirror!

@@ -132,7 +132,7 @@ def own(who):
     himself = {"i": "myself", "you": "yourself", "we": "ourselves", "they": "themselves", "he": "himself", "she": "herself"}[h]
     bad = {"i": "meself", "you": "youself", "we": "ourself", "they": "theirselves", "he": "hisself", "she": "sheself"}[h]
     name = who + ("'" if who in MANY and who[-1] == "s" else "'s")  # my friends' coats
-    return {"my": my.get(who, name), "mine": mine.get(who, name), "self": himself, "selfx": bad}
+    return {"my": my.get(who, name), "mine": mine.get(who, name), "self": himself, "selfx": bad, "obj": {"i": "me", "you": "you", "we": "us", "they": "them", "he": "him", "she": "her"}[h]}
 
 
 def verb(v, many, x):
