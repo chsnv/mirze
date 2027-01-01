@@ -236,9 +236,19 @@ def is_noun(b, j, many):
     return bool(low) and (low[-1] in DET or low[-1] in LIKE_OLD and low[0] not in ("am", "is", "are", "was", "were"))
 
 
+def shifted(a, out):
+    """Right at the end, but by moving every word one place on: makes from milk → is / made / from milk. Nobody can learn that."""
+    low = [w.lower() for w in a]
+    for i in range(len(a) - 1):
+        if out[i][:5] == "REPL:" and (out[i + 1] == f"INS:{low[i]}" or out[i + 1] == "DEL" and out[i][5:] in forms()["verbs"] and out[i][5:] not in ("do", "have", "be") and form(low[i + 1], "base") == out[i][5:]):
+            return i
+    return None
+
+
 def labels(wrong, right):
     """The work of the model for this pair, found by trying: labels with fix(wrong, labels) == right, or None."""
     a, b = split(wrong), split(right)
+    banned = set()
 
     @functools.cache
     def go(i, j):
@@ -281,7 +291,7 @@ def labels(wrong, right):
                     ways.append((f"REPL:{' '.join(b[j:j + n]).lower()}", 1, n))
         ways.append(("DEL", 1, 0))
         for name, n, m in ways:
-            rest = go(i + n, j + m)
+            rest = go(i + n, j + m) if (i, name) not in banned else None
             if rest is not None:
                 got = (name,) + ("KEEP",) * (n - 1) + rest
                 cost = sum(x != "KEEP" for x in got)
@@ -290,6 +300,10 @@ def labels(wrong, right):
         return best and best[1]
 
     out = go(0, 0)
+    while out and (i := shifted(a, out)) is not None:  # the next best way without it
+        banned.add((i, out[i]))
+        go.cache_clear()
+        out = go(0, 0)
     if (out is None or sum(x != "KEEP" for x in out) > 1) and "very much" not in wrong:  # or words that go to the end?
         for name in ("END", "END:to"):
             for i in range(len(a) - 2):
