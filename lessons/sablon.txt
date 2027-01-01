@@ -238,3 +238,10 @@
 15|artikl-lazim|{S3} is best student in the class.|{S3} is the best student in the class.
 15|artikl-lazim|{S} went to {Kino} {past}.|{S} went to the {Kino} {past}.
 15|be-uygunluq|The {Unc} are here.|The {Unc} is here.
+3|perfect-forma|{have} {S} {V} {O} yet?|{have} {S} {Vn} {O} yet?
+3|perfect-forma|{have} {S} {V} {O}?|{have} {S} {Vn} {O}?;Did {S} {V} {O}?
+3|perfect-forma|{S} {have} {V} {O} again.|{S} {have} {Vn} {O} again.
+6|he-she-it-s|The {Tr} leave at ten tomorrow.|The {Tr} leaves at ten tomorrow.
+6|sual-do|What time the {Tr} leaves tomorrow?|What time does the {Tr} leave tomorrow?
+6|sual-do|What time the {Shw} starts on Friday?|What time does the {Shw} start on Friday?
+6|he-she-it-s|The {Shw} begin at eight tonight.|The {Shw} begins at eight tonight.

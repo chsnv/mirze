@@ -22,8 +22,14 @@ def swapped(s, r):  # I have broke it; it was wrote; I drunk it all
             return change(s, i, other, "FORM:ed" if s[i].tag == "VBD" else "FORM:en")
 
 
+# "Have you wash the dishes?" is "washed", not "do you wash": only these tell that do is meant
+DO_VERBS = {"like", "love", "want", "need", "know", "live", "work", "hate", "prefer", "understand", "speak", "believe", "remember", "mean", "think", "agree", "look", "play", "smoke", "belong", "cost", "sell", "enjoy", "go"}
+DO_TIME = re.compile(r"\b(every|usually|always|often|sometimes|yesterday|ago|last (night|week|month|year|\w+day)|on \w+days|in (the (morning|evening|afternoon|summer|winter)|\d{4}))\b", re.I)
+
+
 def have_for_do(s, r):  # have you like tea? he hasn't work here
-    for i in places(s, r, lambda i: s[i].low in DID and s[i].head in s[i + 1:] and s[i].head.tag == "VB" and verb(s[i].head)):
+    timed = DO_TIME.search(text(s))
+    for i in places(s, r, lambda i: s[i].low in DID and s[i].head in s[i + 1:] and s[i].head.tag == "VB" and verb(s[i].head) and (timed or s[i].head.lemma in DO_VERBS and s[i].low[:3] != "did")):
         w, no = s[i].low, "n't" if "n't" in s[i].low else ""
         have = "has" if w[:4] == "does" or w[:3] == "did" and s[i - 1].low in ("he", "she", "it") else "have"
         if s[-1].w == "?" or no and i:

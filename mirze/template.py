@@ -31,6 +31,7 @@ FREE = {"every": ["every day", "every week", "every Sunday"], "past": ["yesterda
         "Ev": ["a party", "a concert", "a meeting", "a football match"], "J": ["cold", "hot", "windy", "sunny", "dark"], "E": ["easy", "hard", "good", "nice"], "far": ["the station", "the airport", "the school"],
         "Dw": ["the shopping", "the housework", "the cooking", "the ironing"], "Mk": ["a mistake", "a cake", "a phone call", "a decision", "a noise"], "Hv": ["a party", "a rest", "a good time", "dinner"],
         "Act": ["shopping", "swimming", "fishing", "dancing"], "Gm": ["football", "tennis", "chess"], "By": ["bus", "train", "car", "taxi"], "Job": ["a doctor", "a teacher", "a nurse", "an engineer", "an artist"],
+        "Tr": ["train", "bus", "plane", "boat"], "Shw": ["film", "match", "concert", "lesson"],
         "City": ["Baku", "Ganja", "Georgia", "Turkey"], "Kino": ["cinema", "theatre", "doctor", "airport"], "Unc": ["money", "furniture", "information", "water"],
         "years": ["five years", "ten years", "a long time"], "year": ["2010", "2015", "Monday"], "food": ["coffee", "fish", "apples"], "A": ["my uncle", "Leyla", "the students"]}
 

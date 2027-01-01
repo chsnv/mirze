@@ -127,8 +127,15 @@ def no_will(s, r):  # I think it be cold tomorrow; perhaps he come later
         return remove(s, i, "INS:will")
 
 
+TIMED = {"train", "trains", "bus", "buses", "plane", "flight", "ship", "ferry", "boat", "film", "movie", "match", "game", "concert", "show", "play", "lesson", "class", "school", "course", "exam", "meeting", "party", "shop", "shops", "store", "bank", "library", "museum", "conference", "holidays"}
+
+
+def timetable(s):  # the train leaves at ten tomorrow: right as it is
+    return any(x.low in TIMED and x.dep[:5] == "nsubj" for x in s)
+
+
 def go_tomorrow(s, r):  # I go to Baku tomorrow; what do you do tonight?
-    if not SOON.search(text(s)):
+    if not SOON.search(text(s)) or timetable(s):
         return False
     for i in places(s, r, lambda i: i > 1 and s[i].tag == "VBG" and verb(s[i]) and s[i].low != "going" and s[i - 1].low in ARE and free(s, i - 1) and s[-1].w != "?"):
         third = s[i - 1].low == "is"
@@ -140,7 +147,7 @@ def go_tomorrow(s, r):  # I go to Baku tomorrow; what do you do tonight?
 
 
 def do_tomorrow(s, r):  # what do you do tomorrow? we don't go out tonight
-    if not SOON.search(text(s)):
+    if not SOON.search(text(s)) or timetable(s):
         return False
     for i in places(s, r, lambda i: s[i].tag == "VBG" and verb(s[i]) and s[i].low != "going" or s[i].low == "going" and i + 2 < len(s) and s[i + 2].tag != "VB"):
         k = be_of(s, i)
