@@ -3686,7 +3686,7 @@
 21|down-away|Don't throw off these {Nns}, I need them.|Don't throw away these {Nns}, I need them.
 21|down-away|{S} knocked the cup and it broke.|{S} knocked over the cup and it broke.;{S} knocked the cup over and it broke.
 21|down-away|They are going to knock off this old building.|They are going to knock down this old building.
-21|down-away|They knocked out the old {Kino} last year.|They knocked down the old {Kino} last year.
+21|down-away|They knocked out the old cinema last year.|They knocked down the old cinema last year.
 21|down-away|{S} fell of the bike.|{S} fell off the bike.
 21|down-away|The fire went off because nobody put wood on it.|The fire went out because nobody put wood on it.
 21|down-away|Look on! The {Nn} is going to fall.|Look out! The {Nn} is going to fall.
@@ -3821,3 +3821,179 @@
 16|iki-inkar|I can't see nothing, it is dark.|I can't see anything, it is dark.
 16|iki-inkar|{S} didn't go nowhere {past}.|{S} didn't go anywhere {past}.
 16|iki-inkar|No one didn't come to the {Shw}.|No one came to the {Shw}.
+4|passiv|The meat must cooked well.|The meat must be cooked well.
+4|passiv|The {Nn} must repaired {soon}.|The {Nn} must be repaired {soon}.
+4|passiv|The {Nns} can bought here.|The {Nns} can be bought here.
+4|passiv|This {Nn} should cleaned {every}.|This {Nn} should be cleaned {every}.
+4|passiv|These {Nns} can be buy in any shop.|These {Nns} can be bought in any shop.
+4|passiv|The {Nn} can't repaired.|The {Nn} can't be repaired.
+4|passiv|The work will finished {soon}.|The work will be finished {soon}.
+4|passiv|Somebody was stolen my {Nn}.|Somebody has stolen my {Nn}.;Somebody stole my {Nn}.
+4|passiv|Somebody was broken the window.|Somebody has broken the window.;Somebody broke the window.
+4|passiv|My {Nn} has stolen.|My {Nn} has been stolen.
+4|passiv|My {Nns} have stolen.|My {Nns} have been stolen.
+4|passiv|The {Ntr} has repaired, we can go now.|The {Ntr} has been repaired, we can go now.
+4|passiv|This {Nn} has never been use.|This {Nn} has never been used.
+4|passiv|A new cinema is building in our street.|A new cinema is being built in our street.
+4|passiv|Two new schools are building in {City}.|Two new schools are being built in {City}.
+4|passiv|The street was cleaning when we arrived.|The street was being cleaned when we arrived.
+4|passiv|Where did this {Nn} made?|Where was this {Nn} made?
+4|passiv|When did this cinema built?|When was this cinema built?
+4|passiv|How did the window broken?|How was the window broken?
+4|passiv|Does fish sold in this shop?|Is fish sold in this shop?
+4|passiv|How many people were hurted in the accident?|How many people were hurt in the accident?
+4|passiv|{S3} {was} taking to hospital by taxi.|{S3} {was} taken to hospital by taxi.
+4|passiv|The {Shw} was saw by many people.|The {Shw} was seen by many people.
+4|passiv|She was tell about the party by {A}.|She was told about the party by {A}.
+4|passiv|The fish was ate by the children.|The fish was eaten by the children.
+4|passiv-by|This song was wrote from a famous singer.|This song was written by a famous singer.
+4|passiv-by|The window was broken from a ball.|The window was broken by a ball.
+4|passiv-by|This house was built of my grandfather.|This house was built by my grandfather.
+4|passiv-by|I was bitten with a dog.|I was bitten by a dog.
+12|to-feli|{S} forgot calling {my} mother, so she was angry.|{S} forgot to call {my} mother, so she was angry.
+12|to-feli|Don't forget closing the door when you go out.|Don't forget to close the door when you go out.
+12|to-feli|{S} forgot buying {food}, so we had nothing to eat.|{S} forgot to buy {food}, so we had nothing to eat.
+12|to-feli|Please remember locking the door when you go out.|Please remember to lock the door when you go out.
+12|to-feli|{S} {have} decided staying at home.|{S} {have} decided to stay at home.
+12|to-feli|{S} decided not {Vg} {O}.|{S} decided not to {V} {O}.
+12|to-feli|{S} {am} planning buying a {Nn}.|{S} {am} planning to buy a {Nn}.
+12|to-feli|{S} {am} trying learn English.|{S} {am} trying to learn English.
+12|to-feli|{S} tried open the window but it was stuck.|{S} tried to open the window but it was stuck.
+12|to-feli|{S} refused answer the question.|{S} refused to answer the question.
+12|to-feli|{S} offered carry my bag.|{S} offered to carry my bag.
+12|to-feli|Do you need going to {far}?|Do you need to go to {far}?
+12|to-feli|I would prefer stay at home {soon}.|I would prefer to stay at home {soon}.
+12|to-feli|I would love visiting {City} one day.|I would love to visit {City} one day.
+12|to-feli|Would you like coming to the {Shw} with me?|Would you like to come to the {Shw} with me?
+12|to-feli|I would like going out {soon}.|I would like to go out {soon}.
+12|to-feli|I don't know what say.|I don't know what to say.
+12|to-feli|{S} {do}n't know how drive.|{S} {do}n't know how to drive.
+12|to-feli|Can you show me how use this {Nn}?|Can you show me how to use this {Nn}?
+12|to-feli|We don't know where go {soon}.|We don't know where to go {soon}.
+12|to-feli|It is nice meet you.|It is nice to meet you.
+12|to-feli|It is difficult understand {him}.|It is difficult to understand {him}.
+12|to-feli|It is dangerous swim here.|It is dangerous to swim here.
+12|to-feli|It is easy for to find this street.|It is easy to find this street.
+12|to-feli|I am happy see you.|I am happy to see you.
+12|to-feli|{S} {was} surprised see us.|{S} {was} surprised to see us.
+12|ing-forma|{S} finished to {V} {O} at six.|{S} finished {Vg} {O} at six.
+12|ing-forma|Have you finished to use this {Nn}?|Have you finished using this {Nn}?
+12|ing-forma|{S} {have} stopped to smoke and {p} {am} healthy now.|{S} {have} stopped smoking and {p} {am} healthy now.
+12|ing-forma|It has stopped to rain, we can go out now.|It has stopped raining, we can go out now.
+12|ing-forma|Do you mind to wait a few minutes?|Do you mind waiting a few minutes?
+12|ing-forma|Would you mind to help me?|Would you mind helping me?
+12|ing-forma|{S3} suggested to go to {City}.|{S3} suggested going to {City}.
+12|ing-forma|{S3} {do}n't enjoy to go to parties.|{S3} {do}n't enjoy going to parties.
+12|ing-forma|We enjoy to sit in the garden in summer.|We enjoy sitting in the garden in summer.
+12|ing-forma|{S} went out without to say a word.|{S} went out without saying a word.
+12|ing-forma|Thank you for to come.|Thank you for coming.
+12|ing-forma|I am tired of wait for the {Ntr}.|I am tired of waiting for the {Ntr}.
+12|ing-forma|{S} {am} good at draw.|{S} {am} good at drawing.
+12|ing-forma|I love to swimming in the sea.|I love swimming in the sea.;I love to swim in the sea.
+12|ing-forma|{S} started to {Vg} {O}.|{S} started to {V} {O}.;{S} started {Vg} {O}.
+12|ing-forma|It started to raining when we went out.|It started to rain when we went out.;It started raining when we went out.
+12|meqsed|{S} went to {far} for to meet {A}.|{S} went to {far} to meet {A}.
+12|meqsed|{S} {am} learning English for get a better job.|{S} {am} learning English to get a better job.
+12|meqsed|I need some money for buy a {Nn}.|I need some money to buy a {Nn}.
+12|meqsed|{S} turned on the TV for watching the news.|{S} turned on the TV to watch the news.
+12|meqsed|We stopped at a small shop for buying {food}.|We stopped at a small shop to buy {food}.
+12|meqsed|{S} {have} gone out to some {food}.|{S} {have} gone out for some {food}.
+12|meqsed|I am going to the shop to some milk.|I am going to the shop for some milk.
+12|meqsed|We went to a restaurant to dinner.|We went to a restaurant for dinner.
+12|isteyirem-ki|{S} wanted me go with {him}.|{S} wanted me to go with {him}.
+12|isteyirem-ki|Do you want I help you?|Do you want me to help you?
+12|isteyirem-ki|Do you want that I close the window?|Do you want me to close the window?
+12|isteyirem-ki|I would like that you meet {A}.|I would like you to meet {A}.
+12|isteyirem-ki|I am waiting for the {Ntr} come.|I am waiting for the {Ntr} to come.
+12|isteyirem-ki|{S3} persuaded me buy a {Nn}.|{S3} persuaded me to buy a {Nn}.
+12|isteyirem-ki|My friend advised me sell the {Nn}.|My friend advised me to sell the {Nn}.
+12|isteyirem-ki|I didn't expect {him} be there.|I didn't expect {him} to be there.
+12|isteyirem-ki|{A} taught me play {Gm}.|{A} taught me to play {Gm}.;{A} taught me how to play {Gm}.
+12|let-make|My parents don't let me to go out late.|My parents don't let me go out late.
+12|let-make|{S3} let me using {my} {Nn}.|{S3} let me use {my} {Nn}.
+12|let-make|The {Shw} made us to laugh.|The {Shw} made us laugh.
+12|let-make|The story made {him} crying.|The story made {him} cry.
+15|artikl-lazim|Can you close a door, please? It is cold.|Can you close the door, please? It is cold.
+15|artikl-lazim|Where is a kitchen? I want some water.|Where is the kitchen? I want some water.
+15|artikl-lazim|I bought a {Nn} and two {Nns}. A {Nn} was expensive.|I bought a {Nn} and two {Nns}. The {Nn} was expensive.
+15|artikl-lazim|There was a man and a woman in the room. A man was very old.|There was a man and a woman in the room. The man was very old.
+15|artikl-lazim|{S} {have} got a cat and a dog. A dog is called Max.|{S} {have} got a cat and a dog. The dog is called Max.
+15|artikl-lazim|It was nice day.|It was a nice day.
+15|artikl-lazim|It is beautiful day today.|It is a beautiful day today.
+15|artikl-lazim|That is good idea!|That is a good idea!
+15|artikl-lazim|It is long way to {City}.|It is a long way to {City}.
+15|artikl-lazim|Have a seat. Would you like cup of tea?|Have a seat. Would you like a cup of tea?
+15|artikl-lazim|What is a name of your {Nn}?|What is the name of your {Nn}?
+15|artikl-lazim|{S3} is a tallest person in our family.|{S3} is the tallest person in our family.
+15|artikl-lazim|My room is on a second floor.|My room is on the second floor.
+15|artikl-lazim|We live at end of this street.|We live at the end of this street.
+15|artikl-lazim|Is there post office near here?|Is there a post office near here?
+15|artiq-artikl|What a beautiful {Nns}!|What beautiful {Nns}!
+15|artiq-artikl|What a terrible weather!|What terrible weather!
+15|artiq-artikl|We had a bad weather in {City}.|We had bad weather in {City}.
+15|artiq-artikl|{S3} {have} got a long hair.|{S3} {have} got long hair.
+15|artiq-artikl|{S3} {have} got a blue eyes.|{S3} {have} got blue eyes.
+15|artiq-artikl|{S3} {have} gone to the bed, {p} {was} tired.|{S3} {have} gone to bed, {p} {was} tired.
+15|artiq-artikl|Good night! I am going to the bed.|Good night! I am going to bed.
+15|artiq-artikl|What time do you start the work in the morning?|What time do you start work in the morning?
+15|artiq-artikl|My father finishes the work at five.|My father finishes work at five.
+15|artiq-artikl|{S3} doesn't like the {Gm}.|{S3} doesn't like {Gm}.
+15|artiq-artikl|My favourite subject at school was the history.|My favourite subject at school was history.
+15|artiq-artikl|I am learning the English.|I am learning English.
+15|artiq-artikl|We arrived at the {City} Airport at six.|We arrived at {City} Airport at six.
+15|artiq-artikl|Do you speak the English?|Do you speak English?
+15|cem|{S3} {have} got long hairs.|{S3} {have} got long hair.
+15|cem|I don't have any informations about the {Shw}.|I don't have any information about the {Shw}.
+15|cem|Can you give me some advices?|Can you give me some advice?
+17|enough-too|There aren't chairs enough for everybody.|There aren't enough chairs for everybody.
+17|enough-too|We have {Unc} enough.|We have enough {Unc}.
+17|enough-too|I haven't got money enough for a {Nn}.|I haven't got enough money for a {Nn}.
+17|enough-too|There isn't time enough.|There isn't enough time.
+17|enough-too|{S3} isn't enough {Aj} to {V} {O}.|{S3} isn't {Aj} enough to {V} {O}.
+17|enough-too|Your coat isn't enough warm.|Your coat isn't warm enough.
+17|enough-too|{S3} {do}n't work enough hard.|{S3} {do}n't work hard enough.
+17|enough-too|The soup is too hot for eat.|The soup is too hot to eat.
+17|enough-too|This bag is too heavy for carry.|This bag is too heavy to carry.
+17|enough-too|This coffee is too much hot.|This coffee is too hot.
+17|enough-too|{S3} is too much {Aj} for this work.|{S3} is too {Aj} for this work.
+17|enough-too|The {Nn} is too much {Lg}, I can't buy it.|The {Nn} is too {Lg}, I can't buy it.
+17|much-better|It is a lot of cheaper to go by bus.|It is a lot cheaper to go by bus.
+17|much-better|My {Nn} is a lot of bigger than yours.|My {Nn} is a lot bigger than yours.
+17|much-better|The weather is very better today.|The weather is much better today.
+17|much-better|Today is very colder than yesterday.|Today is much colder than yesterday.
+17|much-better|Your {Nn} is very more {Lg} than mine.|Your {Nn} is much more {Lg} than mine.
+17|as-as|{S3} {am} not as {Aj} {my} sister.|{S3} {am} not as {Aj} as {my} sister.
+17|as-as|This {Nn} isn't as {Lg} that one.|This {Nn} isn't as {Lg} as that one.
+17|as-as|My {Nn} isn't as {Lg} than yours.|My {Nn} isn't as {Lg} as yours.
+17|as-as|{S3} can run as faster as me.|{S3} can run as fast as me.
+17|as-as|I don't have as much {Nns} as you.|I don't have as many {Nns} as you.
+17|as-as|Come as soon than you can.|Come as soon as you can.
+17|the-same-as|Your {Nn} is the same like mine.|Your {Nn} is the same as mine.
+17|the-same-as|{S3} lives in the same street that me.|{S3} lives in the same street as me.
+17|the-same-as|We arrived at same time.|We arrived at the same time.
+17|cem|They are richs people.|They are rich people.
+17|cem|{S} bought two expensives {Nns}.|{S} bought two expensive {Nns}.
+17|cem|I have got two news {Nns}.|I have got two new {Nns}.
+17|cem|We saw some beautifuls {Nns}.|We saw some beautiful {Nns}.
+17|sifet-yeri|{S3} {have} got eyes blue.|{S3} {have} got blue eyes.
+17|sifet-yeri|We stayed in a hotel cheap.|We stayed in a cheap hotel.
+17|sifet-feel|The flowers smell beautifully.|The flowers smell beautiful.
+17|sifet-feel|The soup tastes well.|The soup tastes good.
+17|sifet-feel|{S3} looks angrily today.|{S3} looks angry today.
+17|sifet-feel|Your voice sounds strangely.|Your voice sounds strange.
+17|sifet-feel|It is getting darkly.|It is getting dark.
+17|zerf|{S3} {am} a very slowly driver.|{S3} {am} a very slow driver.
+17|zerf|Please drive careful, the road is wet.|Please drive carefully, the road is wet.
+17|zerf|{S} opened the door very quiet.|{S} opened the door very quietly.
+17|zerf|{S} ate {my} lunch very quick.|{S} ate {my} lunch very quickly.
+17|zerf|The team played very bad {past}.|The team played very badly {past}.
+17|zerf-duz|{S} came home very lately {past}.|{S} came home very late {past}.
+17|zerf-duz|Don't drive so fastly!|Don't drive so fast!
+17|zerf-duz|{S3} is a very well teacher.|{S3} is a very good teacher.
+17|artiq-more|Your English is more better than mine.|Your English is better than mine.
+17|artiq-more|The exam was more easier than I thought.|The exam was easier than I thought.
+17|than|{S3} {am} taller that me.|{S3} {am} taller than me.
+17|than|{S3} plays {Gm} better as me.|{S3} plays {Gm} better than me.
+17|than|My {Nn} was cheaper from yours.|My {Nn} was cheaper than yours.
+17|best-in|It is the most {Lg} {Nn} of the world.|It is the most {Lg} {Nn} in the world.
+17|best-in|{S3} is the {Aj} person in the family.|{S3} is the {Ajt} person in the family.
