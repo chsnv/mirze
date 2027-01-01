@@ -11,6 +11,7 @@ TIMES = ["Tomorrow", "Tomorrow", "Tomorrow", "Tonight", "Today", "This evening",
 SURFACE = set("table desk floor wall sofa shelf chair bench plate roof carpet".split())
 HAVING = set("have need drink spend want eat earn make buy get do save take use".split())
 MUCH = re.compile(r"\b(have|has|had|need|needs|needed|drinks?|drank|spends?|spent|wants?|eats?|ate|earns?|makes?|made|got|do|does|did) much (?!of\b|more\b|less\b|better\b|to\b|in\b|for\b|about\b|the\b|as\b)[a-z]+", re.I)
+COUNT = set("two three four five six seven eight nine ten eleven twelve twenty thirty many several".split())
 
 
 def says_much(t):
@@ -55,6 +56,19 @@ def very_like(s, r):  # I very like chocolate
             del s[i:i + 2]
             s[-1].label = "INS:very much"
             return put(s, k, "very")
+
+
+def a_two(s, r):  # she has a two sisters
+    def test(i):
+        if s[i].low not in COUNT or i and (s[i - 1].tag in ("DT", "PRP$", "CD", "POS", "JJ", "WDT") or s[i - 1].low in ("how", "so", "too", "very", "as", "not", "about", "than", "these", "those", "a", "an")):
+            return False
+        j = i + 2 if i + 2 < len(s) and s[i + 1].tag == "JJ" else i + 1
+        return j + 1 < len(s) and s[j].tag == "NNS" and s[j + 1].tag not in ("NN", "NNS", "NNP", "JJ", "HYPH", "POS")
+    for i in places(s, r, test):
+        if i == 0:
+            s[0].w = s[0].low
+            return put(s, 0, "A")
+        return put(s, i, "an" if vowel_sound(s[i].w) else "a")
 
 
 def can_to(s, r):  # she can to swim, must I to go?
@@ -122,7 +136,7 @@ def much_homework(s, r):  # we have much homework
 
 MORE = re.compile(r"^let's\b|\bborn\b|\bon (the|my|your|his|her|our|their|this|that) (table|desk|floor|wall|sofa|shelf|chair|bench|plate|roof|carpet)\b|^it('s| is|'ll| will) (going to )?(rain|snow)|\ba lot of (" + "|".join(sorted(UNCOUNTABLE)) + r")\b|^(we|they) (are|were) \w+s\b|\b(am|is|are|was) \w+ years old\b|\b\w+(er|est) (than|in)\b|\b(like|love|enjoy)s? .* very much\b", re.I)
 # also right sentences that look like the mistakes above
-WANTED = re.compile(MORE.pattern + r"|\b(is|are) born\b|\b(sit|sits|sat|sitting) in (the|a|my|his|her) (chair|armchair|sofa)\b|\b(was|were) (opening|buying|selling|closing|leaving|paying) ", re.I)
+WANTED = re.compile(MORE.pattern + r"|\b(is|are) born\b|\b(sit|sits|sat|sitting) in (the|a|my|his|her) (chair|armchair|sofa)\b|\b(was|were) (opening|buying|selling|closing|leaving|paying) |\ban? (two|three|four|five|six|seven|eight|nine|ten)\b", re.I)
 
 
 def times(t):
@@ -131,4 +145,4 @@ def times(t):
 
 
 MISTAKES = {can_to: 10, dont_to: 10, lets_to: 40, am_born: 60, in_table: 30, tomorrow_rains: 90, much_homework: 60,
-            we_teacher: 60, have_years: 60, more_tall: 30, very_like: 90}
+            we_teacher: 60, have_years: 60, more_tall: 30, very_like: 90, a_two: 12}
