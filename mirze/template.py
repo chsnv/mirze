@@ -252,7 +252,7 @@ def shifted(a, out):
     return None
 
 
-def labels(wrong, right):
+def labels(wrong, right, passive=False):
     """The work of the model for this pair, found by trying: labels with fix(wrong, labels) == right, or None."""
     a, b = split(wrong), split(right)
     banned = set()
@@ -277,7 +277,7 @@ def labels(wrong, right):
             helped = {*HELP, "am", "is", "are", "was", "were", "be", "been", "being"} & {re.sub("n't$", "", x.lower()) for x in b[max(0, j - 4):j]}
             if (low in HELP or low in ("am", "is", "are", "was", "were", "be", "been", "being") or low in OWN or low in OWN.values()) and f"REPL:{b[j].lower()}" in LABELS:  # has for have is another word, not a form, as in the other examples
                 ways.append((f"REPL:{b[j].lower()}", 1, 1))
-            for x in ("base", "s", "ing", "pos", *(("en", "ed") if helped else ("ed", "en"))):
+            for x in ("base", "s", "ing", "pos", *(("en", "ed") if helped or passive else ("ed", "en"))):
                 if f"FORM:{x}" in LABELS and form_is(a[i], x, b[j]) and not (x in ("s", "base") and is_noun(b, j, x == "s")):
                     ways.append((f"FORM:{x}", 1, 1))
             for x in ("pl", "sg"):
@@ -322,9 +322,11 @@ def labels(wrong, right):
         out = None  # will make for → will be made for: not every word one place on
     if out and [w.lower() for w in fix(a, list(out))[0]] == [w.lower() for w in b]:
         return list(out)
-    be = re.sub(r"\b(am|is|are|was|were|being|been|be) (?=sent\b|found\b|\w+(?:ing|ed)\b|sold\b|spoken\b|grown\b|eaten\b|made\b|written\b|kept\b|built\b|taught\b)|\b(have|has) (?=known\b)", "", right, count=1)  # two things on one word: the ending first
-    if be != right:
-        return labels(wrong, be)
+    both = [m for m in re.finditer(r"\b(?:(am|is|are|was|were|being|been|be) (?=sent\b|found\b|\w+(?:ing|ed)\b|sold\b|spoken\b|grown\b|eaten\b|made\b|written\b|kept\b|built\b|taught\b)|(have|has) (?=known\b))", right)]
+    both = [m for m in both if not re.match(r"going to be ", right[m.end():])] or both  # is going to repair → is going to be repaired: "be" comes later, "is" stays
+    if both:  # two things on one word: the ending first
+        m = both[0]
+        return labels(wrong, right[:m.start()] + right[m.end():], not re.match(r"\w+ing\b", right[m.end():]))
     for m in re.finditer(r"\b(?:have|has) (\w+)", right):  # lives here since three year → has lives → has lived
         for w in a:
             if w.lower() != m[1].lower() and form_is(w, "en", m[1]) and (found := labels(wrong, right[:m.start(1)] + w + right[m.end(1):])):

@@ -1,7 +1,7 @@
 """More rules for modules 1 to 3, found with the third round of fresh exams. The same form as in grammar.py."""
 import re
 
-from .fix import forms
+from .fix import compare, forms
 from .grammar import I_BE, NOW_BE, OWNER, base_of, is_base, subject
 from .past import SINCE, COUNT, GOES_ON, HAVE, UNIT, WAS, about_past, is_past, simple, third
 from .tricky import END
@@ -287,4 +287,29 @@ def childrens(w, low, q):  # my childrens school, two childrens; me and my broth
         return 0, 2 + s[0], [*w[2:2 + s[0]], "and", "I"], "evezlik"
 
 
-WAVE1 = [slips, past_slips, done_slips, fourth, fifth, at_one, turned, another, childrens]
+SELF = {"i": "myself", "he": "himself", "she": "herself", "we": "ourselves", "they": "themselves", "it": "itself"}
+
+
+def enjoyed(w, low, q):  # we enjoyed at the party; it's getting cold more and more; where did went you?
+    n = len(low)
+    if q and low[0] in ("where", "what", "when", "who", "why", "how") and low[1] == "did" and n > 4 and (b := base_of(low[2], 1)) and not is_base(low[2]) and low[2] not in THE and (s := subject(w, low, 3)):
+        j = 3 + s[0]
+        if j == n - 1 or low[j] in END | {"yesterday", "last", "home", "two", "three", "a", "this", "after", "before", "in", "on", "at", "to", "for", "with"}:
+            return 2, j, [*["he" if x == "him" else x for x in w[3:j]], b], "sual-sirasi"
+    for i in range(1, n - 1):
+        if low[i] in ("enjoy", "enjoyed") and low[i + 1] in ("at", "in", "yesterday", ".", "!") and not (low[i + 1] in ("at", "in") and n - i < 4):
+            s = subject(w, low, 0)
+            if s and s[0] == i and not q:
+                who = SELF.get(low[0]) if i == 1 else "themselves" if s[1] == "are" else None
+                if who:
+                    return i, i + 1, [w[i], who], "ozum"
+            if q and low[0] == "did" and low[1:i] == ["you"]:
+                return i, i + 1, [w[i], "yourself"], "ozum"
+        if low[i:i + 3] == ["more", "and", "more"] and i > 1 and low[i - 2] in ("getting", "becoming", "got", "gets", "get") and low[i - 1] in LIKE_WARM:
+            x = compare(low[i - 1], False)
+            return i - 1, i + 3, [x, "and", x], "feel"
+
+
+LIKE_WARM = set("warm cold hot dark long short big small old fat thin late loud hungry busy easy cheap fast slow tall strong weak light wet dry cool".split())
+
+WAVE1 = [slips, past_slips, done_slips, fourth, fifth, at_one, turned, another, childrens, enjoyed]

@@ -544,7 +544,7 @@ def leave_it(words, i, x):
         return True  # what is Murad cooking?
     if x in ("INS:is", "INS:are") and low[i] in ("open", "close") and nxt == "at":
         return True  # the banks open at nine
-    if x == "REPL:there" and low[i] == "it" and not {"there", "yesterday", "tomorrow", "tonight", "last", "next", "ago", "much"} & set(low) and not {"in", "on", "at", "near", "here", "there", "under", "behind", "between", "next", "opposite"} & set(low[i + 1:]) and low[i + 1:i + 4] != ["a", "lot", "of"]:
+    if x == "REPL:there" and low[i] == "it" and not {"there", "yesterday", "tomorrow", "tonight", "last", "next", "ago", "much", "many", "lot", "some", "any", "two", "three"} & set(low) and not {"in", "on", "at", "near", "here", "there", "under", "behind", "between", "next", "opposite"} & set(low[i + 1:]) and low[i + 1:i + 4] != ["a", "lot", "of"]:
         return True  # it is a big park; but "was it a lot of snow" → there
     if low[i].endswith("n't") and x[:5] == "REPL:" and not x.endswith("n't") and x not in ("REPL:not", "REPL:not to") and not any(y.endswith("n't") or y in NO and not (k and k < i and low[k - 1].endswith("ing")) for k, y in enumerate(low) if k != i):
         return True  # never take away the only "not": it turns the meaning round
@@ -871,6 +871,9 @@ def always_true(w, low, q):  # water is boiling at 100 degrees
 GROWING = {"getting", "becoming", "growing", "changing", "increasing", "rising", "improving", "going", "dying", "learning"}
 
 
+MADE = set("clean wash repair paint make build sell buy open close cook use send write deliver grow cut lock empty check clean print produce bake water feed".split())
+
+
 def every_day(w, low, q):  # he is working in a bank every day, he is usually getting up, what are you doing every evening?
     text = " ".join(low)
     every = re.search(r"\bevery (day|week|month|year|morning|evening|night|summer|winter|weekend|\w+day)\b", text)
@@ -906,6 +909,8 @@ def every_day(w, low, q):  # he is working in a bank every day, he is usually ge
         b = "go"
     elif low[j] in GROWING and low[j:j + 2] != ["getting", "up"]:
         return None
+    if b in MADE and (w[0].lower() in ("the", "these", "those") and low[i - 1] not in PERSON | {"men", "women", "children"} and low[i - 1].removesuffix("s") not in PERSON and low[j + 1] in ("every", "by")):
+        return None  # the streets are cleaning every night: are cleaned
     if b:
         return i, j + 1, [*often, ("does" if b == "do" else forms()["verbs"][b][0]) if s[1] == "is" else b], "zaman-adet"
 

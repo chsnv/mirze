@@ -159,7 +159,9 @@ class Teacher:
         for _ in range(3):  # one word can need two things, and one mistake can hide another: "it rains now" → raining → is raining
             labels, places = third_form(words, self.labels(words, seen[1:] != [])), set()
             if not SAYS_PAST.search(text) and not about_past([x.lower() for x in words]):  # "they waiting": without a past time it is "are", not "were"
-                labels = [{"INS:was": "INS:is", "INS:were": "INS:are"}.get(x, x) for x in labels]
+                by = {x.lower() for x in words}  # the window broken by the wind: once; but the rooms are cleaned by her every day
+                if not ("by" in by and not by & {"every", "always", "usually", "often", "sometimes", "never"} and any(x in ("INS:was", "INS:were") and forms()["base"].get(words[i].lower()) and words[i].lower()[-3:] != "ing" for i, x in enumerate(labels))):
+                    labels = [{"INS:was": "INS:is", "INS:were": "INS:are"}.get(x, x) for x in labels]
                 labels = ["INS:am" if x in ("INS:is", "INS:are") and i and words[i - 1].lower() == "i" else x for i, x in enumerate(labels)]
             if when and not SAYS_PAST.search(text):
                 chosen = choose(words, labels, when)
