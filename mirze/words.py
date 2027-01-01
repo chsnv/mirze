@@ -36,7 +36,10 @@ LABELS = (["KEEP", "DEL", "SWAP"] + [f"FORM:{f}" for f in FORMS]
              "REPL:can", "REPL:can't", "REPL:could", "REPL:couldn't", "REPL:must", "REPL:mustn't", "REPL:should", "REPL:shouldn't", "REPL:would", "REPL:wouldn't",
              "REPL:might", "REPL:had to", "REPL:be", "REPL:let's", "REPL:too", "REPL:either", "REPL:so", "REPL:neither",
              # modules 10, 11, 12; TO:base is two things on one word: wants going → wants to go
-             "TO:base", "REPL:what", "REPL:how", "REPL:whose", "REPL:if", "REPL:not to", "REPL:says"])
+             "TO:base", "REPL:what", "REPL:how", "REPL:whose", "REPL:if", "REPL:not to", "REPL:says",
+             # modules 13, 14
+             "REPL:his", "REPL:myself", "REPL:himself", "REPL:herself", "REPL:itself", "REPL:yourself", "REPL:yourselves", "REPL:ourselves", "REPL:themselves",
+             "REPL:makes", "REPL:making", "REPL:doing", "REPL:done", "REPL:having", "REPL:had", "REPL:take", "REPL:takes", "REPL:took", "REPL:taking", "REPL:taken"])
 
 UNCOUNTABLE = set("""advice information water milk music homework money furniture luggage baggage bread
 rice sugar salt coffee tea news traffic weather work knowledge research equipment progress help

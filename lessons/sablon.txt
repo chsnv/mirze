@@ -7,6 +7,8 @@
 #   {S2} "I"-dən başqa hamı   {p} sonluqda təkrar: isn't {p}?   {he} {ham} {hdo} {hhave} {hwas}  cavabdakı kəs: Yes, {he} {ham}
 #   {M} can, should, must   {Mn} can't...   {G} a bank   {Gs} two banks   {W} near my house   {Ev} a party   {J} cold   {E} easy   {far} the station
 #   {him} o kəs tamamlıq kimi: me, him, Leyla
+#   {my} {mine} {self}  o kəsə uyğun: my, mine, myself   {selfx} səhv forma: hisself
+#   {Dw} do ilə: the shopping   {Mk} make ilə: a mistake   {Hv} have ilə: a party   {Act} swimming   {Gm} football   {By} bus   {Job} a doctor   {Jb} doctor   {City} Baku   {Kino} cinema   {Unc} money
 #   {every} {past} {soon} {years} {year} {food} {A}
 1|he-she-it-s|{S3} {V} {O} {every}.|{S3} {Vs} {O} {every}.
 1|s-artiq|{Sp} {Vs} {O} {every}.|{Sp} {V} {O} {every}.
@@ -195,3 +197,44 @@
 12|meqsed|{S} went to Ganja for to {V} {O}.|{S} went to Ganja to {V} {O}.
 12|ing-forma|{S} went home without to {V} {O}.|{S} went home without {Vg} {O}.
 12|ing-forma|{S} went home without {V} {O}.|{S} went home without {Vg} {O}.
+13|do-sey|{S} made {Dw} {past}.|{S} did {Dw} {past}.
+13|do-sey|{S} didn't make {Dw} {past}.|{S} didn't do {Dw} {past}.
+13|make-do|{S} did {Mk} {past}.|{S} made {Mk} {past}.
+13|make-do|{S} didn't do {Mk} {past}.|{S} didn't make {Mk} {past}.
+13|have-sey|{S} did {Hv} {past}.|{S} had {Hv} {past}.
+13|have-sey|{S} made a shower {past}.|{S} had a shower {past}.;{S} took a shower {past}.
+13|have-sey|{S} saw a bad dream {past}.|{S} had a bad dream {past}.
+13|take-photo|{S} made a photo {past}.|{S} took a photo {past}.
+13|go-home|{S} went to {Act} {past}.|{S} went {Act} {past}.
+13|go-home|{S} went for {Act} {past}.|{S} went {Act} {past}.
+13|go-home|{S} went to home {past}.|{S} went home {past}.
+13|go-home|{S} got to home late {past}.|{S} got home late {past}.
+13|go-for|{S} went to a walk {past}.|{S} went for a walk {past}.
+13|go-for|{S} went for holiday {past}.|{S} went on holiday {past}.
+14|ozum|{S} made a cake for {selfx}.|{S} made a cake for {self}.
+14|ozum|{S} did it {selfx} {past}.|{S} did it {self} {past}.
+14|ozum|{S} {do}n't want to go by {selfx}.|{S} {do}n't want to go by {self}.
+14|feel|{S} felt {self} bad {past}.|{S} felt bad {past}.
+14|feel|{S} {do}n't feel {self} good today.|{S} {do}n't feel good today.
+14|my-mine|{S3} is a friend of me.|{S3} is a friend of mine.
+14|my-mine|{S3} is a friend of my.|{S3} is a friend of mine.
+14|my-mine|{S3} is a friend of us.|{S3} is a friend of ours.
+14|evezlik|The teacher saw {S} {past}.|The teacher saw {him} {past}.
+14|evezlik|This letter is for {S}.|This letter is for {him}.
+14|my-mine|This is {mine} house.|This is {my} house.
+14|my-mine|This house is {my}.|This house is {mine}.
+14|evezlik|I like {S} house.|I like {my} house.
+15|artiq-artikl|{S} played the {Gm} {past}.|{S} played {Gm} {past}.
+15|artiq-artikl|{S} went to Ganja by the {By}.|{S} went to Ganja by {By}.
+15|artiq-artikl|{S} {Vd} {O} the last week.|{S} {Vd} {O} last week.
+15|artiq-artikl|{S} had the breakfast at eight o'clock.|{S} had breakfast at eight o'clock.
+15|artiq-artikl|{S} went to the bed late {past}.|{S} went to bed late {past}.
+15|artiq-artikl|{S} {have} a good news.|{S} {have} good news.
+15|artiq-artikl|{S} went to the {City} {past}.|{S} went to {City} {past}.
+15|a-per|{S} {Vx} {O} twice in week.|{S} {Vx} {O} twice a week.
+15|artikl-lazim|{S} {was} in same class.|{S} {was} in the same class.
+15|artikl-lazim|{S3} is {Jb}.|{S3} is {Job}.
+15|artikl-lazim|{S3} works as {Jb}.|{S3} works as {Job}.
+15|artikl-lazim|{S3} is best student in the class.|{S3} is the best student in the class.
+15|artikl-lazim|{S} went to {Kino} {past}.|{S} went to the {Kino} {past}.
+15|be-uygunluq|The {Unc} are here.|The {Unc} is here.

@@ -5,6 +5,7 @@ from .tables import table
 from .words import BE, DAYS, DO, MONTHS, OFTEN, OWN, PREPS, STATIVE, SUBJECT, VERBS, join, vowel_sound
 
 _forms = None
+_small = None
 LITTLE = {"just", "already", "never", "ever"}
 MOVES = {*BE, "do", "does", "did", "have", "has", "will", "can", "could", "must", "should", "would"}
 MODAL = {"can", "could", "must", "should", "might", "would"}
@@ -108,6 +109,17 @@ def unknown_base(w):
     return w
 
 
+def small(words):
+    """May the first word lose its capital when another one goes before it? Tom and the United States keep theirs."""
+    global _small
+    if _small is None:
+        try:
+            _small = set(table("small.json"))
+        except FileNotFoundError:  # it is made after the lessons, with the model
+            _small = ()
+    return (not _small or words[0].lower() in _small) and not (len(words) > 1 and words[1][:1].isupper() and words[1] != "I" and words[1].lower() not in ("i'm", "i've", "i'll", "i'd"))
+
+
 def fix(words, labels):
     """→ (corrected words, [(place, wrong, right, rule)])"""
     out, notes, i = [], [], 0
@@ -137,7 +149,7 @@ def fix(words, labels):
         i += 1
     out = ["I" if x == "i" else x for x in out]
     if out and words[0][:1].isupper():
-        out = [x.lower() if k and x != "I" and k < 3 and x == words[0] and not x.isupper() and labels[0] != "KEEP" else x for k, x in enumerate(out)]
+        out = [x.lower() if k and x != "I" and k < 3 and x == words[0] and not x.isupper() and labels[0] != "KEEP" and small(words) else x for k, x in enumerate(out)]
         out[0] = out[0][:1].upper() + out[0][1:]
     return out, one_move(words, notes)
 
@@ -249,6 +261,36 @@ def wave4(low, i, kind, x):
     return None
 
 
+HAVING = {"breakfast", "lunch", "dinner", "supper", "shower", "bath", "party", "rest", "chat", "time", "fun", "dream", "nightmare", "conversation", "argument", "baby"}
+
+
+def wave5(low, i, kind, x):
+    """Modules 13, 14, 15: the rule, or None."""
+    w, prev, nxt = low[i], low[i - 1] if i else "", low[i + 1] if i + 1 < len(low) else ""
+    went = prev in ("go", "goes", "went", "going", "gone", "get", "got", "gets", "come", "came", "walk", "walked")
+    if kind == "REPL":
+        if x in ("do", "does", "did", "doing", "done") and w in ("make", "makes", "made", "making"):
+            return "do-sey"
+        if x in ("have", "has", "had", "having") and (w in ("do", "does", "did", "doing", "done", "see", "sees", "saw") or w[:2] in ("ma", "ta", "to")) and HAVING & set(low[i + 1:i + 5]):
+            return "have-sey"
+        if x in ("take", "takes", "took", "taking", "taken"):
+            return "take-photo"
+        if x in ("make", "makes", "made", "making") and w in ("do", "does", "did", "doing", "done"):
+            return "make-do"
+        if x.endswith(("self", "selves")):
+            return "ozum"
+        if x in ("for", "on") and went and w in ("to", "for", "on"):
+            return "go-for"
+        if x in ("a", "an") and w == "in":
+            return "a-per"
+    if kind == "DEL":
+        if w in ("to", "for") and went and (nxt in ("home", "here", "there") or nxt.endswith("ing")):
+            return "go-home"
+        if w.endswith(("self", "selves")) and prev in ("feel", "feels", "felt", "feeling"):
+            return "feel"
+    return None
+
+
 def inside(low, i):
     """Is word i in a question that stands inside another sentence: I don't know where ...?"""
     for k in range(i, 0, -1):
@@ -265,7 +307,7 @@ def rule(words, i, label):
     left = low[max(0, i - 3):i]
     prev = low[i - 1] if i else ""
     nxt = low[i + 1] if i + 1 < len(low) else ""
-    new = wave4(low, i, kind, x) or wave3(low, i, kind, x)
+    new = wave5(low, i, kind, x) or wave4(low, i, kind, x) or wave3(low, i, kind, x)
     if new:
         return new
     be = set(BE) | {"isn't", "aren't", "wasn't", "weren't"}

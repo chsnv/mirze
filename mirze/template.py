@@ -12,7 +12,7 @@ import zlib
 
 from .check import long_form
 from .fix import fix, forms, regular
-from .words import LABELS, split
+from .words import LABELS, OWN, split
 
 FILE = pathlib.Path("lessons/sablon.txt")
 WHO = "i you we they he she Leyla Murad Nigar Emin my_brother my_sister my_uncle my_parents the_children my_friends".replace("_", "\0").split()
@@ -29,6 +29,9 @@ MADE = [("the house", "build", ""), ("the kitchen", "clean", ""), ("the letter",
 FREE = {"every": ["every day", "every week", "every Sunday"], "past": ["yesterday", "last week", "two days ago"], "soon": ["tomorrow", "next week", "next Monday"],
         "M": ["can", "should", "must"], "G": ["a bank", "a park", "a school", "an old cinema"], "Gs": ["two banks", "many shops", "some trees"], "W": ["near my house", "in this street", "in our town"],
         "Ev": ["a party", "a concert", "a meeting", "a football match"], "J": ["cold", "hot", "windy", "sunny", "dark"], "E": ["easy", "hard", "good", "nice"], "far": ["the station", "the airport", "the school"],
+        "Dw": ["the shopping", "the housework", "the cooking", "some exercise"], "Mk": ["a mistake", "a cake", "a phone call", "a decision", "a noise"], "Hv": ["a party", "a rest", "a good time", "dinner"],
+        "Act": ["shopping", "swimming", "fishing", "dancing"], "Gm": ["football", "tennis", "chess"], "By": ["bus", "train", "car", "taxi"], "Job": ["a doctor", "a teacher", "a nurse", "an engineer", "an artist"],
+        "City": ["Baku", "Ganja", "Georgia", "Turkey"], "Kino": ["cinema", "theatre", "doctor", "airport"], "Unc": ["money", "furniture", "information", "water"],
         "years": ["five years", "ten years", "a long time"], "year": ["2010", "2015", "Monday"], "food": ["coffee", "fish", "apples"], "A": ["my uncle", "Leyla", "the students"]}
 
 
@@ -55,6 +58,17 @@ def reply(who, many):
     return out | {"him": {"i": "me", "he": "him", "she": "her", "we": "us", "they": "them"}.get(who, who), "he": h, "p": p, "hlike": "likes" if h in ("he", "she") else "like"}
 
 
+def own(who):
+    """my, mine, myself for this person; for a name my = mine = Leyla's. {selfx}: as learners say it."""
+    h = reply(who, who in MANY)["p"]
+    my = {"i": "my", "you": "your", "we": "our", "they": "their", "he": "his", "she": "her"}
+    mine = {"i": "mine", "you": "yours", "we": "ours", "they": "theirs", "he": "his", "she": "hers"}
+    himself = {"i": "myself", "you": "yourself", "we": "ourselves", "they": "themselves", "he": "himself", "she": "herself"}[h]
+    bad = {"i": "meself", "you": "youself", "we": "ourself", "they": "theirselves", "he": "hisself", "she": "sheself"}[h]
+    name = who if who in MANY else who + "'s"
+    return {"my": my.get(who, name), "mine": mine.get(who, name), "self": himself, "selfx": bad}
+
+
 def verb(v, many, x):
     s, past, done, ing = ("does", "did", "done", "doing") if v == "do" else forms()["verbs"][v]
     out = {x: v, x + "s": s, x + "x": v if many else s, x + "d": past, x + "n": done, x + "g": ing}
@@ -72,17 +86,19 @@ def put(pattern, words):
 def fillings(pattern):
     """Every way to fill the gaps of one pattern."""
     gaps = set(re.findall(r"\{([^}]+)\}", " ".join([pattern[2], *pattern[3]])))
-    who = [w for w in WHO if "S3" not in gaps or w not in MANY] if gaps & {"S", "S3"} else WHO[1:] if "S2" in gaps else [w for w in WHO if w in MANY] if "Sp" in gaps else [None]
+    who = [w for w in WHO if "S3" not in gaps or w not in MANY] if gaps & {"S", "S3"} else WHO[1:] if "S2" in gaps else WHO if gaps & {"my", "mine", "him", "self"} else [w for w in WHO if w in MANY] if "Sp" in gaps else [None]
     known = forms()["verbs"].keys() | {"do"}  # a small trial table lacks some
     do = [d for d in DO if d[0] in known] if any(g[0] in "VO" for g in gaps) else [None]
     made = [m for m in MADE if m[1] in known and ("T-" not in gaps or not m[2])] if any(g[0] in "TP" for g in gaps) else [None]
-    names = [g for g in FREE if g in gaps or g == "M" and "Mn" in gaps]
+    names = [g for g in FREE if g in gaps or g == "M" and "Mn" in gaps or g == "Job" and "Jb" in gaps]
     for w, d, m, free in itertools.product(who, do, made, itertools.product(*(FREE[n] for n in names))):
         words = dict(zip(names, free))
+        if "Job" in words:
+            words["Jb"] = words["Job"].split(" ", 1)[1]
         if "M" in words:
             words["Mn"] = {"can": "can't", "must": "mustn't", "should": "shouldn't"}[words["M"]]
         if w:
-            words |= {"S": w, "S2": w, "S3": w, "Sp": w} | agree(w, w in MANY) | reply(w, w in MANY)
+            words |= {"S": w, "S2": w, "S3": w, "Sp": w} | agree(w, w in MANY) | reply(w, w in MANY) | own(w)
         if d:
             words |= verb(d[0], w in MANY, "V") | {"O": d[1]}
         if m:
@@ -146,12 +162,13 @@ def labels(wrong, right):
             ways.append(("TO:base", 1, 2))
         if j < len(b) and low != b[j].lower():
             helped = {*HELP, "am", "is", "are", "was", "were", "be", "been", "being"} & {re.sub("n't$", "", x.lower()) for x in b[max(0, j - 4):j]}
-            if low in HELP and f"REPL:{b[j].lower()}" in LABELS:  # has for have is another word, not a form, as in the other examples
+            if (low in HELP or low in OWN or low in OWN.values()) and f"REPL:{b[j].lower()}" in LABELS:  # has for have is another word, not a form, as in the other examples
                 ways.append((f"REPL:{b[j].lower()}", 1, 1))
-            for x in ("base", "s", "ing", *(("en", "ed") if helped else ("ed", "en"))):
+            for x in ("base", "s", "ing", "pos", *(("en", "ed") if helped else ("ed", "en"))):
                 if f"FORM:{x}" in LABELS and form_is(a[i], x, b[j]):
                     ways.append((f"FORM:{x}", 1, 1))
-            if f"REPL:{b[j].lower()}" in LABELS:
+            next_word = i + 1 < len(a) and low in ("to", "do", "does", "did") and any(form_is(a[i + 1], x, b[j]) for x in ("ing", "ed", "s"))  # "to take" → "taking": "to" goes, "take" changes
+            if f"REPL:{b[j].lower()}" in LABELS and not next_word:
                 ways.append((f"REPL:{b[j].lower()}", 1, 1))
             for n in (2, 3):  # "had to", "be able to"
                 if j + n <= len(b) and f"REPL:{' '.join(b[j:j + n]).lower()}" in LABELS:

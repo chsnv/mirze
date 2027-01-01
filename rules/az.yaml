@@ -96,3 +96,12 @@ isteyirem-ki: { ad: "want somebody to ...", qayda: "Kiminsə nə etməsini istə
 not-to: { ad: "tell somebody not to ...", qayda: "Kiməsə etməməyi deyəndə not to + adi fel işlənir, don't yox.", misal: "I told him not to go." }
 let-make: { ad: "let, make", qayda: "let və make-dən sonra şəxs, sonra isə to-suz adi fel gəlir.", misal: "She let me go. He made us laugh." }
 meqsed: { ad: "Nə üçün? to ...", qayda: "Məqsəd to + adi fel ilə deyilir, for ilə yox.", misal: "I went to the shop to buy bread." }
+# --- 13, 14, 15-ci modullar
+do-sey: { ad: "do ilə deyilənlər", qayda: "homework, shopping, housework, cooking, exercise sözləri do ilə işlənir, make ilə yox.", misal: "I did my homework." }
+have-sey: { ad: "have ilə deyilənlər", qayda: "breakfast, a shower, a party, a rest, a good time, a dream sözləri have ilə işlənir.", misal: "We had a party. I had a bad dream." }
+take-photo: { ad: "take a photo", qayda: "Şəkil çəkmək take a photo, imtahan vermək take an exam deyilir.", misal: "She took a photo." }
+go-home: { ad: "go home, go shopping", qayda: "go-dan sonra home, here, there və -ing formalı sözlər to olmadan gəlir.", misal: "I went home. We went shopping." }
+go-for: { ad: "go for a walk, go on holiday", qayda: "Gəzinti, üzmək, qaçış: go for a walk. Tətil, səfər: go on holiday, go on a trip.", misal: "Let's go for a walk." }
+ozum: { ad: "myself, himself ...", qayda: "Özüm, özün, özü: myself, yourself, himself, herself, itself. Cəmdə: ourselves, yourselves, themselves.", misal: "He did it himself." }
+feel: { ad: "feel + sifət", qayda: "\"Özümü yaxşı hiss edirəm\" deyəndə myself işlənmir: feel-dən sonra birbaşa sifət gəlir.", misal: "I feel good." }
+a-per: { ad: "Həftədə iki dəfə", qayda: "\"Həftədə, gündə, ildə\" mənasında in yox, a işlənir.", misal: "twice a week, 50 km an hour" }

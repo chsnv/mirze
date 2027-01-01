@@ -18,7 +18,7 @@ import urllib.request
 import spacy
 from lemminflect import getInflection
 
-from . import noise_ask, noise_aux, noise_future, noise_modal, noise_more, noise_notebook, noise_passive, noise_past, noise_perfect, noise_said, noise_there, noise_to, noise_verbs, template
+from . import noise_ask, noise_aux, noise_future, noise_go, noise_modal, noise_more, noise_notebook, noise_passive, noise_past, noise_perfect, noise_said, noise_self, noise_the, noise_there, noise_to, noise_verbs, template
 from .noise import SAFE_VERB, items, spoil, spoil_a1, spoil_time, with_time
 from .words import LABELS, PLURALS
 
@@ -30,7 +30,7 @@ WANTED = re.compile(r"\b(than|who|which|how (many|much)|since|yesterday|last|ago
 RARE = re.compile(r"\b(mine|yours|hers|ours|theirs|since|as an?|(does|doesn't) .*have|(am|is|are) \w+ing .*now|now .*(am|is|are) \w+ing|every (day|week|year|morning|evening)|(always|usually|often|never|sometimes) \w+|(is|are|am) not|(don't|doesn't) have|it'?s? (cold|hot|late|dark|raining|time))\b", re.I)
 # Every fourth sentence there is about Tom or Mary; the model must not think names are only these
 # Each module has its own file and its own mistakes; all are taught together
-MODULES = [(noise_past, "2:"), (noise_perfect, "3:"), (noise_passive, "4:"), (noise_verbs, "5:"), (noise_future, "6:"), (noise_modal, "7:"), (noise_there, "t:"), (noise_aux, "9:"), (noise_ask, "10:"), (noise_said, "11:"), (noise_to, "12:"), (noise_more, "+:"), (noise_notebook, "d:")]
+MODULES = [(noise_past, "2:"), (noise_perfect, "3:"), (noise_passive, "4:"), (noise_verbs, "5:"), (noise_future, "6:"), (noise_modal, "7:"), (noise_there, "t:"), (noise_aux, "9:"), (noise_ask, "10:"), (noise_said, "11:"), (noise_to, "12:"), (noise_go, "13:"), (noise_self, "14:"), (noise_the, "15:"), (noise_more, "+:"), (noise_notebook, "d:")]
 CITIES = "Baku Ganja Sheki Sumgait Shusha Guba Lankaran Istanbul Ankara Tbilisi London Paris".split()
 MEN = "Ali Samir Rashad Murad Elvin John David Tom Omar Kamran Peter Yusuf".split()
 WOMEN = "Leyla Aysel Nigar Sara Anna Fatima Gunel Mary Emma Zahra Kate Maryam".split()
@@ -38,7 +38,7 @@ WOMEN = "Leyla Aysel Nigar Sara Anna Fatima Gunel Mary Emma Zahra Kate Maryam".s
 
 def held_out():
     """The sentences of the exams: never taught."""
-    return {normal(x) for f_ in ("sentences", "levels", "seviyye", "tricky", "tricky2", "names", "a1", "a1b", "a1c", "m2", "m3", "m2b", "m3b", "a1d", "a1e", "m2c", "m3c", "a1f", "m2d", "m3d", "yeddi", "m3e", "m3f", "m4a", "m5a", "m6a", "m3g", "m4b", "m5b", "m6b", "m7a", "m8a", "m9a", "m10a", "m11a", "m12a") for l in open(f"tests/{f_}.tsv") if l.strip() and l[0] != "#"
+    return {normal(x) for f_ in ("sentences", "levels", "seviyye", "tricky", "tricky2", "names", "a1", "a1b", "a1c", "m2", "m3", "m2b", "m3b", "a1d", "a1e", "m2c", "m3c", "a1f", "m2d", "m3d", "yeddi", "m3e", "m3f", "m4a", "m5a", "m6a", "m3g", "m4b", "m5b", "m6b", "m7a", "m8a", "m9a", "m10a", "m11a", "m12a", "m13a", "m14a", "m15a") for l in open(f"tests/{f_}.tsv") if l.strip() and l[0] != "#"
             for k in (-2, -1) for x in l.split("\t")[k].split(";")}
 
 
