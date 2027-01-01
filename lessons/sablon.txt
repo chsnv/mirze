@@ -1475,7 +1475,7 @@
 11|basqasinin-sozu|{S2} told me {p} {am} coming, but {p} didn't come.|{S2} told me {p} {was} coming, but {p} didn't come.
 11|basqasinin-sozu|{S2} said {p} {have} no money, so I paid.|{S2} said {p} had no money, so I paid.
 11|basqasinin-sozu|{S2} said that {p} {have} a cold, so {p} stayed at home.|{S2} said that {p} had a cold, so {p} stayed at home.
-11|basqasinin-sozu|{S2} said {p} {like} {food}, but {p} didn't eat it.|{S2} said {p} liked {food}, but {p} didn't eat it.
+11|basqasinin-sozu|{S2} said {p} {like} {food}, but it isn't true.|{S2} said {p} liked {food}, but it isn't true.
 11|basqasinin-sozu|{S2} told us {p} {livex} in {City}, but it wasn't true.|{S2} told us {p} lived in {City}, but it wasn't true.
 12|to-feli|{S} stopped to smoke last year.|{S} stopped smoking last year.
 12|to-feli|{S} stopped to eat meat two years ago.|{S} stopped eating meat two years ago.
