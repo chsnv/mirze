@@ -1,0 +1,86 @@
+# When a training ends: the new model and the one it grew from take the same exam, then the next training starts by itself.
+# It stops after ROUNDS trainings, counted from the run FIRST. A training that broke off is taken up again, twice at most.
+# By hand, without starting anything: gh workflow run next.yml -f run=53166334342 -f base=53148577844
+name: Test and go on
+on:
+  workflow_run:
+    workflows: ["Train side by side"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run: { description: "Training to test", required: true }
+      base: { description: "Training to compare it with", required: true }
+permissions:
+  contents: read
+  actions: write
+concurrency: next
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  FIRST: "53182785976"
+  ROUNDS: "5"
+  BEFORE: "53166334342"
+  HF_HUB_DISABLE_PROGRESS_BARS: "1"
+  TOKENIZERS_PARALLELISM: "false"
+  OMP_NUM_THREADS: "1"
+jobs:
+  again:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-latest
+    steps:
+      - env: { RUN: "${{ github.event.workflow_run.id }}" }
+        run: gh run rerun "$RUN" --failed
+  next:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements.txt
+      - name: Take both models
+        env:
+          RUN: ${{ inputs.run || github.event.workflow_run.id }}
+          BASE: ${{ inputs.base }}
+          TITLE: ${{ github.event.workflow_run.display_title }}
+        run: |
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          if [ -z "$BASE" ]; then BASE=$(grep -oE '[0-9]{9,}' <<< "$TITLE" | head -1 || true); fi
+          BASE=${BASE:-$BEFORE}
+          [[ "$BASE" =~ ^[0-9]+$ ]]
+          echo "RUN=$RUN" >> "$GITHUB_ENV"; echo "BASE=$BASE" >> "$GITHUB_ENV"
+          mkdir -p data
+          curl -fsS --retry 5 -o data/eng.tsv.bz2 https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences.tsv.bz2
+          for m in new old; do
+            mkdir -p "$m"
+            for d in data lessons mirze rules tests; do ln -s "$PWD/$d" "$m/$d"; done
+          done
+          gh run download "$RUN" -n mirze -D new/out
+          gh run download "$BASE" -n mirze -D old/out
+      - name: How often do words stand together
+        run: |
+          cd new && python -m mirze.sense
+          cp out/sense.npz ../old/out/
+      - name: How sure must each model be
+        run: for m in new old; do (cd $m && python -m mirze.sure out 4 | tail -3); done
+      - name: The exam
+        run: |
+          for m in new old; do (cd $m && python -m mirze.gate measure "../$m.json"); done
+          echo "## Dərs $RUN" >> "$GITHUB_STEP_SUMMARY"
+          code=0; python -m mirze.gate compare new.json old.json > marks.md || code=$?
+          cat marks.md; cat marks.md >> "$GITHUB_STEP_SUMMARY"
+          case $code in 0) echo "FROM=$RUN" ;; 3) echo "FROM=$BASE" ;; *) exit 1 ;; esac >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with: { name: marks, path: "new.json\nold.json\nmarks.md\nnew/out/sure.json", retention-days: 90 }
+      - name: Start the next training
+        if: github.event_name == 'workflow_run'
+        run: |
+          gh run list -w train-parallel.yml -L 50 --json databaseId,status,conclusion > runs.json
+          done=$(jq "[.[] | select(.databaseId >= $FIRST and .conclusion == \"success\")] | length" runs.json)
+          busy=$(jq '[.[] | select(.status != "completed")] | length' runs.json)
+          echo "$done of $ROUNDS trainings are done, $busy still at work"
+          if [ "$done" -ge "$ROUNDS" ]; then echo "Növbə bitdi: $done dərs." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          if [ "$busy" -gt 0 ]; then echo "Başqa dərs artıq gedir." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          gh workflow run train-parallel.yml --ref main -f start="$FROM" -f minutes=50 -f count=400000 -f lr=0.00018
+          echo "Növbəti dərs başladı ($((done + 1))/$ROUNDS), $FROM modelindən." >> "$GITHUB_STEP_SUMMARY"

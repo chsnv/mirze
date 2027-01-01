@@ -2,6 +2,7 @@
 # Twice: learn, average, learn on, average. It goes on from an earlier model, so nothing is learned again from zero.
 # gh workflow run train-parallel.yml -f start="52986936978 52997843971 0.25" -f minutes=12
 name: Train side by side
+run-name: Train side by side, from ${{ inputs.start }}
 on:
   workflow_dispatch:
     inputs:
