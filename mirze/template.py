@@ -92,7 +92,7 @@ def verb(v, many, x):
 def put(pattern, words):
     t = re.sub(r"\{([^}]+)\}", lambda m: words[m[1]], pattern)
     t = re.sub(r"\bi\b", "I", t)
-    return t[0].upper() + t[1:]
+    return re.sub(r"(^|[.?!] )([a-z])", lambda m: m[1] + m[2].upper(), t)
 
 
 def fillings(pattern):
