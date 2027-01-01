@@ -168,6 +168,18 @@ def kept_back(sentence):
 HELP = {"have", "has", "had", "do", "does", "did"}
 
 
+DET = set("""a an the this that these those my your his her our their two three four five six many some any few both all other another every each no of most""".split())
+LIKE_OLD = {"old", "new", "big", "small", "nice", "good", "blue", "black", "red", "white", "beautiful", "young", "clever", "expensive"}
+
+
+def is_noun(b, j, many):
+    """Two books, not "he books": the ending of a noun has a label of its own, as in the other examples."""
+    if many and j and b[j - 1].lower() in ("that", "this", "a", "an", "every", "each", "another"):
+        return False  # a shop that sells books
+    low = [x.lower() for x in b[max(0, j - 2):j]]
+    return bool(low) and (low[-1] in DET or low[-1] in LIKE_OLD and low[0] not in ("am", "is", "are", "was", "were"))
+
+
 def labels(wrong, right):
     """The work of the model for this pair, found by trying: labels with fix(wrong, labels) == right, or None."""
     a, b = split(wrong), split(right)
@@ -193,7 +205,10 @@ def labels(wrong, right):
             if (low in HELP or low in OWN or low in OWN.values()) and f"REPL:{b[j].lower()}" in LABELS:  # has for have is another word, not a form, as in the other examples
                 ways.append((f"REPL:{b[j].lower()}", 1, 1))
             for x in ("base", "s", "ing", "pos", *(("en", "ed") if helped else ("ed", "en"))):
-                if f"FORM:{x}" in LABELS and form_is(a[i], x, b[j]):
+                if f"FORM:{x}" in LABELS and form_is(a[i], x, b[j]) and not (x in ("s", "base") and is_noun(b, j, x == "s")):
+                    ways.append((f"FORM:{x}", 1, 1))
+            for x in ("pl", "sg"):
+                if is_noun(b, j, x == "pl") and form_is(a[i], x, b[j]):
                     ways.append((f"FORM:{x}", 1, 1))
             if low.endswith("'s") and form_is(a[i], "sg", b[j]):
                 ways.append(("FORM:sg", 1, 1))

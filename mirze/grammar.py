@@ -315,7 +315,7 @@ def be_with_knowing(w, low, q):  # I am not understanding, are you wanting, she 
         do = "does" if third else "do"
         if asked:
             who = [x if i or x == "I" or is_name(x) else x.lower() for x in w[i + 1:j]]
-            return i, j + 1, [do, *who, b], "hal-felleri"
+            return i, j + 1, [do + ("n't" if "n't" in x else ""), *who, b], "hal-felleri"
         if no:
             return i, j + 1, [do + "n't", b], "hal-felleri"
         s = forms()["verbs"][b][0] if third else b
