@@ -1439,3 +1439,136 @@
 17|sifet-feel|{S} {am} boring today.|{S} {am} bored today.
 17|sifet-feel|{S} {was} boring at the {Shw}.|{S} {was} bored at the {Shw}.
 17|sifet-feel|{S} {am} tiring after work.|{S} {am} tired after work.
+4|passiv|A new school is building near {far}.|A new school is being built near {far}.
+4|passiv|The road is repairing now.|The road is being repaired now.
+4|passiv|Dinner is cooking by my mother.|Dinner is being cooked by my mother.
+4|passiv|Two new {Nns} are making for us.|Two new {Nns} are being made for us.
+4|passiv-by|Who was this {Shw} made?|Who was this {Shw} made by?
+4|passiv-by|Who was this book written?|Who was this book written by?
+4|passiv-by|Who was this picture painted?|Who was this picture painted by?
+4|passiv|{T-} {Thave} not {Pn} yet.|{T-} {Thave} not been {Pn} yet.
+9|qisa-cavab|Is there {G} {W}? Yes, it is.|Is there {G} {W}? Yes, there is.
+9|qisa-cavab|Is there {G} {W}? No, it isn't.|Is there {G} {W}? No, there isn't.
+9|qisa-cavab|Are there {Gs} {W}? Yes, they are.|Are there {Gs} {W}? Yes, there are.
+9|qisa-cavab|Was there {Ev} {past}? Yes, it was.|Was there {Ev} {past}? Yes, there was.
+9|so-neither|I'm {Sd}. So I do.|I'm {Sd}. So am I.
+9|so-neither|{S3} is hungry. So I do.|{S3} is hungry. So am I.
+9|so-neither|{S3} doesn't smoke. Neither I do.|{S3} doesn't smoke. Neither do I.
+9|so-neither|{S3} doesn't like {food}. Neither I do.|{S3} doesn't like {food}. Neither do I.
+9|so-neither|I don't eat {food}. Neither {p} do.|I don't eat {food}. Neither do {p}.
+9|so-neither|{S3} can't drive. Neither I can.|{S3} can't drive. Neither can I.
+9|so-neither|{S3} isn't tired. Neither I am.|{S3} isn't tired. Neither am I.
+9|so-neither|I have never been to {City}. Me too.|I have never been to {City}. Me neither.
+9|so-neither|I don't like {food}. Me too.|I don't like {food}. Me neither.
+9|so-neither|I can't swim. Me too.|I can't swim. Me neither.
+10|sual-onsoz|Who {S2} {livex} with?|Who {do} {S2} live with?
+10|sual-onsoz|What is made this {Nn} of?|What is this {Nn} made of?
+10|sual-onsoz|What are made these {Nns} of?|What are these {Nns} made of?
+10|sual-sirasi|When was built this house?|When was this house built?
+10|be-do|Isn't {S3} like {food}?|Doesn't {S3} like {food}?
+10|be-do|Aren't you like {food}?|Don't you like {food}?
+10|be-do|Aren't {S2} live in {City}?|Don't {S2} live in {City}?;Doesn't {S2} live in {City}?
+10|dolayi-sual|{S3} asked me was I {Sd}.|{S3} asked me if I was {Sd}.
+10|dolayi-sual|{S3} asked me am I married.|{S3} asked me if I was married.
+10|dolayi-sual|{S3} asked {A} do {p} like {food}.|{S3} asked {A} if {p} liked {food}.
+11|basqasinin-sozu|{S2} said that {p} {am} coming, but {p} didn't come.|{S2} said that {p} {was} coming, but {p} didn't come.
+11|basqasinin-sozu|{S2} told me {p} {am} coming, but {p} didn't come.|{S2} told me {p} {was} coming, but {p} didn't come.
+11|basqasinin-sozu|{S2} said {p} {have} no money, so I paid.|{S2} said {p} had no money, so I paid.
+11|basqasinin-sozu|{S2} said that {p} {have} a cold, so {p} stayed at home.|{S2} said that {p} had a cold, so {p} stayed at home.
+11|basqasinin-sozu|{S2} said {p} {like} {food}, but {p} didn't eat it.|{S2} said {p} liked {food}, but {p} didn't eat it.
+11|basqasinin-sozu|{S2} told us {p} {livex} in {City}, but it wasn't true.|{S2} told us {p} lived in {City}, but it wasn't true.
+12|to-feli|{S} stopped to smoke last year.|{S} stopped smoking last year.
+12|to-feli|{S} stopped to eat meat two years ago.|{S} stopped eating meat two years ago.
+12|to-feli|It stopped to rain an hour ago.|It stopped raining an hour ago.
+13|have-sey|I get a cold, I don't feel well.|I have a cold, I don't feel well.
+13|have-sey|{S3} gets a headache today.|{S3} has a headache today.
+13|have-sey|{S} {am} ill, {p} {do} a cold.|{S} {am} ill, {p} {have} a cold.
+13|have-sey|It is getting to {J}.|It is getting {J}.
+13|have-sey|{S} {am} getting to hungry.|{S} {am} getting hungry.
+13|have-sey|The weather is getting to {J}.|The weather is getting {J}.
+13|yer-sozleri|How did {S} get at {far}?|How did {S} get to {far}?
+13|yer-sozleri|When did {S} get at {far}?|When did {S} get to {far}?
+13|yer-sozleri|{S} didn't get at {far} on time.|{S} didn't get to {far} on time.
+14|ozum|She lives by himself.|She lives by herself.
+14|ozum|He lives by herself.|He lives by himself.
+14|ozum|She looked at himself in the mirror.|She looked at herself in the mirror.
+14|ozum|He looked at herself in the mirror.|He looked at himself in the mirror.
+14|ozum|My sister made this cake himself.|My sister made this cake herself.
+14|ozum|My brother made this cake herself.|My brother made this cake himself.
+14|ozum|She went to {far} by himself.|She went to {far} by herself.
+14|ozum|He went to {far} by herself.|He went to {far} by himself.
+14|evezlik|Have you seen my {Ck}? I can't find it anywhere.|Have you seen my {Ck}? I can't find them anywhere.
+14|evezlik|Where are my {Nns}? I need it now.|Where are my {Nns}? I need them now.
+14|evezlik|Have you seen my {Nn}? I can't find them anywhere.|Have you seen my {Nn}? I can't find it anywhere.
+14|evezlik|These {Nns} are nice. Where did you buy it?|These {Nns} are nice. Where did you buy them?
+14|evezlik|{S} bought some {Nns}, but {p} {do}n't like it.|{S} bought some {Nns}, but {p} {do}n't like them.
+14|evezlik|Him and his brother are {Aj}.|He and his brother are {Aj}.
+14|evezlik|Her and her sister are {Aj}.|She and her sister are {Aj}.
+14|evezlik|Him and my brother work in {G}.|He and my brother work in {G}.
+14|evezlik|Her and my sister live in {City}.|She and my sister live in {City}.
+14|yiyelik-s|That is the Kamran's {Nn}.|That is Kamran's {Nn}.
+14|yiyelik-s|This is the Aylin's {Nn}.|This is Aylin's {Nn}.
+14|yiyelik-s|Where is the Murad's {Nn}?|Where is Murad's {Nn}?
+14|yiyelik-s|The Nigar's {Nn} is {Col}.|Nigar's {Nn} is {Col}.
+14|yiyelik-s|The {Nn} of my friend's is {Col}.|The {Nn} of my friend is {Col}.
+14|tek|It's the women who works here.|It's the woman who works here.
+14|tek|She is the women who helped us.|She is the woman who helped us.
+14|tek|He is the men who lives next door.|He is the man who lives next door.
+15|artikl-lazim|There is bank in this street.|There is a bank in this street.
+15|artikl-lazim|Where is the nearest bank? There is bank near {far}.|Where is the nearest bank? There is a bank near {far}.
+15|artikl-lazim|There is {Nn} on the table.|There is a {Nn} on the table.
+15|artikl-lazim|{S} saw film last night.|{S} saw a film last night.
+15|artikl-lazim|{S} saw good film {past}.|{S} saw a good film {past}.
+15|artikl-lazim|{S} read book last night.|{S} read a book last night.
+15|artikl-lazim|{S} bought {Nn} {past}.|{S} bought a {Nn} {past}.
+15|artikl-lazim|{S3} is the good friend of mine.|{S3} is a good friend of mine.
+15|artikl-lazim|{S3} is the friend of my brother.|{S3} is a friend of my brother.
+15|artikl-lazim|{S3} is the {Jb}.|{S3} is {Job}.
+15|artiq-artikl|The dogs are clever animals.|Dogs are clever animals.
+15|artiq-artikl|The cats drink milk, I love all animals.|Cats drink milk, I love all animals.
+15|artiq-artikl|The horses are beautiful animals.|Horses are beautiful animals.
+15|artiq-artikl|I love the dogs, they are my favourite animals.|I love dogs, they are my favourite animals.
+15|artiq-artikl|The children need love, all children do.|Children need love, all children do.
+15|artiq-artikl|I like the {Gm}, it is my favourite sport.|I like {Gm}, it is my favourite sport.
+16|artiq-artikl|Would you like an another cup of tea?|Would you like another cup of tea?
+16|artiq-artikl|{S} bought an another {Nn}.|{S} bought another {Nn}.
+16|artiq-artikl|Can I have an another {Nn}?|Can I have another {Nn}?
+16|one-ones|I don't like this {Nn}. Show me other.|I don't like this {Nn}. Show me another.;I don't like this {Nn}. Show me another one.
+18|soz-sirasi|{S} {have} already seen twice this film.|{S} {have} already seen this film twice.
+18|soz-sirasi|{S} {have} read twice this book.|{S} {have} read this book twice.
+18|soz-sirasi|{S} {was} at ten o'clock at home.|{S} {was} at home at ten o'clock.
+18|soz-sirasi|{S} {was} {past} at home.|{S} {was} at home {past}.
+18|soz-sirasi|{S} {was} at seven in {far}.|{S} {was} in {far} at seven.
+18|soz-sirasi|{S} {have} just to {City} moved.|{S} {have} just moved to {City}.
+18|soz-sirasi|{S} {have} to {City} gone.|{S} {have} gone to {City}.
+18|soz-sirasi|{S} {have} a {Nn} bought.|{S} {have} bought a {Nn}.
+20|onsoz|I'll finish it until Friday.|I'll finish it by Friday.
+20|onsoz|{S} must finish it until Monday.|{S} must finish it by Monday.
+20|onsoz|Please come back until seven o'clock.|Please come back by seven o'clock.
+20|onsoz|I need the {Nn} until tomorrow morning, not later.|I need the {Nn} by tomorrow morning, not later.
+20|onsoz|This song is from a famous singer, she wrote it.|This song is by a famous singer, she wrote it.
+20|onsoz|This book is from a young writer, he wrote it last year.|This book is by a young writer, he wrote it last year.
+20|onsoz|We talked on the {Shw} for hours.|We talked about the {Shw} for hours.
+20|onsoz|{S} talked on {my} {Nn} all day.|{S} talked about {my} {Nn} all day.
+20|onsoz|{S} {am} thinking on the {Shw}.|{S} {am} thinking about the {Shw}.
+20|onsoz|{S} told us on the {Shw}.|{S} told us about the {Shw}.
+21|down-away|Turn down the radio, I can't hear it.|Turn up the radio, I can't hear it.
+21|down-away|Turn up the radio, it is too loud.|Turn down the radio, it is too loud.
+21|down-away|My car broke on the motorway.|My car broke down on the motorway.
+21|down-away|My car broke in the street.|My car broke down in the street.
+21|down-away|The {Ntr} broke near {far}.|The {Ntr} broke down near {far}.
+21|down-away|Our {Ntr} has broken on the road.|Our {Ntr} has broken down on the road.
+21|take-off|Put out your coat, it's cold.|Put on your coat, it's cold.
+21|take-off|Put up your coat, it is {J}.|Put on your coat, it is {J}.
+21|take-off|{S} put out {my} {Ck} and went out.|{S} put on {my} {Ck} and went out.
+21|take-off|Take out your {Ck}, it is warm here.|Take off your {Ck}, it is warm here.
+21|turn-it-on|I tried on them but they were too small.|I tried them on but they were too small.
+21|turn-it-on|{S} tried on it, but it was too big.|{S} tried it on, but it was too big.
+21|turn-it-on|These {Ck} are nice. Can I try on them?|These {Ck} are nice. Can I try them on?
+21|turn-it-on|The radio is too loud. Turn down it.|The radio is too loud. Turn it down.
+21|turn-it-on|This word is new. Look up it.|This word is new. Look it up.
+21|down-away|Please throw it out away.|Please throw it away.
+21|down-away|Don't throw this {Nn}.|Don't throw this {Nn} away.;Don't throw away this {Nn}.
+21|down-away|Come in and sit, please.|Come in and sit down, please.
+21|get-up|Where did {S} grow?|Where did {S} grow up?
+21|get-up|{S} grew in a small village.|{S} grew up in a small village.
