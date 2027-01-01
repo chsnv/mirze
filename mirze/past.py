@@ -294,6 +294,15 @@ def plain_past(w, low, q):  # we have a good time at the wedding last Saturday
         return s[0], s[0] + 1, [forms()["verbs"][base][1]], "kecmis-zaman"
 
 
+LONG_KNOWN = {"know", "own", "belong", "believe", "understand", "like", "hate"}
+
+
+def been_knowing(w, low, q):  # I have been knowing her for ten years
+    for i in range(1, len(low) - 2):
+        if low[i] == "been" and (b := base_of(low[i + 1], 3)) in LONG_KNOWN and {"have", "has", "'ve"} & set(low[:i]):
+            return i, i + 2, [forms()["verbs"][b][2]], "perfect-forma"
+
+
 def since_when(w, low, q):
     """He works here since January → has worked. → (place, …) or None."""
     whole = subject(w, low, 0)
@@ -324,10 +333,12 @@ def since_when(w, low, q):
         return k, k + 1, [have, forms()["verbs"][base][2]], "perfect-forma"
     if m and v in ("have", "has") and low[k + 1] in ("a", "an", "this", "the", "my", "our", "his", "her"):
         return k, k + 1, [have, "had"], "perfect-forma"
+    if v in NOW_BE and base_of(low[k + 1], 3) in LONG_KNOWN:  # I am knowing him since 2015
+        return k, k + 2, [have, forms()["verbs"][base_of(low[k + 1], 3)][2]], "perfect-forma"
     if v in NOW_BE and low[k + 1] != "going" and (m or low[k + 1] in ("married", "ill", "sick", "friends") or low[k + 1] in ("a", "an") and low[k + 2] in JOBS):
         return k, k + 1, [have, "been"], "perfect-forma"
     if known and is_base(v) | bool(base_of(v, 0)) and base in ("know", "own") and "for" in (low[k + 2], low[k + 3:k + 4][0] if low[k + 3:] else ""):
         return k, k + 1, [have, forms()["verbs"][base][2]], "perfect-forma"
 
 
-PAST = [order, when_moment, so_then, today_but, small_slips, have_yesterday, have_done, was_when, when_past, while_doing, was_having, since_when, plain_past]
+PAST = [order, when_moment, so_then, today_but, small_slips, have_yesterday, have_done, was_when, when_past, while_doing, was_having, been_knowing, since_when, plain_past]

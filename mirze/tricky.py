@@ -60,6 +60,8 @@ def look_alike(w, low, q):
         if x == "his" and start and nxt in TIGHT:
             return i, i + 1, ["he's"], "oxsar-soz"
         if x in ("their", "they're", "theirs") and nxt in ("is", "are", "was", "were") and x != "theirs":
+            if i > 2 and low[i - 1] in ("but", "and") and (OWNER | {"me", "us"}) & set(low[:i]) and low[i + 2] not in {"a", "an", "no", "some", "any", "many", "two", "lots", "the", "not"}:
+                continue  # our garden is old, but their is new: theirs
             there = low[i + 2] in {"a", "an", "no", "some", "many", "any", "two", "three", "four", "five", "ten", "lots"} | ({"a"} if nxt == "is" else set())
             return i, i + 1, ["there" if there or nxt in ("is", "was") else "they"], "oxsar-soz"
         if x == "their" and start and (nxt in TIGHT or is_state(low, i + 1) or going):

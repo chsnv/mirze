@@ -411,7 +411,7 @@ def no_be(w, low, q):  # my phone broken, her eyes blue
 
 def havent_a(w, low, q):  # she hasn't a bicycle
     for i in range(1, len(low) - 2):
-        if low[i] in ("haven't", "hasn't") and low[i + 1] in ("a", "an", "any") and not {"clue", "idea"} & set(low):
+        if low[i] in ("haven't", "hasn't") and low[i + 1] in ("a", "an", "any") and not {"said", "told"} & set(low[:i]) and not {"clue", "idea"} & set(low):
             return i, i + 1, ["don't" if low[i] == "haven't" else "doesn't", "have"], "have-inkar"
 
 
@@ -544,13 +544,13 @@ def leave_it(words, i, x):
         return True  # what is Murad cooking?
     if x in ("INS:is", "INS:are") and low[i] in ("open", "close") and nxt == "at":
         return True  # the banks open at nine
-    if x == "REPL:there" and low[i] == "it" and not {"in", "on", "at", "near", "here", "there", "under", "behind", "between", "next", "opposite"} & set(low[i + 1:]) and low[i + 1:i + 4] != ["a", "lot", "of"]:
+    if x == "REPL:there" and low[i] == "it" and not {"there", "yesterday", "tomorrow", "tonight", "last", "next", "ago", "much"} & set(low) and not {"in", "on", "at", "near", "here", "there", "under", "behind", "between", "next", "opposite"} & set(low[i + 1:]) and low[i + 1:i + 4] != ["a", "lot", "of"]:
         return True  # it is a big park; but "was it a lot of snow" → there
-    if low[i].endswith("n't") and x[:5] == "REPL:" and not x.endswith("n't") and x not in ("REPL:not", "REPL:not to") and not any(y.endswith("n't") or y in NO for k, y in enumerate(low) if k != i):
+    if low[i].endswith("n't") and x[:5] == "REPL:" and not x.endswith("n't") and x not in ("REPL:not", "REPL:not to") and not any(y.endswith("n't") or y in NO and not (k and k < i and low[k - 1].endswith("ing")) for k, y in enumerate(low) if k != i):
         return True  # never take away the only "not": it turns the meaning round
     if x == "FORM:ing" and i and low[i - 1] in OWNER | {"a", "an", "the"} and is_base(low[i]):
         return True  # your bag is no verb
-    if x == "REPL:there" and low[i] == "it" and low[i + 2:i + 3] in (["a"], ["an"]) and low[i + 3] in GOOD:
+    if x == "REPL:there" and low[i] == "it" and low[i + 2:i + 3] in (["a"], ["an"]) and low[i + 3] in GOOD - {"old", "new", "big", "small"}:
         return True  # it is a nice hotel near the sea
     if x in ("FORM:sg", "FORM:base") and low[i] in ("coffees", "teas", "waters", "juices") and i and low[i - 1] in NUMBERS:
         return True  # two coffees, please
@@ -586,9 +586,9 @@ def leave_it(words, i, x):
         return True  # the café is open - come in!
     if x[:4] == "FORM" and low[i] in COLOUR and i and low[i - 1] in NOW_BE | {"was", "were", "not", "very", "isn't", "aren't"}:
         return True  # the dog is black
-    if x == "FORM:ing" and low[i] in ADJ | {"dirty", "open", "empty", "clean", "clear", "quiet", "narrow", "warm", "cool", "dry"} and i and low[i - 1] in NOW_BE | {"was", "were", "very"}:
+    if x == "FORM:ing" and low[i] in ADJ | {"dirty", "open", "empty", "clean", "clear", "quiet", "narrow", "warm", "cool", "dry"} and not low[i].endswith("ed") and i and low[i - 1] in NOW_BE | {"was", "were", "very"}:
         return True  # the information is not correct
-    if x == "FORM:ed" and is_base(low[i]) and not (low[i] == "use" and nxt == "to") and not about_past(low, i) and not ("if" in low and WOULD & set(low)) and not {"said", "told", "asked", "thought", "knew"} & set(low[:i]):
+    if x == "FORM:ed" and is_base(low[i]) and (not i or low[i - 1] in I_BE or {"when", "if", "before", "after", "until", "and", "than"} & set(low[:i])) and not (low[i] == "use" and nxt == "to") and not about_past(low, i) and not ("if" in low and WOULD & set(low)) and not {"said", "told", "asked", "thought", "knew"} & set(low[:i]):
         return True  # when you come home, call me
     if x in ("REPL:has", "REPL:have") and low[:2] == ["how", "long"] and i == 2 and (not {"in", "at", "here", "there", "married", "ill"} & set(low[3:]) and not any(base_of(y, 3) or base_of(y, 2) for y in low[3:]) or {"staying", "going", "planning"} & set(low)):
         return True  # how long is the film? how long are you staying?
@@ -781,7 +781,7 @@ def agree(w, low, q):  # he go, I gets, they is, my parents lives, Leyla have
     if plural_noun(low[0]) and low[0] in _small_words() and b in USUAL and low[2].isalpha() and low[2] not in HELPERS and not is_base(low[1]):
         return 1, 2, [b], "s-artiq"  # cats likes milk
     s = subject(w, low, 0)
-    if not s or s[0] >= len(low) - 1:
+    if not s or s[0] >= len(low) - 1 or low[0] in ("mine", "yours", "hers", "ours", "theirs"):  # hers is new: one or many, who knows
         return None
     (n, be), who, noun = s, low[0], low[s[0] - 1]
     v, nxt, plain = low[n], low[n + 1], n == 1 and who in I_BE
@@ -801,6 +801,8 @@ def agree(w, low, q):  # he go, I gets, they is, my parents lives, Leyla have
         return n, n + 1, ["has" if be == "is" else "have"], "have-has"
     if v in OFTEN and n + 2 < len(low):
         n, v, nxt = n + 1, nxt, low[n + 2]
+    if v == "been":  # he never been: has never been
+        return None
     if be == "is" and is_base(v) and v not in _past_too(v) and v not in ("father", "mother") and nxt not in ("am", "is", "are", "was", "were", "has") and not (v == "use" and nxt == "to") and (plain or who in ("nobody", "everything", "nothing") or v in USUAL
                                                                and (noun in PERSON or is_name(w[0])) and nxt not in HELPERS):
         return n, n + 1, [forms()["verbs"][v][0]], "he-she-it-s"
@@ -959,6 +961,7 @@ def grammar(words, early=False):
     parts, a = [], 0
     for i, x in enumerate(words[:-1]):
         if x in ".?!" and i - a > 1 and not {"quiet", "hurry", "look", "listen", "wait", "careful", "watch"} & {y.lower() for y in words[a:i]}:
+            i += words[i + 1] in ("-", "–")  # Where is Leyla? - She cooks: the dash is no part of the sentence
             parts.append(words[a:i + 1])
             a = i + 1
     parts.append(words[a:])
