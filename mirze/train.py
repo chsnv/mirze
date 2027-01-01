@@ -13,9 +13,14 @@ from transformers import AutoModelForTokenClassification, AutoTokenizer
 
 from .words import LABELS
 
-BASE = "google/electra-small-discriminator"  # Apache-2.0
-# The copy in the safetensors format (data only, runs no code), made by Hugging Face's own converter
-REVISION = "7964615d0e87d3862556bbac0a8f531a3e9f694f"
+# Where a model begins that has learned nothing yet: the name, the copy in the safetensors format (data only, runs no code),
+# made by Hugging Face's own converter, how many layers are kept, the learning rate
+BASES = {
+    "small": ("google/electra-small-discriminator", "7964615d0e87d3862556bbac0a8f531a3e9f694f", 12, 2.5e-4),  # Apache-2.0, 14 MB when ready
+    "minilm": ("microsoft/MiniLM-L12-H384-uncased", "9a201d7b3ebebc5feabf9fbb4b3a4ec5d3f2440d", 12, 1.5e-4),  # MIT, 34 MB
+    "electra6": ("google/electra-base-discriminator", "64af00dc502aa4d31c72bb68492ca95f3c671be1", 6, 7e-5),  # Apache-2.0, the lower half, 67 MB
+    "deberta": ("microsoft/deberta-v3-xsmall", "eb2d654bf0a5b628c8be6c4be7d29118fbef95b8", 12, 1.2e-4),  # MIT, 87 MB
+}
 
 
 def load(path):
@@ -85,7 +90,9 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("--minutes", type=float, default=40)
     a.add_argument("--batch", type=int, default=64)
-    a.add_argument("--lr", type=float, default=2.5e-4)
+    a.add_argument("--lr", type=float, default=0., help="0: the one that suits the base")
+    a.add_argument("--base", choices=BASES, default="small", help="the model to begin with when there is no --start")
+    a.add_argument("--sentences", type=int, default=0, help="stop after so many sentences and not by the clock: a fair race of two bases")
     a.add_argument("--threads", type=int, default=0)
     a.add_argument("--start", help="a folder with a model to go on from")
     a.add_argument("--shard", type=int, default=0, help="which part of the rows this machine takes")
@@ -97,12 +104,14 @@ def main():
         torch.set_num_threads(a.threads)
     torch.manual_seed(7)
     rnd = random.Random(7 + a.shard + int(a.begin * 1000))
+    base, revision, layers, lr = BASES[a.base]
+    a.lr = a.lr or lr
     if a.start:
         tok, model = begin(a.start)
     else:
-        tok = AutoTokenizer.from_pretrained(BASE, revision=REVISION)
+        tok = AutoTokenizer.from_pretrained(base, revision=revision)
         model = AutoModelForTokenClassification.from_pretrained(
-            BASE, revision=REVISION, use_safetensors=True, num_labels=len(LABELS), id2label=dict(enumerate(LABELS)), label2id={l: i for i, l in enumerate(LABELS)})
+            base, revision=revision, use_safetensors=True, num_hidden_layers=layers, num_labels=len(LABELS), id2label=dict(enumerate(LABELS)), label2id={l: i for i, l in enumerate(LABELS)}).float()
     rows, dev = load("data/train.jsonl")[a.shard::a.of], load("data/dev.jsonl")[:3000]
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=.01)
     start, step, seen, total, shown = time.time(), 0, 0, 0., 0
@@ -110,10 +119,10 @@ def main():
     print(len(rows), "rows,", sum(p.numel() for p in model.parameters()) // 1000, "k parameters", flush=True)
     while True:
         for b in batches(rows, a.batch, rnd):
-            done = (time.time() - start) / (a.minutes * 60)
+            done = seen / a.sentences if a.sentences else (time.time() - start) / (a.minutes * 60)
             if done >= 1:
                 p, r = check(model, tok, dev)
-                print(f"end: {seen} seen, precision {p:.3f} recall {r:.3f}", flush=True)
+                print(f"end: {seen} seen, precision {p:.3f} recall {r:.3f}, {seen / (time.time() - start):.0f} a second", flush=True)
                 model.save_pretrained("out/model")
                 tok.save_pretrained("out/model")
                 return

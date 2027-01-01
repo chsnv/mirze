@@ -1,50 +1,51 @@
-# Teaches the model on GitHub's computer. Started by hand: Actions → Train → Run workflow,
-# or: gh workflow run train.yml -f minutes=45
+# A race: the same lessons for models of different size, each from the beginning. Started by hand:
+# gh workflow run train.yml --ref <branch> -f data=<run of "Train side by side" whose lessons to take> -f sentences=350000
 name: Train
 on:
   workflow_dispatch:
     inputs:
-      minutes: { description: "How long to teach", default: "45" }
-      count: { description: "How many right sentences to use", default: "230000" }
+      data: { description: "Run whose lessons to take (kept for two days)", required: true }
+      sentences: { description: "How many sentences each of them sees", default: "350000" }
+      bases: { description: "Which ones, as a list", default: '["small", "minilm", "electra6", "deberta"]' }
 permissions:
   contents: read
+  actions: read
 concurrency: train
 jobs:
   train:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: { base: "${{ fromJSON(inputs.bases) }}" }
     env:
       TOKENIZERS_PARALLELISM: "false"
       HF_HUB_DISABLE_PROGRESS_BARS: "1"
       PYTHONUNBUFFERED: "1"
-      MINUTES: ${{ inputs.minutes }}
-      COUNT: ${{ inputs.count }}
+      DATA: ${{ inputs.data }}
+      SENTENCES: ${{ inputs.sentences }}
+      BASE: ${{ matrix.base }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
-      - run: pip install -q -r requirements.txt
-      - name: Make the mistakes
-        run: python -m mirze.build_data --count "$COUNT" --jobs "$(nproc)"
-      - name: Learn the spelling of endings
-        run: python -m mirze.spell
+      - run: pip install -q -r requirements.txt sentencepiece protobuf tiktoken
+      - name: Take the lessons
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [[ "$DATA" =~ ^[0-9]+$ ]]
+          gh run download "$DATA" -n data -D .
+          wc -l data/train.jsonl
       - name: Teach
-        run: python -m mirze.train --minutes "$MINUTES"
+        run: python -m mirze.train --base "$BASE" --sentences "$SENTENCES" --of 4
       - name: Make it small
         run: python -m mirze.export
-      - name: Exam
-        run: python -m mirze.evaluate | tee out/exam.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: mirze
+          name: mirze-${{ matrix.base }}
           path: |
             out/mirze.onnx
-            out/forms.json
-            out/spell.json
-            out/small.json
-            out/who.json
-            out/exam.txt
-            out/result.json
+            out/*.json
             out/model/tokenizer*.json
             out/model/config.json
             out/model/model.safetensors
