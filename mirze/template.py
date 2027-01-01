@@ -297,9 +297,11 @@ def labels(wrong, right):
                     way = ["KEEP"] * i + [name] * n + ["KEEP"] * (len(a) - i - n)
                     if len(way) == len(a) and [w.lower() for w in fix(a, way)[0]] == [w.lower() for w in b]:
                         return way
+    if out and "REPL:be" in out and sum(x != "KEEP" for x in out) > 2:
+        out = None  # will make for → will be made for: not every word one place on
     if out and [w.lower() for w in fix(a, list(out))[0]] == [w.lower() for w in b]:
         return list(out)
-    be = re.sub(r"\b(am|is|are|was|were|being|been) (?=\w+(?:ing|ed)\b|sold\b|spoken\b|grown\b|eaten\b|made\b|written\b|kept\b|built\b|taught\b)|\b(have|has) (?=known\b)", "", right, count=1)  # two things on one word: the ending first
+    be = re.sub(r"\b(am|is|are|was|were|being|been|be) (?=sent\b|found\b|\w+(?:ing|ed)\b|sold\b|spoken\b|grown\b|eaten\b|made\b|written\b|kept\b|built\b|taught\b)|\b(have|has) (?=known\b)", "", right, count=1)  # two things on one word: the ending first
     if be != right:
         return labels(wrong, be)
     for m in re.finditer(r"\b(?:have|has) (\w+)", right):  # lives here since three year → has lives → has lived
@@ -369,6 +371,25 @@ def lessons(r, count):
             seen.append(row)
         else:
             seen[r.randrange(3000)] = row
+        if r.random() < .2 and (long := longer(row, r)):
+            yield long
+
+
+BEFORE = ["I think", "I know", "I am sure", "You know that", "Sorry , but", "Well ,", "As you know ,"]
+AFTER = [", but it is not a problem", ", but that is OK", ", and I am happy about it", ", so everybody is happy", ", and it is very important for us", ", I think"]
+
+
+def longer(row, r):
+    """The same mistake in a longer sentence: I think she go to school every day."""
+    w, x = row
+    low = [t.lower() for t in w]
+    if len(w) > 11 or low[-1] != "." or "." in low[:-1] or "," in low or not (low[0] in ("i", "you", "he", "she", "we", "they", "my", "there", "his", "her", "our", "their") or w[0] in ("Leyla", "Murad", "Nigar", "Emin", "Ali", "Aysel", "Tom", "Sara")):
+        return None
+    if r.random() < .6:
+        more = r.choice(BEFORE).split()
+        return more + [w[0] if w[0] == "I" or w[0] not in ("You", "He", "She", "We", "They", "My", "There", "His", "Her", "Our", "Their") else low[0]] + w[1:], ["KEEP"] * len(more) + x
+    more = r.choice(AFTER).split()
+    return w[:-1] + more + w[-1:], x[:-1] + ["KEEP"] * len(more) + x[-1:]
 
 
 def single(r, count):

@@ -112,6 +112,7 @@ def form(word, kind):
         many = word.lower().endswith("s") and singular(word).lower() != word.lower() and not word[:1].isupper() and not w.endswith(("us", "ss"))
         return word + ("'" if many else "'s")  # my parents' car
     if kind == "pl":
+        w = w.removesuffix("'s")  # the student's are here
         return "people" if w == "peoples" else plural(singular(w))
     if kind == "sg":
         return w[:-2] if w.endswith("'s") else singular(w)  # the roof's of the house

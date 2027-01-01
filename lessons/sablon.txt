@@ -1711,3 +1711,124 @@
 21|to-feli|{S} gave up to eat sugar.|{S} gave up eating sugar.
 21|to-feli|{S} gave up to play {Gm} {past}.|{S} gave up playing {Gm} {past}.
 21|to-feli|{S} {have} given up to smoke.|{S} {have} given up smoking.
+3|perfect-forma|{S} {have} been knowing {A} for {years}.|{S} {have} known {A} for {years}.
+3|perfect-forma|{S} {have} been having this {Nn} for {years}.|{S} {have} had this {Nn} for {years}.
+3|perfect-forma|I have been liking {food} since I was a child.|I have liked {food} since I was a child.
+4|passiv|The new {Nn} is going to open by the president.|The new {Nn} is going to be opened by the president.
+4|passiv|The {Nn} is going to sell {soon}.|The {Nn} is going to be sold {soon}.
+4|passiv|The {Nns} will send {soon}.|The {Nns} will be sent {soon}.
+4|passiv|The {Nn} must clean every day.|The {Nn} must be cleaned every day.
+4|passiv|The {Nn} can repair.|The {Nn} can be repaired.
+4|passiv|A new {Nn} will make for {A}.|A new {Nn} will be made for {A}.
+4|passiv|The {Nns} have to wash {every}.|The {Nns} have to be washed {every}.
+7|could|Did you could hear the music?|Could you hear the music?
+7|could|Did {S} could {V} {O}?|Could {S} {V} {O}?
+7|could|{S} didn't could {V} {O}.|{S} couldn't {V} {O}.
+7|could|Could {S} to {V} {O}?|Could {S} {V} {O}?
+8|there-it|It is a big tree in front of our house.|There is a big tree in front of our house.
+8|there-it|It is {G} near the river.|There is {G} near the river.
+8|there-it|It is a {Nn} on the floor.|There is a {Nn} on the floor.
+8|there-it|It are many people at {far}.|There are many people at {far}.
+8|there-it|It was a {Nn} under the table.|There was a {Nn} under the table.
+8|there-it|Is it {G} {W}?|Is there {G} {W}?
+9|sual-sonlugu|{S2} {livex} in {City}, isn't it?|{S2} {livex} in {City}, {do}n't {p}?
+9|sual-sonlugu|{S2} {Vx} {O} {every}, isn't it?|{S2} {Vx} {O} {every}, {do}n't {p}?
+9|sual-sonlugu|{S2} can {V} {O}, isn't it?|{S2} can {V} {O}, can't {p}?
+9|sual-sonlugu|{S2} {do}n't {V} {O}, isn't it?|{S2} {do}n't {V} {O}, {do} {p}?
+9|sual-sonlugu|{S2} {was}n't late, {was} not {p}?|{S2} {was}n't late, {was} {p}?
+9|sual-sonlugu|{S2} won't {V} {O}, will not {p}?|{S2} won't {V} {O}, will {p}?
+9|so-neither|{S3} likes {food} and so I do.|{S3} likes {food} and so do I.
+9|so-neither|I like {food} and so {p} {do}.|I like {food} and so {do} {p}.
+9|so-neither|{S3} is {Sd} and so I am.|{S3} is {Sd} and so am I.
+9|so-neither|{S3} can {V} {O} and so I can.|{S3} can {V} {O} and so can I.
+9|so-neither|I don't eat {food} and neither my wife.|I don't eat {food} and neither does my wife.
+9|so-neither|I don't like {food} and neither my friends.|I don't like {food} and neither do my friends.
+9|so-neither|I can't {V} {O} and neither my sister.|I can't {V} {O} and neither can my sister.
+9|qisa-cavab|She isn't married but her brother does.|She isn't married but her brother is.
+9|qisa-cavab|{S3} isn't {Sd} but I do.|{S3} isn't {Sd} but I am.
+9|qisa-cavab|I'm not {Sd} but {p} {do}.|I'm not {Sd} but {p} {am}.
+9|qisa-cavab|I don't like {food} but {p} {am}.|I don't like {food} but {p} {do}.
+9|qisa-cavab|I can't {V} {O} but {p} {do}.|I can't {V} {O} but {p} can.
+9|qisa-cavab|I haven't {Vn} {O} but {p} did.|I haven't {Vn} {O} but {p} {have}.
+10|sual-do|What kind of music does like {S3}?|What kind of music does {S3} like?
+10|sual-do|What kind of {food} does like {S3}?|What kind of {food} does {S3} like?
+10|sual-do|What does want {S3}?|What does {S3} want?
+10|sual-do|Where does live {S3}?|Where does {S3} live?
+10|sual-do|What time does start the {Shw}?|What time does the {Shw} start?
+10|sual-do|When does arrive the {Ntr}?|When does the {Ntr} arrive?
+10|sual-sirasi|Are ready your children?|Are your children ready?
+10|sual-sirasi|Is {Sd} your brother?|Is your brother {Sd}?
+10|sual-sirasi|Is {Col} your {Nn}?|Is your {Nn} {Col}?
+10|sual-sirasi|Are {Col} your {Nns}?|Are your {Nns} {Col}?
+10|sual-sirasi|Was good the {Shw}?|Was the {Shw} good?
+10|sual-sirasi|Was {Sd} {S3} {past}?|Was {S3} {Sd} {past}?
+11|basqasinin-sozu|{S2} said that {p} {do}n't like the food, so we left.|{S2} said that {p} didn't like the food, so we left.
+11|basqasinin-sozu|{S2} said {p} {do}n't know the answer, so I helped.|{S2} said {p} didn't know the answer, so I helped.
+11|basqasinin-sozu|{S2} told me {p} {do}n't have a {Nn}, so I gave {him} one.|{S2} told me {p} didn't have a {Nn}, so I gave {him} one.
+11|basqasinin-sozu|{S2} said {p} {wantx} to go home, so we left.|{S2} said {p} wanted to go home, so we left.
+11|dolayi-sual|{S3} asked me where do I live.|{S3} asked me where I lived.;{S3} asked me where I live.
+11|dolayi-sual|{S3} asked me where do I work.|{S3} asked me where I worked.;{S3} asked me where I work.
+11|dolayi-sual|{S3} asked me what do I want.|{S3} asked me what I wanted.
+11|dolayi-sual|{S3} asked me why was I late.|{S3} asked me why I was late.
+13|have-sey|I am getting to {Sd}, let's stop.|I am getting {Sd}, let's stop.
+13|have-sey|{S} {am} getting to tired.|{S} {am} getting tired.
+13|have-sey|It is getting to late.|It is getting late.
+14|ozum|I don't need your help, I can do it me.|I don't need your help, I can do it myself.
+14|ozum|I made this {Nn} me.|I made this {Nn} myself.
+14|ozum|He can do it him.|He can do it himself.
+14|ozum|She can do it her.|She can do it herself.
+14|cem|The teacher's are in the meeting room.|The teachers are in the meeting room.
+14|cem|The student's are {Sd}.|The students are {Sd}.
+14|cem|My friend's are from {City}.|My friends are from {City}.
+14|cem|The car's are in front of the house.|The cars are in front of the house.
+14|cem|{S} bought some {Col} flower's.|{S} bought some {Col} flowers.
+14|evezlik|Do you know the name of this street? I forgot him.|Do you know the name of this street? I forgot it.
+14|evezlik|What is the name of this {Nn}? I don't remember him.|What is the name of this {Nn}? I don't remember it.
+14|evezlik|This {Nn} is {Col}. I like him.|This {Nn} is {Col}. I like it.
+14|evezlik|I can't find my {Nn}. Have you seen him?|I can't find my {Nn}. Have you seen it?
+14|evezlik|I lost my {Nn}. She was {Col}.|I lost my {Nn}. It was {Col}.
+14|evezlik|This is my {Nn}. He is {Col}.|This is my {Nn}. It is {Col}.
+15|artiq-artikl|She has the brown eyes.|She has brown eyes.
+15|artiq-artikl|{S3} has the blue eyes.|{S3} has blue eyes.
+15|artiq-artikl|{S3} has the long hair.|{S3} has long hair.
+15|artiq-artikl|{S3} has a brown eyes.|{S3} has brown eyes.
+15|artikl-lazim|Could you pass me salt, please?|Could you pass me the salt, please?
+15|artikl-lazim|Can you pass me sugar, please?|Can you pass me the sugar, please?
+15|artikl-lazim|Can you open door, please?|Can you open the door, please?
+15|artikl-lazim|Can you turn on light, please?|Can you turn on the light, please?
+15|artikl-lazim|Where is milk? It is in fridge.|Where is the milk? It is in the fridge.
+15|artikl-lazim|{S} {am} in kitchen.|{S} {am} in the kitchen.
+16|this-these|Which {Nns} do you prefer, these or that ones?|Which {Nns} do you prefer, these or those ones?
+16|this-these|Which {Nns} are yours, these or that ones?|Which {Nns} are yours, these or those ones?
+16|this-these|Which {Nn} do you want, this or those one?|Which {Nn} do you want, this or that one?
+16|this-these|{S} {like} this {Nns}, not that ones.|{S} {like} these {Nns}, not those ones.
+18|zerf-yeri|I have to still do my homework.|I still have to do my homework.
+18|zerf-yeri|{S} {have} to still {V} {O}.|{S} still {have} to {V} {O}.
+18|zerf-yeri|{S} {have} often to {V} {O}.|{S} often {have} to {V} {O}.
+20|vaxt-onsozu|I was born in the 5th of May.|I was born on the 5th of May.
+20|vaxt-onsozu|The {Shw} is in the 10th of June.|The {Shw} is on the 10th of June.
+20|vaxt-onsozu|{S} {was} born at 12 March.|{S} {was} born on 12 March.
+20|vaxt-onsozu|My birthday is in 21 August.|My birthday is on 21 August.
+20|onsoz|What are you thinking in?|What are you thinking about?
+20|onsoz|What {am} {S2} thinking on?|What {am} {S2} thinking about?
+20|onsoz|What {am} {S2} talking on?|What {am} {S2} talking about?
+20|onsoz|What {am} {S2} waiting?|What {am} {S2} waiting for?
+20|onsoz|What {am} {S2} listening?|What {am} {S2} listening to?
+20|onsoz|What is the {Shw}? It's on a doctor.|What is the {Shw}? It's about a doctor.
+21|get-up|{S} got at six and went to work.|{S} got up at six and went to work.
+21|take-off|She took her coat and sat down because it was hot.|She took off her coat and sat down because it was hot.;She took her coat off and sat down because it was hot.
+21|take-off|It was warm, so {S} took {my} {Ck}.|It was warm, so {S} took off {my} {Ck}.;It was warm, so {S} took {my} {Ck} off.
+21|onsoz-lazim|Can you look at my cat when I am away?|Can you look after my cat when I am away?
+21|onsoz-lazim|Who looks at the children when you are at work?|Who looks after the children when you are at work?
+21|onsoz-lazim|{S3} looks at {my} little brother when {my} parents are at work.|{S3} looks after {my} little brother when {my} parents are at work.
+21|turn-it-on|I don't know this word, I'll look it in the dictionary.|I don't know this word, I'll look it up in the dictionary.
+21|turn-it-on|{S} didn't know the word, so {p} looked it in the dictionary.|{S} didn't know the word, so {p} looked it up in the dictionary.
+21|turn-it-on|The {Nns} are on the floor. Can you pick them?|The {Nns} are on the floor. Can you pick them up?
+4|passiv|The {Nns} will sent {soon}.|The {Nns} will be sent {soon}.
+4|passiv|The {Nn} must cleaned every day.|The {Nn} must be cleaned every day.
+4|passiv|The {Nn} can repaired.|The {Nn} can be repaired.
+4|passiv|A new {Nn} will made for {A}.|A new {Nn} will be made for {A}.
+4|passiv|The {Nns} have to washed {every}.|The {Nns} have to be washed {every}.
+4|passiv|The {Nn} is going to sold {soon}.|The {Nn} is going to be sold {soon}.
+4|passiv|The {Nn} will be send {soon}.|The {Nn} will be sent {soon}.
+4|passiv|The {Nn} can't be repair.|The {Nn} can't be repaired.
