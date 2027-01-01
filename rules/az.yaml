@@ -85,3 +85,14 @@ it-to: { ad: "It is easy to ...", qayda: "It is + sifətdən sonra fel to ilə g
 sual-sonlugu: { ad: "Sual sonluğu: isn't it?", qayda: "Sonluqda cümlənin öz köməkçi sözü təkrar olunur. Cümlə təsdiqdirsə sonluq inkar, inkardırsa təsdiq olur.", misal: "You like tea, don't you? He isn't here, is he?" }
 too-either: { ad: "too, yoxsa either", qayda: "\"Da, də\" mənasında təsdiq cümləsinin sonunda too, inkar cümləsinin sonunda either deyilir.", misal: "I like it too. I don't like it either." }
 so-neither: { ad: "So do I, neither do I", qayda: "\"Mən də\" təsdiqdə so, inkarda neither ilə deyilir. Sonra həmin cümlənin köməkçi sözü, axırda şəxs gəlir.", misal: "I'm tired. – So am I. I don't smoke. – Neither do I." }
+# --- 10, 11, 12-ci modullar
+sual-onsoz: { ad: "Sualın sonunda ön söz", qayda: "Felin ön sözü sualda da qalır və cümlənin sonuna keçir.", misal: "Who are you waiting for?" }
+what-how: { ad: "what, yoxsa how", qayda: "like ilə what işlənir: What is it like? Yaş, ölçü, məsafə və tezlik isə how ilə soruşulur: how old, how often.", misal: "What is he like? How old is he?" }
+it-takes: { ad: "It takes ...", qayda: "Bir işə gedən vaxt it takes + vaxt + to + adi fel ilə deyilir. Sualı: How long does it take?", misal: "It takes an hour to get there." }
+dolayi-sual: { ad: "Cümlənin içində sual", qayda: "Do you know, I don't know, Tell me kimi sözlərdən sonra adi cümlə sırası gəlir: əvvəl şəxs, sonra fel. do, does, did olmur.", misal: "Do you know where he lives?" }
+basqasinin-sozu: { ad: "He said that ...", qayda: "Keçmişdə deyilmiş sözü çatdıranda fel də keçmişə keçir: is → was, will → would, can → could.", misal: "She said that she was tired." }
+to-feli: { ad: "want to, decide to ...", qayda: "want, hope, decide, promise, learn kimi fellərdən sonra to + adi fel gəlir.", misal: "I want to go home." }
+isteyirem-ki: { ad: "want somebody to ...", qayda: "Kiminsə nə etməsini istəyəndə want, tell, ask + şəxs + to + adi fel deyilir. that işlənmir.", misal: "I want you to help me." }
+not-to: { ad: "tell somebody not to ...", qayda: "Kiməsə etməməyi deyəndə not to + adi fel işlənir, don't yox.", misal: "I told him not to go." }
+let-make: { ad: "let, make", qayda: "let və make-dən sonra şəxs, sonra isə to-suz adi fel gəlir.", misal: "She let me go. He made us laugh." }
+meqsed: { ad: "Nə üçün? to ...", qayda: "Məqsəd to + adi fel ilə deyilir, for ilə yox.", misal: "I went to the shop to buy bread." }

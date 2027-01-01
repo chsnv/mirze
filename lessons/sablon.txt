@@ -6,6 +6,7 @@
 #   {T} the house, the letters...  {T-} yalnız "from", "already" ilə çaşdırmayanlar   {P} {Pd} {Pn}  onun feli   {Tam} {Twas} {Thave}
 #   {S2} "I"-dən başqa hamı   {p} sonluqda təkrar: isn't {p}?   {he} {ham} {hdo} {hhave} {hwas}  cavabdakı kəs: Yes, {he} {ham}
 #   {M} can, should, must   {Mn} can't...   {G} a bank   {Gs} two banks   {W} near my house   {Ev} a party   {J} cold   {E} easy   {far} the station
+#   {him} o kəs tamamlıq kimi: me, him, Leyla
 #   {every} {past} {soon} {years} {year} {food} {A}
 1|he-she-it-s|{S3} {V} {O} {every}.|{S3} {Vs} {O} {every}.
 1|s-artiq|{Sp} {Vs} {O} {every}.|{Sp} {V} {O} {every}.
@@ -140,3 +141,57 @@
 9|so-neither|I don't like {food}. Neither {do}n't {S2}.|I don't like {food}. Neither {do} {S2}.
 9|so-neither|I am tired. So {do} {S2}.|I am tired. So {am} {S2}.
 9|do-uygunluq|{S} not {Vx} {O} {every}.|{S} {do}n't {V} {O} {every}.
+10|who-sual|Who did {V} {O} {past}?|Who {Vd} {O} {past}?
+10|who-sual|Who does {V} {O} {every}?|Who {Vs} {O} {every}?
+10|who-sual|Who {V} {O} {every}?|Who {Vs} {O} {every}?
+10|sual-onsoz|Who {am} {S2} waiting?|Who {am} {S2} waiting for?
+10|sual-onsoz|Who {am} {S2} talking?|Who {am} {S2} talking to?
+10|sual-onsoz|What {am} {S2} looking?|What {am} {S2} looking at?;What {am} {S2} looking for?
+10|sual-onsoz|What music {do} {S2} listen?|What music {do} {S2} listen to?
+10|what-how|How is {S3} like?|What is {S3} like?
+10|what-how|How {do} {S2} look like?|What {do} {S2} look like?
+10|what-how|What old {am} {S2}?|How old {am} {S2}?
+10|what-how|What often {do} {S2} {V} {O}?|How often {do} {S2} {V} {O}?
+10|yas|How old {have} {S2}?|How old {am} {S2}?
+10|it-takes|How long does take to {V} {O}?|How long does it take to {V} {O}?
+10|it-takes|How long time does it take to {V} {O}?|How long does it take to {V} {O}?
+10|it-takes|It takes an hour for {V} {O}.|It takes an hour to {V} {O}.
+10|it-takes|It took to me an hour to {V} {O}.|It took me an hour to {V} {O}.
+10|it-takes|Takes an hour to {V} {O}.|It takes an hour to {V} {O}.
+10|dolayi-sual|I don't know where {am} {S2}.|I don't know where {S2} {am}.
+10|dolayi-sual|Do you know where is {far}?|Do you know where {far} is?
+10|dolayi-sual|Can you tell me how old {am} {S2}?|Can you tell me how old {S2} {am}?
+10|dolayi-sual|Do you know if {am} {S3} at home?|Do you know if {S3} {am} at home?
+10|dolayi-sual|I don't know why {do} {S2} {V} {O}.|I don't know why {S2} {Vx} {O}.
+10|dolayi-sual|I don't know when did {S2} {V} {O}.|I don't know when {S2} {Vd} {O}.
+11|say-tell|{S} said me that it was {J}.|{S} told me that it was {J}.
+11|say-tell|{S} said {A} that it was {J}.|{S} told {A} that it was {J}.
+11|say-tell|{S} told that it was {J}.|{S} said that it was {J}.
+11|say-tell|{S} told it was {J}.|{S} said it was {J}.
+11|say-tell|{S} told to {A} that it was {J}.|{S} told {A} that it was {J}.
+11|say-tell|{S} said {A} to {V} {O}.|{S} told {A} to {V} {O}.
+11|basqasinin-sozu|Last year {S3} told me that {p} is tired.|Last year {S3} told me that {p} was tired.
+11|dolayi-sual|{S3} asked me that where {far} was.|{S3} asked me where {far} was.
+11|dolayi-sual|{S3} asked me where was {far}.|{S3} asked me where {far} was.
+12|ing-forma|{S} enjoyed to {V} {O}.|{S} enjoyed {Vg} {O}.
+12|ing-forma|{S} {do}n't mind to {V} {O}.|{S} {do}n't mind {Vg} {O}.
+12|ing-forma|{S} finished to {V} {O} {past}.|{S} finished {Vg} {O} {past}.
+12|ing-forma|{S} suggested to {V} {O}.|{S} suggested {Vg} {O}.
+12|ing-forma|{S} stopped {V} {O}.|{S} stopped {Vg} {O}.;{S} stopped to {V} {O}.
+12|to-feli|{S} wanted {Vg} {O}.|{S} wanted to {V} {O}.
+12|to-feli|{S} decided {V} {O}.|{S} decided to {V} {O}.
+12|to-feli|{S} hoped {Vg} {O}.|{S} hoped to {V} {O}.
+12|to-feli|{S} promised {Vg} {O}.|{S} promised to {V} {O}.
+12|isteyirem-ki|I want that {S2} {Vx} {O}.|I want {him} to {V} {O}.
+12|isteyirem-ki|I want {S3} {Vs} {O}.|I want {him} to {V} {O}.
+12|isteyirem-ki|I told {A} {V} {O}.|I told {A} to {V} {O}.
+12|isteyirem-ki|I asked {A} {Vg} {O}.|I asked {A} to {V} {O}.
+12|not-to|I told {A} don't {V} {O}.|I told {A} not to {V} {O}.
+12|let-make|I let {A} to {V} {O}.|I let {A} {V} {O}.
+12|let-make|I made {A} to {V} {O}.|I made {A} {V} {O}.
+12|let-make|I made {A} {Vg} {O}.|I made {A} {V} {O}.
+12|meqsed|{S} went to Ganja for {V} {O}.|{S} went to Ganja to {V} {O}.
+12|meqsed|{S} went to Ganja for {Vg} {O}.|{S} went to Ganja to {V} {O}.
+12|meqsed|{S} went to Ganja for to {V} {O}.|{S} went to Ganja to {V} {O}.
+12|ing-forma|{S} went home without to {V} {O}.|{S} went home without {Vg} {O}.
+12|ing-forma|{S} went home without {V} {O}.|{S} went home without {Vg} {O}.

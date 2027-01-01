@@ -52,7 +52,7 @@ def reply(who, many):
     p = who if who in ("i", "you", "we", "they", "he", "she") else "they" if many else "she" if who in ("Leyla", "Nigar", "my sister") else "he"
     h = {"i": "you", "you": "i"}.get(p, p)
     out = {"h" + k: w for k, w in agree(h, h not in ("he", "she")).items() if k[-1] != "!"}
-    return out | {"he": h, "p": p, "hlike": "likes" if h in ("he", "she") else "like"}
+    return out | {"him": {"i": "me", "he": "him", "she": "her", "we": "us", "they": "them"}.get(who, who), "he": h, "p": p, "hlike": "likes" if h in ("he", "she") else "like"}
 
 
 def verb(v, many, x):
@@ -142,6 +142,8 @@ def labels(wrong, right):
             ways.append(("SWAP", 2, 2))
         if j + 1 < len(b) and low == b[j + 1].lower() and f"INS:{b[j].lower()}" in LABELS:
             ways.append((f"INS:{b[j].lower()}", 1, 2))
+        if j + 1 < len(b) and b[j].lower() == "to" and low != b[j + 1].lower() and form_is(a[i], "base", b[j + 1]):
+            ways.append(("TO:base", 1, 2))
         if j < len(b) and low != b[j].lower():
             helped = {*HELP, "am", "is", "are", "was", "were", "be", "been", "being"} & {re.sub("n't$", "", x.lower()) for x in b[max(0, j - 4):j]}
             if low in HELP and f"REPL:{b[j].lower()}" in LABELS:  # has for have is another word, not a form, as in the other examples

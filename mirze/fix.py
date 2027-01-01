@@ -121,7 +121,7 @@ def fix(words, labels):
             notes.append((i, f"{w} {words[i + 1]}", f"{words[i + 1]} {w}", "not-yeri" if w.lower() in ("not", "no") else "zerf-yeri" if words[i + 1].lower() in OFTEN | LITTLE or w.lower() in LITTLE else "sual-sirasi"))
             i += 1
         elif kind != "SWAP":
-            new = {"DEL": "", "INS": f"{x} {w}", "REPL": x, "FORM": form(w, x) if kind == "FORM" else ""}[kind]
+            new = {"DEL": "", "INS": f"{x} {w}", "REPL": x, "FORM": form(w, x) if kind == "FORM" else "", "TO": "to " + form(w, "base") if kind == "TO" else ""}[kind]
             if new.lower() != w.lower():
                 out += new.split()
                 why = rule(words, i, l)
@@ -207,6 +207,56 @@ def wave3(low, i, kind, x):
     return None
 
 
+ASKING = {"know", "knows", "knew", "remember", "wonder", "sure", "idea", "understand", "see"}
+QUESTION = {"where", "what", "why", "who", "when", "how", "which", "if", "whether"}
+OBJECT = {"me", "him", "her", "us", "them", "you"}
+
+
+def wave4(low, i, kind, x):
+    """Modules 10, 11, 12: the rule, or None."""
+    w, prev, nxt = low[i], low[i - 1] if i else "", low[i + 1] if i + 1 < len(low) else ""
+    asks = low[-1:] == ["?"]
+    told = next((k for k in range(i - 1, -1, -1) if low[k] in ("told", "tell", "asked", "ask", "want", "wants", "wanted", "advised", "let", "lets", "made", "make", "makes", "tells", "asks")), None)
+    if inside(low, i) and (kind == "SWAP" or kind == "INS" and x in MOVES or kind == "DEL" and w in MOVES | {"that"} or kind == "REPL" and x == "if" or kind == "FORM" and {"do", "does", "did"} & set(low[max(0, i - 4):i])):
+        return "dolayi-sual"
+    if "how" in low[:1] and low[1:2] == ["long"] or any(y in ("take", "takes", "took") for y in low) and "it" in low[:3] + [x]:
+        if kind == "DEL" and w in ("time", "to") or x == "it" or x == "to" and w == "for" or x == "base" and low[i - 1] == "for":
+            return "it-takes"
+    if x in ("what", "how") and kind == "REPL":
+        return "what-how"
+    if asks and i == len(low) - 1 and kind == "INS":
+        return "sual-onsoz"
+    if asks and low[0] in ("who", "what") and i in (1, 2) and (kind == "DEL" and w in ("do", "does", "did") or kind == "FORM" and (i == 1 or low[1] in ("do", "does", "did"))):
+        return "who-sual"
+    if x == "not to" or x == "to" and prev == "not":
+        return "not-to"
+    if kind == "DEL" and w == "to" and prev in {"told", "tell", "asked", "said"} or kind == "REPL" and x in ("say", "said", "says", "tell", "told"):
+        return "say-tell"
+    if told is not None and i - told <= 4:
+        if low[told] in ("let", "lets", "made", "make", "makes"):
+            if kind == "DEL" and w == "to" or kind == "FORM" and x == "base":
+                return "let-make"
+        elif kind == "TO" and i > told + 1 or x == "to" and kind == "INS" and i > told + 1 or kind == "DEL" and w == "that" and low[told].startswith("want") or low[told].startswith("want") and i - told <= 2 and x in OBJECT:
+            return "isteyirem-ki"
+    if kind == "TO" or kind == "INS" and x == "to" and prev in ("want", "wants", "wanted", "decided", "hope", "hopes", "hoped", "promised", "learn", "learned", "plan", "planned", "forgot", "refused", "offered", "need", "needs", "expect"):
+        return "to-feli"
+    if kind == "FORM" and x == "ing" and prev in ("to", "without", "at", "in", "of", "about", "before", "after", "for") or kind == "DEL" and w == "to" and prev in ("enjoy", "enjoyed", "enjoys", "finish", "finished", "mind", "suggest", "suggested", "avoid", "keep", "without", "at", "in", "of", "about"):
+        return "ing-forma"
+    if x == "to" and w == "for" or kind == "DEL" and w == "for" and nxt == "to" or kind == "FORM" and x == "base" and prev == "for":
+        return "meqsed"
+    if kind == "REPL" and {"said", "told"} & set(low[:i]) and (w, x) in {("is", "was"), ("are", "were"), ("am", "was"), ("will", "would"), ("can", "could"), ("can't", "couldn't"), ("won't", "wouldn't")}:
+        return "basqasinin-sozu"
+    return None
+
+
+def inside(low, i):
+    """Is word i in a question that stands inside another sentence: I don't know where ...?"""
+    for k in range(i, 0, -1):
+        if low[k] in QUESTION or low[k] == "that" and low[k + 1:k + 2] and low[k + 1] in QUESTION:
+            return low[k - 1] in ASKING or k > 1 and low[k - 2] in ("tell", "told", "ask", "asked", "show") and low[k - 1] in OBJECT or low[k - 1] == "that"
+    return low[i] in ("do", "does", "did") and low[i - 1] in ASKING or low[i] == "that" and low[i + 1:i + 2] and low[i + 1] in QUESTION
+
+
 def rule(words, i, label):
     """Which rule of rules/az.yaml explains this correction."""
     kind, _, x = label.partition(":")
@@ -215,7 +265,7 @@ def rule(words, i, label):
     left = low[max(0, i - 3):i]
     prev = low[i - 1] if i else ""
     nxt = low[i + 1] if i + 1 < len(low) else ""
-    new = wave3(low, i, kind, x)
+    new = wave4(low, i, kind, x) or wave3(low, i, kind, x)
     if new:
         return new
     be = set(BE) | {"isn't", "aren't", "wasn't", "weren't"}
