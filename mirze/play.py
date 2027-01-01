@@ -83,8 +83,9 @@ def file(t, name):
         print(f"  {name} faylı yoxdur.")
         return
     n = found = doubts = 0
-    for line in path.read_text(encoding="utf8").split("\n"):
-        line = line.strip()
+    lines = [l.strip() for l in path.read_text(encoding="utf-8-sig").split("\n") if l.strip()]
+    numbered = [m[1] for l in lines if (m := re.match(r"\d+[.)]\s+(.+)", l))]
+    for line in numbered if 3 * len(numbered) > len(lines) else lines:  # in a numbered list the other lines are headings or translations
         if not re.match(r"[A-Za-z\"']", line):  # an empty line, or a heading such as "1–25: …"
             continue
         out, notes = t.check(line)
