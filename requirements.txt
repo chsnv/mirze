@@ -1,6 +1,7 @@
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch>=2.6,<3
 transformers>=4.50
+tokenizers
 spacy>=3.8,<3.9
 lemminflect==0.2.3
 onnx

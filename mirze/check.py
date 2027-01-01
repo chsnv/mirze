@@ -10,7 +10,7 @@ import sys
 import numpy as np
 import onnxruntime as ort
 import yaml
-from transformers import AutoTokenizer
+from tokenizers import Tokenizer
 
 from .fix import fix, forms
 from .grammar import KNOWING, agrees, grammar, leave_it, said_of_it
@@ -53,7 +53,9 @@ class Teacher:
         o = ort.SessionOptions()
         o.intra_op_num_threads = threads
         self.net = ort.InferenceSession(f"{folder}/mirze.onnx", o, providers=["CPUExecutionProvider"])
-        self.tok = AutoTokenizer.from_pretrained(f"{folder}/model")
+        self.tok = Tokenizer.from_file(f"{folder}/model/tokenizer.json")  # without transformers, which brings torch and 220 MB with it
+        self.tok.no_truncation()
+        self.tok.no_padding()
         names = json.load(open(f"{folder}/model/config.json"))["id2label"]  # the labels that this very model was taught
         self.names = [names[str(i)] for i in range(len(names))]
         self.keep = keep  # higher: speaks up only when it is more sure
@@ -61,11 +63,11 @@ class Teacher:
         self.sense = None  # read when it is first asked to think
 
     def labels(self, words):
-        e = self.tok([[w.lower().translate(LATIN) for w in words]], is_split_into_words=True, return_tensors="np")
-        z = self.net.run(None, {k: e[k].astype(np.int64) for k in ("input_ids", "attention_mask")})[0][0]
+        e = self.tok.encode([w.lower().translate(LATIN) for w in words], is_pretokenized=True)
+        z = self.net.run(None, {"input_ids": np.array([e.ids], np.int64), "attention_mask": np.array([e.attention_mask], np.int64)})[0][0]
         z[:, 0] += self.keep
         out, last = ["KEEP"] * len(words), None  # a word that the model cannot read stays as it is
-        for t, w in enumerate(e.word_ids(0)):
+        for t, w in enumerate(e.word_ids):
             if w is not None and w != last:
                 out[w] = self.names[int(z[t].argmax())]
                 if not words[w].isascii() and (out[w][:4] in ("FORM", "REPL", "DEL", "SWAP") or out[w] in ("INS:a", "INS:an", "INS:the")):

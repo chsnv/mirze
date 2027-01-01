@@ -27,7 +27,7 @@ Sınaqdadır. İndi A1-in 1-ci modulunu bilir: indiki zaman, 9 mövzu (am / is /
 | Düzgün cümlələrə boş yerə toxunur | 2500-dən təxminən 17-nə |
 | Ölçü | 14 MB |
 | Sürət | bir cümlə təxminən 5 ms (i5-12450H, bir nüvə) |
-| Yaddaş | bütün proqram təxminən 340 MB |
+| Yaddaş | bütün proqram təxminən 120 MB |
 
 Hər versiyanın nəticəsi: [CHANGELOG.md](CHANGELOG.md).
 
