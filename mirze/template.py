@@ -98,7 +98,7 @@ def put(pattern, words):
 def fillings(pattern):
     """Every way to fill the gaps of one pattern."""
     gaps = set(re.findall(r"\{([^}]+)\}", " ".join([pattern[2], *pattern[3]])))
-    who = [w for w in WHO if "S3" not in gaps or w not in MANY] if gaps & {"S", "S3"} else WHO[1:] if "S2" in gaps else WHO if gaps & {"my", "mine", "him", "self"} else [w for w in WHO if w in MANY] if "Sp" in gaps else ["i", "you", "we", "they", "he", "she"] if "p" in gaps else [None]
+    who = [w for w in WHO if "S3" not in gaps or w not in MANY] if gaps & {"S", "S3"} else WHO[1:] if "S2" in gaps else ["i", "you", "we", "they", "he", "she"] if "p" in gaps else WHO if gaps & {"my", "mine", "him", "self"} else [w for w in WHO if w in MANY] if "Sp" in gaps else [None]
     known = forms()["verbs"].keys() | {"do"}  # a small trial table lacks some
     do = [d for d in DO if d[0] in known] if any(g[0] in "VO" for g in gaps) else [None]
     made = [m for m in MADE if m[1] in known and ("T-" not in gaps or not m[2])] if any(g[0] in "TP" for g in gaps) else [None]
@@ -135,6 +135,7 @@ def fillings(pattern):
 
 def key(t, s="is"):
     """The sentence without capitals, marks and short forms."""
+    t = re.sub(r"s'(?= \w)", "s_", t)  # my parents' car is not my parents car
     t = " ".join(long_form(split(t))).lower().replace("won't", "will not").replace("can't", "can not").replace("n't", " not")
     for short, full in (("'m", " am"), ("'re", " are"), ("'ve", " have"), ("'ll", " will"), ("'s", " " + s)):
         t = re.sub(short + r"\b", full, t)

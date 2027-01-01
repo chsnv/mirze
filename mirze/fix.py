@@ -105,7 +105,8 @@ def form(word, kind):
     if kind in ("er", "est"):
         return compare(adjective(w) if w.endswith(("er", "est")) or w in ("worse", "worst") else w, kind == "est")
     if kind == "pos":
-        return word + "'s"
+        many = word.lower().endswith("s") and singular(word).lower() != word.lower() and not word[:1].isupper() and not w.endswith(("us", "ss"))
+        return word + ("'" if many else "'s")  # my parents' car
     if kind == "pl":
         return "people" if w == "peoples" else plural(singular(w))
     if kind == "sg":
