@@ -27,6 +27,8 @@ DO = [tuple(x.strip().split(" ", 1)) for x in DO.replace("\n", " ").split(",")]
 # thing, verb; "-": would also be right with "from" or without "be" (stolen from my uncle, the window has broken)
 MADE = [("the house", "build", ""), ("the kitchen", "clean", ""), ("the letter", "write", ""), ("the cake", "make", ""), ("the bridge", "repair", ""), ("the door", "paint", ""),
         ("the rooms", "clean", ""), ("the walls", "paint", ""), ("the cars", "wash", ""), ("the songs", "write", ""), ("the houses", "build", ""), ("the picture", "draw", ""),
+        ("the film", "make", ""), ("the shirts", "wash", ""), ("the offices", "clean", ""), ("the money", "find", ""), ("the book", "write", ""), ("the plates", "wash", ""),
+        ("the meat", "eat", ""), ("the tickets", "buy", ""), ("the keys", "find", ""), ("the message", "send", "-"), ("the shop", "close", "-"), ("the dinner", "cook", "-"),
         ("the window", "break", "-"), ("the bike", "steal", "-"), ("the tickets", "sell", "-"), ("the glasses", "break", "-"), ("the letters", "send", "-"), ("the photos", "take", "-")]
 FREE = {"every": ["every day", "every week", "every Sunday"], "past": ["yesterday", "last week", "two days ago"], "soon": ["tomorrow", "next week", "next Monday"],
         "M": ["can", "should", "must"], "G": ["a bank", "a park", "a school", "an old cinema"], "Gs": ["two banks", "many shops", "some trees"], "W": ["near my house", "in this street", "in our town"],
@@ -41,6 +43,58 @@ FREE = {"every": ["every day", "every week", "every Sunday"], "past": ["yesterda
         "Nn": ["car", "bag", "book", "phone", "house", "bike", "coat", "room", "computer", "garden", "lamp"], "Nns": ["books", "shoes", "chairs", "pens", "cups", "pictures", "tables", "bags"], "Aj": ["tall", "old", "young", "strong", "fast", "rich", "clever"], "Lg": ["expensive", "beautiful", "interesting", "comfortable", "popular"],
         "Col": ["red", "black", "white", "blue", "new", "small", "beautiful"], "Sd": ["sad", "happy", "angry"], "Ck": ["shoes", "gloves", "boots", "glasses", "trousers", "socks"], "Lt": ["the light", "the TV", "the radio", "the computer"], "Ld": ["bought", "found", "sold"],
         "years": ["five years", "ten years", "a long time"], "year": ["2010", "2015", "Monday"], "food": ["coffee", "fish", "apples", "cheese", "tea", "football"], "A": ["my uncle", "Leyla", "the students", "the neighbours", "his mother", "our teacher"]}
+
+
+# More words for the same gaps, for the lessons only: with few words it learns the sentence and not the rule
+MORE = {"every": "every morning, every evening, every summer, every month, every Friday, every weekend", "past": "last month, last year, last night, three years ago, last Monday, an hour ago",
+        "soon": "tomorrow morning, next month, next year, next Friday", "far": "the cinema, the park, the museum, the office, the market, the library, the hotel, the restaurant",
+        "J": "warm, cloudy, foggy, cool", "E": "difficult, dangerous, bad, useful", "G": "a hospital, a supermarket, a restaurant, a hotel, a library, a post office", "Gs": "two parks, three hotels, many trees, two cafés, many houses",
+        "W": "near here, in this town, near the station, in the centre, in our village", "Ev": "a wedding, a show, a lesson, a birthday party", "Shw": "play, show, game, story, programme", "Unc": "milk, bread, rice, sugar, time, homework, luggage, advice",
+        "Ntr": "taxi, tram, car", "Job": "a driver, a cook, a farmer, a singer, a pilot, a waiter, a dentist, an actor, a student, a manager, a lawyer, an architect",
+        "Act": "climbing, sailing, camping, cycling", "Gm": "hockey, rugby, golf, handball, badminton", "Col": "green, yellow, grey, brown, big, cheap, long, old", "Sd": "tired, hungry, ill, bored, busy, worried, thirsty, sick", "Aj": "short, kind, brave, slow, quiet, big, small, poor",
+        "City": "London, Rome, Paris, Tbilisi, Istanbul, Spain, Italy, Canada, Japan, Sumgait, Madrid, Russia", "years": "three years, six months, two weeks, many years, ten days", "year": "2018, 1999, Friday, Sunday, May, January", "Ck": "jeans, sandals, earrings, sunglasses",
+        "Nn": "watch, key, hat, shirt, dress, table, chair, cup, knife, camera, map, ticket, box, letter, picture, flat, boat, ball, guitar, suitcase, wallet, newspaper, bottle, sofa, bed, fridge, jacket, jumper, skirt, present, photo, shop, kitchen, ring, pen, plate, toy, clock, dog, cat, horse",
+        "Nns": "keys, boxes, watches, knives, photos, flowers, letters, shirts, tickets, potatoes, apples, cakes, sandwiches, dishes, toys, stamps, computers, phones, bikes, clocks, birds, dogs, hats, coats, houses, plates, newspapers",
+        "A": "my cousin, your boss, the doctor, her friends, his father, our neighbours, my parents, the children, your sister, the manager, her husband"}
+MORE = {k: v.split(", ") for k, v in MORE.items()}
+PEOPLE = {"she": "Aysel, Aylin, Sevda, Sara, Anna, Mary, her mother, your sister, his wife, the girl, my aunt, my grandmother, her daughter, the woman, your teacher's wife".split(", ")[:-1],
+          "he": "Ali, Kamran, Orkhan, Tom, John, your brother, her husband, the boy, my father, his son, the man, my grandfather, our uncle".split(", "),
+          "they": "your cousins, the students, our neighbours, his sons, her parents, the boys, the girls, your friends, the teachers, my brothers".split(", ")}
+FOOD = {"coffee": "milk, water, juice, lemonade", "tea": "milk, water, juice, lemonade", "fish": "meat, pizza, rice, chicken, soup", "cheese": "bread, chocolate, butter, fruit", "apples": "bananas, eggs, oranges, tomatoes", "football": "tennis, hockey, music, chess"}
+THINGS = {"read": "the newspaper, a letter, the menu, a story", "cook": "the meat, lunch, some soup", "clean": "the bathroom, the car, the windows", "write": "a book, an email, a poem", "drink": "coffee, water, milk, orange juice",
+          "eat": "an egg, a sandwich, fish, breakfast", "watch": "a film, the match, the news", "buy": "a ticket, new shoes, some milk, a car", "make": "coffee, a sandwich, dinner", "open": "the door, the box, the shop",
+          "sell": "flowers, old books, the house", "learn": "French, a new song", "listen": "to the radio, to the teacher", "wear": "a hat, jeans, glasses", "carry": "the bags, a heavy box", "find": "the key, a flat, a hotel",
+          "meet": "a neighbour, the new teacher", "ride": "a horse", "play": "tennis, the guitar, cards, computer games", "go": "to the cinema, to school, to the shop, to bed early", "wash": "the dishes, the clothes", "speak": "to the manager, English",
+          "draw": "a horse, a house", "drive": "to the airport, a bus", "help": "the children, an old man", "study": "history, maths, French", "call": "the police, a taxi, the doctor", "teach": "English, history", "paint": "the kitchen, the wall",
+          "pay": "for the tickets", "take": "the train, a photo", "tell": "the truth, a joke", "wait": "for the train, for a friend", "work": "in a bank, in an office", "walk": "home, in the park", "travel": "by plane, to Italy",
+          "sleep": "on the sofa", "win": "the game", "build": "a school", "bring": "some food, the keys", "break": "a cup, the window", "give": "a party", "visit": "an old friend, the town"}
+THINGS = {k: v.split(", ") for k, v in THINGS.items()}
+
+
+def wider(r, words):
+    """The same gaps with other words, now and then."""
+    out = dict(words)
+    for gap, more in MORE.items():
+        if gap in out and r.random() < .7:
+            out[gap] = r.choice(more)
+    if "food" in out and r.random() < .7:
+        out["food"] = r.choice(FOOD[out["food"]].split(", "))
+    if "Job" in out:
+        out["Jb"] = out["Job"].split(" ", 1)[1]
+    if "Aj" in out:
+        out |= {"Ajr": compare(out["Aj"], False), "Ajt": compare(out["Aj"], True)}
+    if "Sd" in out:
+        out["Sdl"] = form(out["Sd"], "ly")
+    if words.get("V") in THINGS and r.random() < .6:
+        out["O"] = r.choice(THINGS[words["V"]])
+    old = words.get("S")
+    if old and " " in old or old and old[0].isupper():
+        kind = "they" if old in MANY else words["p"]
+        if r.random() < .7:
+            new = r.choice(PEOPLE[kind])
+            for gap in ("S", "S2", "S3", "Sp", "my", "mine", "him"):
+                out[gap] = out[gap].replace(old, new)
+    return out
 
 
 MADE_OF = {"Aj": ("Ajr", "Ajt"), "Lg": ("Lgx",), "Sd": ("Sdl",), "Lt": ("lt",), "An": ("Eat", "Ving", "Fo"), "Mk1": ("Mk3",)}  # gaps that are made of another one
@@ -319,12 +373,16 @@ def lessons(r, count):
 
 def single(r, count):
     for p in patterns():
-        rows = [x for x in (make(p, w) for w in fillings(p)) if x]
-        rows = [x for x in rows if len(rows) < 12 or not kept_back(x[2])]  # of a handful none can be spared
+        rows = [(w, x) for w in fillings(p) for x in [make(p, w)] if x]
+        rows = [(w, x) for w, x in rows if len(rows) < 12 or not kept_back(x[2])]  # of a handful none can be spared
         r.shuffle(rows)
         each = count // len(patterns())
         rows = rows[:each] * max(1, min(each, 60) // max(1, len(rows)))  # a pattern with few words in it would be lost among millions
-        for _, _, wrong, right in rows:
+        for words, (_, _, wrong, right) in rows:
+            if r.random() < .7:
+                other = make(p, wider(r, words))
+                if other and not kept_back(other[2]):
+                    _, _, wrong, right = other
             found = labels(wrong, right[0])
             if found:
                 yield split(wrong), found
