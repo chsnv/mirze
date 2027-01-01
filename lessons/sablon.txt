@@ -391,3 +391,43 @@
 21|down-away|My car broke up {past}.|My car broke down {past}.
 21|down-away|{S} ran out from the dog.|{S} ran away from the dog.
 20|onsoz|{S} walked between the forest {past}.|{S} walked through the forest {past}.
+# zəif modullara əlavə
+9|so-neither|I am tired. So {S2} {am}.|I am tired. So {am} {S2}.
+9|so-neither|I {Vd} {O}. So {do} {S2}.|I {Vd} {O}. So did {S2}.
+9|so-neither|I can't {V} {O}. So can {S2}.|I can't {V} {O}. Neither can {S2}.
+9|so-neither|I have {Vn} {O}. So {do} {S2}.|I have {Vn} {O}. So {have} {S2}.
+9|sual-sonlugu|{S2} {am} at home, isn't?|{S2} {am} at home, {am}n't {p}?
+9|sual-sonlugu|{S2} {am} not at home, {am}n't {p}?|{S2} {am} not at home, {am} {p}?
+9|sual-sonlugu|{S2} {do}n't {V} {O}, {do}n't {p}?|{S2} {do}n't {V} {O}, {do} {p}?
+9|qisa-cavab|Will {S} {V} {O}? No, {he} {hdo}n't.|Will {S} {V} {O}? No, {he} won't.
+9|too-either|I like {food}, but {S2} {do} not likes.|I like {food}, but {S2} {do} not.
+10|who-sual|What did happen {past}?|What happened {past}?
+10|who-sual|Who did {V} this?|Who {Vd} this?
+10|dolayi-sual|Do you know what time is it?|Do you know what time it is?
+10|dolayi-sual|Do you know where {do} {S2} live?|Do you know where {S2} {livex}?
+10|dolayi-sual|I don't know what {do} {S2} want.|I don't know what {S2} {wantx}.
+10|sual-sirasi|Whose is this {Nn} is?|Whose is this {Nn}?
+10|sual-onsoz|For who {am} {S2} waiting?|Who {am} {S2} waiting for?
+10|sual-do|What means this word?|What does this word mean?
+10|sual-sirasi|How big your {Nn} is?|How big is your {Nn}?
+10|what-how|How much often {do} {S2} {V} {O}?|How often {do} {S2} {V} {O}?
+11|say-tell|{S3} said me the truth.|{S3} told me the truth.
+11|say-tell|{S3} told that {p} {was} tired.|{S3} said that {p} {was} tired.
+11|say-tell|{S3} said me that {p} {was} tired.|{S3} told me that {p} {was} tired.
+11|basqasinin-sozu|{S} said that {p} {ham} tired {past}.|{S} said that {p} {hwas} tired {past}.
+11|basqasinin-sozu|{S3} said {p} will {V} {O}, but {p} didn't.|{S3} said {p} would {V} {O}, but {p} didn't.
+11|basqasinin-sozu|{S3} said {p} can't {V} {O} {past}.|{S3} said {p} couldn't {V} {O} {past}.
+11|say-tell|{S3} said me to {V} {O}.|{S3} told me to {V} {O}.
+11|say-tell|{S3} told me don't {V} {O}.|{S3} told me not to {V} {O}.
+14|yiyelik-s|My sister {Nn} is new.|My sister's {Nn} is new.
+14|yiyelik-s|The {Nn} of my brother is new.|My brother's {Nn} is new.
+14|evezlik|This {Nn} is {my}.|This {Nn} is {mine}.
+21|turn-it-on|This is an old {Nn}. Throw away it.|This is an old {Nn}. Throw it away.
+21|turn-it-on|I like this coat. Can I try on it?|I like this coat. Can I try it on?
+21|get-up|{S} gave smoking {past}.|{S} gave up smoking {past}.
+21|get-up|Hurry on! {S} {am} waiting.|Hurry up! {S} {am} waiting.
+21|get-up|{S} woke on early {past}.|{S} woke up early {past}.
+21|onsoz-lazim|{S} {am} looking after {my} keys everywhere.|{S} {am} looking for {my} keys everywhere.
+21|artiq-onsoz|{S} left from the house early {past}.|{S} left the house early {past}.
+21|artiq-onsoz|{S3} phoned to me {past}.|{S3} phoned me {past}.
+21|artiq-onsoz|Please don't answer to the phone.|Please don't answer the phone.

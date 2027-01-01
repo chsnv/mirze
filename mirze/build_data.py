@@ -34,6 +34,7 @@ MODULES = [(noise_past, "2:"), (noise_perfect, "3:"), (noise_passive, "4:"), (no
 CITIES = "Baku Ganja Sheki Sumgait Shusha Guba Lankaran Istanbul Ankara Tbilisi London Paris".split()
 MEN = "Ali Samir Rashad Murad Elvin John David Tom Omar Kamran Peter Yusuf".split()
 WOMEN = "Leyla Aysel Nigar Sara Anna Fatima Gunel Mary Emma Zahra Kate Maryam".split()
+FEW = {"2:", "4:", "6:", "t:", "9:", "10:", "11:", "13:", "14:", "15:", "21:", "d:"}  # modules with few sentences in the collection
 
 
 def held_out():
@@ -116,7 +117,10 @@ def main():
     rnd = random.Random(7)
     pool, held = list(sentences(rnd)), held_out()
     rnd.shuffle(pool)
+    # Sentences that few have go in first: of 860,000 only 300,000 fit, and two thirds of these would be lost
+    pool.sort(key=lambda t: not any(m.WANTED.search(t) for m, name in MODULES if name in FEW))
     pool = pool[:a.count]
+    rnd.shuffle(pool)
     nlp = spacy.load("en_core_web_sm", exclude=["ner"])
     made, verbs, nouns = collections.Counter(), collections.Counter(), collections.Counter()
     with open(DATA / "train.jsonl", "w") as tr, open(DATA / "dev.jsonl", "w") as dv:
@@ -183,7 +187,7 @@ def main():
     pathlib.Path("out").mkdir(exist_ok=True)
     json.dump(forms(verbs, nouns), open("out/forms.json", "w"), ensure_ascii=False, separators=(",", ":"))
     with open(DATA / "train.jsonl", "a") as tr:  # the sentences that Mirzə makes itself; they need the table of forms
-        for words, names in template.lessons(rnd, a.count // 8):
+        for words, names in template.lessons(rnd, a.count // 6):
             if normal(" ".join(words)) not in held:
                 made["şablon"] += 1
                 tr.write(json.dumps({"w": words, "l": [ID[x] for x in names]}) + "\n")

@@ -56,7 +56,7 @@ def agree(who, many):
     i = who == "i"
     right = {"am": "am" if i else "are" if many else "is", "was": "were" if many and not i else "was", "do": "do" if many else "does", "have": "have" if many else "has"}
     wrong = {"am!": "is" if many else "are", "was!": "was" if right["was"] == "were" else "were", "have!": "has" if many else "have"}
-    right |= {"like": "like" if many else "likes", "getx": "get" if many else "gets"}
+    right |= {"like": "like" if many else "likes", "getx": "get" if many else "gets", "livex": "live" if many else "lives", "wantx": "want" if many else "wants"}
     return right | wrong
 
 
