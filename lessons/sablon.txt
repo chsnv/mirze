@@ -3674,3 +3674,150 @@
 20|yer-sozleri|{S} took {my} {Nn} out the bag.|{S} took {my} {Nn} out of the bag.
 20|yer-sozleri|{S} came out the house.|{S} came out of the house.
 20|yer-sozleri|{S} {livex} opposite of the school.|{S} {livex} opposite the school.
+21|down-away|My car broke on the way to {City}.|My car broke down on the way to {City}.
+21|down-away|Our car has broken and we can't go to {City}.|Our car has broken down and we can't go to {City}.
+21|down-away|Their {Ntr} broke up on the way to {City}.|Their {Ntr} broke down on the way to {City}.
+21|down-away|The dog ran off of me.|The dog ran away from me.
+21|down-away|{S} saw the police and ran out of them.|{S} saw the police and ran away from them.
+21|down-away|Don't go off! I want to talk to you.|Don't go away! I want to talk to you.
+21|down-away|Throw these old {Nns} out of.|Throw these old {Nns} away.
+21|down-away|{S} threw up the old {Nns}.|{S} threw away the old {Nns}.
+21|down-away|Don't throw this {Nn} down, I need it.|Don't throw this {Nn} away, I need it.
+21|down-away|Don't throw off these {Nns}, I need them.|Don't throw away these {Nns}, I need them.
+21|down-away|{S} knocked the cup and it broke.|{S} knocked over the cup and it broke.;{S} knocked the cup over and it broke.
+21|down-away|They are going to knock off this old building.|They are going to knock down this old building.
+21|down-away|They knocked out the old {Kino} last year.|They knocked down the old {Kino} last year.
+21|down-away|{S} fell of the bike.|{S} fell off the bike.
+21|down-away|The fire went off because nobody put wood on it.|The fire went out because nobody put wood on it.
+21|down-away|Look on! The {Nn} is going to fall.|Look out! The {Nn} is going to fall.
+21|down-away|Slow up! You are driving too fast.|Slow down! You are driving too fast.
+21|down-away|Please slow, you are driving too fast.|Please slow down, you are driving too fast.
+21|down-away|Come and sit up on this chair.|Come and sit down on this chair.
+21|down-away|{S} put up the phone and went out.|{S} put down the phone and went out.
+21|down-away|{S} put {my} bag up on the floor.|{S} put {my} bag down on the floor.
+21|down-away|Don't stop! Carry out!|Don't stop! Carry on!
+21|down-away|Don't stop, carry out with your work.|Don't stop, carry on with your work.
+21|down-away|It started to rain but we carried out walking.|It started to rain but we carried on walking.
+21|down-away|{S} walked out of me without a word.|{S} walked away from me without a word.
+21|down-away|I lent my brother my {Nn} and he never gave it again.|I lent my brother my {Nn} and he never gave it back.
+21|down-away|I will take these {Ck} to the shop back.|I will take these {Ck} back to the shop.
+21|down-away|{S} went to {City} and never came again home.|{S} went to {City} and never came back home.
+21|down-away|I will call you again back in ten minutes.|I will call you back in ten minutes.
+21|down-away|I phoned {him} but {p} didn't phone me again back.|I phoned {him} but {p} didn't phone me back.
+21|down-away|Don't forget to give me my money again back.|Don't forget to give me my money back.
+21|take-off|It is cold, take on your coat.|It is cold, put on your coat.
+21|take-off|Take on your {Ck}, we are going out.|Put on your {Ck}, we are going out.
+21|take-off|{S} took on {my} {Ck} and went out.|{S} put on {my} {Ck} and went out.
+21|take-off|It is hot. Put off your coat.|It is hot. Take off your coat.
+21|take-off|{S} came in and put off {my} {Ck}.|{S} came in and took off {my} {Ck}.
+21|take-off|{S} put out {my} {Ck} and went to bed.|{S} took off {my} {Ck} and went to bed.
+21|take-off|{S} tried in three coats in the shop.|{S} tried on three coats in the shop.
+21|take-off|Our plane takes up at seven.|Our plane takes off at seven.
+21|take-off|What time does the plane take up?|What time does the plane take off?
+21|take-off|We got out the bus at the wrong stop.|We got off the bus at the wrong stop.
+21|take-off|{S} got out the {Ntr} in {City}.|{S} got off the {Ntr} in {City}.
+21|take-off|{S} got on a taxi and went to {far}.|{S} got in a taxi and went to {far}.;{S} got into a taxi and went to {far}.
+21|take-off|{S} got off the car and closed the door.|{S} got out of the car and closed the door.
+21|take-off|{S} got in {my} bike and went home.|{S} got on {my} bike and went home.
+21|turn-on|Can you turn up the light? It is dark here.|Can you turn on the light? It is dark here.
+21|turn-on|Turn round the music, it is too loud!|Turn down the music, it is too loud!
+21|turn-on|Turn off the music a little, it is too loud.|Turn down the music a little, it is too loud.
+21|turn-on|I can't hear the TV. Can you turn it on a little more?|I can't hear the TV. Can you turn it up a little more?
+21|turn-on|The TV is too quiet, turn it down, please.|The TV is too quiet, turn it up, please.
+21|turn-on|The TV is too loud, turn it up, please.|The TV is too loud, turn it down, please.
+21|turn-on|{S} cut the light and went to bed.|{S} turned off the light and went to bed.
+21|turn-on|The baby is sleeping. Please close {Lt}.|The baby is sleeping. Please turn off {Lt}.
+21|get-up|I wake at seven and get up at eight.|I wake up at seven and get up at eight.
+21|get-up|What time did you wake this morning?|What time did you wake up this morning?
+21|get-up|{S} woke on at six.|{S} woke up at six.
+21|get-up|{S} grew on in {City}.|{S} grew up in {City}.
+21|get-up|Don't give out! Try again.|Don't give up! Try again.
+21|get-up|{S} gave off smoking last year.|{S} gave up smoking last year.
+21|get-up|{S} picked the pen from the floor.|{S} picked up the pen from the floor.;{S} picked the pen up from the floor.
+21|get-up|{S} picked off the {Nns} from the floor.|{S} picked up the {Nns} from the floor.
+21|get-up|After dinner {S} washed off the plates.|After dinner {S} washed up the plates.
+21|get-up|I can't hear you. Can you speak on a little?|I can't hear you. Can you speak up a little?
+21|get-up|The teacher came in and everybody stood on.|The teacher came in and everybody stood up.
+21|get-up|I phoned {him} but {p} hung off.|I phoned {him} but {p} hung up.
+21|get-up|{S} got on late and missed the {Ntr}.|{S} got up late and missed the {Ntr}.
+21|get-up|We can't sleep late, we have to get on early {soon}.|We can't sleep late, we have to get up early {soon}.
+21|onsoz-lazim|You have to fill a form at {far}.|You have to fill in a form at {far}.
+21|onsoz-lazim|{S} filled up the form and signed it.|{S} filled in the form and signed it.;{S} filled out the form and signed it.
+21|onsoz-lazim|The neighbours look for our cat when we are on holiday.|The neighbours look after our cat when we are on holiday.
+21|onsoz-lazim|My sister lives with my grandmother and looks for her.|My sister lives with my grandmother and looks after her.
+21|onsoz-lazim|I am looking after my {Nn}, have you seen it?|I am looking for my {Nn}, have you seen it?
+21|onsoz-lazim|Who looks for the children when you are at work?|Who looks after the children when you are at work?
+21|turn-it-on|This coat is nice. Can I try on it?|This coat is nice. Can I try it on?
+21|turn-it-on|Here is the form. Fill in it, please.|Here is the form. Fill it in, please.
+21|turn-it-on|Your {Nns} are on the floor. Pick up them.|Your {Nns} are on the floor. Pick them up.
+21|turn-it-on|That is my {Nn}. Give back it!|That is my {Nn}. Give it back!
+21|turn-it-on|That building is old. They will knock down it.|That building is old. They will knock it down.
+21|turn-it-on|I was asleep and {S} woke up me.|I was asleep and {S} woke me up.
+21|turn-it-on|The {Nn} is broken, we must take back it to the shop.|The {Nn} is broken, we must take it back to the shop.
+21|turn-it-on|Your bag is heavy. Put down it.|Your bag is heavy. Put it down.
+11|basqasinin-sozu|{S} said {p} has forgotten {my} {Nn}, so we waited.|{S} said {p} had forgotten {my} {Nn}, so we waited.
+11|basqasinin-sozu|I told {him} that I have finished, and we went home.|I told {him} that I had finished, and we went home.
+11|basqasinin-sozu|{S} told me that {p} haves to work.|{S} told me that {p} had to work.
+11|basqasinin-sozu|{S} said that {p} doesn't like {food}, so I made something else.|{S} said that {p} didn't like {food}, so I made something else.
+11|basqasinin-sozu|{S} told us {p} can't swim, so we didn't go to the sea.|{S} told us {p} couldn't swim, so we didn't go to the sea.
+11|basqasinin-sozu|They said they will come, but they didn't.|They said they would come, but they didn't.
+11|basqasinin-sozu|{S} promised that {p} will help me, but {p} forgot.|{S} promised that {p} would help me, but {p} forgot.
+11|basqasinin-sozu|I didn't know that {S} is ill, I was surprised.|I didn't know that {S} {was} ill, I was surprised.
+11|basqasinin-sozu|{S} said that {my} parents are well when I met {him}.|{S} said that {my} parents were well when I met {him}.
+11|say-tell|{S} said a lie to me.|{S} told a lie to me.;{S} told me a lie.
+11|say-tell|{S3} always says lies.|{S3} always tells lies.
+11|say-tell|You always say lies. I don't believe you.|You always tell lies. I don't believe you.
+11|say-tell|Please say the truth.|Please tell the truth.
+11|say-tell|{S} said us a funny story.|{S} told us a funny story.
+11|say-tell|My grandmother often says stories.|My grandmother often tells stories.
+11|say-tell|{S} said me a secret.|{S} told me a secret.
+11|say-tell|{S} went out and didn't tell anything.|{S} went out and didn't say anything.
+11|say-tell|{S} told hello and sat down.|{S} said hello and sat down.
+11|say-tell|{S} told sorry and went out.|{S} said sorry and went out.
+11|say-tell|{S} told goodbye to everybody.|{S} said goodbye to everybody.
+11|say-tell|Nobody said me about the party.|Nobody told me about the party.
+11|say-tell|Why didn't you say me that the shop was closed?|Why didn't you tell me that the shop was closed?
+11|say-tell|Have you said {him} the news?|Have you told {him} the news?
+11|dolayi-sual|{S} asked me where was {far}.|{S} asked me where {far} was.
+11|dolayi-sual|{S} asked me what time was it.|{S} asked me what time it was.
+11|dolayi-sual|{S} asked me how old was I.|{S} asked me how old I was.
+11|dolayi-sual|{S} asked me why was I {Sd}.|{S} asked me why I was {Sd}.
+11|dolayi-sual|{S} asked me did I like {food}.|{S} asked me if I liked {food}.
+11|dolayi-sual|{S} asked me was I tired.|{S} asked me if I was tired.
+11|dolayi-sual|{S} asked me that I had a {Nn}.|{S} asked me if I had a {Nn}.
+11|dolayi-sual|{S} asked me that I could help.|{S} asked me if I could help.
+11|dolayi-sual|{S} wanted to know where did I work.|{S} wanted to know where I worked.
+11|dolayi-sual|{S} wanted to know what was my name.|{S} wanted to know what my name was.
+16|every-all|{S} {was} at home every day long.|{S} {was} at home all day long.
+16|every-all|{S} worked every the day.|{S} worked all day.
+16|every-all|It rained every day long yesterday.|It rained all day long yesterday.
+16|every-all|{S} {was} in bed every morning yesterday.|{S} {was} in bed all morning yesterday.
+16|every-all|I go to work all days except Sunday.|I go to work every day except Sunday.
+16|every-all|All {Nn} in this shop is expensive.|Every {Nn} in this shop is expensive.
+16|every-all|Each of {Nns} is different.|Each of the {Nns} is different.
+16|most-of|None my friends has a {Nn}.|None of my friends has a {Nn}.;None of my friends have a {Nn}.
+16|most-of|None us knew the answer.|None of us knew the answer.
+16|most-of|Both of restaurants are good.|Both restaurants are good.;Both of the restaurants are good.
+16|most-of|Both of {Nns} are new.|Both {Nns} are new.;Both of the {Nns} are new.
+16|most-of|Both of my the brothers live in {City}.|Both of my brothers live in {City}.
+16|most-of|Neither my friends can swim.|Neither of my friends can swim.
+16|most-of|Neither us has a car.|Neither of us has a car.
+16|most-of|Either of {Nns} is fine.|Either of the {Nns} is fine.
+16|most-of|Some these {Nns} are old.|Some of these {Nns} are old.
+16|many-much|{S3} has much {Nns}.|{S3} has many {Nns}.;{S3} has a lot of {Nns}.
+16|many-much|There were much people at the {Shw}.|There were many people at the {Shw}.;There were a lot of people at the {Shw}.
+16|many-much|Hurry up! We have a few time.|Hurry up! We have little time.
+16|many-much|{S3} is very busy, {p} has few time.|{S3} is very busy, {p} has little time.
+16|many-much|We have only a little {Nns}.|We have only a few {Nns}.
+16|many-much|Can I ask you a little questions?|Can I ask you a few questions?
+16|many-much|Could I have a few {Unc}?|Could I have a little {Unc}?
+16|one-ones|I lost my {Nn}, I must buy a new.|I lost my {Nn}, I must buy a new one.
+16|one-ones|My {Ck} are old. I need new one.|My {Ck} are old. I need new ones.
+16|one-ones|Which {Nn} is yours? The red.|Which {Nn} is yours? The red one.
+16|one-ones|Which {Nns} are yours? The red one.|Which {Nns} are yours? The red ones.
+16|kim-ne|There is anything in my shoe.|There is something in my shoe.
+16|kim-ne|Anybody has taken my {Nn}.|Somebody has taken my {Nn}.
+16|kim-ne|{S} {do}n't know somebody in {City}.|{S} {do}n't know anybody in {City}.
+16|iki-inkar|I can't see nothing, it is dark.|I can't see anything, it is dark.
+16|iki-inkar|{S} didn't go nowhere {past}.|{S} didn't go anywhere {past}.
+16|iki-inkar|No one didn't come to the {Shw}.|No one came to the {Shw}.

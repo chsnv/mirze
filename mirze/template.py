@@ -203,10 +203,15 @@ def same(t, answers):
     return bool({key(t), key(t, "has")} & set(map(key, answers)))
 
 
+TO_ONESELF = re.compile(r"\b(?:I (?:have )?\w+ (?:to )?me|We (?:have )?\w+ (?:to )?us)\b", re.I)  # "I told me that …" is no sentence
+
+
 def make(pattern, words):
     """→ (module, rule, wrong sentence, [right ones]) or None when nothing went wrong ("he cut" → "he cut")."""
     module, rule, wrong, right = pattern
     a, b = put(wrong, words), [put(x, words) for x in right]
+    if TO_ONESELF.search(b[0]):
+        return None
     return None if key(a) in map(key, b) else (module, rule, a, b)
 
 

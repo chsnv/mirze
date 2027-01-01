@@ -105,7 +105,7 @@ get-sey: { ad: "get ilə deyilənlər", qayda: "get \"almaq, çatmaq, olmaq\" de
 ask: { ad: "ask a question", qayda: "Sual vermək ask a question deyilir, make və do ilə yox.", misal: "Can I ask a question?" }
 go-home: { ad: "go home, go shopping", qayda: "go-dan sonra home, here, there və -ing formalı sözlər to olmadan gəlir.", misal: "I went home. We went shopping." }
 go-for: { ad: "go for a walk, go on holiday", qayda: "Gəzinti, üzmək, qaçış: go for a walk. Tətil, səfər: go on holiday, go on a trip.", misal: "Let's go for a walk." }
-ozum: { ad: "myself, himself ...", qayda: "Özüm, özün, özü: myself, yourself, himself, herself, itself. Cəmdə: ourselves, yourselves, themselves.", misal: "He did it himself." }
+ozum: { ad: "myself, himself ...", qayda: "Özüm, özün, özü: myself, yourself, himself, herself, itself. Cəmdə: ourselves, yourselves, themselves. \"Bir-birini\" isə each other deyilir.", misal: "He did it himself." }
 feel: { ad: "feel + sifət", qayda: "\"Özümü yaxşı hiss edirəm\" deyəndə myself işlənmir: feel-dən sonra birbaşa sifət gəlir.", misal: "I feel good." }
 a-per: { ad: "Həftədə iki dəfə", qayda: "\"Həftədə, gündə, ildə\" mənasında in yox, a işlənir.", misal: "twice a week, 50 km an hour" }
 # --- 16-21-ci modullar
@@ -128,12 +128,14 @@ still-yet: { ad: "still, yet", qayda: "still \"hələ də\" deməkdir və feldə
 kime: { ad: "Give me the book. Give it to me.", qayda: "Kimə + nəyi: to işlənmir. Nəyi + kimə: to lazımdır. explain və say ilə həmişə to lazımdır.", misal: "Give me the book. Explain it to me." }
 sert-zaman: { ad: "when, if + indiki zaman", qayda: "when, if, before, after, until-dan sonra gələcək haqqında da will işlənmir.", misal: "I'll call you when I get home." }
 sert-if: { ad: "if I had ..., I would ...", qayda: "Xəyali şərtdə if-dən sonra keçmiş zaman, o biri hissədə would gəlir.", misal: "If I had a car, I would drive to work." }
+baglayici: { ad: "and, but, or, so, because", qayda: "and \"və\", but \"amma\", or \"yoxsa, və ya\", so \"ona görə\", because \"çünki\" deməkdir. between ilə həmişə and işlənir.", misal: "I was tired, so I went home." }
+whose: { ad: "whose", qayda: "\"Kimin?\" sualı whose ilə verilir, who ilə yox.", misal: "Whose bag is this?" }
 because-so: { ad: "because, although", qayda: "because ilə so, although ilə but bir cümlədə birlikdə işlənmir.", misal: "Because it was late, we went home." }
 relativ-artiq: { ad: "a man who lives ...", qayda: "who, that, which artıq o şəxsi və ya əşyanı bildirir, yanına he, it, them yazılmır.", misal: "the man who lives here, the film we saw" }
 until-during: { ad: "until, during, while", qayda: "until \"-ə qədər\", during + isim, while + cümlə. Müddət üçün for işlənir.", misal: "Wait until six. during the film, while I was there" }
 yer-sozleri: { ad: "next to, in front of, under", qayda: "next to və in front of bütöv deyilir. under, behind, opposite sözlərindən sonra of gəlmir.", misal: "The bank is next to the school." }
 turn-it-on: { ad: "turn it on", qayda: "it, them, me kimi sözlər felin və kiçik sözün arasına girir.", misal: "Turn it on. Put them on." }
 turn-on: { ad: "turn on, turn off", qayda: "İşığı, televizoru açmaq turn on, söndürmək turn off deyilir, open və close yox.", misal: "Turn off the light." }
-take-off: { ad: "take off, get off", qayda: "Paltarı soyunmaq take off, avtobusdan düşmək get off deyilir.", misal: "Take off your shoes." }
+take-off: { ad: "put on, take off, get off", qayda: "Paltarı geyinmək put on, soyunmaq take off, avtobusdan düşmək get off deyilir.", misal: "Take off your shoes." }
 get-up: { ad: "get up, wake up", qayda: "get up, grow up, stand up, give up fellərində up lazımdır.", misal: "I get up at seven." }
 down-away: { ad: "sit down, run away, look out", qayda: "Bu fellərdə kiçik söz mənanı dəyişir, ona görə fel ilə birlikdə yadda saxlanır.", misal: "Sit down. My car broke down. He ran away." }

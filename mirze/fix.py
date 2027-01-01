@@ -313,7 +313,7 @@ def wave4(low, i, kind, x):
         return "who-sual"
     if x == "not to" or x == "to" and prev == "not":
         return "not-to"
-    if kind == "DEL" and w == "to" and prev in {"told", "tell", "asked", "said"} or kind == "REPL" and x in ("say", "said", "says", "tell", "told"):
+    if kind == "DEL" and w == "to" and prev in {"told", "tell", "asked", "said"} or kind == "REPL" and x in ("say", "said", "says", "tell", "told", "tells"):
         return "say-tell"
     if told is not None and i - told <= 4:
         if low[told] in ("let", "lets", "made", "make", "makes"):
@@ -408,8 +408,10 @@ def wave6(low, i, kind, x):
             return "until-during"
         if x.startswith("turn"):
             return "turn-on"
-        if x in ("take", "took") and "off" in low[i:i + 5] or x == "off":
+        if x in ("take", "took") and "off" in low[i:i + 5] or x in ("off", "put"):
             return "take-off"
+        if x == "throw":
+            return "down-away"
         if x == "up":
             return "get-up"
         if x in ("down", "away", "out"):
@@ -609,7 +611,27 @@ def rule(words, i, label):
         return "zerf"
     if x in PREPS:
         return "vaxt-onsozu" if nxt in DAYS | MONTHS or re.match(r"\d", nxt) or nxt in ("night", "noon", "the") and w in ("in", "on", "at") else "onsoz"
-    return "evezlik"
+    if kind == "SWAP":  # two words change places
+        pair = {w, nxt}
+        if pair & {"up", "down", "on", "off", "in", "out", "away", "back", "over"}:
+            return "turn-it-on"
+        if pair == {"to", "not"}:
+            return "not-to"
+        if pair & {"still", "yet"}:
+            return "still-yet"
+        if pair & {"always", "usually", "often", "sometimes", "never", "also", "both", "all", "just", "already", "ever", "probably"}:
+            return "zerf-yeri"
+        return "sual-sirasi" if low[-1:] == ["?"] else "soz-sirasi"
+    return other_words(low, i, w).get(x, "evezlik")
+
+
+def other_words(low, i, w):
+    """Words of the last labels; without them "off → out" would be explained with he and him."""
+    told = {"said", "told", "asked"} & set(low[:i])
+    return {"had": "basqasinin-sozu" if told else "have-sey", "having": "have-sey", "if": "dolayi-sual", "each other": "ozum", "whose": "whose", "there": "there-it", "after": "onsoz-lazim",
+            "and": "baglayici", "or": "baglayici", "but": "baglayici", "because": "baglayici", "so": "baglayici", "the": "artikl-lazim", "a": "a-an" if w == "an" else "artikl-lazim", "an": "a-an" if w == "a" else "artikl-lazim",
+            "across": "yer-sozleri", "over": "yer-sozleri", "round": "yer-sozleri", "past": "yer-sozleri", "into": "yer-sozleri", "back": "down-away", "already": "still-yet", "all": "every-all", "be": "passiv",
+            "doing": "do-sey", "done": "do-sey"}
 
 
 def show(words):
