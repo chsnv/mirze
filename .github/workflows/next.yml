@@ -1,11 +1,14 @@
 # When a training ends: the new model and the one it grew from take the same exam, then the next training starts by itself.
 # It stops after ROUNDS trainings, counted from the run FIRST. A training that broke off is taken up again, twice at most.
+# Every half an hour it looks whether the queue stands still, in case the end of a training was not noticed. At the end it switches itself off.
 # By hand, without starting anything: gh workflow run next.yml -f run=53166334342 -f base=53148577844
 name: Test and go on
 on:
   workflow_run:
     workflows: ["Train side by side"]
     types: [completed]
+  schedule:
+    - cron: "11,41 * * * *"
   workflow_dispatch:
     inputs:
       run: { description: "Training to test", required: true }
@@ -24,14 +27,29 @@ env:
   TOKENIZERS_PARALLELISM: "false"
   OMP_NUM_THREADS: "1"
 jobs:
-  again:
-    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.run_attempt < 3
+  due:
     runs-on: ubuntu-latest
+    outputs: { run: "${{ steps.look.outputs.run }}", title: "${{ steps.look.outputs.title }}" }
     steps:
-      - env: { RUN: "${{ github.event.workflow_run.id }}" }
-        run: gh run rerun "$RUN" --failed
+      - id: look
+        env: { BY_HAND: "${{ inputs.run }}" }
+        run: |
+          if [ -n "$BY_HAND" ]; then echo "run=$BY_HAND" >> "$GITHUB_OUTPUT"; exit 0; fi
+          gh run list -w train-parallel.yml -L 50 --json databaseId,status,conclusion,displayTitle,attempt > runs.json
+          done=$(jq "[.[] | select(.databaseId >= $FIRST and .conclusion == \"success\")] | length" runs.json)
+          busy=$(jq '[.[] | select(.status != "completed")] | length' runs.json)
+          echo "$done of $ROUNDS trainings are done, $busy at work"
+          if [ "$busy" -gt 0 ]; then exit 0; fi
+          read -r id end attempt <<< "$(jq -r '.[0] | "\(.databaseId) \(.conclusion) \(.attempt)"' runs.json)"
+          if [ "$end" = success ]; then
+            echo "run=$id" >> "$GITHUB_OUTPUT"
+            echo "title=$(jq -r '.[0].displayTitle' runs.json | tr -cd '0-9 ')" >> "$GITHUB_OUTPUT"
+          elif [ "$end" != cancelled ] && [ "$attempt" -lt 3 ]; then
+            gh run rerun "$id" --failed
+          fi
   next:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    needs: due
+    if: needs.due.outputs.run != ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -41,9 +59,9 @@ jobs:
       - run: pip install -q -r requirements.txt
       - name: Take both models
         env:
-          RUN: ${{ inputs.run || github.event.workflow_run.id }}
+          RUN: ${{ needs.due.outputs.run }}
           BASE: ${{ inputs.base }}
-          TITLE: ${{ github.event.workflow_run.display_title }}
+          TITLE: ${{ needs.due.outputs.title }}
         run: |
           [[ "$RUN" =~ ^[0-9]+$ ]]
           if [ -z "$BASE" ]; then BASE=$(grep -oE '[0-9]{9,}' <<< "$TITLE" | head -1 || true); fi
@@ -74,13 +92,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: marks, path: "new.json\nold.json\nmarks.md\nnew/out/sure.json", retention-days: 90 }
       - name: Start the next training
-        if: github.event_name == 'workflow_run'
+        if: github.event_name != 'workflow_dispatch'
         run: |
           gh run list -w train-parallel.yml -L 50 --json databaseId,status,conclusion > runs.json
           done=$(jq "[.[] | select(.databaseId >= $FIRST and .conclusion == \"success\")] | length" runs.json)
           busy=$(jq '[.[] | select(.status != "completed")] | length' runs.json)
           echo "$done of $ROUNDS trainings are done, $busy still at work"
-          if [ "$done" -ge "$ROUNDS" ]; then echo "Növbə bitdi: $done dərs." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          if [ "$done" -ge "$ROUNDS" ]; then echo "Növbə bitdi: $done dərs." >> "$GITHUB_STEP_SUMMARY"; gh workflow disable next.yml; exit 0; fi
           if [ "$busy" -gt 0 ]; then echo "Başqa dərs artıq gedir." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           gh workflow run train-parallel.yml --ref main -f start="$FROM" -f minutes=50 -f count=400000 -f lr=0.00018
           echo "Növbəti dərs başladı ($((done + 1))/$ROUNDS), $FROM modelindən." >> "$GITHUB_STEP_SUMMARY"
