@@ -228,8 +228,14 @@ def labels(wrong, right):
                         return way
     if out and [w.lower() for w in fix(a, list(out))[0]] == [w.lower() for w in b]:
         return list(out)
-    be = re.sub(r"\b(am|is|are|was|were|being|been) (?=\w+(?:ing|ed)\b|sold\b|spoken\b)|\b(have|has) (?=known\b)", "", right, count=1)  # two things on one word: the ending first
-    return labels(wrong, be) if be != right else None
+    be = re.sub(r"\b(am|is|are|was|were|being|been) (?=\w+(?:ing|ed)\b|sold\b|spoken\b|grown\b|eaten\b|made\b|written\b|kept\b|built\b|taught\b)|\b(have|has) (?=known\b)", "", right, count=1)  # two things on one word: the ending first
+    if be != right:
+        return labels(wrong, be)
+    for m in re.finditer(r"\b(?:have|has) (\w+)", right):  # lives here since three year → has lives → has lived
+        for w in a:
+            if w.lower() != m[1].lower() and form_is(w, "en", m[1]) and (found := labels(wrong, right[:m.start(1)] + w + right[m.end(1):])):
+                return found
+    return None
 
 
 ONE = {"he", "she", "leyla", "murad", "nigar", "emin", "brother", "sister", "uncle", "father", "mother"}

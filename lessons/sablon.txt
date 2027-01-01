@@ -1339,3 +1339,56 @@
 1|be-uygunluq|My {Nn} are {Col}.|My {Nn} is {Col}.
 1|be-uygunluq|The {Nns} is {Col}.|The {Nns} are {Col}.
 1|be-uygunluq|{my} {Nns} is {Col}.|{my} {Nns} are {Col}.
+3|perfect-forma|Did {S} ever be in {City}?|{have} {S} ever been in {City}?
+4|passiv|English speaks in many countries.|English is spoken in many countries.
+4|passiv|French speaks in this country.|French is spoken in this country.
+4|passiv|{food} eats in many countries.|{food} is eaten in many countries.;{food} are eaten in many countries.
+4|passiv|Rice grows by farmers.|Rice is grown by farmers.
+4|passiv|Cheese makes from milk.|Cheese is made from milk.
+4|passiv|Bread makes from flour.|Bread is made from flour.
+4|passiv|This {Nn} makes in {City}.|This {Nn} is made in {City}.
+4|passiv|These {Nns} make in {City}.|These {Nns} are made in {City}.
+4|passiv|These {Nns} sell in many shops.|These {Nns} are sold in many shops.
+4|passiv|The {Shw} was cancel because of the rain.|The {Shw} was canceled because of the rain.
+20|since-for|{S} {have} worked here since 2018 until now.|{S} {have} worked here since 2018.
+21|take-off|{S} {getx} up from the {Ntr} at the last stop.|{S} {getx} off the {Ntr} at the last stop.
+21|take-off|{S} got up from the {Ntr} near {far}.|{S} got off the {Ntr} near {far}.
+21|take-off|{S} went down from the {Ntr}.|{S} got off the {Ntr}.
+21|take-off|{S} got out from the {Ntr} at the station.|{S} got off the {Ntr} at the station.
+21|down-away|We ran out from {Unc}.|We ran out of {Unc}.
+21|down-away|We have run out from {Unc}.|We have run out of {Unc}.
+21|to-feli|{S} gave up to smoke.|{S} gave up smoking.
+21|to-feli|{S} gave up to {V} {O}.|{S} gave up {Vg} {O}.
+21|to-feli|{S} {wantx} to give up to smoke.|{S} {wantx} to give up smoking.
+21|down-away|Can you look for my cat while I am away?|Can you look after my cat while I am away?
+21|down-away|Who will look for the children when {S2} {am} at work?|Who will look after the children when {S2} {am} at work?
+21|down-away|{S3} stays at home and looks for the baby.|{S3} stays at home and looks after the baby.
+21|down-away|{S3} looks to the children every Sunday.|{S3} looks after the children every Sunday.
+22|he-she-it-s|{S3} {have} two childrens and {p} live in {City}.|{S3} {have} two children and {p} lives in {City}.
+22|he-she-it-s|{S3} {am} {Ajt} in the class and {p} speak English very good.|{S3} {am} the {Ajt} in the class and {p} speaks English very well.
+22|than|{S3} {am} more {Ajr} than me and {p} speak English more good.|{S3} {am} {Ajr} than me and {p} speaks English better.
+22|than|{S3} {am} more {Ajr} from me.|{S3} {am} {Ajr} than me.
+22|artikl-lazim|{S3} work in hospital, {p} {am} doctor.|{S3} works in a hospital, {p} {am} a doctor.
+22|artikl-lazim|{S3} work in school, {p} {am} teacher.|{S3} works in a school, {p} {am} a teacher.
+22|kecmis-zaman|When I was child I like {V} {O}.|When I was a child I liked {Vg} {O}.;When I was a child I liked to {V} {O}.
+22|kecmis-zaman|When {S} {was} child, {p} live in {City}.|When {S} {was} a child, {p} lived in {City}.
+22|kecmis-zaman|Yesterday {S} go to cinema and see a good film.|Yesterday {S} went to the cinema and saw a good film.
+22|kecmis-zaman|Yesterday {S} {V} {O} and then {p} go home.|Yesterday {S} {Vd} {O} and then {p} went home.
+22|kecmis-zaman|Last week {S} {am} in {City} and it is very {J}.|Last week {S} {was} in {City} and it was very {J}.
+22|kecmis-zaman|Last summer we go to sea and swim every days.|Last summer we went to the sea and swam every day.
+22|dolayi-sual|{S3} don't know where is {my} {Nns}.|{S3} doesn't know where {my} {Nns} are.
+22|dolayi-sual|{S3} don't know what is this.|{S3} doesn't know what this is.
+22|onsoz-lazim|{S3} wait the bus on the bus stop every morning.|{S3} waits for the bus at the bus stop every morning.
+22|onsoz-lazim|{S3} like listen music in evening.|{S3} likes listening to music in the evening.
+22|sert-zaman|If it will rain tomorrow, we not go to {far}.|If it rains tomorrow, we won't go to {far}.
+22|sert-zaman|If {S3} will come, I tell {him} about it.|If {S3} comes, I will tell {him} about it.
+22|modaldan-sonra|{S3} can speaks three language.|{S3} can speak three languages.
+22|there-it|There is a lot of {Nns} in {my} room.|There are a lot of {Nns} in {my} room.
+22|since-for|{S} {am} live here since three year.|{S} {have} lived here for three years.
+22|since-for|{S} {livex} in {City} since five year.|{S} {have} lived in {City} for five years.
+22|since-for|{S} learn English since two year.|{S} {have} learned English for two years.
+22|iki-inkar|{S} didn't bought nothing {past}.|{S} didn't buy anything {past}.
+22|iki-inkar|{S} didn't saw nobody {past}.|{S} didn't see anybody {past}.
+3|perfect-forma|{S} {have} {livex} in {City} for {years}.|{S} {have} lived in {City} for {years}.
+3|perfect-forma|{S3} has learns English for {years}.|{S3} has learned English for {years}.
+3|perfect-forma|{S3} has works here for {years}.|{S3} has worked here for {years}.
