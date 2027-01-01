@@ -1,4 +1,4 @@
-# Eight machines learn side by side, each from its own part of the sentences; then their weights are averaged.
+# Sixteen machines learn side by side, each from its own part of the sentences; then their weights are averaged.
 # Twice: learn, average, learn on, average. It goes on from an earlier model, so nothing is learned again from zero.
 # gh workflow run train-parallel.yml -f start="52986936978 52997843971 0.25" -f minutes=12
 name: Train side by side
@@ -24,7 +24,7 @@ env:
 jobs:
   data:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
@@ -59,7 +59,7 @@ jobs:
     needs: data
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    strategy: { matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] } }
     steps: &learn
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
@@ -74,7 +74,7 @@ jobs:
           SHARD: ${{ matrix.shard }}
           BEGIN: ${{ github.job == 'first' && '0' || '0.5' }}
           END: ${{ github.job == 'first' && '0.5' || '1' }}
-        run: python -m mirze.train --minutes "$MINUTES" --lr "$LR" --start start --shard "$SHARD" --of 8 --begin "$BEGIN" --end "$END"
+        run: python -m mirze.train --minutes "$MINUTES" --lr "$LR" --start start --shard "$SHARD" --of 16 --begin "$BEGIN" --end "$END"
       - uses: actions/upload-artifact@v4
         with: { name: "${{ github.job }}-${{ matrix.shard }}", path: out/model, retention-days: 2 }
   middle:
@@ -94,7 +94,7 @@ jobs:
     needs: middle
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    strategy: { matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] } }
     steps: *learn
   finish:
     needs: second
