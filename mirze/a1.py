@@ -162,6 +162,10 @@ def whose_is_it(w, low, q):
             return i, i + 2, [low[i + 1], "never"], "zerf-yeri"
     for i in range(n - 1):
         x, nxt = low[i], low[i + 1]
+        if x == "the" and low[i + 2:i + 3] == ["of"] and i + 4 < n and (nxt == "name" and low[i + 3] in OWNER and low[i + 4] in PERSON and low[i + 5:i + 6] and low[i + 5] in NOW_BE or nxt in THING and low[i + 3] in OWNER and low[i + 4].removesuffix("'s") in PERSON and low[i + 4].endswith("'s") and (i + 5 == n or low[i + 5] in END | NOW_BE)):
+            return i, i + 5, [low[i + 3], low[i + 4].removesuffix("'s") + "'s", nxt], "yiyelik-s"  # the name of my wife is Anna, the bag of my brother's
+        if x == "the" and nxt in THING | {"lamp"} and low[i + 2:i + 3] == ["of"] and i + 4 <= n and is_name(w[i + 3]) and low[i + 4:i + 5] in (["?"], ["."]) and low[i - 1:i] in (["this"], ["that"], ["is"]) and w[i + 3] not in ("English", "London", "God"):
+            return i, i + 4, [w[i + 3] + "'s", nxt], "yiyelik-s"
         if x == "the" and nxt in THING - {"name", "birthday", "children", "family", "city", "country", "school", "class", "eyes", "hands"} - PERSON - {"parents", "friends", "wife", "husband"} \
                 and low[i + 2:i + 3] == ["of"] and i + 5 <= n and low[i + 3] in OWNER and low[i + 4] in PERSON | {"parents", "friends"} and (i + 5 == n or low[i + 5] in END | NOW_BE | {"was", "were", "in", "on", "and"}):
             return i, i + 5, [low[i + 3], low[i + 4] + ("'" if low[i + 4].endswith("s") and low[i + 4] != "boss" else "'s"), nxt], "yiyelik-s"

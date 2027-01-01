@@ -31,12 +31,12 @@ def if_would(s, r):  # if I would have money; if I have money, I would …
         w, l = s[i].low, s[i].lemma
         if l == "do":
             continue
-        who = s[i - 1].low
+        who, label = s[i - 1].low, "REPL:had" if l == "have" else "FORM:ed"
         if w in ("were", "was"):
             return change(s, i, "am" if who == "i" else "are" if who in ("you", "we", "they") else "is", f"REPL:{w}")
         if r.random() < .5:
-            return change(s, i, l, "FORM:ed") and add(s, i, "would")
-        return change(s, i, l if who in ("i", "you", "we", "they") else inflect(l, "VBZ"), "FORM:ed")
+            return change(s, i, l, label) and add(s, i, "would")
+        return change(s, i, l if who in ("i", "you", "we", "they") else inflect(l, "VBZ"), label)
     for i in places(s, r, lambda i: s[i].low in ("would", "wouldn't") and i and any(x.tag == "VBD" for x in s[k:k + 5])):
         return change(s, i, "will" if s[i].low == "would" else "won't", f"REPL:{s[i].low}")
 

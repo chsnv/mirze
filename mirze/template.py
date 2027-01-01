@@ -236,10 +236,17 @@ def is_noun(b, j, many):
     return bool(low) and (low[-1] in DET or low[-1] in LIKE_OLD and low[0] not in ("am", "is", "are", "was", "were"))
 
 
+FORMS_OF = {"be": ("is", "are", "am", "was", "were"), "have": ("has", "had")}
+
+
 def shifted(a, out):
     """Right at the end, but by moving every word one place on: makes from milk → is / made / from milk. Nobody can learn that."""
     low = [w.lower() for w in a]
+    him = {"i": "me", "he": "him", "she": "her", "we": "us", "they": "them", "you": "you"}
     for i in range(len(a) - 1):
+        new = out[i][5:] if out[i][:5] == "REPL:" else None
+        if new and (low[i] == "that" and out[i + 1][:5] == "REPL:" and new in (low[i + 1], him.get(low[i + 1])) or out[i + 1] == "DEL" and new in FORMS_OF.get(low[i + 1], (low[i + 1], *map(lambda x: form(low[i + 1], x), ("ed", "s")))) and form(low[i], "base") != form(low[i + 1], "base")):
+            return i  # that[you] you[to] take → that goes, take gets to; would[had] have[] → would goes, have → had
         if out[i][:5] == "REPL:" and (out[i + 1] == f"INS:{low[i]}" or out[i + 1] == "DEL" and out[i][5:] in forms()["verbs"] and out[i][5:] not in ("do", "have", "be") and form(low[i + 1], "base") == out[i][5:]):
             return i
     return None
@@ -268,7 +275,7 @@ def labels(wrong, right):
             ways.append(("TO:base", 1, 2))
         if j < len(b) and low != b[j].lower():
             helped = {*HELP, "am", "is", "are", "was", "were", "be", "been", "being"} & {re.sub("n't$", "", x.lower()) for x in b[max(0, j - 4):j]}
-            if (low in HELP or low in OWN or low in OWN.values()) and f"REPL:{b[j].lower()}" in LABELS:  # has for have is another word, not a form, as in the other examples
+            if (low in HELP or low in ("am", "is", "are", "was", "were", "be", "been", "being") or low in OWN or low in OWN.values()) and f"REPL:{b[j].lower()}" in LABELS:  # has for have is another word, not a form, as in the other examples
                 ways.append((f"REPL:{b[j].lower()}", 1, 1))
             for x in ("base", "s", "ing", "pos", *(("en", "ed") if helped else ("ed", "en"))):
                 if f"FORM:{x}" in LABELS and form_is(a[i], x, b[j]) and not (x in ("s", "base") and is_noun(b, j, x == "s")):
@@ -307,7 +314,7 @@ def labels(wrong, right):
     if (out is None or sum(x != "KEEP" for x in out) > 1) and "very much" not in wrong:  # or words that go to the end?
         for name in ("END", "END:to"):
             for i in range(len(a) - 2):
-                for n in (1, 2, 3):
+                for n in (4, 3, 2, 1):  # every morning: both words go to the end, as in the other lessons
                     way = ["KEEP"] * i + [name] * n + ["KEEP"] * (len(a) - i - n)
                     if len(way) == len(a) and [w.lower() for w in fix(a, way)[0]] == [w.lower() for w in b]:
                         return way

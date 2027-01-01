@@ -227,4 +227,54 @@ def at_one(w, low, q):
             return i, i + 2, [forms()["verbs"][b][1]], "perfect-ve-vaxt"
 
 
-WAVE1 = [slips, past_slips, done_slips, fourth, fifth, at_one]
+ONE_THING = set("""book bag car house flat phone pen room job dog cat coat jacket hat shirt dress computer laptop bike key umbrella desk chair table garden kitchen garage office school lesson city country notebook
+camera ball letter address number cup glass bottle ticket question example idea plate lamp map shop hotel picture film sandwich cake watch box knife""".split())
+ASKED = {"like": "like", "want": "want", "live": "live", "work": "work", "need": "need", "love": "love", "prefer": "prefer", "come": "come", "go": "go", "study": "study", "cost": "cost"}
+READY = STATE | set("open closed married good expensive cheap difficult easy hot cold new old big small interesting free bored worried".split())
+
+
+def turned(w, low, q):
+    """The order of a question turned round, which the model cannot write with one change per word: where lives your brother? are ready your children?"""
+    n = len(low)
+    if q and n > 3:
+        rest = lambda i: (s := subject(w, low, i)) and i + s[0] == n - 1 and s  # the subject is the last thing that is said
+        be = lambda s: "do" if s[1] != "is" else "does"
+        if low[:2] == ["what", "age"] and low[2] in NOW_BE | {"was", "were"}:
+            return 0, 2, ["how", "old"], "what-how"
+        if low[0] == "what" and low[1] in ("is", "are", "was", "were") and low[2] == "like" and low[3] in THE:
+            j = next((i for i in range(4, n) if low[i] in ("in", "at", "on", "today")), n - 1)
+            return 2, j, [*w[3:j], "like"], "what-how"
+        if low[:3] == ["how", "many", "costs"] or low[:3] == ["how", "many", "cost"]:
+            return 1, 2, ["much"], "what-how"
+        if low[1] in ("far", "long") and low[0] == "how" and low[2:4] == ["takes", "it"]:
+            return 1, 4, ["long", "does", "it", "take"], "it-takes"
+        k = next((i for i in range(4, min(6, n)) if low[i] in ASKED or base_of(low[i], 0) in ASKED), 0) if low[:3] == ["what", "kind", "of"] else 1 if low[0] in ("where", "what", "when") else 0
+        if k and k + 1 < n and (b := base_of(low[k], 0) or low[k] in ASKED and low[k]) in ASKED and (s := rest(k + 1)) and not (low[0] == "what" and k == 1 and b in ("come", "go", "live", "work", "cost")):
+            who = ["he" if x == "him" else x for x in w[k + 1:n - 1]]
+            return k, n - 1, [be(s), *who, b], "sual-do"
+        if low[:2] == ["who", "lives"] and low[-2] == "with" and n > 4:
+            i = 3 if low[2] == "with" and n > 5 else 2
+            if (s := subject(w, low, i)) and i + s[0] == n - 2:
+                return 1, n - 2, [be(s), *w[i:n - 2], "live"], "sual-onsoz"
+        if low[0] in ("is", "are", "was", "were") and (low[1] in READY or low[1].endswith("ing") and base_of(low[1], 3)) and low[2] in THE | {"my", "your"} and (s := subject(w, low, 2)):
+            j = 2 + s[0]
+            if j == n - 1 or low[j] in ("today", "now", "yesterday", "tonight", "last", "to", "at", "in", "on", "for"):
+                return 1, j, [*w[2:j], w[1]], "sual-sirasi"
+    if not q:
+        s = subject(w, low, 0)
+        i = s[0] if s else n
+        if i + 3 < n and low[i + 1] in ("up", "off", "on", "out", "down") and low[i + 2] in ("always", "usually", "never") and (is_base(low[i]) or base_of(low[i], 0) or base_of(low[i], 1)):
+            return i, i + 3, [low[i + 2], w[i], w[i + 1]], "zerf-yeri"
+        if s and i + 1 < n - 2 and low[n - 2] in ("always", "usually") and low[i] not in {*NOW_BE, "was", "were", "have", "has", "had", "will", "can", "do", "does", "don't", "doesn't", "didn't", "not"} and (is_base(low[i]) or base_of(low[i], 0)) and not {",", "and", "but", "as", "than"} & set(low):
+            return i, n - 1, [low[n - 2], *w[i:n - 2]], "zerf-yeri"
+
+
+def another(w, low, q):  # an another cup, can I have other cup?
+    for i, x in enumerate(low[:-1]):
+        if x in ("a", "an") and low[i + 1] in ("another", "other"):
+            return i, i + 2, ["another"], "some-any"
+        if x == "other" and i and low[i - 1] in ("me", "have", "buy", "bought", "want", "need", "find", "found", "take", "like", "got", "get") and low[i + 1] in ONE_THING:
+            return i, i + 1, ["another"], "some-any"
+
+
+WAVE1 = [slips, past_slips, done_slips, fourth, fifth, at_one, turned, another]
