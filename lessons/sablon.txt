@@ -1392,3 +1392,50 @@
 3|perfect-forma|{S} {have} {livex} in {City} for {years}.|{S} {have} lived in {City} for {years}.
 3|perfect-forma|{S3} has learns English for {years}.|{S3} has learned English for {years}.
 3|perfect-forma|{S3} has works here for {years}.|{S3} has worked here for {years}.
+1|be-uygunluq|The dog am {Sd}.|The dog is {Sd}.
+1|be-uygunluq|The dog am hungry.|The dog is hungry.
+1|be-uygunluq|The cat am under the table.|The cat is under the table.
+1|be-uygunluq|The {Nn} am {Col}.|The {Nn} is {Col}.
+1|be-uygunluq|The {Nns} am {Col}.|The {Nns} are {Col}.
+1|be-uygunluq|This {Nn} are {Col}.|This {Nn} is {Col}.
+1|be-uygunluq|That {Nn} are {Col}.|That {Nn} is {Col}.
+1|be-uygunluq|This {Nn} are very old.|This {Nn} is very old.
+1|be-uygunluq|This apple are {Col}.|This apple is {Col}.
+1|be-uygunluq|This {Nn} am {Col}.|This {Nn} is {Col}.
+14|evezlik|He is my parents.|They are my parents.
+14|evezlik|She is my friends.|They are my friends.
+14|evezlik|He are my friends.|They are my friends.;He is my friend.
+14|my-mine|This is my {Nn}, not she.|This is my {Nn}, not hers.
+14|my-mine|This is my {Nn}, not he.|This is my {Nn}, not his.
+14|my-mine|This is her {Nn}, not I.|This is her {Nn}, not mine.
+14|my-mine|This is our {Nn}, not they.|This is our {Nn}, not theirs.
+14|my-mine|These are my {Nns}, not you.|These are my {Nns}, not yours.
+14|evezlik|He name is Ali.|His name is Ali.
+14|evezlik|She name is Aysel.|Her name is Aysel.
+14|evezlik|They names are Ali and Murad.|Their names are Ali and Murad.
+14|evezlik|I name is Nigar.|My name is Nigar.
+20|yer-sozleri|The picture is at the wall.|The picture is on the wall.
+20|yer-sozleri|There is a clock at the wall.|There is a clock on the wall.
+20|yer-sozleri|The {Nn} is at the table.|The {Nn} is on the table.
+20|yer-sozleri|The {Nns} are at the floor.|The {Nns} are on the floor.
+20|onsoz|{S} {am} waiting on {A}.|{S} {am} waiting for {A}.
+20|onsoz|{S} {am} waiting on you.|{S} {am} waiting for you.
+20|onsoz|{S} {am} waiting on the {Ntr}.|{S} {am} waiting for the {Ntr}.
+20|onsoz|{S3} goes to school in foot.|{S3} goes to school on foot.
+20|onsoz|{Sp} go to {far} in foot.|{Sp} go to {far} on foot.
+20|onsoz|{S} went there with foot.|{S} went there on foot.
+20|onsoz|{S3} goes to work by a {By}.|{S3} goes to work by {By}.
+20|onsoz|{Sp} go to work by a {By}.|{Sp} go to work by {By}.
+20|onsoz|{S} went to {City} by a {By}.|{S} went to {City} by {By}.
+20|onsoz|{S} came here with a {By}.|{S} came here by {By}.
+13|go-home|{S3} goes at home.|{S3} goes home.
+13|go-home|{Sp} go at home at six.|{Sp} go home at six.
+13|go-home|{S} went at home {past}.|{S} went home {past}.
+13|go-home|{S} {am} going at home now.|{S} {am} going home now.
+17|best-in|{S3} is the bestest student.|{S3} is the best student.
+17|best-in|{S3} is the bestest player in the team.|{S3} is the best player in the team.
+17|best-in|It was the worstest day of my life.|It was the worst day of my life.
+17|much-better|My {Nn} is more better than {mine}.|My {Nn} is better than {mine}.
+17|sifet-feel|{S} {am} boring today.|{S} {am} bored today.
+17|sifet-feel|{S} {was} boring at the {Shw}.|{S} {was} bored at the {Shw}.
+17|sifet-feel|{S} {am} tiring after work.|{S} {am} tired after work.

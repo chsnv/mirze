@@ -102,6 +102,8 @@ def form(word, kind):
     w = word.lower()
     if kind == "adj":
         return adjective(w)
+    if kind == "est" and w in ("bestest", "worstest"):
+        return w[:-3]
     if kind in ("er", "est"):
         return compare(adjective(w) if w.endswith(("er", "est")) or w in ("worse", "worst") else w, kind == "est")
     if kind == "pos":

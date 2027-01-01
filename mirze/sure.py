@@ -30,7 +30,7 @@ def sample(n):
 
 def exams():
     """Wrong sentences of the exams that are already open; the final ones (tests/s…) stay closed."""
-    for f in sorted(glob.glob("tests/[am][0-9]*.tsv")):
+    for f in sorted(glob.glob("tests/[amw][0-9]*.tsv")):
         for l in open(f, encoding="utf8"):
             q = l.rstrip("\n").split("\t")
             if len(q) > 2 and q[1]:

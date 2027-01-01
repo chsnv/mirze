@@ -801,7 +801,7 @@ def agree(w, low, q):  # he go, I gets, they is, my parents lives, Leyla have
         return n, n + 1, ["has" if be == "is" else "have"], "have-has"
     if v in OFTEN and n + 2 < len(low):
         n, v, nxt = n + 1, nxt, low[n + 2]
-    if be == "is" and is_base(v) and v not in _past_too(v) and v not in ("father", "mother") and not (v == "use" and nxt == "to") and (plain or who in ("nobody", "everything", "nothing") or v in USUAL
+    if be == "is" and is_base(v) and v not in _past_too(v) and v not in ("father", "mother") and nxt not in ("am", "is", "are", "was", "were", "has") and not (v == "use" and nxt == "to") and (plain or who in ("nobody", "everything", "nothing") or v in USUAL
                                                                and (noun in PERSON or is_name(w[0])) and nxt not in HELPERS):
         return n, n + 1, [forms()["verbs"][v][0]], "he-she-it-s"
     b = base_of(v, 0)
