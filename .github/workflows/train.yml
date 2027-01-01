@@ -1,11 +1,11 @@
 # A race: the same lessons for models of different size, each from the beginning. Started by hand:
-# gh workflow run train.yml --ref <branch> -f data=<run of "Train side by side" whose lessons to take> -f sentences=350000
+# gh workflow run train.yml --ref <branch> -f data=<run of "Train side by side" whose lessons to take> -f sentences=250000
 name: Train
 on:
   workflow_dispatch:
     inputs:
       data: { description: "Run whose lessons to take (kept for two days)", required: true }
-      sentences: { description: "How many sentences each of them sees", default: "350000" }
+      sentences: { description: "How many sentences each of them sees", default: "250000" }
       bases: { description: "Which ones, as a list", default: '["small", "minilm", "electra6", "deberta"]' }
 permissions:
   contents: read
@@ -48,5 +48,6 @@ jobs:
             out/*.json
             out/model/tokenizer*.json
             out/model/config.json
-            out/model/model.safetensors
           retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with: { name: "weights-${{ matrix.base }}", path: out/model, retention-days: 30 }
