@@ -1,6 +1,7 @@
 # When a training ends: the new model and the one it grew from take the same exam, then the next training starts by itself.
 # It stops after ROUNDS trainings, counted from the run FIRST. A training that broke off is taken up again, twice at most.
 # Every half an hour it looks whether the queue stands still, in case the end of a training was not noticed. At the end it switches itself off.
+# GitHub tells nobody of the end of a training that a workflow started, so the training itself calls this one when it is done.
 # By hand, without starting anything: gh workflow run next.yml -f run=53166334342 -f base=53148577844
 name: Test and go on
 on:
@@ -13,6 +14,7 @@ on:
     inputs:
       run: { description: "Training to test", required: true }
       base: { description: "Training to compare it with", required: true }
+      go: { description: "yes: start the next training afterwards", default: "no" }
 permissions:
   contents: read
   actions: write
@@ -100,8 +102,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: marks, path: "new.json\nold.json\nmarks.md\nnew/out/sure.json", retention-days: 90 }
       - name: Start the next training
-        if: github.event_name != 'workflow_dispatch'
+        if: github.event_name != 'workflow_dispatch' || inputs.go == 'yes'
+        env: { RUN_DONE: "${{ needs.due.outputs.run }}" }
         run: |
+          for _ in $(seq 30); do  # the training that called this may still be putting its things away
+            [ "$(gh run view "$RUN_DONE" --json status -q .status)" = completed ] && break
+            sleep 10
+          done
           gh run list -w train-parallel.yml -L 50 --json databaseId,status,conclusion > runs.json
           done=$(jq "[.[] | select(.databaseId >= $FIRST and .conclusion == \"success\")] | length" runs.json)
           busy=$(jq '[.[] | select(.status != "completed")] | length' runs.json)

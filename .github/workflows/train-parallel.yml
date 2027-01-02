@@ -12,7 +12,7 @@ on:
       lr: { description: "Learning rate", default: "0.00015" }
 permissions:
   contents: read
-  actions: read
+  actions: write
 concurrency: train-parallel
 env:
   TOKENIZERS_PARALLELISM: "false"
@@ -121,3 +121,9 @@ jobs:
             out/model/config.json
             out/model/model.safetensors
           retention-days: 90
+      - name: Call the exam
+        if: github.ref == 'refs/heads/main'
+        env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+        run: |
+          base=$(grep -oE '[0-9]{9,}' <<< "$START" | head -1)
+          gh workflow run next.yml --ref main -f run="$GITHUB_RUN_ID" -f base="$base" -f go=yes || echo "The exam did not start; the half-hourly look will find it."
