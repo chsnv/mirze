@@ -17,7 +17,8 @@ Yeni mövzu yoxdur: birinci kitabın 115 mövzusunun hamısı 0.8-də öyrədilm
 | 14-cü (`ders-16`) | 849, indiki qaydalarla 850 |
 | 15-ci (`ders-17`) | 854 |
 | 16-cı (`ders-18`) | 855 |
-| 17-ci (`ders-19`) | 856, indiki qaydalarla **861** |
+| 17-ci (`ders-19`) | 856, indiki qaydalarla 861 |
+| 18-ci (`ders-20`) | **861** |
 
 | Modul (45 səhv cümlədən düz) | 0.8 | İndi | Fərq |
 |---|---|---|---|
@@ -63,6 +64,7 @@ Yeni mövzu yoxdur: birinci kitabın 115 mövzusunun hamısı 0.8-də öyrədilm
 - "I have a dog. Dog is small" → "The dog is small" (əvvəl "The Dog" yazırdı), "two sister-in-laws" → "two sisters-in-law".
 - "I work in a bank. Do you?" kimi sual artıq səhv sayılmır.
 - Boş cümlə veriləndə proqram çökmür.
+- VNNI əmrləri olmayan prosessorlarda model susurdu, heç bir səhv tapmırdı. Düzəldildi.
 - Bəzi düzəlişlərə yanlış qayda izahı çıxırdı (put, say/tell, söz sırası), düzəldildi. Yeni izahlar hələ qaralamadır.
 - Öyrətmə növbəsi özü işləyir (`.github/workflows/next.yml`): dərs bitəndə yeni model əvvəlki ilə eyni imtahanı verir, sonra növbəti dərs başlayır. Model geri qalsa, növbəti dərs əvvəlki modeldən davam edir.
 
