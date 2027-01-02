@@ -19,7 +19,7 @@ SHORT = {"dont": "don't", "doesnt": "doesn't", "didnt": "didn't", "isnt": "isn't
          "haves": "has", "hes": "he's", "shes": "she's", "theyre": "they're", "youre": "you're", "ive": "I've", "thats": "that's", "whats": "what's", "wheres": "where's", "leaded": "led", "flied": "flew", "planed": "planned", "occured": "occurred", "ourself": "ourselves", "theirself": "themselves", "theirselves": "themselves", "themself": "themselves", "hisself": "himself", "meself": "myself", "youself": "yourself", "itsself": "itself", "digged": "dug", "brung": "brought", "brang": "brought", "doed": "did", "haved": "had", "halfs": "halves", "loafs": "loaves", "steald": "stole", "transfered": "transferred", "shinning": "shining",
          # short words, where guessing by letters is not safe
          "tomatos": "tomatoes", "potatos": "potatoes", "bu": "but", "teh": "the", "adn": "and", "wich": "which", "whit": "with", "scool": "school", "shool": "school", "famly": "family", "frend": "friend",
-         "becouse": "because", "ussualy": "usually", "usualy": "usually", "togather": "together", "peple": "people", "evry": "every", "planing": "planning", "shoping": "shopping"}
+         "becouse": "because", "ussualy": "usually", "usualy": "usually", "togather": "together", "peple": "people", "evry": "every", "planing": "planning", "plaied": "played", "staied": "stayed", "enjoied": "enjoyed", "destroied": "destroyed", "shoping": "shopping"}
 # heavyer → heavier, biger → bigger
 for _a in "heavy easy happy busy early dirty noisy pretty lucky funny angry hungry healthy lazy tidy windy sunny cloudy friendly lovely ugly dry wealthy crazy tasty spicy salty juicy thirsty sleepy".split():
     SHORT.update({_a + "er": _a[:-1] + "ier", _a + "est": _a[:-1] + "iest"})

@@ -4975,3 +4975,561 @@
 21|down-away|Did you find out your keys?|Did you find your keys?
 21|down-away|We ran out of the milk and the bread.|We ran out of milk and bread.
 21|turn-it-on|Take off it, please.|Take it off, please.
+1|zaman-indi|Somebody plays the piano. Can you hear it?|Somebody is playing the piano. Can you hear it?
+1|zaman-indi|The baby cries. Can you go to him?|The baby is crying. Can you go to him?
+1|zaman-indi|Somebody waits outside. Can you let him in?|Somebody is waiting outside. Can you let him in?
+1|zaman-indi|Someone rings the bell. Can you open the door?|Someone is ringing the bell. Can you open the door?
+1|zaman-indi|The water boils. Can you turn it off?|The water is boiling. Can you turn it off?
+1|zaman-indi|Listen! Somebody sings in the next room.|Listen! Somebody is singing in the next room.
+1|zaman-indi|{S3} {Vs} {O}. Can you help {him}?|{S3} is {Vg} {O}. Can you help {him}?
+1|cem|{S3} have a lot of friend.|{S3} has a lot of friends.
+1|cem|My daughter have a lot of doll.|My daughter has a lot of dolls.
+1|cem|Our teacher have a lot of book.|Our teacher has a lot of books.
+1|cem|{S3} has a lot of cousin.|{S3} has a lot of cousins.
+1|cem|{Sp} have a lot of problem.|{Sp} have a lot of problems.
+1|cem|The shop has a lot of customer.|The shop has a lot of customers.
+1|cem|My uncle have a lot of car.|My uncle has a lot of cars.
+2|indiki-davam|What {was} {S} do at five yesterday?|What {was} {S} doing at five yesterday?
+2|indiki-davam|What {was} {S} do at nine last night?|What {was} {S} doing at nine last night?
+2|indiki-davam|What {was} {S3} do when you came in?|What {was} {S3} doing when you came in?
+2|indiki-davam|Where {was} {S3} go when you saw {him}?|Where {was} {S3} going when you saw {him}?
+2|indiki-davam|Who {was} {S} talk to at eight yesterday?|Who {was} {S} talking to at eight yesterday?
+2|indiki-davam|{was} {S} {V} {O} at ten last night?|{was} {S} {Vg} {O} at ten last night?
+2|indiki-davam|{S} {was} {V} {O} at seven yesterday evening.|{S} {was} {Vg} {O} at seven yesterday evening.
+2|used-to|{S} didn't used to {V} {O}.|{S} didn't use to {V} {O}.
+2|used-to|{S} didn't used to drink coffee.|{S} didn't use to drink coffee.
+2|used-to|{S} didn't used to live here.|{S} didn't use to live here.
+2|used-to|{S} didn't used to eat meat.|{S} didn't use to eat meat.
+2|used-to|{S} didn't used to work.|{S} didn't use to work.
+2|used-to|{S} didn't used to swim.|{S} didn't use to swim.
+2|used-to|{S} didn't used to drive.|{S} didn't use to drive.
+2|used-to|Did {S} used to live in {City}?|Did {S} use to live in {City}?
+2|used-to|Did {S} used to {V} {O}?|Did {S} use to {V} {O}?
+2|kecmis-zaman|My grandmother dead in 2005.|My grandmother died in 2005.
+2|kecmis-zaman|{A} dead {past}.|{A} died {past}.
+2|kecmis-zaman|The old man dead last winter.|The old man died last winter.
+2|kecmis-zaman|Her dog dead two years ago.|Her dog died two years ago.
+2|kecmis-zaman|The famous writer dead in 1965.|The famous writer died in 1965.
+2|kecmis-zaman|My grandparents was dead in 1990.|My grandparents died in 1990.
+2|kecmis-zaman|When did your grandfather dead?|When did your grandfather die?
+2|kecmis-zaman|When did the king dead?|When did the king die?
+2|kecmis-zaman|My cat is died.|My cat is dead.
+2|kecmis-zaman|The flowers are died.|The flowers are dead.
+3|perfect-forma|It is the best film I ever saw.|It is the best film I have ever seen.
+3|perfect-forma|This is the most beautiful city I ever visited.|This is the most beautiful city I have ever visited.
+3|perfect-forma|{S2} {am} the nicest person I ever met.|{S2} {am} the nicest person I have ever met.
+3|perfect-forma|It is the most interesting book I ever read.|It is the most interesting book I have ever read.
+3|perfect-forma|This is the best coffee I ever drank.|This is the best coffee I have ever drunk.
+3|perfect-forma|That is the biggest dog I ever saw.|That is the biggest dog I have ever seen.
+3|perfect-forma|It is the hottest summer we ever had.|It is the hottest summer we have ever had.
+3|perfect-forma|This is the worst soup I ever ate.|This is the worst soup I have ever eaten.
+3|perfect-forma|It is the best present I ever got.|It is the best present I have ever got.
+3|perfect-forma|This is the longest letter {S} ever wrote.|This is the longest letter {S} {have} ever written.
+3|perfect-forma|It's the first time {S} {Vx} {O}.|It's the first time {S} {have} {Vn} {O}.
+3|perfect-forma|It is the first time {S} {Vx} {O}.|It is the first time {S} {have} {Vn} {O}.
+3|perfect-forma|It's the second time {S} {Vx} {O}.|It's the second time {S} {have} {Vn} {O}.
+3|perfect-forma|This is the first time {S} {Vx} {O}.|This is the first time {S} {have} {Vn} {O}.
+3|perfect-forma|It's the first time I see the sea.|It's the first time I have seen the sea.
+3|perfect-forma|It's the first time I eat {food}.|It's the first time I have eaten {food}.
+3|perfect-forma|It's the first time we come here.|It's the first time we have come here.
+3|perfect-forma|It's the first time {S3} drives a car.|It's the first time {S3} has driven a car.
+3|still-yet|{S} didn't {Vd} {O} yet.|{S} {have}n't {Vn} {O} yet.
+3|still-yet|{S} didn't finished {my} homework yet.|{S} {have}n't finished {my} homework yet.
+3|still-yet|{S} didn't wrote the letter yet.|{S} {have}n't written the letter yet.
+3|still-yet|The {Shw} didn't started yet.|The {Shw} hasn't started yet.
+3|still-yet|{S} didn't arrived yet.|{S} {have}n't arrived yet.
+3|still-yet|{S} didn't finished the work yet.|{S} {have}n't finished the work yet.
+3|have-sey|{S} {have}n't any work since {year}.|{S} {have}n't had any work since {year}.
+3|have-sey|{S} {have}n't any news since we met.|{S} {have}n't had any news since we met.
+3|have-sey|{S} {have}n't a holiday since last summer.|{S} {have}n't had a holiday since last summer.
+3|have-sey|{S} {have}n't a car since {year}.|{S} {have}n't had a car since {year}.
+3|have-sey|We haven't any rain since {year}.|We haven't had any rain since {year}.
+3|have-sey|{S} {have}n't any trouble since {p} came here.|{S} {have}n't had any trouble since {p} came here.
+4|be-uygunluq|These {Nns} was found in the park.|These {Nns} were found in the park.
+4|be-uygunluq|Those {Nns} was made in {City}.|Those {Nns} were made in {City}.
+4|be-uygunluq|These pictures was painted by my aunt.|These pictures were painted by my aunt.
+4|be-uygunluq|These houses was built in 1950.|These houses were built in 1950.
+4|be-uygunluq|Those letters was sent {past}.|Those letters were sent {past}.
+4|be-uygunluq|These {Nns} was bought in {City}.|These {Nns} were bought in {City}.
+4|be-uygunluq|These {Nns} is sold here.|These {Nns} are sold here.
+4|passiv|{T-} {Twas} {Pg} {past}.|{T-} {Twas} {Pn} {past}.
+4|passiv|This house was building a hundred years ago.|This house was built a hundred years ago.
+4|passiv|The {Nn} was repairing {past}.|The {Nn} was repaired {past}.
+4|passiv|The floor was cleaning {past}.|The floor was cleaned {past}.
+4|passiv|The old bridge was repairing last summer.|The old bridge was repaired last summer.
+4|passiv|My {Nn} was leave at school.|My {Nn} was left at school.
+4|passiv|The {Nn} was leave in the taxi.|The {Nn} was left in the taxi.
+4|passiv|The keys were leave on the table.|The keys were left on the table.
+4|passiv|{my} bag was leave on the train.|{my} bag was left on the train.
+4|passiv|The {Nn} was steal {past}.|The {Nn} was stolen {past}.
+4|passiv|My {Nn} was lose on the way home.|My {Nn} was lost on the way home.
+4|passiv|The tickets were give to the children.|The tickets were given to the children.
+4|passiv|The {Nn} was find under the bed.|The {Nn} was found under the bed.
+4|cem|This dress is made by hands.|This dress is made by hand.
+4|cem|These {Nns} are made by hands.|These {Nns} are made by hand.
+4|cem|This carpet was made in Baku by hands.|This carpet was made in Baku by hand.
+4|cem|These toys were made in {City} by hands.|These toys were made in {City} by hand.
+4|cem|The letter was written by hands.|The letter was written by hand.
+4|cem|I wash these shirts by hands.|I wash these shirts by hand.
+5|be-do|Are you speak English?|Do you speak English?
+5|be-do|Are you speak French?|Do you speak French?
+5|be-do|Are you speak Russian?|Do you speak Russian?
+5|be-do|Are they speak Turkish?|Do they speak Turkish?
+5|be-do|Is {S3} speak English?|Does {S3} speak English?
+5|be-do|Is {S3} speak Italian?|Does {S3} speak Italian?
+5|be-do|{am} {S2} like {food}?|{do} {S2} like {food}?
+5|be-do|{am} {S2} know the answer?|{do} {S2} know the answer?
+5|be-do|{am} {S2} want some tea?|{do} {S2} want some tea?
+5|be-do|{am} {S2} need help?|{do} {S2} need help?
+5|be-do|{do} {S2} ill?|{am} {S2} ill?
+5|be-do|{do} {S2} {Sd}?|{am} {S2} {Sd}?
+5|be-do|You look pale. Do you ill?|You look pale. Are you ill?
+5|be-do|You don't look happy. Do you sad?|You don't look happy. Are you sad?
+5|be-do|{S3} doesn't look well. Does {p} ill?|{S3} doesn't look well. Is {p} ill?
+5|be-do|You don't look well today. Do you tired?|You don't look well today. Are you tired?
+5|be-do|{do} {S2} ready?|{am} {S2} ready?
+5|be-do|{do} {S2} late again?|{am} {S2} late again?
+5|be-do|{Sp} weren't {V} {O} {past}.|{Sp} didn't {V} {O} {past}.
+5|be-do|{S} {was}n't finish the work on time.|{S} didn't finish the work on time.
+5|be-do|We weren't arrive on time.|We didn't arrive on time.
+5|be-do|They weren't come on time.|They didn't come on time.
+5|be-do|The train wasn't stop here.|The train didn't stop here.
+5|be-do|{S} {was}n't sleep well last night.|{S} didn't sleep well last night.
+5|be-do|{S} {was}n't understand the question.|{S} didn't understand the question.
+6|indiki-davam|{S} {Vx} {O} {soon}, everything is ready.|{S} {am} {Vg} {O} {soon}, everything is ready.
+6|indiki-davam|We have dinner with the neighbours tomorrow at eight, they invited us.|We are having dinner with the neighbours tomorrow at eight, they invited us.
+6|indiki-davam|I meet {A} tomorrow at six, we arranged it.|I am meeting {A} tomorrow at six, we arranged it.
+6|indiki-davam|{S3} flies to {City} {soon}, {p} bought the ticket.|{S3} is flying to {City} {soon}, {p} bought the ticket.
+6|indiki-davam|I see the dentist tomorrow at ten, I phoned him.|I am seeing the dentist tomorrow at ten, I phoned him.
+6|indiki-davam|We play {Gm} with Murad {soon}, he invited us.|We are playing {Gm} with Murad {soon}, he invited us.
+6|going-to|{am} {S} going to be {V} {O}?|{am} {S} going to {V} {O}?
+6|going-to|{S} {am} going to be {V} {O} {soon}.|{S} {am} going to {V} {O} {soon}.
+6|going-to|What {am} {S} going to be wear {soon}?|What {am} {S} going to wear {soon}?
+6|going-to|Are you going to be buy this {Nn}?|Are you going to buy this {Nn}?
+6|going-to|Is {S3} going to be sell {my} {Nn}?|Is {S3} going to sell {my} {Nn}?
+6|gelecek-will|Who do you think win the match?|Who do you think will win the match?
+6|gelecek-will|Who do you think win tomorrow?|Who do you think will win tomorrow?
+6|gelecek-will|Who do you think come to the party?|Who do you think will come to the party?
+6|gelecek-will|Who do you think get the job?|Who do you think will get the job?
+6|gelecek-will|What do you think happen next?|What do you think will happen next?
+6|gelecek-will|When do you think {S3} {V} {O}?|When do you think {S3} will {V} {O}?
+6|gelecek-will|Do you think {S3} {V} {O} {soon}?|Do you think {S3} will {V} {O} {soon}?
+6|gelecek-will|Do you think it rain {soon}?|Do you think it will rain {soon}?
+8|there-it|There snows a lot in {City}.|It snows a lot in {City}.
+8|there-it|There rains a lot in autumn.|It rains a lot in autumn.
+8|there-it|There rains a lot in {City}.|It rains a lot in {City}.
+8|there-it|There snows every winter here.|It snows every winter here.
+8|there-it|There is raining now.|It is raining now.
+8|there-it|There is snowing again.|It is snowing again.
+8|there-it|There rained {past}.|It rained {past}.
+8|there-it|There snowed {past}.|It snowed {past}.
+8|there-it|There was raining when we got up.|It was raining when we got up.
+8|there-it|There often rains here.|It often rains here.
+8|there-it|There doesn't snow in {City}.|It doesn't snow in {City}.
+8|there-it|It's a good film at the cinema tonight.|There's a good film at the cinema tonight.;There is a good film at the cinema tonight.
+8|there-it|It's a good film on TV {soon}.|There's a good film on TV {soon}.;There is a good film on TV {soon}.
+8|there-it|It's an interesting match on TV tonight.|There's an interesting match on TV tonight.;There is an interesting match on TV tonight.
+8|there-it|It's {Ev} in the park tonight.|There's {Ev} in the park tonight.;There is {Ev} in the park tonight.
+8|there-it|It is a good concert at the theatre tonight.|There is a good concert at the theatre tonight.
+8|there-it|It's {G} {W}.|There's {G} {W}.;There is {G} {W}.
+8|there-it|It's an interesting story in the newspaper today.|There's an interesting story in the newspaper today.;There is an interesting story in the newspaper today.
+8|there-it|In my room are two windows.|In my room there are two windows.
+8|there-it|In this town are {Gs}.|In this town there are {Gs}.
+8|there-it|In our village is {G}.|In our village there is {G}.
+9|sual-sonlugu|{S} won't {V} {O}, won't {p}?|{S} won't {V} {O}, will {p}?
+9|sual-sonlugu|{S} won't come, won't {p}?|{S} won't come, will {p}?
+9|sual-sonlugu|{S} won't forget, won't {p}?|{S} won't forget, will {p}?
+9|sual-sonlugu|Elnur won't be late, won't he?|Elnur won't be late, will he?
+9|sual-sonlugu|Gunel won't tell him, won't she?|Gunel won't tell him, will she?
+9|so-neither|{S2} {have}n't finished. Neither has finished my brother.|{S2} {have}n't finished. Neither has my brother.
+9|so-neither|{S2} {have}n't paid. Neither has paid I.|{S2} {have}n't paid. Neither have I.
+9|so-neither|{S2} {have}n't eaten. Neither have eaten I.|{S2} {have}n't eaten. Neither have I.
+9|so-neither|{S2} {have}n't started. Neither has started I.|{S2} {have}n't started. Neither have I.
+9|so-neither|I have finished. So have finished {S2}.|I have finished. So {have} {S2}.
+9|so-neither|{S2} can swim. So can swim I.|{S2} can swim. So can I.
+9|so-neither|{S2} can't swim. Neither can swim I.|{S2} can't swim. Neither can I.
+9|so-neither|{S2} {do}n't know. Neither know I.|{S2} {do}n't know. Neither do I.
+9|so-neither|{S2} {like} {food}. So like I.|{S2} {like} {food}. So do I.
+9|qisa-cavab|I bought a new {Nn}. Have you?|I bought a new {Nn}. Did you?
+9|qisa-cavab|I {Vd} {O} {past}. Have you?|I {Vd} {O} {past}. Did you?
+9|qisa-cavab|I {Vd} {O} {past}. Do you?|I {Vd} {O} {past}. Did you?
+9|qisa-cavab|I found a {Nn}. Have you?|I found a {Nn}. Did you?
+9|qisa-cavab|I enjoyed the {Shw}. Have you?|I enjoyed the {Shw}. Did you?
+9|qisa-cavab|I slept well. Are you?|I slept well. Did you?
+9|qisa-cavab|I liked the food. Have you?|I liked the food. Did you?
+9|iki-inkar|{S} did not nothing {past}.|{S} did nothing {past}.;{S} did not do anything {past}.
+9|iki-inkar|{S} did not nothing bad.|{S} did nothing bad.;{S} did not do anything bad.
+9|iki-inkar|{S3} does not nothing at home.|{S3} does nothing at home.;{S3} does not do anything at home.
+9|iki-inkar|{S} did not nothing to help us.|{S} did nothing to help us.;{S} did not do anything to help us.
+9|qisa-cavab|Do you like {food}? Yes, I like do.|Do you like {food}? Yes, I do.
+9|qisa-cavab|Do you speak English? Yes, I speak do.|Do you speak English? Yes, I do.
+9|qisa-cavab|Do you want some tea? Yes, I want do.|Do you want some tea? Yes, I do.
+9|qisa-cavab|Do you know {him}? Yes, I know do.|Do you know {him}? Yes, I do.
+9|qisa-cavab|Does {S3} work here? Yes, {p} works does.|Does {S3} work here? Yes, {p} does.
+9|qisa-cavab|Does {S3} like {food}? Yes, {p} likes does.|Does {S3} like {food}? Yes, {p} does.
+9|qisa-cavab|Can you swim? Yes, I swim can.|Can you swim? Yes, I can.
+9|sual-sonlugu|{S3} {Vs} {O}, does {p} not {Vs}?|{S3} {Vs} {O}, doesn't {p}?
+9|sual-sonlugu|{S3} {Vs} {O}, does {p} not {V}?|{S3} {Vs} {O}, doesn't {p}?
+9|sual-sonlugu|{Sp} {V} {O}, do {p} not {V}?|{Sp} {V} {O}, don't {p}?
+9|sual-sonlugu|Your father works here, does he not works?|Your father works here, doesn't he?
+9|sual-sonlugu|{S} {Vd} {O}, did {p} not {V}?|{S} {Vd} {O}, didn't {p}?
+10|what-how|What was the weather yesterday like?|What was the weather like yesterday?
+10|what-how|What is the weather now like?|What is the weather like now?
+10|what-how|What is the sea today like?|What is the sea like today?
+10|what-how|What is the food today like?|What is the food like today?
+10|what-how|What was the {Shw} yesterday like?|What was the {Shw} like yesterday?
+10|what-how|What was the traffic today like?|What was the traffic like today?
+10|it-takes|How does long it take to {V} {O}?|How long does it take to {V} {O}?
+10|it-takes|How did long it take to {V} {O}?|How long did it take to {V} {O}?
+10|it-takes|How does long it take to {far}?|How long does it take to {far}?
+10|it-takes|How does long it take on foot?|How long does it take on foot?
+10|sual-sirasi|How does often {S3} {V} {O}?|How often does {S3} {V} {O}?
+10|sual-sirasi|How do often you {V} {O}?|How often do you {V} {O}?
+10|sual-sirasi|How does much it cost?|How much does it cost?
+10|sual-sirasi|How does much this {Nn} cost?|How much does this {Nn} cost?
+10|sual-sirasi|How is far {far}?|How far is {far}?
+10|sual-sirasi|How {am} old {S2}?|How old {am} {S2}?
+10|sual-onsoz|Who are you going with to {City}?|Who are you going to {City} with?
+10|sual-onsoz|Who are you going with to the {Kino}?|Who are you going to the {Kino} with?
+10|sual-onsoz|Who did {S} go with to {far}?|Who did {S} go to {far} with?
+10|sual-onsoz|Who {am} {S} travelling with to {City}?|Who {am} {S} travelling to {City} with?
+10|sual-onsoz|Who are you coming with to the party?|Who are you coming to the party with?
+10|sual-sirasi|Where did you your {Nn} buy?|Where did you buy your {Nn}?
+10|sual-sirasi|Where did {S} {my} {Nn} find?|Where did {S} find {my} {Nn}?
+10|sual-sirasi|How did {S} the door open?|How did {S} open the door?
+10|sual-sirasi|When did {S} the letter write?|When did {S} write the letter?
+10|sual-sirasi|How did {S3} {my} leg break?|How did {S3} break {my} leg?
+10|sual-sirasi|Where do you your meat buy?|Where do you buy your meat?
+10|sual-sirasi|Why did {S} the window close?|Why did {S} close the window?
+11|basqasinin-sozu|{S2} said {p} {have} {Vn} {O}.|{S2} said {p} had {Vn} {O}.
+11|basqasinin-sozu|{S2} said {p} {have} lost {my} {Nn}.|{S2} said {p} had lost {my} {Nn}.
+11|basqasinin-sozu|They said they have won the game.|They said they had won the game.
+11|basqasinin-sozu|{S2} said {p} {have} finished the work.|{S2} said {p} had finished the work.
+11|basqasinin-sozu|{S2} said {p} {have} forgotten {my} keys.|{S2} said {p} had forgotten {my} keys.
+11|basqasinin-sozu|{S2} said that {p} don't like {food}.|{S2} said that {p} didn't like {food}.
+11|basqasinin-sozu|{S2} said that {p} {do}n't like the film.|{S2} said that {p} didn't like the film.
+11|basqasinin-sozu|{S2} said that {p} don't want to come.|{S2} said that {p} didn't want to come.
+11|basqasinin-sozu|{S2} said {p} {do}n't know the answer.|{S2} said {p} didn't know the answer.
+11|basqasinin-sozu|{S2} said that {p} {do}n't understand.|{S2} said that {p} didn't understand.
+11|basqasinin-sozu|{S2} said that {p} {have} a toothache {past}.|{S2} said that {p} had a toothache {past}.
+11|basqasinin-sozu|{S2} told me that {p} {have} a headache {past}.|{S2} told me that {p} had a headache {past}.
+11|basqasinin-sozu|{S2} said that {p} {have} a lesson {past}.|{S2} said that {p} had a lesson {past}.
+11|basqasinin-sozu|{S2} said {p} {am} ill {past}.|{S2} said {p} {was} ill {past}.
+11|say-tell|Who said you about it?|Who told you about it?
+11|say-tell|Who said you the news?|Who told you the news?
+11|say-tell|Who said him the truth?|Who told him the truth?
+11|say-tell|Who said you this story?|Who told you this story?
+11|say-tell|Who said her that?|Who told her that?
+11|say-tell|Somebody said me that.|Somebody told me that.
+11|say-tell|Nobody said us the truth.|Nobody told us the truth.
+11|say-tell|What did {S3} say you?|What did {S3} tell you?
+11|kime|{S3} said me good luck.|{S3} said good luck to me.
+11|kime|{A} said us good night.|{A} said good night to us.
+11|kime|{S3} said me good evening.|{S3} said good evening to me.
+11|kime|My sister said him happy birthday.|My sister said happy birthday to him.
+11|kime|My parents said me happy birthday.|My parents said happy birthday to me.
+11|kime|{S3} said us good morning.|{S3} said good morning to us.
+11|kime|The teacher said them good morning.|The teacher said good morning to them.
+11|kime|{S3} said me thank you.|{S3} said thank you to me.
+11|say-tell|I am said you to come early!|I told you to come early!
+11|say-tell|I am said you to stop!|I told you to stop!
+11|say-tell|I am told you to be careful!|I told you to be careful!
+11|say-tell|{S3} is said me to {V} {O}.|{S3} told me to {V} {O}.
+11|say-tell|I was said you not to go there!|I told you not to go there!
+12|to-feli|{Sp} need {Vg} {O}.|{Sp} need to {V} {O}.
+12|to-feli|{S3} needs {Vg} {O}.|{S3} needs to {V} {O}.
+12|to-feli|I need going to the bank.|I need to go to the bank.
+12|to-feli|I need buying a new {Nn}.|I need to buy a new {Nn}.
+12|to-feli|{S3} needs buying some {Unc}.|{S3} needs to buy some {Unc}.
+12|to-feli|Do you need {Vg} {O}?|Do you need to {V} {O}?
+12|to-feli|We need talking to {A}.|We need to talk to {A}.
+12|ing-forma|{S} can't stand to {V} {O}.|{S} can't stand {Vg} {O}.
+12|ing-forma|{S} can't stand to get up early.|{S} can't stand getting up early.
+12|ing-forma|{S} can't stand to work here.|{S} can't stand working here.
+12|ing-forma|{S} can't stand to listen to this music.|{S} can't stand listening to this music.
+12|ing-forma|{S} can't stand to be late.|{S} can't stand being late.
+12|ing-forma|{S} can't stand {V} {O}.|{S} can't stand {Vg} {O}.
+12|to-feli|{A} offered me give a lift.|{A} offered to give me a lift.
+12|to-feli|{S3} offered me to give some food.|{S3} offered to give me some food.
+12|to-feli|{S3} offered me to buy a coffee.|{S3} offered to buy me a coffee.
+12|to-feli|{S3} offered us make some tea.|{S3} offered to make us some tea.
+12|to-feli|{A} offered him lend the car.|{A} offered to lend him the car.
+12|to-feli|{S3} offered me lend {my} {Nn}.|{S3} offered to lend me {my} {Nn}.
+12|to-feli|{S3} promised me buy a {Nn}.|{S3} promised to buy me a {Nn}.
+12|to-feli|{S3} promised me to send a letter.|{S3} promised to send me a letter.
+13|make-do|My bed looks good. I do it every morning.|My bed looks good. I make it every morning.
+13|make-do|Your bed looks bad. Did you do it today?|Your bed looks bad. Did you make it today?
+13|make-do|{S3} made {my} bed. {S3} does it every morning.|{S3} made {my} bed. {S3} makes it every morning.
+13|make-do|Did you make the beds? I do them every day.|Did you make the beds? I make them every day.
+13|get-sey|It is getting late, it get dark too.|It is getting late, it is getting dark too.
+13|get-sey|It is getting dark, it get cold too.|It is getting dark, it is getting cold too.
+13|get-sey|It is getting warm outside, it get sunny too.|It is getting warm outside, it is getting sunny too.
+13|get-sey|Put on your coat, it get cold.|Put on your coat, it is getting cold.
+13|get-sey|Let's go home, it get late.|Let's go home, it is getting late.
+13|make-do|Who does the breakfast in your house?|Who makes the breakfast in your house?;Who cooks the breakfast in your house?
+13|make-do|Who does the lunch at your school?|Who makes the lunch at your school?;Who cooks the lunch at your school?
+13|make-do|Who does the dinner on Sundays?|Who makes the dinner on Sundays?;Who cooks the dinner on Sundays?
+13|make-do|Who did the dinner {past}?|Who made the dinner {past}?;Who cooked the dinner {past}?
+13|make-do|{S3} does the dinner every evening.|{S3} makes the dinner every evening.;{S3} cooks the dinner every evening.
+13|make-do|In my family my father does the dinner.|In my family my father makes the dinner.;In my family my father cooks the dinner.
+13|every-all|{S3} goes for a walk all morning before work.|{S3} goes for a walk every morning before work.
+13|every-all|{S3} goes for a swim all morning.|{S3} goes for a swim every morning.
+13|every-all|{S3} gets up at six all morning.|{S3} gets up at six every morning.
+13|every-all|{S} {have} breakfast at seven all morning.|{S} {have} breakfast at seven every morning.
+13|every-all|I go to bed at ten all evening.|I go to bed at ten every evening.
+13|every-all|{S} {Vx} {O} at six all evening.|{S} {Vx} {O} at six every evening.
+13|every-all|We go for a walk all evening after dinner.|We go for a walk every evening after dinner.
+14|evezlik|Do you know that man? Yes, I know he.|Do you know that man? Yes, I know him.
+14|evezlik|Do you know that woman? Yes, I know she.|Do you know that woman? Yes, I know her.
+14|evezlik|Do you like these {Nns}? Yes, I like they.|Do you like these {Nns}? Yes, I like them.
+14|evezlik|Do you see the boys? Yes, I see they.|Do you see the boys? Yes, I see them.
+14|evezlik|Do you remember my parents? Yes, I remember they.|Do you remember my parents? Yes, I remember them.
+14|evezlik|Do you know my friends? No, I don't know they.|Do you know my friends? No, I don't know them.
+14|evezlik|Where are my {Nns}? I can't find they.|Where are my {Nns}? I can't find them.
+14|my-mine|He broke her arm when he was skiing.|He broke his arm when he was skiing.
+14|my-mine|She hurt his foot when she was running.|She hurt her foot when she was running.
+14|my-mine|He cut her finger when he was cooking.|He cut his finger when he was cooking.
+14|my-mine|She burnt his hand when she was cooking.|She burnt her hand when she was cooking.
+14|my-mine|He hurt her back when he was working.|He hurt his back when he was working.
+14|my-mine|She hurt his leg when she was dancing.|She hurt her leg when she was dancing.
+14|my-mine|My brother broke her leg when he fell.|My brother broke his leg when he fell.
+14|my-mine|My sister broke his arm when she fell.|My sister broke her arm when she fell.
+14|my-mine|He lost her keys when he was running.|He lost his keys when he was running.
+14|ozum|He talks to him when he is alone.|He talks to himself when he is alone.
+14|ozum|They talk to them when they are alone.|They talk to themselves when they are alone.
+14|ozum|She sings to her when she is cooking.|She sings to herself when she is cooking.
+14|ozum|She often talks to her when she is working alone.|She often talks to herself when she is working alone.
+14|ozum|My grandmother talks to her when she is alone.|My grandmother talks to herself when she is alone.
+14|ozum|She looked at her in the mirror.|She looked at herself in the mirror.
+14|ozum|He looked at him in the mirror.|He looked at himself in the mirror.
+14|evezlik|My brother he works in a bank.|My brother works in a bank.
+14|evezlik|My sister she lives in {City}.|My sister lives in {City}.
+14|evezlik|My uncle he lives near the sea.|My uncle lives near the sea.
+14|evezlik|My parents they live in {City}.|My parents live in {City}.
+14|evezlik|My mother she cooks fish every day.|My mother cooks fish every day.
+14|evezlik|My friend Ali he is {Job}.|My friend Ali is {Job}.
+14|evezlik|Our teacher she is very kind.|Our teacher is very kind.
+14|evezlik|My children they like {food}.|My children like {food}.
+14|evezlik|The boys they play football after school.|The boys play football after school.
+14|evezlik|My uncle he has two cars.|My uncle has two cars.
+15|artikl-lazim|{S3} plays guitar.|{S3} plays the guitar.
+15|artikl-lazim|{S3} plays violin.|{S3} plays the violin.
+15|artikl-lazim|Can you play guitar?|Can you play the guitar?
+15|artikl-lazim|{S} can play piano.|{S} can play the piano.
+15|artikl-lazim|{S3} plays piano and sings.|{S3} plays the piano and sings.
+15|artikl-lazim|{S} learned to play piano at school.|{S} learned to play the piano at school.
+15|artiq-artikl|{S3} loves the animals, but {p} has no pets.|{S3} loves animals, but {p} has no pets.
+15|artiq-artikl|I love the dogs, but I don't have one.|I love dogs, but I don't have one.
+15|artiq-artikl|{S3} loves the children, so {p} wants to be a teacher.|{S3} loves children, so {p} wants to be a teacher.
+15|artiq-artikl|{S3} likes the cats, but {p} has no cat at home.|{S3} likes cats, but {p} has no cat at home.
+15|artiq-artikl|{S} {like} the children very much, but {p} {have} no children.|{S} {like} children very much, but {p} {have} no children.
+15|artiq-artikl|{S} {am} afraid of the dogs.|{S} {am} afraid of dogs.
+15|artiq-artikl|My favourite subject is the music.|My favourite subject is music.
+15|artiq-artikl|{S} {like} the music more than the sport.|{S} {like} music more than sport.
+15|artikl-lazim|I read a good book. A book was about a {Jc}.|I read a good book. The book was about a {Jc}.
+15|artikl-lazim|{S} bought a {Nn}. A {Nn} was cheap.|{S} bought a {Nn}. The {Nn} was cheap.
+15|artikl-lazim|{S} saw a film {past}. A film was very long.|{S} saw a film {past}. The film was very long.
+15|artikl-lazim|We stayed at a hotel. A hotel was near the sea.|We stayed at a hotel. The hotel was near the sea.
+15|artikl-lazim|A man came in. A man was very tall.|A man came in. The man was very tall.
+15|artikl-lazim|{S} found a {Nn} in the street. A {Nn} was {Col}.|{S} found a {Nn} in the street. The {Nn} was {Col}.
+15|artikl-lazim|{S} read a good story. A story was about love.|{S} read a good story. The story was about love.
+15|some-any|I'd like a bread, please.|I'd like some bread, please.
+15|some-any|Can I have a bread and some butter?|Can I have some bread and some butter?
+15|some-any|{S3} bought a bread and some milk.|{S3} bought some bread and some milk.
+15|some-any|I need a rice and some meat.|I need some rice and some meat.
+15|some-any|I'd like a cheese and some olives.|I'd like some cheese and some olives.
+15|some-any|We need a sugar and some flour.|We need some sugar and some flour.
+15|some-any|There is a water in the glass.|There is some water in the glass.
+15|some-any|I'd like a {Unc}, please.|I'd like some {Unc}, please.
+16|this-these|Who is these boy?|Who is this boy?;Who are these boys?
+16|this-these|Who is these woman?|Who is this woman?
+16|this-these|Who is these man?|Who is this man?
+16|this-these|Who is those man?|Who is that man?
+16|this-these|Who is those girl over there?|Who is that girl over there?
+16|this-these|Where is these street?|Where is this street?
+16|this-these|How much is these {Nn}?|How much is this {Nn}?
+16|this-these|Whose is these {Nn}?|Whose is this {Nn}?
+16|one-ones|This {Nn} is old. Have you got another ones?|This {Nn} is old. Have you got another one?
+16|one-ones|This cup is dirty. Can I have another ones?|This cup is dirty. Can I have another one?
+16|one-ones|I don't like this {Nn}. Show me another ones.|I don't like this {Nn}. Show me another one.
+16|one-ones|My pen doesn't work. Have you got another ones?|My pen doesn't work. Have you got another one?
+16|one-ones|This {Nn} is too small. Is there another ones?|This {Nn} is too small. Is there another one?
+16|iki-inkar|Nothing isn't wrong.|Nothing is wrong.
+16|iki-inkar|Nothing isn't free.|Nothing is free.
+16|iki-inkar|Nothing isn't perfect.|Nothing is perfect.
+16|iki-inkar|Nothing wasn't ready.|Nothing was ready.
+16|iki-inkar|Nobody isn't at home.|Nobody is at home.
+16|iki-inkar|Nobody wasn't late.|Nobody was late.
+16|iki-inkar|Nothing isn't {E} here.|Nothing is {E} here.
+16|iki-inkar|Nothing doesn't change here.|Nothing changes here.
+16|iki-inkar|Nobody hasn't seen it.|Nobody has seen it.
+16|every-all|All of {Nns} were sold.|All of the {Nns} were sold.;All the {Nns} were sold.;All {Nns} were sold.
+16|every-all|All of students passed the exam.|All of the students passed the exam.;All the students passed the exam.;All students passed the exam.
+16|every-all|All of windows are open.|All of the windows are open.;All the windows are open.;All windows are open.
+16|every-all|All of rooms have a TV.|All of the rooms have a TV.;All the rooms have a TV.;All rooms have a TV.
+16|every-all|All of {Nns} are {Col}.|All of the {Nns} are {Col}.;All the {Nns} are {Col}.;All {Nns} are {Col}.
+16|every-all|All of banks are closed on Sunday.|All of the banks are closed on Sunday.;All the banks are closed on Sunday.;All banks are closed on Sunday.
+16|have-no|Have you got any {Unc}? No, I haven't no.|Have you got any {Unc}? No, I haven't.
+16|have-no|Has {S3} got any money? No, {p} hasn't no.|Has {S3} got any money? No, {p} hasn't.
+16|have-no|Have you got any sisters? No, I haven't no.|Have you got any sisters? No, I haven't.
+16|have-no|Have you got any {Nns}? No, I haven't no.|Have you got any {Nns}? No, I haven't.
+16|have-no|Are there any {Nns}? No, there aren't no.|Are there any {Nns}? No, there aren't.
+16|some-any|Have you got some sisters? No, I haven't.|Have you got any sisters? No, I haven't.
+16|some-any|Have you got some {Nns}? No, I haven't.|Have you got any {Nns}? No, I haven't.
+17|zerf|{S3} drives very dangerous.|{S3} drives very dangerously.
+17|zerf|{S3} drove dangerous {past}.|{S3} drove dangerously {past}.
+17|zerf|My cousin rides his bike dangerous.|My cousin rides his bike dangerously.
+17|zerf|The children play noisy.|The children play noisily.
+17|zerf|The neighbours talk noisy every night.|The neighbours talk noisily every night.
+17|zerf|The girls laughed noisy in the classroom.|The girls laughed noisily in the classroom.
+17|zerf|{S3} eats very noisy.|{S3} eats very noisily.
+17|zerf|{S} {was} terrible sorry.|{S} {was} terribly sorry.
+17|zerf|It was terrible cold last night.|It was terribly cold last night.
+17|zerf|{S} {was} terrible late.|{S} {was} terribly late.
+17|zerf|{S} {was} terrible hungry.|{S} {was} terribly hungry.
+17|zerf|It is extreme hot today.|It is extremely hot today.
+17|zerf|This {Nn} is incredible cheap.|This {Nn} is incredibly cheap.
+17|zerf|{S3} closed the door quiet.|{S3} closed the door quietly.
+17|zerf|{S3} looked at me angry.|{S3} looked at me angrily.
+17|zerf|{S3} waited patient for an hour.|{S3} waited patiently for an hour.
+17|zerf|{S3} speaks very polite.|{S3} speaks very politely.
+17|zerf|{S3} was serious ill {past}.|{S3} was seriously ill {past}.
+17|zerf|The man was bad hurt.|The man was badly hurt.
+17|zerf|The children sang happy in the garden.|The children sang happily in the garden.
+17|zerf|{S3} sings beautiful.|{S3} sings beautifully.
+17|zerf|{S3} drives careful.|{S3} drives carefully.
+17|oxsar-soz|It's a quite town.|It's a quiet town.
+17|oxsar-soz|It's a quite village, we like it.|It's a quiet village, we like it.
+17|oxsar-soz|Be quite, please!|Be quiet, please!
+17|oxsar-soz|The children were very quite today.|The children were very quiet today.
+17|oxsar-soz|It was so quite in the library.|It was so quiet in the library.
+17|oxsar-soz|I like quite places.|I like quiet places.
+17|oxsar-soz|{S} {livex} in a quite street.|{S} {livex} in a quiet street.
+17|oxsar-soz|Our hotel room was clean and quite.|Our hotel room was clean and quiet.
+17|oxsar-soz|The {Shw} was quiet good.|The {Shw} was quite good.
+17|oxsar-soz|It's quiet cold today.|It's quite cold today.
+17|oxsar-soz|This {Nn} is quiet {Lg}.|This {Nn} is quite {Lg}.
+17|as-as|I am so tall like my father.|I am as tall as my father.
+17|as-as|{S3} {am} so {Aj} like {A}.|{S3} {am} as {Aj} as {A}.
+17|as-as|{S3} {am} so busy like you.|{S3} {am} as busy as you.
+17|as-as|We are so hungry like you.|We are as hungry as you.
+17|as-as|This {Nn} is so {Lg} like that one.|This {Nn} is as {Lg} as that one.
+17|as-as|My {Nn} is so old like yours.|My {Nn} is as old as yours.
+18|zerf-yeri|{S} {Vx} {O} usually {every}.|{S} usually {Vx} {O} {every}.
+18|zerf-yeri|{S} {Vx} {O} always {every}.|{S} always {Vx} {O} {every}.
+18|zerf-yeri|{S3} drinks tea at home usually every morning.|{S3} usually drinks tea at home every morning.
+18|zerf-yeri|{S3} has breakfast at home usually every day at seven.|{S3} usually has breakfast at home every day at seven.
+18|zerf-yeri|We have dinner at home usually at eight.|We usually have dinner at home at eight.
+18|zerf-yeri|I eat at work usually every Friday.|I usually eat at work every Friday.
+18|still-yet|It hasn't stopped still snowing.|It still hasn't stopped snowing.;It hasn't stopped snowing yet.
+18|still-yet|{S} {have}n't stopped still talking.|{S} still {have}n't stopped talking.;{S} {have}n't stopped talking yet.
+18|still-yet|{S} {have}n't finished still eating.|{S} still {have}n't finished eating.;{S} {have}n't finished eating yet.
+18|still-yet|{S} {have}n't started still working.|{S} still {have}n't started working.;{S} {have}n't started working yet.
+18|still-yet|{have} {S2} already not {Vn} {O}?|{have}n't {S2} {Vn} {O} yet?
+18|still-yet|Has the {Shw} already not started?|Hasn't the {Shw} started yet?
+18|still-yet|{have} {S2} already not left?|{have}n't {S2} left yet?
+18|still-yet|{have} {S2} already not eaten?|{have}n't {S2} eaten yet?
+18|still-yet|Is lunch yet ready?|Is lunch ready yet?
+18|still-yet|Is the {Nn} yet ready?|Is the {Nn} ready yet?
+18|still-yet|{am} {S2} yet ready?|{am} {S2} ready yet?
+18|still-yet|Has {S3} yet arrived?|Has {S3} arrived yet?
+18|still-yet|Is {S3} here? No, still not.|Is {S3} here? No, not yet.
+18|still-yet|Have you finished? No, still not.|Have you finished? No, not yet.
+18|still-yet|Is lunch ready? No, still not.|Is lunch ready? No, not yet.
+18|still-yet|Has the {Ntr} arrived? No, still not.|Has the {Ntr} arrived? No, not yet.
+18|kime|I have a letter. I'll read you it to.|I have a letter. I'll read it to you.
+18|kime|I have a present. I'll give you it to.|I have a present. I'll give it to you.
+18|kime|I found your {Nn}. I'll bring you it to.|I found your {Nn}. I'll bring it to you.
+18|kime|I know a joke. I'll tell you it to.|I know a joke. I'll tell it to you.
+18|kime|I have a new {Nn}. I'll show you it to.|I have a new {Nn}. I'll show it to you.
+18|kime|Where is my {Nn}? Give me it to.|Where is my {Nn}? Give it to me.
+19|sert-zaman|If you will need a {Nn}, call me.|If you need a {Nn}, call me.
+19|sert-zaman|If you will need {Unc}, tell me.|If you need {Unc}, tell me.
+19|sert-zaman|If you will see {A}, call me.|If you see {A}, call me.
+19|sert-zaman|If you will have time, visit us.|If you have time, visit us.
+19|sert-zaman|If you will have a problem, ask me.|If you have a problem, ask me.
+19|sert-zaman|If you will go out, close the door.|If you go out, close the door.
+19|sert-zaman|If {S3} will come, tell me.|If {S3} comes, tell me.
+19|sert-zaman|If it will rain, take an umbrella.|If it rains, take an umbrella.
+19|sert-zaman|If you will be late, phone me.|If you are late, phone me.
+19|sert-zaman|When you will arrive, call me.|When you arrive, call me.
+19|sert-zaman|If you will {V} {O}, call me.|If you {V} {O}, call me.
+19|who-which|All what I want is a quiet room.|All that I want is a quiet room.;All I want is a quiet room.
+19|who-which|All what {S} said was true.|All that {S} said was true.;All {S} said was true.
+19|who-which|This is all what I know.|This is all that I know.;This is all I know.
+19|who-which|That's all what we have.|That's all that we have.;That's all we have.
+19|who-which|All what you need is a {Nn}.|All that you need is a {Nn}.;All you need is a {Nn}.
+19|who-which|All what {S3} wants is a cup of tea.|All that {S3} wants is a cup of tea.;All {S3} wants is a cup of tea.
+19|sert-zaman|If you don't hurry, you miss the bus.|If you don't hurry, you will miss the bus.
+19|sert-zaman|If you don't water the flowers, they die.|If you don't water the flowers, they will die.
+19|sert-zaman|If you don't study, you fail the exam.|If you don't study, you will fail the exam.
+19|sert-zaman|If you don't wear a coat, you catch a cold, I'm sure.|If you don't wear a coat, you will catch a cold, I'm sure.
+19|sert-zaman|If you don't feed the fish, they die soon.|If you don't feed the fish, they will die soon.
+19|sert-zaman|If we don't leave now, we miss the {Ntr}.|If we don't leave now, we will miss the {Ntr}.
+19|sert-zaman|If you don't eat now, you get hungry soon.|If you don't eat now, you will get hungry soon.
+20|yer-sozleri|There's a hair on my soup.|There's a hair in my soup.
+20|yer-sozleri|There is some sugar on my tea.|There is some sugar in my tea.
+20|yer-sozleri|There was a fly on my juice.|There was a fly in my juice.
+20|yer-sozleri|Is there any milk on this coffee?|Is there any milk in this coffee?
+20|yer-sozleri|There's too much salt on the soup.|There's too much salt in the soup.
+20|yer-sozleri|There is an insect on your glass of water.|There is an insect in your glass of water.
+20|yer-sozleri|The bank is opposite to the park.|The bank is opposite the park.
+20|yer-sozleri|{S} {livex} opposite to {far}.|{S} {livex} opposite {far}.
+20|yer-sozleri|Our house is opposite to {far}.|Our house is opposite {far}.
+20|yer-sozleri|{S3} sat opposite to me.|{S3} sat opposite me.
+20|yer-sozleri|The café is opposite to our school.|The café is opposite our school.
+20|yer-sozleri|The library is opposite to my office.|The library is opposite my office.
+20|onsoz|This film is for a poor family.|This film is about a poor family.
+20|onsoz|This film is for a long journey.|This film is about a long journey.
+20|onsoz|The film was for the sea.|The film was about the sea.
+20|onsoz|This story is for a king.|This story is about a king.
+20|onsoz|The song is for love.|The song is about love.
+20|onsoz|That book is for the history of {City}.|That book is about the history of {City}.
+20|onsoz|I talked with her for the exam.|I talked with her about the exam.;I talked to her about the exam.
+20|onsoz|I talked with him for my problem.|I talked with him about my problem.;I talked to him about my problem.
+20|onsoz|{S} spoke to {A} for the {Nn}.|{S} spoke to {A} about the {Nn}.
+20|onsoz|{S} spoke with the teacher for the lesson.|{S} spoke with the teacher about the lesson.;{S} spoke to the teacher about the lesson.
+20|onsoz|I want to talk to you for something.|I want to talk to you about something.
+20|onsoz|We talked for the {Shw} {past}.|We talked about the {Shw} {past}.
+20|onsoz|Who is the woman on the {Col} dress?|Who is the woman in the {Col} dress?;Who is the woman with the {Col} dress?
+20|onsoz|Who is the girl on the {Col} coat?|Who is the girl in the {Col} coat?;Who is the girl with the {Col} coat?
+20|onsoz|Look at the man on the white shirt.|Look at the man in the white shirt.;Look at the man with the white shirt.
+20|onsoz|The boy on the blue jacket is my brother.|The boy in the blue jacket is my brother.;The boy with the blue jacket is my brother.
+20|onsoz|Do you know the man on the {Col} jacket?|Do you know the man in the {Col} jacket?;Do you know the man with the {Col} jacket?
+20|onsoz|The woman on the red hat is a teacher.|The woman in the red hat is a teacher.;The woman with the red hat is a teacher.
+20|onsoz|I think to my family every day.|I think of my family every day.;I think about my family every day.
+20|onsoz|I often think to my grandmother.|I often think of my grandmother.;I often think about my grandmother.
+20|onsoz|I always think to you.|I always think of you.;I always think about you.
+20|onsoz|{S3} often thinks to {A}.|{S3} often thinks of {A}.;{S3} often thinks about {A}.
+20|onsoz|I think to {him} all the time.|I think of {him} all the time.;I think about {him} all the time.
+20|onsoz|What are you thinking to?|What are you thinking about?;What are you thinking of?
+20|onsoz|I was thinking to our holiday.|I was thinking about our holiday.;I was thinking of our holiday.
+21|down-away|Please sit on this sofa down.|Please sit down on this sofa.
+21|down-away|{S} sat on the bed down.|{S} sat down on the bed.
+21|down-away|You can sit on that bench down.|You can sit down on that bench.
+21|down-away|{S3} sat on the chair down.|{S3} sat down on the chair.
+21|down-away|Please sit here down.|Please sit down here.
+21|down-away|{S3} lay on the sofa down.|{S3} lay down on the sofa.
+21|down-away|Can you repeat again?|Can you repeat?;Can you repeat that?;Can you say it again?
+21|down-away|Repeat that again, please.|Repeat that, please.
+21|down-away|Please repeat the question again.|Please repeat the question.
+21|down-away|Can you repeat it again?|Can you repeat it?
+21|down-away|Could you repeat your name again?|Could you repeat your name?
+21|down-away|{S3} returned back {past}.|{S3} returned {past}.
+21|onsoz-lazim|Please fill this paper in capital letters.|Please fill in this paper in capital letters.
+21|onsoz-lazim|Fill the form in English, please.|Fill in the form in English, please.
+21|onsoz-lazim|You must fill this form in English.|You must fill in this form in English.
+21|onsoz-lazim|{S} filled the form in pencil.|{S} filled in the form in pencil.
+21|onsoz-lazim|Please fill the form in block letters.|Please fill in the form in block letters.
+21|down-away|My hair is falling of.|My hair is falling out.
+21|down-away|The baby's tooth fell of.|The baby's tooth fell out.
+21|down-away|Two of {my} teeth fell of.|Two of {my} teeth fell out.
+21|down-away|My son's first tooth fell of {past}.|My son's first tooth fell out {past}.
+21|down-away|The keys fell of my pocket.|The keys fell out of my pocket.
+21|down-away|How are you getting in with your new job?|How are you getting on with your new job?
+21|down-away|How is {S3} getting in at work?|How is {S3} getting on at work?
+21|down-away|How are you getting in at university?|How are you getting on at university?
+21|down-away|How are the children getting in at school?|How are the children getting on at school?
+21|down-away|{S} {am} getting in well with {A}.|{S} {am} getting on well with {A}.
+21|down-away|Do you get in with your sister?|Do you get on with your sister?
+21|down-away|How did {S} get in in the exam?|How did {S} get on in the exam?

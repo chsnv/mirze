@@ -6,7 +6,7 @@ Hər versiya 90 səhv cümlə ilə yoxlanır. "İlk cavab" o deməkdir ki, cüml
 
 Yeni mövzu yoxdur: birinci kitabın 115 mövzusunun hamısı 0.8-də öyrədilmişdi. Bu işdə Mirzənin səhv etdiyi yerlər təkrar öyrədilir.
 
-**Yekun imtahan (eyni 945 səhv cümlə, səhvlərinə baxılmayıb): 805 → 850. 315 düzgün cümlədən 314-ü olduğu kimi qalır.** Hədəf 935-dir (hər modulda 90-dan 89). Ona hələ yalnız 7-ci modul çatıb.
+**Yekun imtahan (eyni 945 səhv cümlə): 805 → 861. 315 düzgün cümlədən 314-ü olduğu kimi qalır.** Hədəf 935-dir (hər modulda 90-dan 89). Ona hələ yalnız 7-ci modul çatıb.
 
 | Model | 945-dən düz |
 |---|---|
@@ -17,47 +17,49 @@ Yeni mövzu yoxdur: birinci kitabın 115 mövzusunun hamısı 0.8-də öyrədilm
 | 14-cü (`ders-16`) | 849, indiki qaydalarla 850 |
 | 15-ci (`ders-17`) | 854 |
 | 16-cı (`ders-18`) | 855 |
-| 17-ci (`ders-19`) | 856 |
+| 17-ci (`ders-19`) | 856, indiki qaydalarla **861** |
 
 | Modul (45 səhv cümlədən düz) | 0.8 | İndi | Fərq |
 |---|---|---|---|
 | 1. İndiki zaman | 41 | 43 | +2 |
-| 2. Keçmiş zaman | 41 | 41 | 0 |
+| 2. Keçmiş zaman | 41 | 42 | +1 |
 | 3. Present perfect | 41 | 41 | 0 |
-| 4. Passiv | 37 | 39 | +2 |
-| 5. Fel formaları: am, do, have | 39 | 44 | +5 |
-| 6. Gələcək zaman | 42 | 41 | −1 |
+| 4. Passiv | 37 | 40 | +3 |
+| 5. Fel formaları: am, do, have | 39 | 42 | +3 |
+| 6. Gələcək zaman | 42 | 42 | 0 |
 | 7. can, must, should | 45 | 45 | 0 |
-| 8. there və it | 40 | 41 | +1 |
-| 9. Köməkçi fellər, isn't it? | 32 | 37 | +5 |
-| 10. Suallar | 35 | 38 | +3 |
-| 11. Başqasının sözü | 36 | 38 | +2 |
-| 12. -ing və to | 36 | 41 | +5 |
-| 13. go, get, do, make, have | 35 | 40 | +5 |
+| 8. there və it | 40 | 42 | +2 |
+| 9. Köməkçi fellər, isn't it? | 32 | 40 | +8 |
+| 10. Suallar | 35 | 41 | +6 |
+| 11. Başqasının sözü | 36 | 39 | +3 |
+| 12. -ing və to | 36 | 42 | +6 |
+| 13. go, get, do, make, have | 35 | 41 | +6 |
 | 14. Əvəzliklər, yiyəlik | 34 | 41 | +7 |
 | 15. a və the | 37 | 40 | +3 |
 | 16. some, any, one, every | 39 | 40 | +1 |
 | 17. Sifət və zərf | 40 | 40 | 0 |
 | 18. Söz sırası | 36 | 39 | +3 |
 | 19. if, who, because | 42 | 42 | 0 |
-| 20. Ön sözlər | 38 | 40 | +2 |
-| 21. turn on, get up kimi fellər | 39 | 39 | 0 |
+| 20. Ön sözlər | 38 | 39 | +1 |
+| 21. turn on, get up kimi fellər | 39 | 40 | +1 |
 
 | Başqa testlər | 0.8 | İndi |
 |---|---|---|
-| Köhnə modul imtahanları (3420) | 3261 | 3334 |
-| Onların düzgün cümlələri (1140) | 1133 | 1136 |
-| Çaşdırıcı testlər (hərəsi 90) | 89 və 82 | 88 və 85 |
-| Adlar və hərflər (18) | 16 | 17 |
-| Tatoeba-dan 10 000 düzgün cümlədən toxunduğu | 95 | 93 |
+| Köhnə modul imtahanları (3420) | 3261 | 3342 |
+| Onların düzgün cümlələri (1140) | 1133 | 1133 |
+| Çaşdırıcı testlər (hərəsi 90) | 89 və 82 | 90 və 89 |
+| Adlar və hərflər (18) | 16 | 18 |
+| Tatoeba-dan 10 000 düzgün cümlədən toxunduğu | 95 | 105 |
 
 Əlavə olunanlar:
 
-- Dərs qəlibləri 980-dən 4 955-ə çatdı. Hamısı 17-ci modeldə öyrədilib.
+- Dərs qəlibləri 980-dən 5 513-ə çatdı. 4 955-i 17-ci modeldə öyrədilib. Son 558-i yekun imtahandakı səhvlərə görə yazılıb və hələ öyrədilməyib.
+- Yekun imtahanın səhvlərinə 2027-01-02-də baxılıb. Bundan sonrakı ballar təmiz ölçü deyil, yeni imtahan lazımdır.
 - Dərslər indi uzun, gündəlik cümlələrdir. Mirzə qısa cümlədə bildiyi qaydanı uzun cümlədə tez-tez itirirdi.
-- `lessons/duz.txt`: 164 düzgün cümlə qəlibi. Mirzə düz cümləyə toxunmamağı öyrənir ("The new shop opened last week"). Hələ öyrədilməyib.
+- `lessons/duz.txt`: 293 düzgün cümlə qəlibi. Mirzə düz cümləyə toxunmamağı öyrənir ("The new shop opened last week"). Son 129-u hələ öyrədilməyib.
 - Yeni düzəlişlər: "She tells us always stories" → "She always tells us stories", "its going to" → "it's going to", "have a good travel" → "have a good trip", "he felt off his bike" → "he fell off his bike", "The baby has three months" → "The baby is three months old", "he said me goodbye" → "he said goodbye to me".
 - Yeni mövzular üçün dərslər: "fewer / less", "neither ... nor", "such a nice day", "prefer tea to coffee", "I wish I had", "Let's go, shall we?", "turn the music down". 17-ci modeldə öyrədilib.
+- "washing it self" → "washing itself", "plaied" → "played", "Which do you prefer colour" → "Which colour do you prefer", "Why you not are" → "Why aren't you". Tanımadığı ada artıq "a" qoymur ("A Tural won't come").
 - "I have a dog. Dog is small" → "The dog is small" (əvvəl "The Dog" yazırdı), "two sister-in-laws" → "two sisters-in-law".
 - "I work in a bank. Do you?" kimi sual artıq səhv sayılmır.
 - Boş cümlə veriləndə proqram çökmür.

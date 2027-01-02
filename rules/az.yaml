@@ -142,3 +142,7 @@ get-up: { ad: "get up, wake up", qayda: "get up, grow up, stand up, give up fell
 down-away: { ad: "sit down, run away, look out", qayda: "Bu fellərdə kiçik söz mənanı dəyişir, ona görə fel ilə birlikdə yadda saxlanır.", misal: "Sit down. My car broke down. He ran away." }
 such-a: { ad: "such a nice day", qayda: "Sifətdən sonra isim gəlirsə, so yox, such a / an deyilir. Yanında isim yoxdursa, so işlənir.", misal: "It is such a nice day. The day is so nice." }
 neither-nor: { ad: "neither ... nor", qayda: "\"Nə ..., nə də ...\" mənasında neither ilə nor işlənir, or yox.", misal: "I have neither a pen nor a pencil." }
+quiet-quite: { ad: "quiet, yoxsa quite", qayda: "quiet sakit deməkdir, quite isə kifayət qədər, xeyli. Yazılışı oxşardır, mənası başqadır.", misal: "It is a quiet street. The film is quite good." }
+die-dead: { ad: "die, died, dead", qayda: "Ölmək feli die-dır, keçmişdə died olur. dead isə sifətdir, ölü deməkdir və am, is, are ilə işlənir.", misal: "He died in 1998. The flowers are dead." }
+iki-kim: { ad: "Mübtədanı iki dəfə demə", qayda: "İşi kimin gördüyünü artıq demisən (my brother), ondan sonra he, she, they təkrar olunmur.", misal: "My brother lives in Baku." }
+repeat-again: { ad: "repeat, return", qayda: "repeat təkrar demək, return isə qayıtmaq deməkdir, ona görə yanında again və back lazım deyil.", misal: "Can you repeat the question?" }

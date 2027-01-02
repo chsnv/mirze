@@ -12,7 +12,7 @@ import onnxruntime as ort
 import yaml
 from tokenizers import Tokenizer
 
-from .fix import fix, forms
+from .fix import fix, forms, small
 from .grammar import KNOWING, agrees, grammar, leave_it, said_of_it
 from .past import about_past
 from .sense import Sense, apply
@@ -174,6 +174,8 @@ class Teacher:
             no = [w.lower().endswith("n't") for w in words]  # "didn't at home" → was + not: both or neither
             labels = ["KEEP" if x != "KEEP" and leave_it(words, i, x) and not (no[i] and x[:5] == "REPL:" and labels[i + 1:i + 2] == ["INS:not"]) else x for i, x in enumerate(labels)]
             labels = ["KEEP" if x == "FORM:er" and i and words[i - 1].lower() in ("more", "much") and words[i].lower().endswith("s") else x for i, x in enumerate(labels)]  # more more expensives
+            if labels[0] in ("INS:a", "INS:an") and words[0][:1].isupper() and not small(words):
+                labels = ["KEEP", *labels[1:]]  # Tural won't come: a name that it does not know is still a name
             labels = ["KEEP" if x == "INS:not" and i and no[i - 1] and labels[i - 1] == "KEEP" else x for i, x in enumerate(labels)]
             for i, x in enumerate(labels[1:], 1):  # cows are eating → cows eat: not "are eat"
                 if x == "FORM:base" and words[i].lower().endswith("ing") and words[i - 1].lower() in ("am", "is", "are") and labels[i - 1] == "KEEP":

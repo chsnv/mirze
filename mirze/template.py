@@ -337,9 +337,9 @@ def labels(wrong, right, passive=False):
         return list(out)
     both = [m for m in re.finditer(r"\b(?:(am|is|are|was|were|being|been|be) (?=sent\b|found\b|\w+(?:ing|ed)\b|sold\b|spoken\b|grown\b|eaten\b|made\b|written\b|kept\b|built\b|taught\b)|(have|has) (?=known\b))", right)]
     both = [m for m in both if not re.match(r"going to be ", right[m.end():])] or both  # is going to repair → is going to be repaired: "be" comes later, "is" stays
-    if both:  # two things on one word: the ending first
-        m = both[0]
-        return labels(wrong, right[:m.start()] + right[m.end():], not re.match(r"\w+ing\b", right[m.end():]))
+    if both:  # two things on one word: the ending first; of two places the one with less to do: it is getting late, it get dark
+        found = [labels(wrong, right[:m.start()] + right[m.end():], not re.match(r"\w+ing\b", right[m.end():])) for m in both]
+        return min((x for x in found if x), key=lambda x: sum(y != "KEEP" for y in x), default=None)
     for m in re.finditer(r"\b(?:have|has) (\w+)", right):  # lives here since three year → has lives → has lived
         for w in a:
             if w.lower() != m[1].lower() and form_is(w, "en", m[1]) and (found := labels(wrong, right[:m.start(1)] + w + right[m.end(1):])):
@@ -428,8 +428,8 @@ def longer(row, r):
     return w[:-1] + more + w[-1:], x[:-1] + ["KEEP"] * len(more) + x[-1:]
 
 
-# The further a module is from 89 of 90, the more lessons it gets (measured on fresh sentences with the model of ders-17)
-WEIGHT = {**dict.fromkeys((4, 10, 11, 18, 21), 2.1), **dict.fromkeys((9, 14, 15, 17, 20), 1.9), **dict.fromkeys((2, 3, 6, 12, 13, 16), 1.7), **dict.fromkeys((1, 5, 8, 19, 22), 1.5)}
+# The further a module is from 89 of 90, the more lessons it gets (measured on fresh sentences with the model of ders-19)
+WEIGHT = {**dict.fromkeys((9, 10, 11, 18, 20), 2.1), **dict.fromkeys((4, 14, 15, 16, 17, 21), 1.9), **dict.fromkeys((2, 3, 13), 1.7), **dict.fromkeys((1, 5, 6, 8, 12, 19, 22), 1.5)}
 
 
 def single(r, count):

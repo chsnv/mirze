@@ -119,6 +119,8 @@ def form(word, kind):
     if kind == "sg":
         return w[:-2] if w.endswith("'s") else singular(w)  # the roof's of the house
     if kind == "ly":
+        if re.search(r"[bdpt]le$", w):
+            return w[:-1] + "y"  # terrible → terribly
         return w[:-1] + "ily" if w.endswith("y") else w + "ly"
     if w in ("boring", "bored") and kind in ("ed", "en", "ing"):  # in the table "bore" is only the past of "bear"
         return "boring" if kind == "ing" else "bored"
@@ -518,6 +520,58 @@ def by_sentence(low, i, label):
     if label == "INS:had" and {"when", "time"} & set(left):
         return "kecmis-zaman"
     if "," in left and low[-1:] == ["?"] and low[-4:-3] != [","] and i >= len(low) - 4 and label in ("REPL:aren't", "DEL") and "i" in low[i:] and {"am", "not", "amn't"} & {w}:
+        return "sual-sonlugu"
+    if w in ("quite", "quiet") and label in ("REPL:quiet", "REPL:quite"):
+        return "quiet-quite"
+    if label in ("REPL:died", "REPL:die", "REPL:dead"):
+        return "die-dead"
+    if label == "REPL:there's":
+        return "there-it"
+    if label == "DEL" and w == "not" and low[i + 1:i + 2] in (["nothing"], ["nobody"]):
+        return "iki-inkar"
+    if label in ("REPL:hasn't", "REPL:haven't") and w == "didn't" and "yet" in low[i:]:
+        return "still-yet"
+    if label == "REPL:in" and w == "on" and {"soup", "tea", "coffee", "juice", "glass", "milk", "hat", "dress", "coat", "shirt", "jacket", "suit"} & set(low[i + 1:i + 5]):
+        return "onsoz"
+    if w == "hands" and left[-1:] == ["by"]:
+        return "tek"
+    if w == "used" and label == "FORM:base":
+        return "used-to"
+    if label == "DEL" and (w == "again" and {"repeat", "repeats", "repeated"} & set(left) or w == "back" and left[-1:] in (["return"], ["returns"], ["returned"])):
+        return "repeat-again"
+    if label == "DEL" and w in ("he", "she", "they", "it") and i > 1 and ({"my", "our", "your", "his", "her", "their", "the"} & set(left[-3:-1])) and low[i + 1:i + 2] != [","]:
+        return "iki-kim"
+    if w == "there" and label == "REPL:it":
+        return "it-lazim"
+    if left[-1:] == ["opposite"] and w == "to":
+        return "yer-sozleri"
+    if low[0] == "what" and low[-2:] == ["like", "?"] and label in ("SWAP", "END"):
+        return "what-how"
+    if label == "END" and w in ("with", "to", "for", "about") and low[0] in ("who", "what", "where"):
+        return "sual-onsoz"
+    if label in ("INS:me", "INS:him", "INS:her", "INS:us"):
+        return "kime"
+    if label in ("INS:usually", "INS:always") or label == "DEL" and w in ("usually", "always", "often"):
+        return "zerf-yeri"
+    if label == "INS:still" or label == "DEL" and w in ("still", "already"):
+        return "still-yet"
+    if label in ("INS:have", "INS:has") and ({"time", "ever"} & set(left + [w])):
+        return "perfect-forma"
+    if label == "INS:had" and left[-1:] in (["haven't"], ["hasn't"]):
+        return "perfect-ve-vaxt"
+    if label == "REPL:didn't" and w in ("don't", "doesn't") and {"said", "told"} & set(left):
+        return "basqasinin-sozu"
+    if label in ("REPL:his", "REPL:her") and w in ("his", "her"):
+        return "my-mine"
+    if label == "REPL:doing" and w == "do" and {"was", "were"} & set(left):
+        return "indiki-davam"
+    if "?" in left and low[-1:] != ["?"] and label == "DEL" and {"yes", "no"} & set(left[-4:]):
+        return "qisa-cavab"
+    if label == "REPL:did" and low[i + 1:] == ["you", "?"]:
+        return "qisa-cavab"
+    if label == "DEL" and {"so", "neither"} & set(left[-2:]) and low[i + 1:i + 2] and low[i + 2:] == ["."]:
+        return "so-neither"
+    if label == "DEL" and w in ("not", "don't") and low[-1:] == ["?"] and "," in left and left[-1:] in (["he"], ["she"], ["you"], ["they"], ["we"], ["i"]):
         return "sual-sonlugu"
 
 

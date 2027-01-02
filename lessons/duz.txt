@@ -163,3 +163,132 @@
 15|A cold wind was blowing from the sea.
 20|We talked about {him} yesterday.
 20|{S3} lives in {City} and {am} very happy there.
+1|Somebody knocks at the door every morning.
+1|The phone rings all the time.
+1|{S3} plays the piano. Do you play too?
+2|{S} used to {V} {O}.
+2|I was used to getting up early.
+2|My grandfather is dead.
+2|The fish was dead.
+2|What did {S} do at ten last night?
+3|It was the best day of my life.
+3|{S} didn't {V} {O} {past}.
+3|It was the first time.
+4|Wash your hands, please.
+4|{S} {was} {Vg} {O} {past} at six.
+4|This {Nn} was made by my aunt.
+5|{am} {S2} {Vg} {O}?
+5|{do} {S2} feel ill?
+5|{do} {S2} look tired?
+5|{S} {was}n't at home {past}.
+6|Who do you think is right?
+6|What do you think about it?
+6|Do you think {S3} {am} tired?
+6|Will you be at home {soon}?
+6|{S} {am} going to be late.
+8|There is a lot of snow in {City}.
+8|There was a lot of rain in autumn.
+8|It's a good film.
+8|It's a nice {Nn}.
+8|It's an interesting story.
+8|It's a beautiful day today.
+9|{S} won't {V} {O}, will {p}?
+9|I have bought a new {Nn}. Have you?
+9|I have {Vn} {O}. Have you?
+9|So do they.
+9|So {do} {S2}.
+9|So did I.
+9|So {am} {S2}.
+9|Neither {do} {S2}.
+9|They live in a flat. So do we.
+9|We work hard. So do they.
+9|Do you like {food}? Yes, I like it.
+10|What is the weather like?
+10|What was the weather like yesterday?
+10|Who are you going with?
+10|How long does it take?
+10|Which colour do you like?
+10|Which do you prefer, {food} or milk?
+11|{S2} said {p} {was} tired.
+11|{S2} says {p} {have} a headache.
+11|{S2} says {p} {do}n't like {food}.
+11|{S2} said nothing.
+11|What did {S3} say to you?
+11|{S} said thank you.
+12|The car needs washing.
+12|{S3} offered me a cup of tea.
+12|{S3} offered me a job.
+12|I can't stand him.
+12|{S} can stand on one leg.
+13|{S3} does the cooking.
+13|{S} {Vd} {O} all morning.
+13|{S} {was} in bed all morning.
+13|{S} worked all evening.
+13|It is becoming dark outside.
+13|{S} {do} {my} homework every day.
+14|{S3} talks to her every day.
+14|He helped her when she was ill.
+14|He took her hand.
+14|He met her when he was working in {City}.
+14|She called him when she was alone.
+14|He looked at her and smiled.
+14|My brother and his wife live in {City}.
+14|When my uncle came, he was tired.
+14|My brother says he is tired.
+14|If my brother calls, he will tell you.
+15|{S} {like} the music in this café.
+15|{S} {like} the children in my class.
+15|{S3} loves the dog.
+15|The children are at school.
+15|A friend of mine is {Job}.
+15|{S} met a man. He was very old.
+15|I'd like a coffee, please.
+15|{S} bought a loaf of bread.
+15|A new {Nn} is expensive.
+16|Nobody is perfect.
+16|It isn't easy.
+16|All of my friends are here.
+16|All of them are here.
+16|I haven't got another one.
+17|This dog is dangerous.
+17|The children are noisy.
+17|The food was terrible.
+17|It was a terrible day.
+17|The soup smells terrible.
+17|The street is quiet.
+17|It was quite cold {past}.
+17|The film was quite good.
+17|{S} {was} so tired.
+17|{S3} looks angry.
+17|{S} {am} tired like everyone.
+18|{S} usually {Vx} {O}.
+18|It is still raining.
+18|{S} still {have}n't {Vn} {O}.
+18|{S} {am} still not ready.
+18|{have} {S2} already {Vn} {O}?
+19|If you don't sleep, you feel tired.
+19|I know what I want.
+19|Tell me what you need.
+19|What I need is a {Nn}.
+19|If you want, call me.
+20|There is a book on the table.
+20|There is a {Nn} on the floor.
+20|{S} put the cup on the table.
+20|This book is for children.
+20|This present is for {him}.
+20|This film is not for children.
+20|I spoke to {him} for an hour.
+20|{S} waited for my friend.
+20|The bag on the chair is mine.
+20|The man on the bike is my uncle.
+20|I spoke to her yesterday.
+20|{S3} speaks to me every day.
+21|Please sit down.
+21|{S} read the book again.
+21|{S} came back {past}.
+21|{S} filled the bottle with water.
+21|Fill the glass, please.
+21|{S} got in the car.
+21|{S3} {am} getting on the bus.
+21|{S} fell off the bike.
+21|The boys fell down.

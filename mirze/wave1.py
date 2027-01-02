@@ -381,4 +381,19 @@ def in_laws(w, low, q):  # two sister-in-laws → two sisters-in-law
             return i, i + 5, [w[i] + "s", "-", "in", "-", "law"], "cem"
 
 
-WAVE1 = [slips, past_slips, done_slips, fourth, fifth, at_one, turned, another, childrens, enjoyed, whose_it_is, tells_us_always, good_travel, three_months, in_laws]
+def in_pieces(w, low, q):  # the cat is washing it self; why you not are at home?; which do you want colour, red or blue?
+    n = len(low)
+    for i in range(1, n - 1):
+        if low[i] in ("my", "your", "it", "him", "her", "them", "our") and low[i + 1] in ("self", "selfs", "selves"):
+            many = low[i] in ("them", "our") or low[i] == "your" and low[i + 1] != "self"
+            return i, i + 2, [low[i] + ("selves" if many else "self")], "ozum"
+    if q and n > 4 and low[0] == "why" and low[1] in ("you", "we", "they", "he", "she", "it") and low[2] == "not" and low[3] in ("are", "is", "was", "were"):
+        return 1, 4, [low[3] + "n't", w[1]], "sual-sirasi"
+    if q and n > 5 and low[0] == "which" and low[1] in ("do", "does", "did") and low[2] in ("you", "we", "they", "he", "she") and low[3] in ("prefer", "want", "like", "need", "choose", "buy", "take") \
+            and low[4] in WHICH and low[5] in (",", "?"):
+        return 1, 5, [w[4], w[1], w[2], w[3]], "sual-sirasi"
+
+WHICH = set("colour color size film book bag car bus train dress shirt coat jacket hat phone room house hotel country city language sport song drink cake subject season day number one picture photo game team ring table chair lamp".split())
+
+
+WAVE1 = [slips, past_slips, done_slips, fourth, fifth, at_one, turned, another, childrens, enjoyed, whose_it_is, tells_us_always, good_travel, three_months, in_laws, in_pieces]

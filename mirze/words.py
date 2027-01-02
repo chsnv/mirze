@@ -50,7 +50,8 @@ LABELS = (["KEEP", "DEL", "SWAP"] + [f"FORM:{f}" for f in FORMS]
              "INS:still", "REPL:get", "REPL:gets", "REPL:getting", "REPL:got",
              "REPL:each other", "INS:off", "INS:take", "INS:made", "INS:had",
              "REPL:across", "REPL:back", "INS:back", "INS:over", "REPL:round", "REPL:past", "REPL:into", "REPL:ask", "REPL:asked", "REPL:put", "REPL:throw", "REPL:between",
-             "REPL:such", "REPL:nor", "REPL:fewer", "REPL:less", "REPL:shall", "REPL:puts"])
+             "REPL:such", "REPL:nor", "REPL:fewer", "REPL:less", "REPL:shall", "REPL:puts",
+             "REPL:died", "REPL:die", "REPL:dead", "REPL:quiet", "REPL:quite", "INS:usually", "INS:always", "INS:me", "INS:him", "INS:her", "INS:us", "REPL:there's"])
 
 UNCOUNTABLE = set("""advice information water milk music homework money furniture luggage baggage bread
 rice sugar salt coffee tea news traffic weather work knowledge research equipment progress help
