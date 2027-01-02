@@ -50,6 +50,8 @@ def good(new, old):
 
 def compare(new, old):
     a, b = (json.load(open(f)) for f in (new, old))
+    if min(a["final"], b["final"]) < a["asked"] / 2:
+        sys.exit(f"{a['final']} and {b['final']} of {a['asked']}: here the test is broken, not the model")
     print("| | Əvvəlki model | Yeni model |\n|---|---|---|")
     print(f"| Yekun imtahan ({a['asked']}) | {b['final']} | **{a['final']}** |")
     print(f"| Düzgün cümlələr ({a['of']}) | {b['right']} | {a['right']} |")

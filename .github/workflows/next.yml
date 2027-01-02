@@ -90,6 +90,8 @@ jobs:
         run: |
           cd new && python -m mirze.sense
           cp out/sense.npz ../old/out/
+      - name: The processor of today
+        run: lscpu | grep -E "Model name"; lscpu | grep -oE "avx2|avx512_vnni|avx_vnni" | sort -u | tr "\n" " "
       - name: How sure must each model be
         run: for m in new old; do (cd $m && python -m mirze.sure out 4 | tail -3); done
       - name: The exam

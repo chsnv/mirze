@@ -86,6 +86,7 @@ class Teacher:
     def __init__(self, folder="out", keep=0., threads=1):
         o = ort.SessionOptions()
         o.intra_op_num_threads = threads
+        o.add_session_config_entry("session.x64quantprecision", "1")  # without it the model says nothing at all on a processor that has no VNNI
         self.net = ort.InferenceSession(f"{folder}/mirze.onnx", o, providers=["CPUExecutionProvider"])
         self.tok = Tokenizer.from_file(f"{folder}/model/tokenizer.json")  # without transformers, which brings torch and 220 MB with it
         self.tok.no_truncation()
